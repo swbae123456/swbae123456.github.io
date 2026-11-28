@@ -1094,6 +1094,11 @@
     return '$' + fmt(yen / rate.JPY, 2);
   }
   function taxFreeYen(yen) { return Math.round(yen / 1.1); }
+  function sizeLabel(it) {
+    if (lang === 'ko') return it.size;
+    return String(it.size).replace(/매$/, ' pcs').replace(/정$/, ' tabs').replace(/포$/, ' sachets')
+      .replace(/식$/, ' servings').replace(/입$/, ' pcs').replace(/개$/, ' pcs').replace(/^\s+/, '');
+  }
   function savePct(it) {
     var tf = taxFreeYen(it.jp) / rate.JPY * rate.KRW;
     if (!it.kr) return -1e9;
@@ -1136,7 +1141,7 @@
       }).join('');
       return '<article class="icard">' +
         '<div class="icard-top">' +
-          '<button type="button" class="ithumb" data-zoom="img/' + esc(it.id) + '.webp" data-cap="' + esc(nm) + '" data-sub="' + esc(it.size + ' · ' + it.ja) + '" aria-label="' + esc(t('zoomAria')) + '">' +
+          '<button type="button" class="ithumb" data-zoom="img/' + esc(it.id) + '.webp" data-cap="' + esc(nm) + '" data-sub="' + esc(sizeLabel(it) + ' · ' + it.ja) + '" aria-label="' + esc(t('zoomAria')) + '">' +
             '<img src="img/' + esc(it.id) + '.webp" alt="' + esc(t('thumbAlt', nm)) + '" width="74" height="74" loading="' + (i < 6 ? 'eager' : 'lazy') + '" decoding="async" fetchpriority="' + (i < 6 ? 'high' : 'low') + '">' +
           '</button>' +
           '<div class="icard-main">' +
