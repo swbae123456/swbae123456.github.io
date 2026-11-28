@@ -1538,8 +1538,8 @@
           if (d.time_last_update_utc) {
             var dt = new Date(d.time_last_update_utc);
             if (!isNaN(dt.getTime())) {
-              RATE_DATE = dt.toISOString().slice(0, 10);
-              $('pillDate').innerHTML = esc(t('pillDate')) + ' <b>' + RATE_DATE + '</b>';
+              var fxDate = dt.toISOString().slice(0, 10);
+              $('pillDate').setAttribute('title', (lang === 'ko' ? '환율 기준 ' : 'FX rate ') + fxDate);
             }
           }
           renderItems();
