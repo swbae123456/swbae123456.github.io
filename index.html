@@ -130,6 +130,8 @@
   .app.amber .ico { background: linear-gradient(150deg, #c2761c 0%, #8a4b0a 100%); box-shadow: 0 4px 12px rgba(146, 64, 14, .26); }
   .app.amber .go { color: #b45309; }
   .app.indigo .ico.pokeball { background: #fff; box-shadow: 0 3px 10px rgba(67, 56, 202, .18); }
+  .app.violet .ico { background: linear-gradient(150deg, #5b52e8 0%, #312b96 100%); box-shadow: 0 4px 14px rgba(67, 56, 202, .26); }
+  .app.violet .go { color: #4338ca; }
   .app h2 { font-size: 16.5px; margin: 0; letter-spacing: -.03em; line-height: 1.3; }
   .app .kicker { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .01em; margin: 3px 0 0; }
   .app ul { list-style: none; margin: 13px 0 0; padding: 0; border-top: 1px solid var(--line); }
@@ -245,7 +247,30 @@
       </ul>
       <div class="go"><b data-i18n="open">바로 열기</b> <span>jpsave.com/whisky/</span></div>
     </a>
+
+    <a class="app violet" id="linkShopping" href="/shopping/">
+      <div class="top">
+        <div class="ico" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 11h19l-1.7 13.2a2.4 2.4 0 0 1-2.4 2.1H10.6a2.4 2.4 0 0 1-2.4-2.1z"/>
+            <path d="M11.4 11V8.2a4.6 4.6 0 0 1 9.2 0V11" opacity=".9"/>
+            <path d="M12 16.5h8M12 20.5h5" opacity=".75"/>
+          </svg>
+        </div>
+        <div>
+          <h2 data-i18n="shTitle">일본 쇼핑 방문 도우미</h2>
+          <p class="kicker" data-i18n="shKicker">Japan Shopping Helper · 한국어 / English</p>
+        </div>
+      </div>
+      <ul>
+        <li data-i18n="sh1">돈키호테·드럭스토어·다이소 인기 20종 가격</li>
+        <li data-i18n="sh2">어디서 사면 싼지 매장 1·2·3순위</li>
+        <li data-i18n="sh3">5,500엔 면세 달성 게이지·쿠폰 계산기</li>
+      </ul>
+      <div class="go"><b data-i18n="open">바로 열기</b> <span>jpsave.com/shopping/</span></div>
+    </a>
   </div>
+
 
   <footer>
     <p data-i18n="foot1">두 사이트 모두 판매·중개·의료 알선을 하지 않는 정보 사이트입니다. 시세와 공개가는 조회 시점 기준이며 실제 거래가와 다를 수 있습니다.</p>
@@ -258,7 +283,7 @@
 
   var I18N = {
     ko: {
-      title: 'jpsave.com — 마운자로 · 포켓몬 카드샵 · 일본 위스키 방문 도우미',
+      title: 'jpsave.com — 마운자로 · 포켓몬 카드샵 · 일본 위스키 · 일본 쇼핑 방문 도우미',
       badge: '무료 정보 사이트 · 설치 없이 브라우저에서',
       kicker: 'Welcome to JPSAVE',
       h1: '일본 여행·쇼핑, 아는 만큼 아끼세요',
@@ -278,12 +303,17 @@
       wh1: '도쿄·오사카·후쿠오카 리쿼샵 23곳 영업시간·도보 시간',
       wh2: '야마자키·하쿠슈 등 15종 한·일 시세 비교',
       wh3: '2L·$400 면세 한도와 초과 세금 계산기',
+      shTitle: '일본 쇼핑 방문 도우미',
+      shKicker: 'Japan Shopping Helper · 한국어 / English',
+      sh1: '돈키호테·드럭스토어·다이소 인기 20종 가격',
+      sh2: '어디서 사면 싼지 매장 1·2·3순위',
+      sh3: '5,500엔 면세 달성 게이지·쿠폰 계산기',
       open: '바로 열기',
-      foot1: '세 사이트 모두 판매·중개·의료 알선을 하지 않는 정보 사이트입니다. 시세와 공개가는 조회 시점 기준이며 실제 거래가와 다를 수 있습니다.',
+      foot1: '네 사이트 모두 판매·중개·의료 알선을 하지 않는 정보 사이트입니다. 시세와 공개가는 조회 시점 기준이며 실제 거래가와 다를 수 있습니다.',
       foot2: '투약 결정은 반드시 의료진과 상담하세요. 카드·위스키 가격은 참고용이며 투자 권유가 아닙니다.'
     },
     en: {
-      title: 'jpsave.com — Japan Mounjaro, Pokémon cards and whisky helpers',
+      title: 'jpsave.com — Japan Mounjaro, Pokémon cards, whisky and shopping helpers',
       badge: 'Free information site · no install, right in your browser',
       kicker: 'Welcome to JPSAVE',
       h1: 'Save smarter on Japan travel & shopping',
@@ -303,14 +333,19 @@
       wh1: '23 liquor shops in Tokyo, Osaka, Fukuoka — hours & walk time',
       wh2: 'Yamazaki, Hakushu and 13 more: Japan vs Korea prices',
       wh3: 'Duty-free cap (2L · US$400) and excess-tax calculator',
+      shTitle: 'Japan shopping visit helper',
+      shKicker: 'Japan Shopping Helper · Korean / English',
+      sh1: '20 drugstore, Don Quijote and Daiso picks with prices',
+      sh2: 'Cheapest shop ranking 1 · 2 · 3 on every item',
+      sh3: '¥5,500 duty-free gauge and coupon calculator',
       open: 'Open',
-      foot1: 'All three sites are informational only — no sales, brokerage or medical referrals. Prices are as published when checked and may differ from what you are charged.',
+      foot1: 'All four sites are informational only — no sales, brokerage or medical referrals. Prices are as published when checked and may differ from what you are charged.',
       foot2: 'Talk to a doctor before any decision about medication. Card and whisky prices are for reference only and are not investment advice.'
     }
   };
 
   var KEY = 'jpsave_lang';
-  var SUB = { mounjaro: '/Japan-mounjaro-helper/', pokemon: '/pokemon-cards/', whisky: '/whisky/' };
+  var SUB = { mounjaro: '/Japan-mounjaro-helper/', pokemon: '/pokemon-cards/', whisky: '/whisky/', shopping: '/shopping/' };
   var lang = 'ko';
 
   function $(id) { return document.getElementById(id); }
@@ -352,6 +387,7 @@
     $('linkMounjaro').href = SUB.mounjaro + '?lang=' + l;
     $('linkPokemon').href = SUB.pokemon + '?lang=' + l;
     $('linkWhisky').href = SUB.whisky + '?lang=' + l;
+    $('linkShopping').href = SUB.shopping + '?lang=' + l;
     $('langKo').classList.toggle('is-active', l === 'ko');
     $('langEn').classList.toggle('is-active', l === 'en');
     $('langKo').setAttribute('aria-pressed', l === 'ko' ? 'true' : 'false');

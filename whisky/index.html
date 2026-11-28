@@ -153,8 +153,8 @@
   .qs-row::-webkit-scrollbar{display:none;height:0}
   .qs-pill{
     flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
-    height:36px;padding:0 9px;border-radius:999px;
-    font-family:inherit;font-size:14.5px;font-weight:600;line-height:1;
+    height:36px;padding:0 7px;border-radius:999px;
+    font-family:inherit;font-size:14px;font-weight:600;line-height:1;
     letter-spacing:-.03em;white-space:nowrap;text-decoration:none;
     color:var(--ink-2);background:#fff;border:1px solid var(--line);
     box-shadow:0 1px 2px rgba(15,23,42,.05);
@@ -163,7 +163,7 @@
   .qs-lbl{white-space:nowrap}
   .qs-ico{font-size:13px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
   html[lang="en"] .qs-row{gap:3px}
-  html[lang="en"] .qs-pill{font-size:12.5px;padding:0 7px;gap:4px;letter-spacing:-.025em}
+  html[lang="en"] .qs-pill{font-size:11.5px;padding:0 6px;gap:3px;letter-spacing:-.025em}
   .qs-pill:active{transform:scale(.97)}
   .qs-pill:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
   .qs-pill.is-active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;
@@ -539,11 +539,14 @@
         <span class="qs-ico" aria-hidden="true">💉</span><span class="qs-lbl" id="qsLblJmh">마운자로</span>
       </a>
       <a class="qs-pill" href="https://jpsave.com/pokemon-cards/" data-qs-href="https://jpsave.com/pokemon-cards/">
-        <span class="qs-ico" aria-hidden="true">🃏</span><span class="qs-lbl" id="qsLblPk">포켓몬 카드샵</span>
+        <span class="qs-ico" aria-hidden="true">🃏</span><span class="qs-lbl" id="qsLblPk">포켓몬</span>
       </a>
       <span class="qs-pill is-active" aria-current="page">
         <span class="qs-ico" aria-hidden="true">🥃</span><span class="qs-lbl" id="qsLblWhisky">위스키</span>
       </span>
+      <a class="qs-pill" href="https://jpsave.com/shopping/" data-qs-href="https://jpsave.com/shopping/">
+        <span class="qs-ico" aria-hidden="true">🛒</span><span class="qs-lbl" id="qsLblShopping">쇼핑</span>
+      </a>
     </div>
   </nav>
   <header class="app-header">
@@ -748,7 +751,7 @@
       brandTitle: '일본 위스키 방문 도우미',
       brandSub: '리쿼샵 23곳 · 위스키 18종 · 면세 계산',
       pillHome: 'jpsave.com 홈',
-      qsHome: '홈', qsJmh: '마운자로', qsPk: '포켓몬 카드샵', qsWhisky: '위스키',
+      qsHome: '홈', qsJmh: '마운자로', qsPk: '포켓몬', qsWhisky: '위스키', qsShopping: '쇼핑',
       pillDate: '기준',
       pillShops: '매장',
       footHours: '영업시간은 2026-11-28 Google 지도 기준(다음 7일)입니다. 임시 휴업·단축 영업이 있을 수 있어 출발 전 한 번 더 확인하세요. 면세는 공식·현지 안내로 확인된 매장만 표시했고, 2026-11-01부터는 결제 후 출국 때 돌려받는 리팬드(환급) 방식입니다.',
@@ -853,7 +856,7 @@
       brandTitle: 'Japan Whisky Shop Helper',
       brandSub: '23 shops · 18 whiskies · duty-free math',
       pillHome: 'jpsave.com home',
-      qsHome: 'Home', qsJmh: 'Mounjaro', qsPk: 'Card Shops', qsWhisky: 'Whisky',
+      qsHome: 'Home', qsJmh: 'Mounjaro', qsPk: 'Cards', qsWhisky: 'Whisky', qsShopping: 'Shop',
       pillDate: 'Data',
       pillShops: 'Shops',
       footHours: 'Hours are from Google Maps as of 2026-11-28 (next 7 days); temporary closures happen, so check once more before you go. Tax-free is shown only where official or local sources confirm it — and since 2026-11-01 Japan refunds the tax after you clear customs, rather than at the register.',
@@ -1293,7 +1296,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   /* 상단 퀵 스위처 — KO/EN 문구와 ?lang= 을 맞춘다 */
   function syncQs(l) {
-    var map = { qsLblHome: 'qsHome', qsLblJmh: 'qsJmh', qsLblPk: 'qsPk', qsLblWhisky: 'qsWhisky' };
+    var map = { qsLblHome: 'qsHome', qsLblJmh: 'qsJmh', qsLblPk: 'qsPk', qsLblWhisky: 'qsWhisky', qsLblShopping: 'qsShopping' };
     Object.keys(map).forEach(function (id) { var e = $(id); if (e) e.textContent = t(map[id]); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-qs-href]'), function (a) {
       var base = a.getAttribute('data-qs-href');
