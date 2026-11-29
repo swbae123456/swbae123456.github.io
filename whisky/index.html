@@ -259,25 +259,27 @@
     font-size:12.5px;font-weight:800;cursor:pointer;padding:4px 2px;
   }
 
-  /* 제휴 슬림 카드 배너 — 미니 썸네일 3개 + 두 줄 문구 + 채운 혜택 보기 알약 */
-  .aff-slim{
-    display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+  /* 제휴 1탭 직행 바 — eSIM·스카이라이너·숙소 직행 버튼 3개 + 1줄 제휴 고지 */
+  .aff-bar{
+    display:block;margin:2px 0 10px;padding:6px 6px 5px;
     border:1px solid var(--line);background:#fff;border-radius:14px;
-    padding:8px 10px;margin:2px 0 10px;cursor:pointer;color:var(--ink);
-    font-family:var(--font);text-decoration:none;
-    box-shadow:0 1px 2px rgba(28,25,23,.06),0 8px 16px -12px rgba(28,25,23,.3);
-    transition:transform .06s,box-shadow .14s;
+    box-shadow:0 1px 2px rgba(28,25,23,.06),0 10px 20px -14px rgba(28,25,23,.35);
   }
-  .aff-slim:active{transform:scale(.995);box-shadow:0 1px 2px rgba(28,25,23,.05)}
-  .aff-slim:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-  .aff-slim .as-thumbs{display:flex;flex:0 0 auto;align-items:center}
-  .aff-slim .as-th{position:relative;display:block;width:28px;height:28px;border-radius:9px;overflow:hidden;background:#fff;border:2px solid #fff;box-shadow:0 1px 3px rgba(28,25,23,.2)}
-  .aff-slim .as-th+.as-th{margin-left:-9px}
-  .aff-slim .as-th svg{display:block;width:100%;height:100%}
-  .aff-slim .as-copy{flex:1 1 auto;min-width:0;display:block}
-  .aff-slim .as-title{display:block;font-size:12px;font-weight:800;line-height:1.25;letter-spacing:-.035em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .aff-slim .as-sub{display:block;margin-top:1px;font-size:10.5px;font-weight:600;line-height:1.3;letter-spacing:-.02em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .aff-slim .as-cta{flex:0 0 auto;display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;line-height:1.15;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 1px 2px rgba(180,83,9,.3)}
+  .aff-bar .ab-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .aff-bar .ab-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-width:0;height:34px;padding:0 6px;border-radius:10px;
+    background:#ea580c;color:#fff;text-decoration:none;
+    font-family:var(--font);font-size:11px;font-weight:800;letter-spacing:-.03em;line-height:1;
+    white-space:nowrap;box-shadow:0 1px 2px rgba(234,88,12,.3);
+    transition:background .14s,transform .06s;
+  }
+  .aff-bar .ab-btn:active{background:#c2410c;transform:scale(.98)}
+  .aff-bar .ab-btn:focus-visible{outline:2px solid #7c2d12;outline-offset:1px}
+  .aff-bar .ab-ic{flex:0 0 auto;display:block;width:15px;height:15px;border-radius:4px;overflow:hidden;background:#fff}
+  .aff-bar .ab-ic svg{display:block;width:100%;height:100%}
+  .aff-bar .ab-lb{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .aff-bar .ab-note{margin:4px 0 0;text-align:center;font-size:9.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--muted)}
 
   /* shop cards */
   .shop-list{display:flex;flex-direction:column;gap:10px}
@@ -497,13 +499,13 @@
   .aff-txt{flex:1 1 auto;min-width:0;display:block}
   .aff-txt b{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
   .aff-txt .aff-hook{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1.45;margin-top:2px;word-break:keep-all}
-  .aff-txt .aff-cta{display:inline-flex;align-items:center;margin-top:7px;padding:4.5px 11px;border-radius:999px;background:#92400e;color:#fff;font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.2;box-shadow:0 1px 2px rgba(146,64,14,.3)}
+  .aff-txt .aff-cta{display:inline-flex;align-items:center;margin-top:7px;padding:4.5px 11px;border-radius:999px;background:#ea580c;color:#fff;font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.2;box-shadow:0 1px 2px rgba(234,88,12,.32)}
   .aff-foot{margin:10px 0 0;font-size:11px;color:var(--muted);line-height:1.55;word-break:keep-all}
   /* 쿠팡 파트너스(집에서 즐기기) 카드 — 여행 제휴 박스와 구분 */
   .affbox.cp{background:#fffaf6;border-color:#f3d9c6}
   .affbox.cp .aff-thumb{background:#fff2e8;border-color:#f3d9c6}
   .affbox.cp .aff-notice{background:#fff2e8;border:1px solid #f3d9c6;border-radius:9px;padding:7px 9px;color:#9a3412;font-weight:700;font-size:11.5px;margin:6px 0 10px}
-  .affbox.cp .aff-txt .aff-cta{background:#c2410c;box-shadow:0 1px 2px rgba(194,65,12,.3)}
+  .affbox.cp .aff-txt .aff-cta{background:#ea580c;box-shadow:0 1px 2px rgba(234,88,12,.32)}
   .affbox.cp .aff-foot{margin-top:9px}
 
   .checklist{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:6px 14px;margin-top:12px;box-shadow:var(--shadow)}
@@ -637,17 +639,17 @@
       <a class="qs-pill" href="https://jpsave.com/" data-qs-href="https://jpsave.com/">
         <span class="qs-ico" aria-hidden="true">🏠</span><span class="qs-lbl" id="qsLblHome">홈</span>
       </a>
+      <a class="qs-pill" href="https://jpsave.com/shopping/" data-qs-href="https://jpsave.com/shopping/">
+        <span class="qs-ico" aria-hidden="true">🛒</span><span class="qs-lbl" id="qsLblShopping">쇼핑</span>
+      </a>
       <a class="qs-pill" href="https://jpsave.com/Japan-mounjaro-helper/" data-qs-href="https://jpsave.com/Japan-mounjaro-helper/">
         <span class="qs-ico" aria-hidden="true">💉</span><span class="qs-lbl" id="qsLblJmh">마운자로</span>
-      </a>
-      <a class="qs-pill" href="https://jpsave.com/pokemon-cards/" data-qs-href="https://jpsave.com/pokemon-cards/">
-        <span class="qs-ico" aria-hidden="true">🃏</span><span class="qs-lbl" id="qsLblPk">포켓몬</span>
       </a>
       <span class="qs-pill is-active" aria-current="page">
         <span class="qs-ico" aria-hidden="true">🥃</span><span class="qs-lbl" id="qsLblWhisky">위스키</span>
       </span>
-      <a class="qs-pill" href="https://jpsave.com/shopping/" data-qs-href="https://jpsave.com/shopping/">
-        <span class="qs-ico" aria-hidden="true">🛒</span><span class="qs-lbl" id="qsLblShopping">쇼핑</span>
+      <a class="qs-pill" href="https://jpsave.com/pokemon-cards/" data-qs-href="https://jpsave.com/pokemon-cards/">
+        <span class="qs-ico" aria-hidden="true">🃏</span><span class="qs-lbl" id="qsLblPk">포켓몬</span>
       </a>
     </div>
   </nav>
@@ -699,18 +701,20 @@
       </div>
       <div class="chips" id="shopCityChips"></div>
       <div class="count-line"><span id="shopCount"></span><button type="button" id="shopReset">초기화</button></div>
-      <button type="button" class="aff-slim" id="affSlimCta">
-        <span class="as-thumbs" aria-hidden="true">
-          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcEsim"/></svg></span>
-          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcTrain"/></svg></span>
-          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcHotel"/></svg></span>
-        </span>
-        <span class="as-copy">
-          <span class="as-title" id="affSlimTitle">출국 전 필수 3종 · 할인 예약</span>
-          <span class="as-sub" id="affSlimSub">eSIM · 스카이라이너 · 신주쿠 숙소</span>
-        </span>
-        <span class="as-cta" id="affSlimCtaL">혜택 보기 →</span>
-      </button>
+      <div class="aff-bar" id="affSlimCta">
+        <div class="ab-row">
+          <a class="ab-btn" href="https://3ha.in/r/973283" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcEsim"/></svg></span><span class="ab-lb" id="affBarEsim">eSIM 할인</span>
+          </a>
+          <a class="ab-btn" href="https://3ha.in/r/973265" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcTrain"/></svg></span><span class="ab-lb" id="affBarTrain">스카이라이너</span>
+          </a>
+          <a class="ab-btn" href="https://3ha.in/r/973276" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcHotel"/></svg></span><span class="ab-lb" id="affBarHotel">신주쿠 숙소</span>
+          </a>
+        </div>
+        <p class="ab-note" id="affBarNote">제휴 링크 · 예약 시 수수료를 받습니다</p>
+      </div>
       <div class="shop-list" id="shopRows"></div>
     </section>
 
@@ -884,9 +888,10 @@
       tabbarAria: '주요 메뉴',
       footHours: '영업시간은 2026-11-28 Google 지도 기준(다음 7일)입니다. 임시 휴업·단축 영업이 있을 수 있어 출발 전 한 번 더 확인하세요. 면세는 공식·현지 안내로 확인된 매장만 표시했고, 2026-11-01부터는 결제 후 출국 때 돌려받는 리팬드(환급) 방식입니다.',
       shopSearch: '매장 이름·지역 검색 (예: 긴자, 新宿)',
-      affSlimTitle: '출국 전 필수 3종 · 할인 예약',
-      affSlimSub: 'eSIM · 스카이라이너 · 신주쿠 숙소',
-      affSlimCtaL: '혜택 보기 →',
+      affBarEsim: 'eSIM 할인',
+      affBarTrain: '스카이라이너',
+      affBarHotel: '신주쿠 숙소',
+      affBarNote: '제휴 링크 · 예약 시 수수료를 받습니다',
       all: '전체',
       reset: '초기화',
       countShops: '매장 {n}곳',
@@ -1000,9 +1005,10 @@
       tabbarAria: 'Main menu',
       footHours: 'Hours are from Google Maps as of 2026-11-28 (next 7 days); temporary closures happen, so check once more before you go. Tax-free is shown only where official or local sources confirm it — and since 2026-11-01 Japan refunds the tax after you clear customs, rather than at the register.',
       shopSearch: 'Search shop or area (e.g. Ginza, 新宿)',
-      affSlimTitle: 'Pre-trip 3 essentials · Deals',
-      affSlimSub: 'eSIM · Skyliner · Shinjuku Hotel',
-      affSlimCtaL: 'View deals →',
+      affBarEsim: 'eSIM',
+      affBarTrain: 'Skyliner',
+      affBarHotel: 'Hotel',
+      affBarNote: 'Affiliate links · we earn a commission',
       all: 'All',
       reset: 'Reset',
       countShops: '{n} shops',
@@ -1841,7 +1847,7 @@
     lang = l;
     document.documentElement.lang = l;
     var d = T[l];
-    var ids = ['brandTitle', 'brandSub', 'affSlimTitle', 'affSlimSub', 'affSlimCtaL', 'tabShopsL', 'tabPricesL', 'tabTaxL', 'tabPrepL', 'priceTitle', 'priceFoot', 'taxTitle', 'taxNote',
+    var ids = ['brandTitle', 'brandSub', 'affBarEsim', 'affBarTrain', 'affBarHotel', 'affBarNote', 'tabShopsL', 'tabPricesL', 'tabTaxL', 'tabPrepL', 'priceTitle', 'priceFoot', 'taxTitle', 'taxNote',
       'lbPrice', 'lbVol', 'lbQty', 'addBtn', 'tipTitle', 'prepTitle', 'affTitle', 'affNotice', 'affEsimName', 'affEsimSub',
       'affSkylinerName', 'affSkylinerSub', 'affHotelName', 'affHotelSub', 'affFoot', 'ruleTitle', 'crossKicker', 'crossTitle',
       'cpTitle', 'cpNotice', 'cpGlassName', 'cpGlassSub', 'cpFoot', 'affCtaDeal', 'cpCtaCoupang',
@@ -1913,16 +1919,7 @@
   $('tab-prices').onclick = function () { showTab('prices'); };
   $('tab-tax').onclick = function () { showTab('tax'); };
   $('tab-prep').onclick = function () { showTab('prep'); };
-  /* 리쿼샵 탭 슬림 배너 → 여행준비 탭의 제휴 카드로 이동 */
-  $('affSlimCta').onclick = function () {
-    showTab('prep');
-    var affEl = $('affCard');
-    if (affEl && affEl.scrollIntoView) {
-      setTimeout(function () {
-        try { affEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { affEl.scrollIntoView(); }
-      }, 80);
-    }
-  };
+  /* 리쿼샵 탭 제휴 직행 버튼 3개 — 카드로 이동하지 않고 제휴 페이지로 바로 간다(슬림 배너 클릭 핸들러 없음) */
   (function bindMidTabs() {
     var tabs = document.querySelectorAll('#midTabs .mid-tab');
     for (var i = 0; i < tabs.length; i++) {
