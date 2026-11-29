@@ -259,15 +259,25 @@
     font-size:12.5px;font-weight:800;cursor:pointer;padding:4px 2px;
   }
 
-  /* affiliate slim banner */
+  /* 제휴 슬림 카드 배너 — 미니 썸네일 3개 + 두 줄 문구 + 채운 혜택 보기 알약 */
   .aff-slim{
-    display:flex;align-items:center;gap:8px;width:100%;text-align:left;
-    border:1px dashed #e8cfa6;background:#fffdf7;border-radius:var(--radius-sm);
-    padding:10px 12px;margin:2px 0 10px;cursor:pointer;
-    font-family:var(--font);font-size:13px;font-weight:700;color:var(--brand-2);line-height:1.45;letter-spacing:-.015em;
-    text-decoration:none;
+    display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+    border:1px solid var(--line);background:#fff;border-radius:14px;
+    padding:8px 10px;margin:2px 0 10px;cursor:pointer;color:var(--ink);
+    font-family:var(--font);text-decoration:none;
+    box-shadow:0 1px 2px rgba(28,25,23,.06),0 8px 16px -12px rgba(28,25,23,.3);
+    transition:transform .06s,box-shadow .14s;
   }
-  .aff-slim .go{margin-left:auto;color:var(--gold);font-weight:800;flex:0 0 auto}
+  .aff-slim:active{transform:scale(.995);box-shadow:0 1px 2px rgba(28,25,23,.05)}
+  .aff-slim:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  .aff-slim .as-thumbs{display:flex;flex:0 0 auto;align-items:center}
+  .aff-slim .as-th{position:relative;display:block;width:28px;height:28px;border-radius:9px;overflow:hidden;background:#fff;border:2px solid #fff;box-shadow:0 1px 3px rgba(28,25,23,.2)}
+  .aff-slim .as-th+.as-th{margin-left:-9px}
+  .aff-slim .as-th svg{display:block;width:100%;height:100%}
+  .aff-slim .as-copy{flex:1 1 auto;min-width:0;display:block}
+  .aff-slim .as-title{display:block;font-size:12px;font-weight:800;line-height:1.25;letter-spacing:-.035em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aff-slim .as-sub{display:block;margin-top:1px;font-size:10.5px;font-weight:600;line-height:1.3;letter-spacing:-.02em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aff-slim .as-cta{flex:0 0 auto;display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;line-height:1.15;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 1px 2px rgba(180,83,9,.3)}
 
   /* shop cards */
   .shop-list{display:flex;flex-direction:column;gap:10px}
@@ -688,7 +698,16 @@
       <div class="chips" id="shopCityChips"></div>
       <div class="count-line"><span id="shopCount"></span><button type="button" id="shopReset">초기화</button></div>
       <a class="aff-slim" id="affSlimCta" href="https://3ha.in/r/973283" target="_blank" rel="noopener noreferrer sponsored">
-        <span aria-hidden="true">✈️</span><span id="affSlimText">도쿄 위스키 투어 준비 (eSIM · 스카이라이너 · 신주쿠 숙소) · 제휴</span><span class="go" aria-hidden="true">→</span>
+        <span class="as-thumbs" aria-hidden="true">
+          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcEsim"/></svg></span>
+          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcTrain"/></svg></span>
+          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcHotel"/></svg></span>
+        </span>
+        <span class="as-copy">
+          <span class="as-title" id="affSlimTitle">출국 전 필수 3종 · 할인 예약</span>
+          <span class="as-sub" id="affSlimSub">eSIM · 스카이라이너 · 신주쿠 숙소</span>
+        </span>
+        <span class="as-cta" id="affSlimCtaL">혜택 보기 →</span>
       </a>
       <div class="shop-list" id="shopRows"></div>
     </section>
@@ -863,7 +882,9 @@
       tabbarAria: '주요 메뉴',
       footHours: '영업시간은 2026-11-28 Google 지도 기준(다음 7일)입니다. 임시 휴업·단축 영업이 있을 수 있어 출발 전 한 번 더 확인하세요. 면세는 공식·현지 안내로 확인된 매장만 표시했고, 2026-11-01부터는 결제 후 출국 때 돌려받는 리팬드(환급) 방식입니다.',
       shopSearch: '매장 이름·지역 검색 (예: 긴자, 新宿)',
-      affSlimText: '도쿄 위스키 투어 준비 (eSIM · 스카이라이너 · 신주쿠 숙소) · 제휴',
+      affSlimTitle: '출국 전 필수 3종 · 할인 예약',
+      affSlimSub: 'eSIM · 스카이라이너 · 신주쿠 숙소',
+      affSlimCtaL: '혜택 보기 →',
       all: '전체',
       reset: '초기화',
       countShops: '매장 {n}곳',
@@ -977,7 +998,9 @@
       tabbarAria: 'Main menu',
       footHours: 'Hours are from Google Maps as of 2026-11-28 (next 7 days); temporary closures happen, so check once more before you go. Tax-free is shown only where official or local sources confirm it — and since 2026-11-01 Japan refunds the tax after you clear customs, rather than at the register.',
       shopSearch: 'Search shop or area (e.g. Ginza, 新宿)',
-      affSlimText: 'Tokyo whisky trip prep (eSIM · Skyliner · Shinjuku stay) · affiliate',
+      affSlimTitle: 'Pre-trip 3 essentials · Deals',
+      affSlimSub: 'eSIM · Skyliner · Shinjuku Hotel',
+      affSlimCtaL: 'View deals →',
       all: 'All',
       reset: 'Reset',
       countShops: '{n} shops',
@@ -1816,7 +1839,7 @@
     lang = l;
     document.documentElement.lang = l;
     var d = T[l];
-    var ids = ['brandTitle', 'brandSub', 'affSlimText', 'tabShopsL', 'tabPricesL', 'tabTaxL', 'tabPrepL', 'priceTitle', 'priceFoot', 'taxTitle', 'taxNote',
+    var ids = ['brandTitle', 'brandSub', 'affSlimTitle', 'affSlimSub', 'affSlimCtaL', 'tabShopsL', 'tabPricesL', 'tabTaxL', 'tabPrepL', 'priceTitle', 'priceFoot', 'taxTitle', 'taxNote',
       'lbPrice', 'lbVol', 'lbQty', 'addBtn', 'tipTitle', 'prepTitle', 'affTitle', 'affNotice', 'affEsimName', 'affEsimSub',
       'affSkylinerName', 'affSkylinerSub', 'affHotelName', 'affHotelSub', 'affFoot', 'ruleTitle', 'crossKicker', 'crossTitle',
       'cpTitle', 'cpNotice', 'cpGlassName', 'cpGlassSub', 'cpFoot', 'affCtaDeal', 'cpCtaCoupang',

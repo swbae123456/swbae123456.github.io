@@ -340,10 +340,18 @@
   }
   .add-calc:active{transform:scale(.995)}
 
-  /* 제휴 카드 · 슬림 배너 (포켓몬·위스키 페이지와 같은 결) */
-  .aff-slim{display:block;width:100%;margin:0 0 10px;padding:9px 11px;border:1px dashed #c7cdf0;border-radius:11px;background:#f7f8ff;color:var(--brand-2);font-family:var(--font);font-size:11.5px;font-weight:700;line-height:1.45;letter-spacing:-.03em;text-align:left;cursor:pointer;transition:background .14s,transform .06s}
-  .aff-slim:active{background:#eef1ff;transform:scale(.995)}
+  /* 제휴 카드 · 슬림 카드 배너 (포켓몬·위스키 페이지와 같은 결) */
+  .aff-slim{display:flex;align-items:center;gap:9px;width:100%;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-family:var(--font);text-align:left;cursor:pointer;text-decoration:none;box-shadow:0 1px 2px rgba(25,26,44,.06),0 8px 16px -12px rgba(25,26,44,.3);transition:transform .06s,box-shadow .14s}
+  .aff-slim:active{transform:scale(.995);box-shadow:0 1px 2px rgba(25,26,44,.05)}
   .aff-slim:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  .aff-slim .as-thumbs{display:flex;flex:0 0 auto;align-items:center}
+  .aff-slim .as-th{position:relative;display:block;width:28px;height:28px;border-radius:9px;overflow:hidden;background:#fff;border:2px solid #fff;box-shadow:0 1px 3px rgba(25,26,44,.2)}
+  .aff-slim .as-th+.as-th{margin-left:-9px}
+  .aff-slim .as-th svg{display:block;width:100%;height:100%}
+  .aff-slim .as-copy{flex:1 1 auto;min-width:0;display:block}
+  .aff-slim .as-title{display:block;font-size:12px;font-weight:800;line-height:1.25;letter-spacing:-.035em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aff-slim .as-sub{display:block;margin-top:1px;font-size:10.5px;font-weight:600;line-height:1.3;letter-spacing:-.02em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aff-slim .as-cta{flex:0 0 auto;display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;line-height:1.15;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 1px 2px rgba(67,56,202,.32)}
   .affbox{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;box-shadow:var(--shadow)}
   .aff-title{margin:0 0 2px;font-size:14.5px;font-weight:800;letter-spacing:-.025em}
   .aff-notice{margin:5px 0 10px;font-size:11px;font-weight:700;line-height:1.5;color:var(--brand-2);background:#f2f3ff;border:1px solid #dbe3ff;border-radius:9px;padding:7px 9px;word-break:keep-all}
@@ -661,7 +669,18 @@
       <div class="chips" id="itemCatChips"></div>
       <div class="sortbar" id="itemSortBar" role="group" aria-label="정렬"></div>
       <div class="count-line"><span id="itemCount"></span><button type="button" id="itemReset">초기화</button></div>
-      <button type="button" class="aff-slim" id="affSlimCta"><span id="affSlimText">✈️ 도쿄 쇼핑 여행 준비 (eSIM · 스카이라이너 · 신주쿠 숙소) · 제휴 →</span></button>
+      <button type="button" class="aff-slim" id="affSlimCta">
+        <span class="as-thumbs" aria-hidden="true">
+          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcEsim"/></svg></span>
+          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcTrain"/></svg></span>
+          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcHotel"/></svg></span>
+        </span>
+        <span class="as-copy">
+          <span class="as-title" id="affSlimTitle">출국 전 필수 3종 · 할인 예약</span>
+          <span class="as-sub" id="affSlimSub">eSIM · 스카이라이너 · 신주쿠 숙소</span>
+        </span>
+        <span class="as-cta" id="affSlimText">혜택 보기 →</span>
+      </button>
       <div class="item-list" id="itemRows"></div>
       <div class="note" style="margin-top:12px">
         <span class="ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.1"/></svg></span>
@@ -856,7 +875,9 @@
       tfYes: '면세 O', tfNo: '면세 X', tfUnknown: '면세 미확인',
       copyJa: '일본어 이름 복사', openMap: '지도 열기', copied: '일본어 이름을 복사했습니다',
       tipsTitle: '쇼핑 팁', tipsSub: '면세·반입',
-      affSlimText: '✈️ 도쿄 쇼핑 여행 준비 (eSIM · 스카이라이너 · 신주쿠 숙소) · 제휴 →',
+      affSlimTitle: '출국 전 필수 3종 · 할인 예약',
+      affSlimSub: 'eSIM · 스카이라이너 · 신주쿠 숙소',
+      affSlimText: '혜택 보기 →',
       affTitle: '일본 쇼핑 여행 준비 (제휴)',
       affNotice: '제휴 링크 포함 · 예약·구매 시 추가 비용 없이 사이트 운영에 도움이 됩니다',
       affEsimName: '유심사 일본 eSIM',
@@ -923,7 +944,9 @@
       tfYes: 'Tax-free', tfNo: 'No tax-free', tfUnknown: 'Tax-free unconfirmed',
       copyJa: 'Copy Japanese name', openMap: 'Open map', copied: 'Japanese name copied',
       tipsTitle: 'Shopping tips', tipsSub: 'tax & import',
-      affSlimText: '✈️ Japan shopping-trip prep (eSIM · Skyliner · Shinjuku stay) · affiliate →',
+      affSlimTitle: 'Pre-trip 3 essentials · Deals',
+      affSlimSub: 'eSIM · Skyliner · Shinjuku Hotel',
+      affSlimText: 'View deals →',
       affTitle: 'Japan shopping-trip prep (affiliate)',
       affNotice: 'Affiliate links · supports this free guide at no extra cost',
       affEsimName: 'Japan eSIM (Usimsa)',
@@ -1589,7 +1612,7 @@
       'tipsTitle', 'tipsSub', 'bagTitle', 'bagSub', 'careTitle', 'careSub', 'prepTitle', 'prepSub',
       'refundTitle', 'refundSub', 'crossKicker', 'crossTitle', 'footSources', 'footHours', 'footDisclaimer',
       'footJmh', 'footPk', 'footWh', 'itemFoot',
-      'affSlimText', 'affTitle', 'affNotice', 'affEsimName', 'affEsimSub', 'affSkylinerName', 'affSkylinerSub',
+      'affSlimTitle', 'affSlimSub', 'affSlimText', 'affTitle', 'affNotice', 'affEsimName', 'affEsimSub', 'affSkylinerName', 'affSkylinerSub',
       'affHotelName', 'affHotelSub', 'affFoot', 'cpTitle', 'cpNotice', 'cpRoihiName', 'cpRoihiSub', 'cpFoot',
       'affCtaDeal', 'cpCtaCoupang'];
     ids.forEach(function (id) { var el = $(id); if (el && d[id]) el.textContent = d[id]; });

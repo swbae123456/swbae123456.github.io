@@ -569,10 +569,18 @@
   .affbox.cp .aff-notice{background:#fff1e8;border-color:#ffdcc4;color:#b45309}
   .affbox.cp .aff-txt .aff-cta{background:#c2410c;box-shadow:0 1px 2px rgba(194,65,12,.3)}
   .affbox.cp .aff-foot{margin-top:8px}
-  /* jpsave.com 다른 도우미 크로스링크 배너 */
-  .aff-slim{display:block;width:100%;margin:0 0 9px;padding:9px 11px;border:1px dashed #c7cdf0;border-radius:11px;background:#f7f8ff;color:var(--brand-2);font-family:var(--font);font-size:11.5px;font-weight:700;line-height:1.45;letter-spacing:-.03em;text-align:left;cursor:pointer;transition:background .14s,transform .06s}
-  .aff-slim:active{background:#eef1ff;transform:scale(.995)}
+  /* 제휴 슬림 카드 배너 — 미니 썸네일 3개 + 두 줄 문구 + 채운 혜택 보기 알약 */
+  .aff-slim{display:flex;align-items:center;gap:9px;width:100%;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-family:var(--font);text-align:left;cursor:pointer;text-decoration:none;box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 16px -12px rgba(15,23,42,.3);transition:transform .06s,box-shadow .14s}
+  .aff-slim:active{transform:scale(.995);box-shadow:0 1px 2px rgba(15,23,42,.05)}
   .aff-slim:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  .aff-slim .as-thumbs{display:flex;flex:0 0 auto;align-items:center}
+  .aff-slim .as-th{position:relative;display:block;width:28px;height:28px;border-radius:9px;overflow:hidden;background:#fff;border:2px solid #fff;box-shadow:0 1px 3px rgba(15,23,42,.2)}
+  .aff-slim .as-th+.as-th{margin-left:-9px}
+  .aff-slim .as-th svg{display:block;width:100%;height:100%}
+  .aff-slim .as-copy{flex:1 1 auto;min-width:0;display:block}
+  .aff-slim .as-title{display:block;font-size:12px;font-weight:800;line-height:1.25;letter-spacing:-.035em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aff-slim .as-sub{display:block;margin-top:1px;font-size:10.5px;font-weight:600;line-height:1.3;letter-spacing:-.02em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aff-slim .as-cta{flex:0 0 auto;display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;line-height:1.15;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 1px 2px rgba(67,56,202,.32)}
 
   .home-banner{display:block;margin:16px 0 0;padding:13px 15px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .06s}
   .home-banner-kicker{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
@@ -829,7 +837,18 @@
       </div>
       <div class="chips" id="shopCityChips"></div>
       <div class="count-line"><span id="shopCount"></span><button type="button" id="shopReset">초기화</button></div>
-      <button type="button" class="aff-slim" id="affSlimCta" data-affjump="1" data-t="affSlimCta">✈️ 도쿄 카드샵 투어 준비 (eSIM · 스카이라이너 · 신주쿠 숙소) · 제휴 →</button>
+      <button type="button" class="aff-slim" id="affSlimCta" data-affjump="1">
+        <span class="as-thumbs" aria-hidden="true">
+          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcEsim"/></svg></span>
+          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcTrain"/></svg></span>
+          <span class="as-th"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcHotel"/></svg></span>
+        </span>
+        <span class="as-copy">
+          <span class="as-title" data-t="affSlimTitle">출국 전 필수 3종 · 할인 예약</span>
+          <span class="as-sub" data-t="affSlimSub">eSIM · 스카이라이너 · 신주쿠 숙소</span>
+        </span>
+        <span class="as-cta" data-t="affSlimCta">혜택 보기 →</span>
+      </button>
       <div class="shop-rows" id="shopRows"></div>
 
       <div class="affbox" id="affCard">
@@ -1000,7 +1019,9 @@
       affHotelName: 'APA 호텔 신주쿠 가부키초 타워',
       affHotelSub: '가부키초 중심 · 돈키·식당 도보 3분',
       affFoot: '링크로 예약·구매해도 결제 금액은 같고, 사이트 운영에 일부 수수료가 돌아옵니다. 필요하지 않으면 건너뛰셔도 됩니다.',
-      affSlimCta: '✈️ 도쿄 카드샵 투어 준비 (eSIM · 스카이라이너 · 신주쿠 숙소) · 제휴 →',
+      affSlimTitle: '출국 전 필수 3종 · 할인 예약',
+      affSlimSub: 'eSIM · 스카이라이너 · 신주쿠 숙소',
+      affSlimCta: '혜택 보기 →',
       cpTitle: '카드 보관 필수템 · 한국에서 바로 준비',
       cpNotice: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
       cpSleeveName: '포켓몬 카드 슬리브 (소프트)',
@@ -1092,7 +1113,9 @@
       affHotelName: 'APA Hotel Shinjuku Kabukicho Tower',
       affHotelSub: 'Central Shinjuku · 3 min walk to Donki',
       affFoot: 'Booking or buying through these links costs you the same and sends a small commission to this site. Skip them if you don\'t need them.',
-      affSlimCta: '✈️ Japan card-shop trip prep (eSIM · Skyliner · Shinjuku stay) · affiliate →',
+      affSlimTitle: 'Pre-trip 3 essentials · Deals',
+      affSlimSub: 'eSIM · Skyliner · Shinjuku Hotel',
+      affSlimCta: 'View deals →',
       cpTitle: 'Card protection basics · ready in Korea',
       cpNotice: 'As a Coupang Partners member, we earn from qualifying purchases.',
       cpSleeveName: 'Pokémon card sleeves (soft)',
@@ -1264,10 +1287,9 @@
     $('midTabs').setAttribute('aria-label', t('tabbarAria'));
     $('shopTitle').textContent = t('shopTitle');
     $('shopSub').textContent = t('shopSub')(SHOPS.length);
-    Array.prototype.forEach.call(document.querySelectorAll('#affCard [data-t], #affCoupang [data-t]'), function (s) {
+    Array.prototype.forEach.call(document.querySelectorAll('#affSlimCta [data-t], #affCard [data-t], #affCoupang [data-t]'), function (s) {
       s.textContent = t(s.getAttribute('data-t'));
     });
-    $('affSlimCta').textContent = t('affSlimCta');
     $('shopSearch').placeholder = t('shopSearchPh');
     $('shopReset').textContent = t('reset');
     buildShopChips(); renderShops();
