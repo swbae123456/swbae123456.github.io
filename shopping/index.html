@@ -169,18 +169,28 @@
   .qs-pill.is-active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;
     box-shadow:0 1px 2px rgba(67,56,202,.20),0 4px 12px rgba(67,56,202,.26)}
 
-  .head-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:13px}
+  /* 상단 메타 한 줄: 기준일 + 아이템·매장 + 통화 토글 */
+  .head-row{display:flex;flex-wrap:nowrap;align-items:center;gap:7px;margin-top:13px}
   .pill{
-    display:inline-flex;align-items:center;gap:5px;
-    font-size:12.5px;font-weight:700;color:var(--ink-2);
-    background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;line-height:1.2;
+    display:inline-flex;align-items:center;gap:4px;min-width:0;
+    font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px;line-height:1.2;
     text-decoration:none;
   }
   .pill b{font-family:var(--num);font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-  .cur-switch{display:flex;gap:2px;margin-left:auto;background:#eceefb;border:1px solid var(--line);padding:3px;border-radius:999px}
+  .cur-switch{display:flex;gap:2px;margin-left:auto;flex:0 0 auto;background:#eceefb;border:1px solid var(--line);padding:3px;border-radius:999px}
   .cur-btn{
     border:0;background:transparent;font-family:var(--num);font-size:12px;font-weight:800;color:var(--muted);
-    padding:5px 9px;border-radius:999px;cursor:pointer;line-height:1.15;min-width:32px;
+    padding:5px 8px;border-radius:999px;cursor:pointer;line-height:1.15;min-width:30px;
+  }
+  html[lang="en"] .pill{font-size:11.5px;padding:6px 9px;letter-spacing:-.01em}
+  /* 좁은 화면(≤374px): 영문 기준일 라벨을 빼서 한 줄 유지 */
+  @media (max-width:374px){
+    .head-row{gap:6px}
+    .pill{padding:5px 8px}
+    html[lang="en"] .pill{font-size:11px;padding:5px 7px}
+    .cur-btn{min-width:28px;padding:4px 7px;font-size:11.5px}
+    html[lang="en"] #pillDateL{display:none}
   }
   .cur-btn.is-active{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(25,26,44,.14)}
 
@@ -200,7 +210,7 @@
   .note.warm .ic{color:var(--brand)}
 
   /* filters */
-  .filters{display:flex;flex-direction:column;gap:9px;margin:12px 0 0}
+  .filters{display:flex;flex-direction:column;gap:10px;margin:12px 0 0}
   .search{
     display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
     border-radius:var(--radius-sm);padding:0 12px;height:46px;box-shadow:0 1px 2px rgba(25,26,44,.03);
@@ -211,7 +221,7 @@
     font-family:var(--font);font-size:14.5px;color:var(--ink);letter-spacing:-.01em;
   }
   .search input::placeholder{color:#a8a29e}
-  .chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 3px;scrollbar-width:none;-ms-overflow-style:none}
+  .chips{display:flex;gap:7px;overflow-x:auto;margin-top:11px;padding:2px 0 3px;scrollbar-width:none;-ms-overflow-style:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{
     flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink-2);
@@ -220,7 +230,7 @@
   }
   .chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
   .sortbar{
-    display:flex;align-items:center;gap:6px;margin:9px 0 0;
+    display:flex;align-items:center;gap:6px;margin:11px 0 0;
     overflow-x:auto;overflow-y:hidden;padding:1px 0 2px;
     scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
   }
@@ -240,7 +250,7 @@
     box-shadow:0 1px 2px rgba(67,56,202,.2),0 4px 12px rgba(67,56,202,.24);
   }
   html[lang="en"] .sort-chip{font-size:11.5px;padding:7px 8px;letter-spacing:-.03em}
-  .count-line{display:flex;align-items:center;justify-content:space-between;margin:11px 0 8px;font-size:13px;color:var(--muted);font-weight:700}
+  .count-line{display:flex;align-items:center;justify-content:space-between;margin:12px 0 11px;font-size:13px;color:var(--muted);font-weight:700}
   .count-line button{
     border:0;background:transparent;color:var(--brand);font-family:var(--font);
     font-size:12.5px;font-weight:800;cursor:pointer;padding:4px 2px;
@@ -527,11 +537,10 @@
       </div>
     </div>
     <div class="head-row">
-      <span class="pill" id="pillDate">기준 <b>2026-11-29</b></span>
-      <span class="pill" id="pillItems">아이템 <b>20</b></span>
-      <span class="pill" id="pillShops">매장 <b>18</b></span>
+      <span class="pill" id="pillDate"><span id="pillDateL">기준</span> <b>2026-11-29</b></span>
+      <span class="pill" id="pillCount" title="아이템 20종 · 매장 18곳"><span id="pillCountTxt"><b>20</b>템 · <b>18</b>곳</span></span>
       <div class="cur-switch" role="group" aria-label="통화">
-        <button class="cur-btn is-active" data-cur="KRW" type="button">원</button>
+        <button class="cur-btn is-active" data-cur="KRW" type="button" id="curKrw">원</button>
         <button class="cur-btn" data-cur="USD" type="button">$</button>
         <button class="cur-btn" data-cur="JPY" type="button">¥</button>
       </div>
@@ -635,7 +644,7 @@
     </footer>
   </main>
 
-  <nav class="tabbar" role="tablist" aria-label="주요 메뉴">
+  <nav class="tabbar" role="tablist" aria-label="주요 메뉴" id="tabbarNav">
     <button class="tab is-active" role="tab" id="tab-items" data-tab="items" aria-selected="true" aria-controls="panel-items" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5 12 4l8 4.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 3.5h7l2.5 5h-12z"/></svg>
       <span id="tabItemsL">인기템 랭킹</span>
@@ -678,6 +687,7 @@
       brandSub: '드럭스토어·돈키·다이소 20템 · 면세',
       qsHome: '홈', qsJmh: '마운자로', qsPk: '포켓몬', qsWhisky: '위스키', qsShopping: '쇼핑',
       pillDate: '기준', pillItems: '아이템', pillShops: '매장',
+      pillCount: '{i}템 · {s}곳', pillCountTitle: '아이템 {i}종 · 매장 {s}곳', tabbarAria: '주요 메뉴',
       itemSearch: '아이템·브랜드 검색 (예: 카베진, 休足時間)',
       all: '전체', reset: '초기화',
       countItems: '{n}종', countItemsFound: '검색 결과 {n}종',
@@ -726,6 +736,7 @@
       brandSub: '20 drugstore & Donki picks · duty-free',
       qsHome: 'Home', qsJmh: 'Mounjaro', qsPk: 'Cards', qsWhisky: 'Whisky', qsShopping: 'Shop',
       pillDate: 'Data', pillItems: 'Items', pillShops: 'Shops',
+      pillCount: '{i} items · {s} shops', pillCountTitle: 'Items {i} · Shops {s}', tabbarAria: 'Main menu',
       itemSearch: 'Search item or brand (e.g. Cabagin, 休足時間)',
       all: 'All', reset: 'Reset',
       countItems: '{n} items', countItemsFound: '{n} found',
@@ -766,7 +777,7 @@
       footSources: 'Sources: maker list prices (Kowa, SS, Hisamitsu, Lion, Ryukakusan, Dainihon Sumitomo, Rohto, Kao, Nestlé, Bourbon, Orihiro, Royce, Ichiran, Daiso), ものログ receipt averages (Nov 2025–Oct 2026), kakaku.com / Yodobashi / GreenBeans online prices, Korean pharmacy and Coupang lows, Google Maps (2026-11-29).',
       footHours: 'Hours are from Google Maps as of 2026-11-29 (next 7 days); temporary closures happen, so check once more before you go. Tax-free is marked only where official or local sources confirm it.',
       footDisclaimer: 'An information site — we do not sell or broker. Prices, hours and stock are as checked and may differ. Check Korea import rules (ingredients, quantity) for medicines, and some items are 19+.',
-      tabItems: 'Ranking', tabCalc: 'Duty-free', tabShops: 'Shops', tabTips: 'Tips',
+      tabItems: 'Rankings', tabCalc: 'Tax-Free', tabShops: 'Shops', tabTips: 'Tips',
       footJmh: 'Japan Mounjaro visit helper', footPk: 'Pokémon card shop helper', footWh: 'Japan whisky shop helper'
     }
   };
@@ -1377,15 +1388,25 @@
     lang = l;
     document.documentElement.lang = l;
     var d = T[l];
-    var ids = ['brandTitle', 'brandSub', 'tabItemsL', 'tabCalcL', 'tabShopsL', 'tabTipsL', 'calcTitle', 'calcNote',
+    var ids = ['brandTitle', 'brandSub', 'calcTitle', 'calcNote',
       'tipsTitle', 'tipsSub', 'bagTitle', 'bagSub', 'careTitle', 'careSub', 'prepTitle', 'prepSub',
       'refundTitle', 'refundSub', 'crossKicker', 'crossTitle', 'footSources', 'footHours', 'footDisclaimer',
       'footJmh', 'footPk', 'footWh', 'itemFoot'];
     ids.forEach(function (id) { var el = $(id); if (el && d[id]) el.textContent = d[id]; });
+    /* 하단 탭 4개 — DOM id(tabItemsL…)와 번역 키(tabItems…)가 달라 따로 연결 */
+    $('tabItemsL').textContent = d.tabItems;
+    $('tabCalcL').textContent = d.tabCalc;
+    $('tabShopsL').textContent = d.tabShops;
+    $('tabTipsL').textContent = d.tabTips;
+    $('tabbarNav').setAttribute('aria-label', d.tabbarAria);
     syncQs(l);
-    $('pillDate').innerHTML = esc(t('pillDate')) + ' <b>' + RATE_DATE + '</b>';
-    $('pillItems').innerHTML = esc(t('pillItems')) + ' <b>' + ITEMS.length + '</b>';
-    $('pillShops').innerHTML = esc(t('pillShops')) + ' <b>' + SHOPS.length + '</b>';
+    $('pillDate').innerHTML = '<span id="pillDateL">' + esc(t('pillDate')) + '</span> <b>' + RATE_DATE + '</b>';
+    $('pillCountTxt').innerHTML = esc(t('pillCount'))
+      .replace('{i}', '<b>' + ITEMS.length + '</b>')
+      .replace('{s}', '<b>' + SHOPS.length + '</b>');
+    $('pillCount').setAttribute('title', t('pillCountTitle')
+      .replace('{i}', ITEMS.length).replace('{s}', SHOPS.length));
+    $('curKrw').textContent = l === 'en' ? '₩' : '원';
     $('itemSearch').placeholder = t('itemSearch');
     $('shopSearch').placeholder = t('shopSearch');
     $('itemReset').textContent = t('reset');
