@@ -689,12 +689,12 @@
       addCalc: '+ 면세 계산기에 담기', addedCalc: '{n} — 계산기에 담았어요',
       thumbAlt: '{n} 상품 사진', zoomAria: '상품 사진 크게 보기',
       zoomHint: '사진을 탭하면 크게 볼 수 있어요 · 매장에서 보여주세요', zoomClose: '닫기',
-      itemFoot: '일본 참고가는 2026년 10~11월 드럭스토어·양판점 실판매가와 온라인 최저가, 한국 최저가는 같은 기간 국내 약국·쿠팡·직구몰 최저가입니다. 면세(소비세 10% 환급) 기준으로 비교했고, 매장별 재고·가격은 그날 달라질 수 있습니다. 한국 최저가는 통화를 바꿔도 원화로 표시합니다.',
+      itemFoot: '일본 참고가는 2026년 10~11월 드럭스토어·양판점 실판매가와 온라인 최저가, 한국 최저가는 같은 기간 국내 약국·쿠팡·직구몰 최저가입니다. 면세(소비세 10% 환급) 기준으로 비교했고, 매장별 재고·가격은 그날 달라질 수 있습니다. 일본 참고가와 한국 최저가 모두 상단 기준일 환율로 선택한 통화에 맞춰 환산하며, 면세 기준(세전 ¥5,000)처럼 법령상 정해진 금액만 원래 통화로 둡니다.',
       calcTitle: '면세·쿠폰 계산', calcSub: '5,500엔 / 5,000엔',
       calcNote: '면세 기준은 세전 5,000엔입니다. 가격표가 세금 포함이면 5,500엔이 화면 기준선이에요. 2026-11-01부터는 매장에서 세금을 빼주지 않고, 출국 때 세관 확인 후 소비세를 돌려받습니다.',
       gaugeLabel: '면세까지', gaugeDone: '면세 달성', gaugeNow: '담은 금액', gaugeTarget: '목표',
-      gaugeNote: '담은 금액은 세금 포함 기준입니다. 세전 {pre}엔 · 목표까지 {left}엔 남았어요.',
-      gaugeNoteDone: '세전 {pre}엔 — 면세 기준을 넘었습니다. 같은 날 같은 매장에서 한 번에 결제해야 합니다.',
+      gaugeNote: '담은 금액은 세금 포함 기준입니다. 세전 {pre} · 면세 기준(세전 ¥5,000)까지 {left} 남았어요.',
+      gaugeNoteDone: '세전 {pre} — 면세 기준(세전 ¥5,000)을 넘었습니다. 같은 날 같은 매장에서 한 번에 결제해야 합니다.',
       couponNone: '쿠폰 없음', couponDrug: '드럭스토어 기본', couponTour: '카카오·관광 쿠폰',
       cartEmpty: '계산기에 담긴 아이템이 없습니다. 인기템 탭에서 담거나 금액을 직접 넣어 보세요.',
       manualPh: '직접 입력 (엔)', manualAdd: '+ 담기', remove: '삭제',
@@ -737,12 +737,12 @@
       addCalc: '+ Add to duty-free calculator', addedCalc: '{n} — added to the calculator',
       thumbAlt: '{n} product photo', zoomAria: 'Product photo, enlarged',
       zoomHint: 'Tap the photo to enlarge it · Show it at the shop', zoomClose: 'Close',
-      itemFoot: 'Japan reference prices are shop and online prices seen in Oct–Nov 2026; Korean figures are the lowest domestic pharmacy, Coupang or import-shop listings in the same period and stay in won whichever currency you pick. Savings compare the tax-free (10% refunded) Japan price. Stock and shelf prices change daily.',
+      itemFoot: 'Japan reference prices are shop and online prices seen in Oct–Nov 2026; Korean figures are the lowest domestic pharmacy, Coupang or import-shop listings in the same period. Both are converted into the currency you pick at the rate shown at the top; only fixed statutory figures (the ¥5,000 before-tax threshold) stay in yen. Savings compare the tax-free (10% refunded) Japan price. Stock and shelf prices change daily.',
       calcTitle: 'Duty-free & coupon', calcSub: '¥5,500 / ¥5,000',
       calcNote: 'The threshold is ¥5,000 before tax, which reads ¥5,500 on a tax-included shelf tag. Since 2026-11-01 you pay the tax in store and claim the consumption tax back after customs confirms the goods when you leave.',
       gaugeLabel: 'To duty-free', gaugeDone: 'Duty-free reached', gaugeNow: 'In cart', gaugeTarget: 'Target',
-      gaugeNote: 'The cart counts tax-included yen. That is ¥{pre} before tax, ¥{left} short of the target.',
-      gaugeNoteDone: '¥{pre} before tax — over the threshold. It must be one purchase at one shop on one day.',
+      gaugeNote: 'The cart counts tax-included totals. That is {pre} before tax, {left} short of the ¥5,000 before-tax line.',
+      gaugeNoteDone: '{pre} before tax — over the ¥5,000 before-tax line. It must be one purchase at one shop on one day.',
       couponNone: 'No coupon', couponDrug: 'Drugstore basic', couponTour: 'Tourist coupon',
       cartEmpty: 'Nothing in the calculator yet. Add an item from the ranking tab or type an amount.',
       manualPh: 'Amount in yen', manualAdd: '+ Add', remove: 'Remove',
@@ -1094,6 +1094,20 @@
     return '$' + fmt(yen / rate.JPY, 2);
   }
   function taxFreeYen(yen) { return Math.round(yen / 1.1); }
+  /* 카드 문장에 박힌 금액(¥·엔·₩·원)도 선택한 통화로 바꾼다.
+     면세 기준(¥5,000)처럼 법령상 정해진 금액은 그 문장을 건드리지 않는다. */
+  var RE_PRICE = /([¥₩])\s?(\d{1,3}(?:,\d{3})*|\d+)(?:\s?([~–—-])\s?(\d{1,3}(?:,\d{3})*|\d+))?|(\d{1,3}(?:,\d{3})*|\d+)(?:\s?([~–—-])\s?(\d{1,3}(?:,\d{3})*|\d+))?\s?(엔|원)(?!대)/g;
+  function moneyIn(amount, from) { return moneyKRW(from === 'JPY' ? krwFromYen(amount) : amount); }
+  function convMoney(s) {
+    if (s === null || s === undefined) return '';
+    return String(s).replace(RE_PRICE, function (m, sym, a1, sep1, a2, b1, sep2, b2, unit) {
+      var src = sym ? (sym === '¥' ? 'JPY' : 'KRW') : (unit === '엔' ? 'JPY' : 'KRW');
+      var a = sym ? a1 : b1, b = sym ? a2 : b2, sep = sym ? sep1 : sep2;
+      var out = moneyIn(Number(String(a).replace(/,/g, '')), src);
+      if (b) out += sep + moneyIn(Number(String(b).replace(/,/g, '')), src);
+      return out;
+    });
+  }
   function sizeLabel(it) {
     if (lang === 'ko') return it.size;
     return String(it.size).replace(/매$/, ' pcs').replace(/정$/, ' tabs').replace(/포$/, ' sachets')
@@ -1137,7 +1151,7 @@
       var catName = '';
       for (var c = 0; c < CATS.length; c++) if (CATS[c].id === it.cat) catName = lang === 'ko' ? CATS[c].ko : CATS[c].en;
       var whereRows = it.where.map(function (w) {
-        return '<li><span class="m" aria-hidden="true">' + w[0] + '</span><span class="s">' + esc(lang === 'ko' ? w[1] : w[2]) + '</span></li>';
+        return '<li><span class="m" aria-hidden="true">' + w[0] + '</span><span class="s">' + esc(convMoney(lang === 'ko' ? w[1] : w[2])) + '</span></li>';
       }).join('');
       return '<article class="icard">' +
         '<div class="icard-top">' +
@@ -1149,17 +1163,17 @@
               '<div class="iname"><b>' + esc(nm) + '</b><span class="ja">' + esc(it.ja) + '</span></div>' +
               '<span class="icat">' + esc(catName) + '</span>' +
             '</div>' +
-            '<p class="itag">' + esc(lang === 'ko' ? it.t : it.tEn) + '</p>' +
+            '<p class="itag">' + esc(convMoney(lang === 'ko' ? it.t : it.tEn)) + '</p>' +
           '</div>' +
         '</div>' +
         '<div class="irows">' +
           '<div class="irow jp"><span class="l">' + esc(t('jpRef')) + '</span><span class="v">' + moneyYen(it.jp) + '<em>' + esc(sizeLabel(it)) + '</em></span></div>' +
           '<div class="irow jp"><span class="l">' + esc(t('taxFree')) + '</span><span class="v">' + moneyYen(tf) + '</span></div>' +
-          '<div class="irow kr"><span class="l">' + esc(t('krLow')) + '</span><span class="v">₩' + fmt(it.kr) + '</span></div>' +
+          '<div class="irow kr"><span class="l">' + esc(t('krLow')) + '</span><span class="v">' + moneyKRW(it.kr) + '</span></div>' +
         '</div>' +
         '<div class="judge ' + cls + '"><span>' + esc(t('vsKr')) + '</span><span>' + esc(word) + ' <b>' + fmt(pct) + '%</b><small>' + (lang === 'ko' ? '면세 기준' : 'tax-free') + '</small></span></div>' +
         '<div class="iwhere"><span class="lb">' + esc(t('whereL')) + '</span><ol>' + whereRows + '</ol></div>' +
-        '<p class="inote">' + esc(it.note) + '</p>' +
+        '<p class="inote">' + esc(convMoney(it.note)) + '</p>' +
         '<button type="button" class="add-calc" data-add="' + esc(it.id) + '">' + esc(t('addCalc')) + '</button>' +
       '</article>';
     }).join('');
@@ -1197,6 +1211,10 @@
     cart.forEach(function (c) { s += c.yen * c.qty; });
     return s;
   }
+  function renderCalcSub() {
+    $('calcSub').textContent = cur === 'JPY' ? ('¥' + fmt(5500) + ' / ¥' + fmt(5000)) : (moneyYen(5500) + ' / ' + moneyYen(5000));
+  }
+
   function renderCart() {
     var box = $('cartRows');
     if (!cart.length) { box.innerHTML = ''; }
@@ -1208,7 +1226,7 @@
         return '<div class="crow">' +
           '<span class="idx">' + (i + 1) + '</span>' +
           '<span class="info"><b>' + esc(nm) + '</b> × ' + c.qty +
-            '<em>¥' + fmt(c.yen * c.qty) + ' · ' + moneyYen(c.yen * c.qty) + '</em></span>' +
+            '<em>' + moneyYen(c.yen * c.qty) + '</em></span>' +
           '<button type="button" class="del" data-del="' + i + '" aria-label="' + esc(t('remove')) + '">✕</button>' +
         '</div>';
       }).join('');
@@ -1218,14 +1236,14 @@
     var pct = Math.max(0, Math.min(100, total / TARGET_INCL * 100));
     $('gaugeFill').style.width = pct + '%';
     $('gauge').classList.toggle('done', pre >= 5000 - 1e-9);
-    $('gaugeNow').textContent = '¥' + fmt(total);
-    $('gaugeTarget').textContent = '¥' + fmt(TARGET_INCL);
+    $('gaugeNow').textContent = moneyYen(total);
+    $('gaugeTarget').textContent = moneyYen(TARGET_INCL) + (cur === 'JPY' ? '' : ' (¥' + fmt(TARGET_INCL) + ')');
     var left = Math.max(0, TARGET_INCL - total);
-    $('gaugeLeft').textContent = pre >= 5000 - 1e-9 ? t('gaugeDone') : ('¥' + fmt(Math.ceil(left)));
+    $('gaugeLeft').textContent = pre >= 5000 - 1e-9 ? t('gaugeDone') : moneyYen(Math.ceil(left));
     $('gaugeLabel').textContent = t('gaugeLabel');
     $('gaugeNote').innerHTML = pre >= 5000 - 1e-9
-      ? esc(tt('gaugeNoteDone', { pre: fmt(Math.round(pre)) }))
-      : esc(tt('gaugeNote', { pre: fmt(Math.round(pre)), left: fmt(Math.ceil(left)) }));
+      ? esc(tt('gaugeNoteDone', { pre: moneyYen(Math.round(pre)) }))
+      : esc(tt('gaugeNote', { pre: moneyYen(Math.round(pre)), left: moneyYen(Math.ceil(left)) }));
 
     var paid = total * (1 - coupon / 100);
     var refund = paid / 1.1 * 0.10;
@@ -1239,12 +1257,12 @@
     res.className = 'res ' + (over ? 'free' : 'over');
     res.innerHTML =
       '<p class="k">' + esc(over ? t('resFree') : t('resNotYet')) + '</p>' +
-      '<p class="v">' + (over ? moneyYen(paid - refund) : ('¥' + fmt(Math.ceil(left)) + ' ' + (lang === 'ko' ? '더' : 'more'))) + '</p><ul>' +
+      '<p class="v">' + (over ? moneyYen(paid - refund) : (moneyYen(Math.ceil(left)) + ' ' + (lang === 'ko' ? '더' : 'more'))) + '</p><ul>' +
         '<li><span>' + esc(t('resItems')) + '</span><span>' + cart.length + '</span></li>' +
-        '<li><span>' + esc(t('resPre')) + '</span><span>¥' + fmt(Math.round(pre)) + '</span></li>' +
-        (coupon ? '<li><span>' + esc(t('resPaid')) + ' (−' + coupon + '%)</span><span>¥' + fmt(Math.round(paid)) + '</span></li>' : '') +
-        (over ? '<li><span>' + esc(t('resRefund')) + '</span><span>−¥' + fmt(Math.round(refund)) + ' (' + moneyYen(refund) + ')</span></li>' : '') +
-        (over ? '<li><span>' + esc(t('resNet')) + '</span><span>' + moneyYen(paid - refund) + '</span></li>' : '<li><span>' + esc(t('resLeft')) + '</span><span>¥' + fmt(Math.ceil(left)) + '</span></li>') +
+        '<li><span>' + esc(t('resPre')) + '</span><span>' + moneyYen(Math.round(pre)) + '</span></li>' +
+        (coupon ? '<li><span>' + esc(t('resPaid')) + ' (−' + coupon + '%)</span><span>' + moneyYen(Math.round(paid)) + '</span></li>' : '') +
+        (over ? '<li><span>' + esc(t('resRefund')) + '</span><span>−' + moneyYen(Math.round(refund)) + '</span></li>' : '') +
+        (over ? '<li><span>' + esc(t('resNet')) + '</span><span>' + moneyYen(paid - refund) + '</span></li>' : '<li><span>' + esc(t('resLeft')) + '</span><span>' + moneyYen(Math.ceil(left)) + '</span></li>') +
       '</ul><p class="res-note">' + esc(t('resNote')) + '</p>';
   }
   function addToCart(id) {
@@ -1285,8 +1303,8 @@
           tfTag +
         '</div>' +
         '<p class="shop-hours"><span class="lb">' + esc(t('hoursL')) + '</span><span class="vv">' + esc(lang === 'ko' ? s.h : s.hEn).split(' · ').map(function (x) { return '<span style="white-space:nowrap">' + x + '</span>'; }).join(' · ') + '</span></p>' +
-        '<p class="shop-hl">' + esc(lang === 'ko' ? s.hl : s.hlEn) + '</p>' +
-        '<p class="shop-hl"><b>' + esc(t('shopCheapL')) + '</b> ' + esc(lang === 'ko' ? s.cheap : s.cheapEn) + '</p>' +
+        '<p class="shop-hl">' + esc(convMoney(lang === 'ko' ? s.hl : s.hlEn)) + '</p>' +
+        '<p class="shop-hl"><b>' + esc(t('shopCheapL')) + '</b> ' + esc(convMoney(lang === 'ko' ? s.cheap : s.cheapEn)) + '</p>' +
         '<div class="shop-actions">' +
           '<button type="button" class="btn" data-copy="' + esc(s.ja) + '">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a1 1 0 0 0-1 1v9"/></svg>' +
@@ -1374,7 +1392,7 @@
     $('shopReset').textContent = t('reset');
     $('manualPrice').placeholder = t('manualPh');
     $('manualAdd').textContent = t('manualAdd');
-    $('calcSub').textContent = '¥5,500 / ¥5,000';
+    renderCalcSub();
     document.title = l === 'ko'
       ? ('일본 쇼핑 방문 도우미 — 돈키호테·드럭스토어 인기템 ' + ITEMS.length + '종 가격·매장 랭킹·면세 계산')
       : ('Japan Shopping Visit Helper — ' + ITEMS.length + ' drugstore picks, shop rankings, duty-free math');
@@ -1409,7 +1427,9 @@
     var btns = document.querySelectorAll('.cur-btn');
     for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('is-active', btns[i].getAttribute('data-cur') === c);
     renderItems();
+    renderShops();
     renderCart();
+    renderCalcSub();
     if (fromUser) save(KEY_CUR, c);
   }
 
@@ -1543,7 +1563,9 @@
             }
           }
           renderItems();
+          renderShops();
           renderCart();
+          renderCalcSub();
         }
       })
       .catch(function () { /* fallback rates above */ });
