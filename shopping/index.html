@@ -490,6 +490,24 @@
   .tab.is-active{color:var(--brand)}
   .tab.is-active svg{stroke-width:2.1}
 
+  /* mid tabs — 헤더 아래 큰 알약 탭(하단 탭과 양방향 동기화) */
+  .mid-tabs{
+    position:relative;display:flex;gap:8px;
+    padding:4px 16px 0;margin-top:2px;
+    overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+  }
+  .mid-tabs::-webkit-scrollbar{display:none}
+  .mid-tab{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    height:40px;padding:0 15px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);color:var(--ink-2);
+    font-family:var(--font);font-size:14.5px;font-weight:700;letter-spacing:-.02em;
+    line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .mid-tab:active{transform:scale(.985)}
+  .mid-tab.is-active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:800}
+
   .toast-wrap{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none;z-index:60}
   .toast{
     background:rgba(25,26,44,.92);color:#fff;font-size:13px;font-weight:700;padding:9px 15px;border-radius:999px;
@@ -546,6 +564,13 @@
       </div>
     </div>
   </header>
+
+  <nav class="mid-tabs" id="midTabs" role="tablist" aria-label="주요 메뉴">
+    <button class="mid-tab is-active" type="button" role="tab" data-tab="items" aria-selected="true" aria-controls="panel-items"><span id="midItemsL">인기템 랭킹</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="calc" aria-selected="false" aria-controls="panel-calc"><span id="midCalcL">면세·쿠폰</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="shops" aria-selected="false" aria-controls="panel-shops"><span id="midShopsL">핵심 매장</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="tips" aria-selected="false" aria-controls="panel-tips"><span id="midTipsL">쇼핑 팁</span></button>
+  </nav>
 
   <main>
     <!-- ============ ITEMS ============ -->
@@ -1350,6 +1375,26 @@
   }
 
   /* ------------------------------------------------------------------ tabs */
+  function syncMidTabs(name) {
+    var wrap = $('midTabs');
+    if (!wrap || !wrap.querySelectorAll) return;
+    var tabs = wrap.querySelectorAll('.mid-tab');
+    if (!tabs || !tabs.length) return;
+    var act = null;
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === name;
+      tabs[i].classList.toggle('is-active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) act = tabs[i];
+    }
+    if (!act) return;
+    var left = act.offsetLeft - (wrap.clientWidth - act.offsetWidth) / 2;
+    var max = wrap.scrollWidth - wrap.clientWidth;
+    left = Math.max(0, Math.min(left, max > 0 ? max : 0));
+    if (wrap.scrollTo) { try { wrap.scrollTo({ left: left, behavior: 'smooth' }); return; } catch (e) { } }
+    wrap.scrollLeft = left;
+  }
+
   function showTab(name) {
     ['items', 'calc', 'shops', 'tips'].forEach(function (n) {
       var panel = $('panel-' + n), btn = $('tab-' + n);
@@ -1360,6 +1405,7 @@
         btn.setAttribute('aria-selected', on ? 'true' : 'false');
       }
     });
+    syncMidTabs(name);
     window.scrollTo(0, 0);
   }
 
@@ -1398,7 +1444,13 @@
     $('tabCalcL').textContent = d.tabCalc;
     $('tabShopsL').textContent = d.tabShops;
     $('tabTipsL').textContent = d.tabTips;
+    /* 중간 큰 탭 4개 — 하단과 같은 라벨 */
+    $('midItemsL').textContent = d.tabItems;
+    $('midCalcL').textContent = d.tabCalc;
+    $('midShopsL').textContent = d.tabShops;
+    $('midTipsL').textContent = d.tabTips;
     $('tabbarNav').setAttribute('aria-label', d.tabbarAria);
+    $('midTabs').setAttribute('aria-label', d.tabbarAria);
     syncQs(l);
     $('pillDate').innerHTML = '<span id="pillDateL">' + esc(t('pillDate')) + '</span> <b>' + RATE_DATE + '</b>';
     $('pillCountTxt').innerHTML = esc(t('pillCount'))
@@ -1468,6 +1520,12 @@
   $('tab-calc').onclick = function () { showTab('calc'); };
   $('tab-shops').onclick = function () { showTab('shops'); };
   $('tab-tips').onclick = function () { showTab('tips'); };
+  (function bindMidTabs() {
+    var tabs = document.querySelectorAll('#midTabs .mid-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].onclick = function () { showTab(this.getAttribute('data-tab')); };
+    }
+  })();
 
   $('itemSearch').addEventListener('input', renderItems);
   $('shopSearch').addEventListener('input', renderShops);

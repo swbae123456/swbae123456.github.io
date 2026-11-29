@@ -448,6 +448,25 @@
   .tab.is-active{background:var(--brand-soft);color:var(--brand-2)}
   .tab:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
 
+  /* mid tabs — 헤더 아래 큰 알약 탭(하단 탭과 양방향 동기화) */
+  .mid-tabs{
+    position:relative;display:flex;gap:8px;
+    padding:4px 14px 0;margin-top:2px;
+    overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+  }
+  .mid-tabs::-webkit-scrollbar{display:none}
+  .mid-tab{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    height:40px;padding:0 15px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);color:var(--ink-2);
+    font-family:var(--font);font-size:14.5px;font-weight:700;letter-spacing:-.02em;
+    line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .mid-tab:active{transform:scale(.985)}
+  .mid-tab.is-active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:800}
+  .mid-tab:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
   /* shops */
   .shop-rows{display:flex;flex-direction:column;gap:8px}
   .shop{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px 11px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
@@ -611,6 +630,15 @@
       </div>
     </div>
   </header>
+
+  <nav class="mid-tabs" id="midTabs" role="tablist" aria-label="주요 메뉴">
+    <button class="mid-tab is-active" type="button" role="tab" data-tab="shops" aria-selected="true" aria-controls="panel-shops"><span data-mid="midShops">카드숍</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="movers" aria-selected="false" aria-controls="panel-movers"><span data-mid="midMovers">급등락</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="rank" aria-selected="false" aria-controls="panel-rank"><span data-mid="midRank">랭킹</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="psa" aria-selected="false" aria-controls="panel-psa"><span data-mid="midPsa">PSA</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="fx" aria-selected="false" aria-controls="panel-fx"><span data-mid="midFx">환율</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="bag" aria-selected="false" aria-controls="panel-bag"><span data-mid="midBag">보관함</span></button>
+  </nav>
 
   <main>
     <section class="panel" id="panel-movers" role="tabpanel" aria-labelledby="tab-movers" hidden>
@@ -826,6 +854,8 @@
       statTracked: '변동 추적 카드', statCards: '수집 카드', statSets: '팩',
       segUp: '급등 TOP 10', segDown: '급락 TOP 10',
       tabMovers: '급등락', tabRank: '랭킹', tabPsa: 'PSA', tabFx: '환율', tabBag: '보관함', tabShops: '카드숍',
+      midShops: '카드숍', midMovers: '급등락', midRank: '랭킹', midPsa: 'PSA', midFx: '환율', midBag: '보관함',
+      tabbarAria: '주요 메뉴',
       rankTitle: '팩별 가격 랭킹', rankSub: '연도·팩·이름으로 찾기',
       searchPh: '카드 이름 검색 (예: Charizard)',
       sortPrice: '가격 높은순', sortPriceAsc: '가격 낮은순', sortName: '이름순', sortYear: '연도순',
@@ -907,6 +937,8 @@
       statTracked: 'cards with change', statCards: 'cards', statSets: 'sets',
       segUp: 'Top 10 gainers', segDown: 'Top 10 losers',
       tabMovers: 'Movers', tabRank: 'Ranking', tabPsa: 'PSA', tabFx: 'FX', tabBag: 'Portfolio', tabShops: 'Card shops',
+      midShops: 'Shops', midMovers: 'Movers', midRank: 'Rankings', midPsa: 'PSA', midFx: 'FX', midBag: 'Vault',
+      tabbarAria: 'Main menu',
       rankTitle: 'Price ranking by set', rankSub: 'Filter by year, set, name',
       searchPh: 'Search card name (e.g. Charizard)',
       sortPrice: 'Price: high to low', sortPriceAsc: 'Price: low to high', sortName: 'Name', sortYear: 'Year',
@@ -1123,6 +1155,8 @@
     $('fxFromSeg').children[1].textContent = t('fxFromKRW');
     $('fxFromSeg').children[2].textContent = t('fxFromUSD');
     Array.prototype.forEach.call(document.querySelectorAll('.tab span[data-t]'), function (s) { s.textContent = t(s.getAttribute('data-t')); });
+    Array.prototype.forEach.call(document.querySelectorAll('.mid-tab span[data-mid]'), function (s) { s.textContent = t(s.getAttribute('data-mid')); });
+    $('midTabs').setAttribute('aria-label', t('tabbarAria'));
     $('shopTitle').textContent = t('shopTitle');
     $('shopSub').textContent = t('shopSub')(SHOPS.length);
     Array.prototype.forEach.call(document.querySelectorAll('#affCard [data-t]'), function (s) {
@@ -1656,6 +1690,26 @@
   }
 
   /* ---------------------------------------------------------------- tabs */
+  function syncMidTabs(tab) {
+    var wrap = $('midTabs');
+    if (!wrap || !wrap.querySelectorAll) return;
+    var tabs = wrap.querySelectorAll('.mid-tab');
+    if (!tabs || !tabs.length) return;
+    var act = null;
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === tab;
+      tabs[i].classList.toggle('is-active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) act = tabs[i];
+    }
+    if (!act) return;
+    var left = act.offsetLeft - (wrap.clientWidth - act.offsetWidth) / 2;
+    var max = wrap.scrollWidth - wrap.clientWidth;
+    left = Math.max(0, Math.min(left, max > 0 ? max : 0));
+    if (wrap.scrollTo) { try { wrap.scrollTo({ left: left, behavior: 'smooth' }); return; } catch (e) { } }
+    wrap.scrollLeft = left;
+  }
+
   function setTab(tab) {
     state.tab = tab;
     ['movers', 'rank', 'psa', 'fx', 'bag', 'shops'].forEach(function (k) {
@@ -1665,6 +1719,7 @@
       p.hidden = !on;
       if (b) { b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); }
     });
+    syncMidTabs(tab);
     if (tab === 'rank') { buildSetSelect(); renderRank(); }
     if (tab === 'psa') renderPsa();
     if (tab === 'fx') renderFx();
@@ -1718,7 +1773,7 @@
     if (closeBtn) { closeCard(); return; }
     var addBtn = tgt.closest ? tgt.closest('[data-add]') : null;
     if (addBtn) { var id = addBtn.getAttribute('data-add'); closeCard(); addToBag(id); return; }
-    var tabBtn = tgt.closest ? tgt.closest('.tab') : null;
+    var tabBtn = tgt.closest ? tgt.closest('.tab, .mid-tab') : null;
     if (tabBtn) { setTab(tabBtn.getAttribute('data-tab')); return; }
     var curBtn = tgt.closest ? tgt.closest('.cur-btn') : null;
     if (curBtn) {

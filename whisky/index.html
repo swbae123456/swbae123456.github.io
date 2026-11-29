@@ -529,6 +529,24 @@
   .tab.is-active{color:var(--brand)}
   .tab.is-active svg{stroke-width:2.1}
 
+  /* mid tabs — 헤더 아래 큰 알약 탭(하단 탭과 양방향 동기화) */
+  .mid-tabs{
+    position:relative;display:flex;gap:8px;
+    padding:4px 16px 0;margin-top:2px;
+    overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+  }
+  .mid-tabs::-webkit-scrollbar{display:none}
+  .mid-tab{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    height:40px;padding:0 15px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);color:var(--ink-2);
+    font-family:var(--font);font-size:14.5px;font-weight:700;letter-spacing:-.02em;
+    line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .mid-tab:active{transform:scale(.985)}
+  .mid-tab.is-active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:800}
+
   .toast-wrap{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none;z-index:60}
   .toast{
     background:rgba(28,25,23,.92);color:#fff;font-size:13px;font-weight:700;padding:9px 15px;border-radius:999px;
@@ -587,6 +605,13 @@
       </div>
     </div>
   </header>
+
+  <nav class="mid-tabs" id="midTabs" role="tablist" aria-label="주요 메뉴">
+    <button class="mid-tab is-active" type="button" role="tab" data-tab="shops" aria-selected="true" aria-controls="panel-shops"><span id="midShopsL">리쿼샵</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="prices" aria-selected="false" aria-controls="panel-prices"><span id="midPricesL">시세비교</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="tax" aria-selected="false" aria-controls="panel-tax"><span id="midTaxL">세금계산</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="prep" aria-selected="false" aria-controls="panel-prep"><span id="midPrepL">여행준비</span></button>
+  </nav>
 
   <main>
     <!-- ============ SHOPS ============ -->
@@ -859,6 +884,7 @@
       tabPrices: '시세비교',
       tabTax: '세금계산',
       tabPrep: '여행준비',
+      midShops: '리쿼샵', midPrices: '시세비교', midTax: '세금계산', midPrep: '여행준비',
       footJmh: '일본 마운자로 방문 도우미',
       footPk: '포켓몬 카드샵 방문 도우미'
     },
@@ -965,6 +991,7 @@
       tabPrices: 'Prices',
       tabTax: 'Tax',
       tabPrep: 'Prep',
+      midShops: 'Shops', midPrices: 'Prices', midTax: 'Tax calc', midPrep: 'Prep',
       footJmh: 'Japan Mounjaro visit helper',
       footPk: 'Pokémon card shop helper'
     }
@@ -1636,6 +1663,26 @@
   }
 
   /* ------------------------------------------------------------------ tabs */
+  function syncMidTabs(name) {
+    var wrap = $('midTabs');
+    if (!wrap || !wrap.querySelectorAll) return;
+    var tabs = wrap.querySelectorAll('.mid-tab');
+    if (!tabs || !tabs.length) return;
+    var act = null;
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === name;
+      tabs[i].classList.toggle('is-active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) act = tabs[i];
+    }
+    if (!act) return;
+    var left = act.offsetLeft - (wrap.clientWidth - act.offsetWidth) / 2;
+    var max = wrap.scrollWidth - wrap.clientWidth;
+    left = Math.max(0, Math.min(left, max > 0 ? max : 0));
+    if (wrap.scrollTo) { try { wrap.scrollTo({ left: left, behavior: 'smooth' }); return; } catch (e) { } }
+    wrap.scrollLeft = left;
+  }
+
   function showTab(name) {
     ['shops', 'prices', 'tax', 'prep'].forEach(function (n) {
       var panel = $('panel-' + n), btn = $('tab-' + n);
@@ -1646,6 +1693,7 @@
         btn.setAttribute('aria-selected', on ? 'true' : 'false');
       }
     });
+    syncMidTabs(name);
     window.scrollTo(0, 0);
   }
 
@@ -1694,6 +1742,12 @@
     $('tabPricesL').textContent = d.tabPrices;
     $('tabTaxL').textContent = d.tabTax;
     $('tabPrepL').textContent = d.tabPrep;
+    /* 중간 큰 탭 4개 */
+    $('midShopsL').textContent = d.midShops;
+    $('midPricesL').textContent = d.midPrices;
+    $('midTaxL').textContent = d.midTax;
+    $('midPrepL').textContent = d.midPrep;
+    $('midTabs').setAttribute('aria-label', d.tabbarAria);
     renderPillDate();
     $('pillShops').innerHTML = esc(t('pillShops')) + ' <b>' + SHOPS.length + '</b>';
     $('shopSearch').placeholder = t('shopSearch');
@@ -1747,6 +1801,12 @@
   $('tab-prices').onclick = function () { showTab('prices'); };
   $('tab-tax').onclick = function () { showTab('tax'); };
   $('tab-prep').onclick = function () { showTab('prep'); };
+  (function bindMidTabs() {
+    var tabs = document.querySelectorAll('#midTabs .mid-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].onclick = function () { showTab(this.getAttribute('data-tab')); };
+    }
+  })();
 
   $('shopSearch').addEventListener('input', renderShops);
   $('priceSearch').addEventListener('input', renderPrices);
