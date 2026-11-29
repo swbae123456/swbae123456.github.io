@@ -439,6 +439,23 @@
   .res .res-note{margin:10px 0 0;padding-top:8px;border-top:1px solid rgba(25,26,44,.07);font-size:12px;line-height:1.6;color:var(--muted)}
   .empty{padding:26px 14px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
 
+  /* 공식 할인 쿠폰 카드 */
+  .cpn{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px 12px;margin-top:12px;box-shadow:var(--shadow)}
+  .cpn-head{display:flex;align-items:center;gap:7px}
+  .cpn-ico{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center}
+  .cpn-head h2{margin:0;flex:1 1 auto;min-width:0;font-size:15.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+  .cpn-free{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--green);background:var(--green-soft);border:1px solid #cfe7d6;border-radius:999px;padding:3px 8px;line-height:1.2;letter-spacing:-.01em}
+  .cpn-sub{margin:5px 0 0;font-size:12px;line-height:1.55;color:var(--muted);font-weight:700}
+  .cpn-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .cpn-row{display:flex;align-items:center;gap:9px;background:#fafaff;border:1px solid var(--line-2);border-radius:12px;padding:10px 11px}
+  .cpn-txt{flex:1 1 auto;min-width:0}
+  .cpn-txt b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.025em;line-height:1.35}
+  .cpn-term{display:block;margin-top:2px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .cpn-go{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;background:var(--brand);border:1px solid var(--brand);color:#fff;text-decoration:none;border-radius:10px;padding:8px 10px;font-family:var(--font);font-size:12px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;box-shadow:0 3px 10px rgba(67,56,202,.22)}
+  .cpn-go:active{transform:scale(.98)}
+  .cpn-go:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .cpn-foot{margin:9px 0 0;font-size:11px;line-height:1.55;color:var(--muted)}
+
   /* shops */
   .shop-list{display:flex;flex-direction:column;gap:10px}
   .shop{
@@ -718,6 +735,17 @@
         <div class="res" id="calcRes"></div>
       </div>
 
+      <div class="cpn" id="cpnCard">
+        <div class="cpn-head">
+          <span class="cpn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5V7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V17a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="M8 8v8" stroke-dasharray="1.5 2.5"/></svg></span>
+          <h2 id="cpnTitle">공식 할인 쿠폰</h2>
+          <span class="cpn-free" id="cpnBadge">무료</span>
+        </div>
+        <p class="cpn-sub" id="cpnSub">공식 무료 쿠폰 · 계산대 결제 전 바코드 제시</p>
+        <ul class="cpn-list" id="cpnList"></ul>
+        <p class="cpn-foot" id="cpnFoot"></p>
+      </div>
+
       <div class="section-title"><h2 id="refundTitle">환급액은 이렇게 계산돼요</h2><span id="refundSub">2026-11-01</span></div>
       <div class="kv">
         <dl id="refundList"></dl>
@@ -861,6 +889,10 @@
       gaugeNote: '담은 금액은 세금 포함 기준입니다. 세전 {pre} · 면세 기준(세전 ¥5,000)까지 {left} 남았어요.',
       gaugeNoteDone: '세전 {pre} — 면세 기준(세전 ¥5,000)을 넘었습니다. 같은 날 같은 매장에서 한 번에 결제해야 합니다.',
       couponNone: '쿠폰 없음', couponDrug: '드럭스토어 기본', couponTour: '카카오·관광 쿠폰',
+      cpnTitle: '공식 할인 쿠폰', cpnBadge: '무료',
+      cpnSub: '공식 무료 쿠폰 · 계산대 결제 전 바코드 제시',
+      cpnGo: '쿠폰 열기 →',
+      cpnFoot: '쿠폰 화면을 그대로 열어 직원에게 보여주세요. 스크린샷·인쇄본은 인정되지 않는 매장이 있고, 일부 상품·매장은 할인 대상에서 빠집니다. 공식 페이지 링크이며 제휴·수수료가 없습니다.',
       cartEmpty: '계산기에 담긴 아이템이 없습니다. 인기템 탭에서 담거나 금액을 직접 넣어 보세요.',
       manualPh: '직접 입력 (엔)', manualAdd: '+ 담기', remove: '삭제',
       resFree: '면세 기준을 넘었습니다', resNotYet: '아직 면세 기준 전',
@@ -930,6 +962,10 @@
       gaugeNote: 'The cart counts tax-included totals. That is {pre} before tax, {left} short of the ¥5,000 before-tax line.',
       gaugeNoteDone: '{pre} before tax — over the ¥5,000 before-tax line. It must be one purchase at one shop on one day.',
       couponNone: 'No coupon', couponDrug: 'Drugstore basic', couponTour: 'Tourist coupon',
+      cpnTitle: 'Official discount coupons', cpnBadge: 'Free',
+      cpnSub: 'Free official coupons · show the barcode before you pay',
+      cpnGo: 'Open coupon →',
+      cpnFoot: 'Open the page itself and show it to the staff. Some shops do not accept screenshots or printouts, and some products and shops are excluded from the discount. These are official pages, not affiliate links.',
       cartEmpty: 'Nothing in the calculator yet. Add an item from the ranking tab or type an amount.',
       manualPh: 'Amount in yen', manualAdd: '+ Add', remove: 'Remove',
       resFree: 'Over the duty-free threshold', resNotYet: 'Below the threshold yet',
@@ -1421,6 +1457,29 @@
     cart.forEach(function (c) { s += c.yen * c.qty; });
     return s;
   }
+  /* 공식 할인 쿠폰 — 제휴 링크 아님. 금액 기준은 쿠폰에 적힌 엔화 그대로 둔다. */
+  var CPNS = [
+    {
+      ko: { n: '돈키호테 공식 할인 쿠폰', d: '면세 10% + 1만엔↑ 5% / 3만엔↑ 7% (세전 · 1회 한정)' },
+      en: { n: 'Don Quijote official discount coupon', d: 'Tax-free 10% + 5% over ¥10,000 / 7% over ¥30,000 (before tax, one use)' },
+      url: { ko: 'https://japanportal.donki-global.com/coupon/cp001_ko.html', en: 'https://japanportal.donki-global.com/coupon/cp001_en.html' }
+    },
+    {
+      ko: { n: '마츠모토키요시 공식 쿠폰', d: '1만엔↑ 3% / 3만엔↑ 5% / 5만엔↑ 7% (면세 10%와 중복 · 2027-03-31까지)' },
+      en: { n: 'Matsumoto Kiyoshi official coupon', d: '3% over ¥10,000 / 5% over ¥30,000 / 7% over ¥50,000 (stacks with tax-free, to 31 Mar 2027)' },
+      url: { ko: 'https://kr.matsumotokiyoshi.net/coupon', en: 'https://en.matsumotokiyoshi.net/coupon' }
+    }
+  ];
+  function renderCoupons() {
+    var box = $('cpnList');
+    if (!box) return;
+    box.innerHTML = CPNS.map(function (c) {
+      var x = c[lang];
+      return '<li class="cpn-row"><span class="cpn-txt"><b>' + esc(x.n) + '</b><span class="cpn-term">' + esc(x.d) + '</span></span>' +
+        '<a class="cpn-go" href="' + c.url[lang] + '" target="_blank" rel="noopener noreferrer">' + esc(t('cpnGo')) + '</a></li>';
+    }).join('');
+  }
+
   function renderCalcSub() {
     $('calcSub').textContent = cur === 'JPY' ? ('¥' + fmt(5500) + ' / ¥' + fmt(5000)) : (moneyYen(5500) + ' / ' + moneyYen(5000));
   }
@@ -1614,6 +1673,7 @@
       'footJmh', 'footPk', 'footWh', 'itemFoot',
       'affSlimTitle', 'affSlimSub', 'affSlimText', 'affTitle', 'affNotice', 'affEsimName', 'affEsimSub', 'affSkylinerName', 'affSkylinerSub',
       'affHotelName', 'affHotelSub', 'affFoot', 'cpTitle', 'cpNotice', 'cpRoihiName', 'cpRoihiSub', 'cpFoot',
+      'cpnTitle', 'cpnSub', 'cpnBadge', 'cpnFoot',
       'affCtaDeal', 'cpCtaCoupang'];
     ids.forEach(function (id) { var el = $(id); if (el && d[id]) el.textContent = d[id]; });
     /* 하단 탭 4개 — DOM id(tabItemsL…)와 번역 키(tabItems…)가 달라 따로 연결 */
@@ -1663,6 +1723,7 @@
     renderShops();
     renderTips();
     renderCart();
+    renderCoupons();
     if (fromUser) {
       save(KEY_LANG, l);
       try {
