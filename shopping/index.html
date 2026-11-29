@@ -892,7 +892,7 @@
       cpnTitle: '공식 할인 쿠폰', cpnBadge: '무료',
       cpnSub: '공식 무료 쿠폰 · 계산대 결제 전 바코드 제시',
       cpnGo: '쿠폰 열기 →',
-      cpnFoot: '쿠폰 화면을 그대로 열어 직원에게 보여주세요. 돈키호테는 금액대 배너를 눌러 바코드를 띄우고 STEP 1~4를 직원과 함께 진행합니다. 스크린샷·인쇄본은 인정되지 않고, 일부 상품·매장은 할인 대상에서 빠집니다. 공식 페이지 링크이며 제휴·수수료가 없습니다.',
+      cpnFoot: '쿠폰 화면에서 금액대 배너를 눌러 바코드를 띄운 뒤 직원에게 보여주세요(돈키는 STEP 1~4 진행). 영어로 열리면 화면 위쪽 한국어를 누르면 됩니다. 스크린샷·인쇄본은 인정되지 않고, 일부 상품·매장은 할인에서 빠집니다. 공식 페이지 링크이며 제휴·수수료가 없습니다.',
       cartEmpty: '계산기에 담긴 아이템이 없습니다. 인기템 탭에서 담거나 금액을 직접 넣어 보세요.',
       manualPh: '직접 입력 (엔)', manualAdd: '+ 담기', remove: '삭제',
       resFree: '면세 기준을 넘었습니다', resNotYet: '아직 면세 기준 전',
@@ -965,7 +965,7 @@
       cpnTitle: 'Official discount coupons', cpnBadge: 'Free',
       cpnSub: 'Free official coupons · show the barcode before you pay',
       cpnGo: 'Open coupon →',
-      cpnFoot: 'Open the page itself and show it to the staff. At Don Quijote, tap the price-tier banner to bring up the barcode and go through STEP 1–4 with the cashier. Screenshots and printouts are not accepted, and some products and shops are excluded. These are official pages, not affiliate links.',
+      cpnFoot: 'Open the page, tap the price-tier banner to bring up the barcode, then show it to the cashier (Don Quijote: go through STEP 1–4). Screenshots and printouts are not accepted, and some products and shops are excluded. Official pages, not affiliate links.',
       cartEmpty: 'Nothing in the calculator yet. Add an item from the ranking tab or type an amount.',
       manualPh: 'Amount in yen', manualAdd: '+ Add', remove: 'Remove',
       resFree: 'Over the duty-free threshold', resNotYet: 'Below the threshold yet',
@@ -1457,14 +1457,17 @@
     cart.forEach(function (c) { s += c.yen * c.qty; });
     return s;
   }
-  /* 공식 할인 쿠폰 — 제휴 링크 아님. 돈키는 자사 배포용 ptcd를 붙여야 바코드가 뜬다. 금액 기준은 쿠폰에 적힌 엔화 그대로 둔다. */
+  /* 공식 할인 쿠폰 — 제휴 링크 아님.
+     돈키는 cp001_xx.html 직접 열면 쿠폰이 발급되지 않고(2026-11-30 확인),
+     자사 배포용 ptcd가 붙은 쿠폰 진입 페이지를 거쳐야 바코드가 뜬다.
+     금액 기준은 쿠폰에 적힌 엔화 그대로 둔다. */
   var CPNS = [
     {
       ko: { n: '돈키호테 공식 할인 쿠폰', d: '면세 10% + 1만엔↑ 5% / 3만엔↑ 7% (세금 포함 11,000·33,000엔 · 1회 한정)' },
       en: { n: 'Don Quijote official discount coupon', d: 'Tax-free 10% + 5% over ¥11,000 / 7% over ¥33,000 incl. tax (one use)' },
       url: {
-        ko: 'https://japanportal.donki-global.com/coupon/cp001_ko.html?ptcd=0000000204',
-        en: 'https://japanportal.donki-global.com/coupon/cp001_en.html?ptcd=0000000204'
+        ko: 'https://japanportal.donki-global.com/coupon/?ptcd=0000000204',
+        en: 'https://japanportal.donki-global.com/coupon/?ptcd=0000000204'
       }
     },
     {
