@@ -120,7 +120,7 @@
     word-break: keep-all; -webkit-text-wrap: balance; text-wrap: balance;
   }
   h1 .dot { color: var(--indigo); }
-  .lead { font-size: 14px; line-height: 1.7; color: var(--ink-2); margin: 0 0 22px;
+  .lead { font-size: 15px; line-height: 1.7; color: #334155; margin: 0 0 22px;
     -webkit-text-wrap: balance; text-wrap: balance; }
 
   .apps { display: grid; gap: 14px; }
@@ -152,31 +152,26 @@
   .app .top { display: flex; align-items: center; gap: 13px; }
   .app .ico {
     width: 52px; height: 52px; border-radius: 14px; flex: 0 0 auto;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--icon);
-    box-shadow: 0 10px 20px -9px var(--icon-shadow), inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -2px 6px rgba(0, 0, 0, .14);
+    display: block; background: #fff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .08), 0 7px 16px -7px rgba(15, 23, 42, .3), 0 0 0 1px rgba(15, 23, 42, .07);
     position: relative; overflow: hidden;
   }
-  .app .ico::after {
-    content: ""; position: absolute; inset: 0;
-    background: radial-gradient(62% 54% at 50% -4%, rgba(255, 255, 255, .45) 0%, rgba(255, 255, 255, 0) 72%);
-  }
-  .app .ico svg { display: block; position: relative; z-index: 1; }
+  .app .ico img { display: block; width: 52px; height: 52px; object-fit: cover; }
 
-  .app h2 { font-size: 17px; margin: 0; letter-spacing: -.03em; line-height: 1.3; color: var(--ink); }
-  .app .kicker { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .01em; margin: 4px 0 0; }
+  .app h2 { font-size: 18.5px; font-weight: 800; margin: 0; letter-spacing: -.03em; line-height: 1.3; color: var(--ink); }
+  .app .kicker { font-size: 12.5px; color: #475569; font-weight: 700; letter-spacing: .01em; margin: 5px 0 0; }
 
-  .app ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .app ul { list-style: none; margin: 15px 0 0; padding: 0; border-top: 1px solid var(--line); }
   .app li {
-    font-size: 13px; color: var(--ink-2); line-height: 1.55;
-    padding: 8px 0 8px 18px; position: relative;
+    font-size: 14.5px; font-weight: 500; color: #1e293b; line-height: 1.5;
+    padding: 9.5px 0 9.5px 20px; position: relative;
   }
   .app li + li { border-top: 1px solid var(--line-soft); }
   .app li::before {
-    content: ""; position: absolute; left: 4px; top: 14.5px;
+    content: ""; position: absolute; left: 5px; top: 17px;
     width: 6px; height: 6px; border-radius: 50%; background: var(--dot);
   }
-  html[lang="en"] .app li { letter-spacing: -.015em; font-size: 12.5px; }
+  html[lang="en"] .app li { letter-spacing: -.015em; font-size: 14px; }
 
   .app .go {
     margin-top: 14px; display: flex; align-items: center; justify-content: space-between;
@@ -201,26 +196,22 @@
   .app.shopping {
     --accent: #4f46e5; --accent-2: #3730a3; --dot: #4f46e5;
     --accent-soft: rgba(99, 102, 241, .13); --accent-line: #c7d2fe;
-    --icon: linear-gradient(150deg, #6366f1 0%, #4338ca 100%);
-    --icon-shadow: rgba(67, 56, 202, .45); --pill-shadow: rgba(79, 70, 229, .55);
+    --pill-shadow: rgba(79, 70, 229, .55);
   }
   .app.mounjaro {
     --accent: #0d9488; --accent-2: #115e59; --dot: #0d9488;
     --accent-soft: rgba(20, 184, 166, .14); --accent-line: #99f6e4;
-    --icon: linear-gradient(150deg, #14b8a6 0%, #0f766e 100%);
-    --icon-shadow: rgba(15, 118, 110, .45); --pill-shadow: rgba(13, 148, 136, .55);
+    --pill-shadow: rgba(13, 148, 136, .55);
   }
   .app.whisky {
     --accent: #d97706; --accent-2: #92400e; --dot: #d97706;
     --accent-soft: rgba(245, 158, 11, .16); --accent-line: #fde68a;
-    --icon: linear-gradient(150deg, #f59e0b 0%, #b45309 100%);
-    --icon-shadow: rgba(180, 83, 9, .45); --pill-shadow: rgba(217, 119, 6, .55);
+    --pill-shadow: rgba(217, 119, 6, .55);
   }
   .app.pokemon {
     --accent: #dc2626; --accent-2: #991b1b; --dot: #dc2626;
     --accent-soft: rgba(239, 68, 68, .14); --accent-line: #fecaca;
-    --icon: linear-gradient(150deg, #ef4444 0%, #b91c1c 100%);
-    --icon-shadow: rgba(185, 28, 28, .45); --pill-shadow: rgba(220, 38, 38, .55);
+    --pill-shadow: rgba(220, 38, 38, .55);
   }
 
   footer {
@@ -251,8 +242,9 @@
       --shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 20px 40px -22px rgba(0, 0, 0, .95);
     }
     .lang-btn.is-active { color: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
+    .lead { color: #cbd5e1; }
     .app h2 { color: #f1f5f9; }
-    .app li { color: #cbd5e1; }
+    .app li { color: #e2e8f0; }
     .app .kicker, .app .go-path { color: #94a3b8; }
     a.app:hover { border-color: var(--accent-line); }
     .app.shopping { --dot: #818cf8; --accent-line: rgba(129, 140, 248, .55); }
@@ -260,7 +252,7 @@
     .app.whisky   { --dot: #fbbf24; --accent-line: rgba(251, 191, 36, .5); }
     .app.pokemon  { --dot: #f87171; --accent-line: rgba(248, 113, 113, .5); }
     .app .ico {
-      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .4);
+      box-shadow: 0 10px 22px -8px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .16);
     }
   }
 </style>
@@ -283,18 +275,8 @@
   <div class="apps">
     <a class="app shopping" id="linkShopping" href="/shopping/">
       <div class="top">
-        <div class="ico" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-            <path d="M9.6 13.2v-.6a8.4 8.4 0 0 1 16.8 0v.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M8.7 17.2h18.6l-2 11.1a3.9 3.9 0 0 1-3.8 3.2h-7a3.9 3.9 0 0 1-3.8-3.2L8.7 17.2Z" fill="#dbe2ff"/>
-            <path d="M14.1 18.9l-.6 9.3M21.9 18.9l.6 9.3M18 18.9v9.5" stroke="#8b9bf5" stroke-width="1.5" stroke-linecap="round"/>
-            <rect x="7.1" y="12.7" width="21.8" height="4.6" rx="2.3" fill="#fff"/>
-            <circle cx="26.6" cy="25.6" r="6.5" fill="#312e81" stroke="#fff" stroke-width="1.9"/>
-            <circle cx="24.4" cy="23.3" r="1.3" fill="#fff"/>
-            <circle cx="28.7" cy="27.9" r="1.3" fill="#fff"/>
-            <path d="M23.9 28.1l5.3-5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
-            <path d="M29.6 5.9l.75 2.05 2.05.75-2.05.75-.75 2.05-.75-2.05-2.05-.75 2.05-.75.75-2.05Z" fill="#fff"/>
-          </svg>
+        <div class="ico">
+          <img src="/img/icon-shopping-3d.webp" alt="일본 쇼핑 방문 도우미 아이콘 — 할인 태그와 엔화 동전이 달린 장바구니" width="52" height="52" decoding="async">
         </div>
         <div>
           <h2 data-i18n="shTitle">일본 쇼핑 방문 도우미</h2>
@@ -311,19 +293,8 @@
 
     <a class="app mounjaro" id="linkMounjaro" href="/Japan-mounjaro-helper/">
       <div class="top">
-        <div class="ico" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-            <g transform="rotate(-45 14 15)">
-              <path d="M3.2 15h2.1" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
-              <rect x="5.3" y="13.3" width="3.4" height="3.4" rx="1" fill="#fff" opacity=".92"/>
-              <rect x="8.4" y="11.4" width="13.2" height="7.2" rx="3.6" fill="#fff"/>
-              <rect x="11.3" y="12.9" width="7.4" height="4.2" rx="2.1" fill="#0f766e" opacity=".92"/>
-              <path d="M13.1 14.3h3.2" stroke="#99f6e4" stroke-width="1.2" stroke-linecap="round" opacity=".95"/>
-              <rect x="21.6" y="12.82" width="3.3" height="4.36" rx="1.2" fill="#fff" opacity=".85"/>
-            </g>
-            <path d="M27.3 20.5c1.7.85 3.5 1.4 5.4 1.75v4.35c0 3.1-2.2 5.55-5.4 6.55-3.2-1-5.4-3.45-5.4-6.55v-4.35c1.9-.35 3.7-.9 5.4-1.75Z" fill="#fff"/>
-            <path d="M24.7 26.2l1.9 1.9 3.7-3.9" stroke="#0f766e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+        <div class="ico">
+          <img src="/img/icon-mounjaro-3d.webp" alt="일본 마운자로 방문 도우미 아이콘 — 마운자로 펜과 초록 플러스" width="52" height="52" decoding="async">
         </div>
         <div>
           <h2 data-i18n="mjTitle">일본 마운자로 방문 도우미</h2>
@@ -340,19 +311,8 @@
 
     <a class="app whisky" id="linkWhisky" href="/whisky/">
       <div class="top">
-        <div class="ico" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-            <clipPath id="wkGlass"><path d="M9.9 11.2h16.2l-1.6 14.2a5 5 0 0 1-5 4.4h-3a5 5 0 0 1-5-4.4L9.9 11.2Z"/></clipPath>
-            <path d="M9.9 11.2h16.2l-1.6 14.2a5 5 0 0 1-5 4.4h-3a5 5 0 0 1-5-4.4L9.9 11.2Z" fill="#fff" fill-opacity=".2"/>
-            <g clip-path="url(#wkGlass)">
-              <rect x="6" y="19" width="24" height="16" fill="#fcd34d"/>
-              <rect x="6" y="19" width="24" height="2.4" fill="#fde68a"/>
-              <path d="M13.6 22.6v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-            </g>
-            <path d="M9.9 11.2h16.2l-1.6 14.2a5 5 0 0 1-5 4.4h-3a5 5 0 0 1-5-4.4L9.9 11.2Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
-            <rect x="15.3" y="15.6" width="6.2" height="6.2" rx="1.4" fill="#fff" fill-opacity=".96" transform="rotate(-14 18.4 18.7)"/>
-            <path d="M29.1 6.7l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z" fill="#fef9c3"/>
-          </svg>
+        <div class="ico">
+          <img src="/img/icon-whisky-3d.webp" alt="일본 위스키 방문 도우미 아이콘 — 얼음 든 위스키 잔과 오크통" width="52" height="52" decoding="async">
         </div>
         <div>
           <h2 data-i18n="whTitle">일본 위스키 방문 도우미</h2>
@@ -369,20 +329,8 @@
 
     <a class="app pokemon" id="linkPokemon" href="/pokemon-cards/">
       <div class="top">
-        <div class="ico" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-            <rect x="7.6" y="9.2" width="13.6" height="18.8" rx="2.4" fill="#fff" fill-opacity=".5" transform="rotate(-14 14.4 18.6)"/>
-            <g transform="rotate(9 21 18)">
-              <rect x="13.6" y="8.2" width="14.8" height="19.6" rx="2.6" fill="#fff"/>
-              <rect x="15.4" y="10.2" width="11.2" height="8.4" rx="1.6" fill="#fee2e2"/>
-              <circle cx="21" cy="14.4" r="3.5" fill="#fff" stroke="#fca5a5" stroke-width=".9"/>
-              <path d="M17.5 14.4a3.5 3.5 0 0 1 7 0Z" fill="#dc2626"/>
-              <path d="M17.5 14.4h7" stroke="#7f1d1d" stroke-width=".9"/>
-              <circle cx="21" cy="14.4" r="1.25" fill="#fff" stroke="#7f1d1d" stroke-width=".9"/>
-              <path d="M16.1 21.4h9.8M16.1 24.4h6.6" stroke="#fca5a5" stroke-width="1.6" stroke-linecap="round"/>
-            </g>
-            <path d="M8.4 5.2l.62 1.7 1.7.62-1.7.62-.62 1.7-.62-1.7-1.7-.62 1.7-.62.62-1.7Z" fill="#fff" fill-opacity=".9"/>
-          </svg>
+        <div class="ico">
+          <img src="/pokemon-cards/icon.svg" alt="포켓몬 카드샵 방문 도우미 아이콘 — 몬스터볼" width="52" height="52" decoding="async">
         </div>
         <div>
           <h2 data-i18n="pcTitle">포켓몬 카드샵 방문 도우미</h2>
