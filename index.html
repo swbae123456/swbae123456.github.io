@@ -6,8 +6,9 @@
 <meta name="naver-site-verification" content="992fe1d474c63472ef3f0ee8414281c0d81fe2ba" />
 <meta name="naver-site-verification" content="72aa0728cbb0cbc9cc098616c1e51496f895ff4a" />
 <meta name="google-site-verification" content="R8ZkyKWnUjYzxGQ7e05lfaKOGyCMMrprvXJchOBnHaQ" />
-<meta name="theme-color" content="#0f172a">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <title>jpsave.com — 일본 쇼핑 · 마운자로 · 위스키 · 포켓몬 카드샵 방문 도우미</title>
 <meta name="description" content="일본 여행·쇼핑, 아는 만큼 아끼세요. 쇼핑 도우미(돈키·드럭스토어 20템 면세 계산), 마운자로 클리닉 11곳 공개가 비교, 위스키 리쿼샵 23곳 영업시간·한일 시세, 포켓몬 카드숍 23곳 위치·팩별 시세·PSA 10까지 한곳에 모았습니다.">
@@ -35,28 +36,38 @@
 <link rel="icon" type="image/png" href="/jpsave-logo.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
+  @font-face{
+    font-family:'PretendardQS';
+    src:url('/fonts/pretendard-qs.woff2') format('woff2');
+    font-weight:45 920; font-style:normal; font-display:swap;
+  }
   :root {
     --bg: #f6f7fb;
+    --glow: #e7ecff;
+    --glow-0: rgba(231, 236, 255, 0);
     --card: #ffffff;
+    --card-alt: #ffffff;
     --ink: #0f172a;
     --ink-2: #334155;
     --muted: #64748b;
     --line: #e3e8f0;
+    --line-soft: #eff3f9;
     --brand: #ec2e16;
-    --teal: #0f766e;
-    --teal-soft: #e6f4f1;
     --indigo: #4338ca;
     --indigo-soft: #eef2ff;
+    --indigo-line: #dfe4ff;
+    --switch-bg: #f1f3f9;
+    --switch-on: #ffffff;
     --radius: 20px;
-    --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 26px rgba(15, 23, 42, .06);
-    --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Hiragino Sans', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, 'Segoe UI', Roboto, sans-serif;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 12px 28px rgba(15, 23, 42, .07);
+    --font: 'PretendardQS', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Hiragino Sans', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, 'Segoe UI', Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
     font-family: var(--font);
     background:
-      radial-gradient(900px 420px at 50% -12%, #e7ecff 0%, rgba(231, 236, 255, 0) 70%),
+      radial-gradient(900px 420px at 50% -12%, var(--glow) 0%, var(--glow-0) 70%),
       var(--bg);
     color: var(--ink);
     font-size: 16px;
@@ -81,7 +92,7 @@
   .brand-name .dot { color: var(--brand); }
   .lang-switch {
     margin-left: auto; flex: 0 0 auto; display: flex; gap: 2px;
-    background: #f1f3f9; border: 1px solid var(--line);
+    background: var(--switch-bg); border: 1px solid var(--line);
     padding: 3px; border-radius: 999px;
   }
   .lang-btn {
@@ -89,14 +100,15 @@
     font-size: 11px; font-weight: 800; color: var(--muted);
     padding: 5px 8px; border-radius: 999px; cursor: pointer;
     line-height: 1.1; min-width: 34px;
+    -webkit-tap-highlight-color: transparent;
   }
-  .lang-btn.is-active { background: #fff; color: var(--brand); box-shadow: 0 1px 4px rgba(15, 23, 42, .14); }
+  .lang-btn.is-active { background: var(--switch-on); color: var(--brand); box-shadow: 0 1px 4px rgba(15, 23, 42, .16); }
   .lang-btn:focus-visible { outline: 2px solid var(--indigo); outline-offset: 1px; }
   .mark {
     display: inline-flex; align-items: center; gap: 7px;
     font-size: 11.5px; font-weight: 800; letter-spacing: .02em;
     color: var(--indigo); background: var(--indigo-soft);
-    border: 1px solid #dfe4ff; border-radius: 999px; padding: 6px 12px;
+    border: 1px solid var(--indigo-line); border-radius: 999px; padding: 6px 12px;
   }
   .eyebrow {
     margin: 15px 0 0; font-size: 10.5px; font-weight: 800;
@@ -104,66 +116,153 @@
     line-height: 1.2;
   }
   h1 {
-    font-size: 27px; line-height: 1.25; letter-spacing: -.035em; margin: 7px 0 11px;
+    font-size: 28px; line-height: 1.24; letter-spacing: -.035em; margin: 7px 0 11px;
     word-break: keep-all; -webkit-text-wrap: balance; text-wrap: balance;
   }
   h1 .dot { color: var(--indigo); }
   .lead { font-size: 14px; line-height: 1.7; color: var(--ink-2); margin: 0 0 22px;
     -webkit-text-wrap: balance; text-wrap: balance; }
+
   .apps { display: grid; gap: 14px; }
+
   a.app {
-    display: block; background: var(--card); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 18px 17px; text-decoration: none; color: inherit;
-    box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease;
+    position: relative; display: block; overflow: hidden;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 19px 17px 16px;
+    text-decoration: none; color: inherit;
+    box-shadow: var(--shadow);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
   }
+  .apps .app:nth-child(2n) { background: var(--card-alt); }
+  a.app::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  }
+  a.app::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 130px;
+    background: radial-gradient(150px 96px at 6% 0%, var(--accent-soft) 0%, rgba(255, 255, 255, 0) 72%);
+    pointer-events: none; z-index: 0;
+  }
+  a.app > * { position: relative; z-index: 1; }
   a.app:active { transform: scale(.99); }
-  a.app:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
-  .app .top { display: flex; align-items: center; gap: 12px; }
+  a.app:hover { border-color: var(--accent-line); }
+  a.app:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .app .top { display: flex; align-items: center; gap: 13px; }
   .app .ico {
-    width: 44px; height: 44px; border-radius: 14px; flex: 0 0 auto;
-    display: flex; align-items: center; justify-content: center; color: #fff;
-    overflow: hidden;
+    width: 52px; height: 52px; border-radius: 14px; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--icon);
+    box-shadow: 0 10px 20px -9px var(--icon-shadow), inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -2px 6px rgba(0, 0, 0, .14);
+    position: relative; overflow: hidden;
   }
-  .app .ico svg { display: block; }
-  .app .ico img { width: 100%; height: 100%; display: block; }
-  .app.teal .ico { background: var(--teal); box-shadow: 0 4px 12px rgba(15, 118, 110, .24); }
-  .app.teal .ico.mounjaro { background: linear-gradient(150deg, #14968c 0%, #0d6b64 100%); }
-  .app.indigo .ico { background: var(--indigo); box-shadow: 0 4px 12px rgba(67, 56, 202, .24); }
-  .app.amber .ico { background: linear-gradient(150deg, #c2761c 0%, #8a4b0a 100%); box-shadow: 0 4px 12px rgba(146, 64, 14, .26); }
-  .app.amber .go { color: #b45309; }
-  .app.indigo .ico.pokeball { background: #fff; box-shadow: 0 3px 10px rgba(67, 56, 202, .18); }
-  .app.violet .ico { background: linear-gradient(150deg, #5b52e8 0%, #312b96 100%); box-shadow: 0 4px 14px rgba(67, 56, 202, .26); }
-  .app.violet .go { color: #4338ca; }
-  .app h2 { font-size: 16.5px; margin: 0; letter-spacing: -.03em; line-height: 1.3; }
-  .app .kicker { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .01em; margin: 3px 0 0; }
-  .app ul { list-style: none; margin: 13px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .app .ico::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(62% 54% at 50% -4%, rgba(255, 255, 255, .45) 0%, rgba(255, 255, 255, 0) 72%);
+  }
+  .app .ico svg { display: block; position: relative; z-index: 1; }
+
+  .app h2 { font-size: 17px; margin: 0; letter-spacing: -.03em; line-height: 1.3; color: var(--ink); }
+  .app .kicker { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .01em; margin: 4px 0 0; }
+
+  .app ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
   .app li {
-    font-size: 12.8px; color: var(--ink-2); line-height: 1.6;
+    font-size: 13px; color: var(--ink-2); line-height: 1.55;
     padding: 8px 0 8px 18px; position: relative;
   }
-  .app li + li { border-top: 1px solid #f1f4f9; }
+  .app li + li { border-top: 1px solid var(--line-soft); }
   .app li::before {
-    content: ""; position: absolute; left: 4px; top: 15px;
-    width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .5;
+    content: ""; position: absolute; left: 4px; top: 14.5px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--dot);
   }
   html[lang="en"] .app li { letter-spacing: -.015em; font-size: 12.5px; }
+
   .app .go {
-    margin-top: 13px; display: flex; align-items: center; justify-content: space-between;
-    font-size: 13px; font-weight: 800; letter-spacing: -.01em;
+    margin-top: 14px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
   }
-  .app.teal .go { color: var(--teal); }
-  .app.indigo .go { color: var(--indigo); }
-  .app.amber h2 { letter-spacing: -.03em; }
-  .app .go b { font-weight: 800; }
-  .app .go span {
-    font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0;
-    word-break: break-all; margin-left: 10px;
+  .app .go-path {
+    font-size: 11px; font-weight: 600; letter-spacing: 0; color: var(--muted);
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
+  .app .pill {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    color: #fff; font-size: 12.8px; font-weight: 800; letter-spacing: -.02em;
+    padding: 9px 14px; border-radius: 999px; line-height: 1;
+    box-shadow: 0 7px 15px -7px var(--pill-shadow), inset 0 1px 0 rgba(255, 255, 255, .26);
+    transition: transform .15s ease;
+  }
+  .app .pill .arw { font-style: normal; font-size: 13px; line-height: 1; opacity: .95; transform: translateY(-.5px); }
+  a.app:active .pill { transform: scale(.96); }
+
+  /* ---- per-card accent ---- */
+  .app.shopping {
+    --accent: #4f46e5; --accent-2: #3730a3; --dot: #4f46e5;
+    --accent-soft: rgba(99, 102, 241, .13); --accent-line: #c7d2fe;
+    --icon: linear-gradient(150deg, #6366f1 0%, #4338ca 100%);
+    --icon-shadow: rgba(67, 56, 202, .45); --pill-shadow: rgba(79, 70, 229, .55);
+  }
+  .app.mounjaro {
+    --accent: #0d9488; --accent-2: #115e59; --dot: #0d9488;
+    --accent-soft: rgba(20, 184, 166, .14); --accent-line: #99f6e4;
+    --icon: linear-gradient(150deg, #14b8a6 0%, #0f766e 100%);
+    --icon-shadow: rgba(15, 118, 110, .45); --pill-shadow: rgba(13, 148, 136, .55);
+  }
+  .app.whisky {
+    --accent: #d97706; --accent-2: #92400e; --dot: #d97706;
+    --accent-soft: rgba(245, 158, 11, .16); --accent-line: #fde68a;
+    --icon: linear-gradient(150deg, #f59e0b 0%, #b45309 100%);
+    --icon-shadow: rgba(180, 83, 9, .45); --pill-shadow: rgba(217, 119, 6, .55);
+  }
+  .app.pokemon {
+    --accent: #dc2626; --accent-2: #991b1b; --dot: #dc2626;
+    --accent-soft: rgba(239, 68, 68, .14); --accent-line: #fecaca;
+    --icon: linear-gradient(150deg, #ef4444 0%, #b91c1c 100%);
+    --icon-shadow: rgba(185, 28, 28, .45); --pill-shadow: rgba(220, 38, 38, .55);
+  }
+
   footer {
     margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
     font-size: 11.5px; line-height: 1.7; color: var(--muted);
   }
   footer p { margin: 0 0 6px; }
+
+  /* ---- dark mode ---- */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0f19;
+      --glow: rgba(79, 70, 229, .22);
+      --glow-0: rgba(79, 70, 229, 0);
+      --card: #1e293b;
+      --card-alt: #182030;
+      --ink: #f8fafc;
+      --ink-2: #cbd5e1;
+      --muted: #94a3b8;
+      --line: rgba(255, 255, 255, .14);
+      --line-soft: rgba(255, 255, 255, .08);
+      --brand: #ff6b52;
+      --indigo: #a5b4fc;
+      --indigo-soft: rgba(99, 102, 241, .18);
+      --indigo-line: rgba(165, 180, 252, .38);
+      --switch-bg: rgba(255, 255, 255, .07);
+      --switch-on: #334155;
+      --shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 20px 40px -22px rgba(0, 0, 0, .95);
+    }
+    .lang-btn.is-active { color: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
+    .app h2 { color: #f1f5f9; }
+    .app li { color: #cbd5e1; }
+    .app .kicker, .app .go-path { color: #94a3b8; }
+    a.app:hover { border-color: var(--accent-line); }
+    .app.shopping { --dot: #818cf8; --accent-line: rgba(129, 140, 248, .55); }
+    .app.mounjaro { --dot: #2dd4bf; --accent-line: rgba(45, 212, 191, .5); }
+    .app.whisky   { --dot: #fbbf24; --accent-line: rgba(251, 191, 36, .5); }
+    .app.pokemon  { --dot: #f87171; --accent-line: rgba(248, 113, 113, .5); }
+    .app .ico {
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .4);
+    }
+  }
 </style>
 </head>
 <body>
@@ -182,13 +281,19 @@
   <p class="lead" data-i18n="lead">일본 여행·쇼핑에 꼭 필요한 가격과 위치 정보만 딱 모았습니다.</p>
 
   <div class="apps">
-    <a class="app violet" id="linkShopping" href="/shopping/">
+    <a class="app shopping" id="linkShopping" href="/shopping/">
       <div class="top">
         <div class="ico" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6.5 11h19l-1.7 13.2a2.4 2.4 0 0 1-2.4 2.1H10.6a2.4 2.4 0 0 1-2.4-2.1z"/>
-            <path d="M11.4 11V8.2a4.6 4.6 0 0 1 9.2 0V11" opacity=".9"/>
-            <path d="M12 16.5h8M12 20.5h5" opacity=".75"/>
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <path d="M9.4 13.9h17.2l-1.5 13.1a3.2 3.2 0 0 1-3.2 2.8H14.1a3.2 3.2 0 0 1-3.2-2.8L9.4 13.9Z" fill="#fff" fill-opacity=".97"/>
+            <path d="M13.4 13.9v-3.2a4.6 4.6 0 0 1 9.2 0v3.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M12.1 17.5h11.8" stroke="#c7d2fe" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
+            <circle cx="26.1" cy="25.7" r="6.3" fill="#312e81" stroke="#fff" stroke-width="1.8"/>
+            <circle cx="24" cy="23.5" r="1.35" fill="#fff"/>
+            <circle cx="28.2" cy="27.9" r="1.35" fill="#fff"/>
+            <path d="M23.5 28.1l5.2-4.9" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M9.9 5.8l.85 2.3 2.3.85-2.3.85-.85 2.3-.85-2.3-2.3-.85 2.3-.85.85-2.3Z" fill="#e0e7ff"/>
+            <path d="M29.2 6.6l.5 1.35 1.35.5-1.35.5-.5 1.35-.5-1.35-1.35-.5 1.35-.5.5-1.35Z" fill="#fff" opacity=".85"/>
           </svg>
         </div>
         <div>
@@ -201,21 +306,23 @@
         <li data-i18n="sh2">어디서 사면 싼지 매장 1·2·3순위</li>
         <li data-i18n="sh3">5,500엔 면세 달성 게이지·쿠폰 계산기</li>
       </ul>
-      <div class="go"><b data-i18n="open">바로 열기</b> <span>jpsave.com/shopping/</span></div>
+      <div class="go"><span class="go-path">jpsave.com/shopping/</span><span class="pill"><b data-i18n="open">바로 열기</b><i class="arw">→</i></span></div>
     </a>
 
-    <a class="app teal" id="linkMounjaro" href="/Japan-mounjaro-helper/">
+    <a class="app mounjaro" id="linkMounjaro" href="/Japan-mounjaro-helper/">
       <div class="top">
-        <div class="ico mounjaro" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-            <g transform="translate(12 12) rotate(-45) scale(1.1) translate(-12 -12)">
-              <path d="M2.2 12h2.9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-              <rect x="5" y="10.9" width="1.7" height="2.2" rx="0.5" fill="#fff"/>
-              <rect x="6.5" y="8.8" width="9.7" height="6.4" rx="1.6" fill="#fff"/>
-              <rect x="7.3" y="12.3" width="8.1" height="2.4" rx="1" fill="#7fd3cb"/>
-              <path d="M16.2 12h2.2" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
-              <path d="M18.7 9.6v4.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+        <div class="ico" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <g transform="rotate(-45 14 15)">
+              <path d="M3.2 15h2.1" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+              <rect x="5.3" y="13.3" width="3.4" height="3.4" rx="1" fill="#fff" opacity=".92"/>
+              <rect x="8.4" y="11.4" width="13.2" height="7.2" rx="3.6" fill="#fff"/>
+              <rect x="11.3" y="12.9" width="7.4" height="4.2" rx="2.1" fill="#0f766e" opacity=".92"/>
+              <path d="M13.1 14.3h3.2" stroke="#99f6e4" stroke-width="1.2" stroke-linecap="round" opacity=".95"/>
+              <rect x="21.6" y="12.82" width="3.3" height="4.36" rx="1.2" fill="#fff" opacity=".85"/>
             </g>
+            <path d="M27.3 20.5c1.7.85 3.5 1.4 5.4 1.75v4.35c0 3.1-2.2 5.55-5.4 6.55-3.2-1-5.4-3.45-5.4-6.55v-4.35c1.9-.35 3.7-.9 5.4-1.75Z" fill="#fff"/>
+            <path d="M24.7 26.2l1.9 1.9 3.7-3.9" stroke="#0f766e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <div>
@@ -228,17 +335,24 @@
         <li data-i18n="mj2">예약 시 필요한 일본어 문구 생성기 제공</li>
         <li data-i18n="mj3">출국 기내반입 전 준비물 체크리스트</li>
       </ul>
-      <div class="go"><b data-i18n="open">바로 열기</b> <span>jpsave.com/Japan-mounjaro-helper/</span></div>
+      <div class="go"><span class="go-path">jpsave.com/Japan-mounjaro-helper/</span><span class="pill"><b data-i18n="open">바로 열기</b><i class="arw">→</i></span></div>
     </a>
 
-    <a class="app amber" id="linkWhisky" href="/whisky/">
+    <a class="app whisky" id="linkWhisky" href="/whisky/">
       <div class="top">
         <div class="ico" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11.5 4.5h9l-1.1 4.2h-6.8z" opacity=".95"/>
-            <path d="M13.6 8.7h4.8l3.9 8.6H9.7z"/>
-            <path d="M7.7 17.3h12.6c.9 0 1.6.7 1.6 1.6v3.6c0 2.8-2.3 5.1-5.1 5.1h-5.6c-2.8 0-5.1-2.3-5.1-5.1v-3.6c0-.9.7-1.6 1.6-1.6z"/>
-            <path d="M10 22.4h8" opacity=".8"/>
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <clipPath id="wkGlass"><path d="M9.9 11.2h16.2l-1.6 14.2a5 5 0 0 1-5 4.4h-3a5 5 0 0 1-5-4.4L9.9 11.2Z"/></clipPath>
+            <path d="M9.9 11.2h16.2l-1.6 14.2a5 5 0 0 1-5 4.4h-3a5 5 0 0 1-5-4.4L9.9 11.2Z" fill="#fff" fill-opacity=".2"/>
+            <g clip-path="url(#wkGlass)">
+              <rect x="6" y="19" width="24" height="16" fill="#fde68a"/>
+              <rect x="6" y="19" width="24" height="2.4" fill="#fffbeb"/>
+              <path d="M13.6 22.6v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+            </g>
+            <path d="M9.9 11.2h16.2l-1.6 14.2a5 5 0 0 1-5 4.4h-3a5 5 0 0 1-5-4.4L9.9 11.2Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="15.3" y="15.6" width="6.2" height="6.2" rx="1.5" fill="#fff" fill-opacity=".95" transform="rotate(-14 18.4 18.7)"/>
+            <path d="M16.7 18.1l2.5 2.8" stroke="#d97706" stroke-width="1" stroke-linecap="round" opacity=".5" transform="rotate(-14 18.4 18.7)"/>
+            <path d="M29.1 6.7l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z" fill="#fef9c3"/>
           </svg>
         </div>
         <div>
@@ -251,13 +365,25 @@
         <li data-i18n="wh2">야마자키·하쿠슈 등 15종 한·일 시세 비교</li>
         <li data-i18n="wh3">2L·$400 면세 한도와 초과 세금 계산기</li>
       </ul>
-      <div class="go"><b data-i18n="open">바로 열기</b> <span>jpsave.com/whisky/</span></div>
+      <div class="go"><span class="go-path">jpsave.com/whisky/</span><span class="pill"><b data-i18n="open">바로 열기</b><i class="arw">→</i></span></div>
     </a>
 
-    <a class="app indigo" id="linkPokemon" href="/pokemon-cards/">
+    <a class="app pokemon" id="linkPokemon" href="/pokemon-cards/">
       <div class="top">
-        <div class="ico pokeball" aria-hidden="true">
-          <img src="/pokemon-cards/icon.svg" alt="" width="44" height="44" decoding="async">
+        <div class="ico" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <rect x="7.6" y="9.2" width="13.6" height="18.8" rx="2.4" fill="#fff" fill-opacity=".5" transform="rotate(-14 14.4 18.6)"/>
+            <g transform="rotate(9 21 18)">
+              <rect x="13.6" y="8.2" width="14.8" height="19.6" rx="2.6" fill="#fff"/>
+              <rect x="15.4" y="10.2" width="11.2" height="8.4" rx="1.6" fill="#fee2e2"/>
+              <circle cx="21" cy="14.4" r="3.5" fill="#fff" stroke="#fca5a5" stroke-width=".9"/>
+              <path d="M17.5 14.4a3.5 3.5 0 0 1 7 0Z" fill="#dc2626"/>
+              <path d="M17.5 14.4h7" stroke="#7f1d1d" stroke-width=".9"/>
+              <circle cx="21" cy="14.4" r="1.25" fill="#fff" stroke="#7f1d1d" stroke-width=".9"/>
+              <path d="M16.1 21.4h9.8M16.1 24.4h6.6" stroke="#fca5a5" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <path d="M8.4 5.2l.62 1.7 1.7.62-1.7.62-.62 1.7-.62-1.7-1.7-.62 1.7-.62.62-1.7Z" fill="#fff" fill-opacity=".9"/>
+          </svg>
         </div>
         <div>
           <h2 data-i18n="pcTitle">포켓몬 카드샵 방문 도우미</h2>
@@ -269,15 +395,15 @@
         <li data-i18n="pc2">연도·팩별 시세 &amp; PSA 10 vs 미등급</li>
         <li data-i18n="pc3">내 카드 보관함(기기 저장)</li>
       </ul>
-      <div class="go"><b data-i18n="open">바로 열기</b> <span>jpsave.com/pokemon-cards/</span></div>
+      <div class="go"><span class="go-path">jpsave.com/pokemon-cards/</span><span class="pill"><b data-i18n="open">바로 열기</b><i class="arw">→</i></span></div>
     </a>
 
   </div>
 
 
   <footer>
-    <p data-i18n="foot1">두 사이트 모두 판매·중개·의료 알선을 하지 않는 정보 사이트입니다. 시세와 공개가는 조회 시점 기준이며 실제 거래가와 다를 수 있습니다.</p>
-    <p data-i18n="foot2">투약 결정은 반드시 의료진과 상담하세요. 카드 가격은 참고용이며 투자 권유가 아닙니다.</p>
+    <p data-i18n="foot1">네 사이트 모두 판매·중개·의료 알선을 하지 않는 정보 사이트입니다. 시세와 공개가는 조회 시점 기준이며 실제 거래가와 다를 수 있습니다.</p>
+    <p data-i18n="foot2">투약 결정은 반드시 의료진과 상담하세요. 카드·위스키 가격은 참고용이며 투자 권유가 아닙니다.</p>
   </footer>
 </div>
 <script>
