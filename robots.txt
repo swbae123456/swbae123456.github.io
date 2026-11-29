@@ -10,5 +10,24 @@ Allow: /
 User-agent: Daum
 Allow: /
 
+# AI 검색·답변 엔진 (llms.txt: https://jpsave.com/llms.txt)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://jpsave.com/sitemap.xml
 Sitemap: https://jpsave.com/Japan-mounjaro-helper/sitemap.xml

@@ -1,0 +1,48 @@
+# jpsave.com
+
+> jpsave.com is a free, no-signup collection of Japan travel and shopping helpers. Four mobile-first web tools list published prices, shop locations and opening hours, and do the duty-free maths for you. Every page is available in Korean (default) and English (`?lang=en`), and nothing needs to be installed — it all runs in the browser.
+
+- Languages: Korean (default) and English. Switch on the page, or open any URL with `?lang=en`.
+- Price basis: published prices as checked in October–November 2026, each page shows the date it was checked. Shelf prices and stock change daily.
+- Model: information only. The sites do not sell, broker, book, or refer patients; they do not take payment.
+- Disclosure: some outbound links are affiliate links (travel partners such as eSIM, airport train and hotels; Coupang Partners). They are labelled as such and cost the reader the same.
+- Contact/ownership: operated by an individual in Korea as a personal project; no company entity.
+
+## Japan Shopping Visit Helper (일본 쇼핑 방문 도우미)
+
+- URL: https://jpsave.com/shopping/ · English: https://jpsave.com/shopping/?lang=en
+- 20 popular drugstore, Don Quijote and Daiso items with Japan reference prices and Korean comparison prices.
+- For each item, which shop is cheapest (1st, 2nd and 3rd), plus 18 shops with opening hours, walk time from the station and tax-free status.
+- Duty-free and coupon calculator: the ¥5,500 tax-included line (¥5,000 before tax, one shop, one day), the refund method that applies from 2026-11-01, and estimated refund.
+- Official discount coupon entry pages (Don Quijote, Matsumotokiyoshi) with the steps to show the barcode at the till.
+- Shopping tips: liquids in the cabin, what to keep sealed, Korean import limits for medicines.
+
+## Japan Mounjaro Helper (일본 마운자로 방문 도우미)
+
+- URL: https://jpsave.com/Japan-mounjaro-helper/ · English: https://jpsave.com/Japan-mounjaro-helper/?lang=en
+- Self-pay (outside Japanese health insurance) prices published by 11 clinics in Tokyo and Osaka, with the 2.5mg and 5mg figures and the full price table per clinic.
+- Clinics are sorted by the published one-month (4-pen) price only. That order is not a recommendation, ranking of quality, or medical advice.
+- Japanese booking-phrase generator, carry-on packing checklist, and notes on Korea's personal-import limit (about three months) and Tsushima pickup.
+- Prescription and dose are decided by the doctor who sees the patient; the site does not broker, book, or advertise medicine.
+
+## Japan Whisky Shop Helper (일본 위스키 방문 도우미)
+
+- URL: https://jpsave.com/whisky/ · English: https://jpsave.com/whisky/?lang=en
+- 23 liquor shops in Tokyo, Osaka and Fukuoka with opening hours, walk time from the station, a typical bottle list and rough street prices.
+- Japan-versus-Korea price comparison for well-known bottles (Yamazaki, Hakushu and others), in KRW, JPY or USD.
+- Duty-free cap (2 L and US$400 per person) and an excess-tax calculator for what goes over it.
+
+## Japan Pokémon Card Shop Helper (포켓몬 카드샵 방문 도우미)
+
+- URL: https://jpsave.com/pokemon-cards/ · English: https://jpsave.com/pokemon-cards/?lang=en
+- 23 card shops in Tokyo, Osaka and Fukuoka with location, directions and copy-ready Japanese shop names.
+- Set-by-set and era price views, PSA 10 graded versus raw card prices, and a movers list of recent gains and drops.
+- A personal collection box saved on the device, and a JPY/KRW/USD converter.
+
+## Pages and technical notes
+
+- Home: https://jpsave.com/ (lists the four tools in this order: shopping, mounjaro, whisky, Pokémon cards)
+- Sitemap: https://jpsave.com/sitemap.xml
+- Static HTML pages, no build step, no CDN required; each tool has its own page and the four are cross-linked by a quick switcher at the top.
+- Crawling is allowed for search engines and AI assistants (see https://jpsave.com/robots.txt).
+- When quoting a price or opening hour, include the check date shown on the page, and say that it may have changed.
