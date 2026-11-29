@@ -568,6 +568,12 @@
   .aff-slim{display:block;width:100%;margin:0 0 9px;padding:9px 11px;border:1px dashed #c7cdf0;border-radius:11px;background:#f7f8ff;color:var(--brand-2);font-family:var(--font);font-size:11.5px;font-weight:700;line-height:1.45;letter-spacing:-.03em;text-align:left;cursor:pointer;transition:background .14s,transform .06s}
   .aff-slim:active{background:#eef1ff;transform:scale(.995)}
   .aff-slim:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  /* 쿠팡 파트너스(한국에서 미리 준비) 카드 — 여행 제휴 박스와 색으로 구분 */
+  .affbox.cp{background:#fffaf5;border-color:#ffd9c2}
+  .affbox.cp .aff-ico{background:#fff1e6}
+  .affbox.cp .aff-notice{background:#fff1e8;border-color:#ffdcc4;color:#b45309}
+  .affbox.cp .aff-go{color:#e0622b}
+  .affbox.cp .aff-foot{margin-top:8px}
 
   .home-banner{display:block;margin:16px 0 0;padding:13px 15px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .06s}
   .home-banner-kicker{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
@@ -779,6 +785,24 @@
         </div>
         <p class="aff-foot" data-t="affFoot">링크로 예약·구매해도 결제 금액은 같고, 사이트 운영에 일부 수수료가 돌아옵니다. 필요하지 않으면 건너뛰셔도 됩니다.</p>
       </div>
+
+      <div class="affbox cp" id="affCoupang">
+        <p class="aff-title" data-t="cpTitle">카드 보관 필수템 · 한국에서 바로 준비</p>
+        <p class="aff-notice" data-t="cpNotice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <div class="aff-rows">
+          <a class="aff-row" href="https://link.coupang.com/a/i3ZFGB7O20" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="aff-ico" aria-hidden="true">🛡️</span>
+            <span class="aff-txt"><b data-t="cpSleeveName">포켓몬 카드 슬리브 (소프트)</b><span data-t="cpSleeveSub">더블 슬리브·홀로그램 보관의 기본</span></span>
+            <span class="aff-go" aria-hidden="true">→</span>
+          </a>
+          <a class="aff-row" href="https://link.coupang.com/a/i3ZO2HpjNs" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="aff-ico" aria-hidden="true">📦</span>
+            <span class="aff-txt"><b data-t="cpToploaderName">포켓몬 카드 탑로더</b><span data-t="cpToploaderSub">PSA 보내기 전·우편 발송 보호</span></span>
+            <span class="aff-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="aff-foot" data-t="cpFoot">일본에서 산 카드를 한국에서 정리할 때 쓰는 준비물입니다. 가격·배송은 쿠팡 기준이고, 필요하지 않으면 건너뛰셔도 됩니다.</p>
+      </div>
     </section>
 
     <a class="home-banner" id="crossBanner" href="https://jpsave.com/Japan-mounjaro-helper/">
@@ -913,6 +937,13 @@
       affHotelSub: '신주쿠 도심 거점 숙소 (아고다)',
       affFoot: '링크로 예약·구매해도 결제 금액은 같고, 사이트 운영에 일부 수수료가 돌아옵니다. 필요하지 않으면 건너뛰셔도 됩니다.',
       affSlimCta: '✈️ 도쿄 카드샵 투어 준비 (eSIM · 스카이라이너 · 신주쿠 숙소) · 제휴 →',
+      cpTitle: '카드 보관 필수템 · 한국에서 바로 준비',
+      cpNotice: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+      cpSleeveName: '포켓몬 카드 슬리브 (소프트)',
+      cpSleeveSub: '더블 슬리브·홀로그램 보관의 기본',
+      cpToploaderName: '포켓몬 카드 탑로더',
+      cpToploaderSub: 'PSA 보내기 전·우편 발송 보호',
+      cpFoot: '일본에서 산 카드를 한국에서 정리할 때 쓰는 준비물입니다. 가격·배송은 쿠팡 기준이고, 필요하지 않으면 건너뛰셔도 됩니다.',
       shopSearchPh: '매장 이름·지역 검색 (예: 하레츠, 秋葉原)',
       cityAll: '전체',
       copyJa: '일본어 상호 복사', openMaps: '구글맵 열기', copiedJa: '일본어 상호를 복사했습니다',
@@ -996,6 +1027,13 @@
       affHotelSub: 'Shinjuku base hotel (Agoda)',
       affFoot: 'Booking or buying through these links costs you the same and sends a small commission to this site. Skip them if you don\'t need them.',
       affSlimCta: '✈️ Japan card-shop trip prep (eSIM · Skyliner · Shinjuku stay) · affiliate →',
+      cpTitle: 'Card protection basics · ready in Korea',
+      cpNotice: 'As a Coupang Partners member, we earn from qualifying purchases.',
+      cpSleeveName: 'Pokémon card sleeves (soft)',
+      cpSleeveSub: 'The base layer for double-sleeving and holos',
+      cpToploaderName: 'Pokémon card toploaders',
+      cpToploaderSub: 'Protects cards before grading or posting',
+      cpFoot: 'Supplies for sorting the cards you brought back from Japan. Prices and shipping follow Coupang; skip them if you do not need them.',
       shopSearchPh: 'Search shop or area (e.g. Hareruya, 秋葉原)',
       cityAll: 'All',
       copyJa: 'Copy Japanese name', openMaps: 'Open in Google Maps', copiedJa: 'Japanese name copied',
@@ -1159,7 +1197,7 @@
     $('midTabs').setAttribute('aria-label', t('tabbarAria'));
     $('shopTitle').textContent = t('shopTitle');
     $('shopSub').textContent = t('shopSub')(SHOPS.length);
-    Array.prototype.forEach.call(document.querySelectorAll('#affCard [data-t]'), function (s) {
+    Array.prototype.forEach.call(document.querySelectorAll('#affCard [data-t], #affCoupang [data-t]'), function (s) {
       s.textContent = t(s.getAttribute('data-t'));
     });
     $('affSlimCta').textContent = t('affSlimCta');

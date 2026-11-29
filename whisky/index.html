@@ -487,6 +487,11 @@
   .aff-txt span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:1px}
   .aff-go{flex:0 0 auto;color:var(--gold);font-weight:800;font-size:15px}
   .aff-foot{margin:9px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55}
+  /* 쿠팡 파트너스(집에서 즐기기) 카드 — 여행 제휴 박스와 구분 */
+  .affbox.cp{background:#fffaf6;border-color:#f3d9c6}
+  .affbox.cp .aff-notice{background:#fff2e8;border:1px solid #f3d9c6;border-radius:9px;padding:7px 9px;color:#9a3412;font-weight:700;font-size:11.5px;margin:6px 0 10px}
+  .affbox.cp .aff-go{color:#c2410c}
+  .affbox.cp .aff-foot{margin-top:9px}
 
   .checklist{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:6px 14px;margin-top:12px;box-shadow:var(--shadow)}
   .chk{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:13.5px;line-height:1.6;color:var(--ink-2)}
@@ -723,6 +728,19 @@
         <p class="aff-foot" id="affFoot">링크로 예약·구매해도 결제 금액은 같고, 사이트 운영에 일부 수수료가 돌아옵니다. 필요하지 않으면 건너뛰셔도 됩니다.</p>
       </div>
 
+      <div class="affbox cp" id="affCoupang">
+        <p class="aff-title" id="cpTitle">집에서 위스키 즐길 때 · 추천 잔</p>
+        <p class="aff-notice" id="cpNotice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <div class="aff-rows">
+          <a class="aff-row" href="https://link.coupang.com/a/i3ZUJnIPPo" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="aff-ico" aria-hidden="true">🥃</span>
+            <span class="aff-txt"><b id="cpGlassName">글랜캐런 위스키 테이스팅 잔</b><span id="cpGlassSub">향을 모으는 튤립형 잔 — 일본에서 산 병을 집에서</span></span>
+            <span class="aff-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="aff-foot" id="cpFoot">여행에서 돌아온 뒤 마실 때 쓰는 잔입니다. 가격·배송은 쿠팡 기준이고, 필요하지 않으면 건너뛰셔도 됩니다.</p>
+      </div>
+
       <div class="section-title"><h2 id="ruleTitle">2026년 11월부터 달라진 일본 면세</h2><span id="ruleSub">리팬드</span></div>
       <div class="kv">
         <dl id="ruleList"></dl>
@@ -875,6 +893,11 @@
       affHotelName: 'APA 호텔 신주쿠 가부키초 타워',
       affHotelSub: '신주쿠 도심 거점 숙소 (아고다)',
       affFoot: '링크로 예약·구매해도 결제 금액은 같고, 사이트 운영에 일부 수수료가 돌아옵니다. 필요하지 않으면 건너뛰셔도 됩니다.',
+      cpTitle: '집에서 위스키 즐길 때 · 추천 잔',
+      cpNotice: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+      cpGlassName: '글랜캐런 위스키 테이스팅 잔',
+      cpGlassSub: '향을 모으는 튤립형 잔 — 일본에서 산 병을 집에서',
+      cpFoot: '여행에서 돌아온 뒤 마실 때 쓰는 잔입니다. 가격·배송은 쿠팡 기준이고, 필요하지 않으면 건너뛰셔도 됩니다.',
       ruleTitle: '2026년 11월부터 달라진 일본 면세',
       crossKicker: '일본 여행 다른 도우미 · jpsave.com',
       crossTitle: '포켓몬 카드샵 23곳 · 팩별 시세 보기 →',
@@ -982,6 +1005,11 @@
       affHotelName: 'APA Hotel Shinjuku Kabukicho Tower',
       affHotelSub: 'Base in central Shinjuku (Agoda)',
       affFoot: 'Booking through a link never costs you more; a small commission goes to running this site. Skip them if you do not need them.',
+      cpTitle: 'At home with your bottle · a tasting glass',
+      cpNotice: 'As a Coupang Partners member, we earn from qualifying purchases.',
+      cpGlassName: 'Glencairn whisky tasting glass',
+      cpGlassSub: 'Tulip shape that gathers the aroma — for the bottles you bring home',
+      cpFoot: 'A glass for drinking what you brought back. Prices and shipping follow Coupang; skip it if you do not need one.',
       ruleTitle: 'Japan tax-free changed in Nov 2026',
       crossKicker: 'More Japan helpers · jpsave.com',
       crossTitle: 'Pokémon card shops (23) · set-by-set prices →',
@@ -1733,6 +1761,7 @@
     var ids = ['brandTitle', 'brandSub', 'affSlimText', 'tabShopsL', 'tabPricesL', 'tabTaxL', 'tabPrepL', 'priceTitle', 'priceFoot', 'taxTitle', 'taxNote',
       'lbPrice', 'lbVol', 'lbQty', 'addBtn', 'tipTitle', 'prepTitle', 'affTitle', 'affNotice', 'affEsimName', 'affEsimSub',
       'affSkylinerName', 'affSkylinerSub', 'affHotelName', 'affHotelSub', 'affFoot', 'ruleTitle', 'crossKicker', 'crossTitle',
+      'cpTitle', 'cpNotice', 'cpGlassName', 'cpGlassSub', 'cpFoot',
       'footSources', 'footHours', 'footDisclaimer', 'footJmh', 'footPk'];
     ids.forEach(function (id) { var el = $(id); if (el && d[id]) el.textContent = d[id]; });
     syncQs(l);

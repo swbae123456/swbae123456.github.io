@@ -340,6 +340,30 @@
   }
   .add-calc:active{transform:scale(.995)}
 
+  /* 제휴 카드 · 슬림 배너 (포켓몬·위스키 페이지와 같은 결) */
+  .aff-slim{display:block;width:100%;margin:0 0 10px;padding:9px 11px;border:1px dashed #c7cdf0;border-radius:11px;background:#f7f8ff;color:var(--brand-2);font-family:var(--font);font-size:11.5px;font-weight:700;line-height:1.45;letter-spacing:-.03em;text-align:left;cursor:pointer;transition:background .14s,transform .06s}
+  .aff-slim:active{background:#eef1ff;transform:scale(.995)}
+  .aff-slim:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  .affbox{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;box-shadow:var(--shadow)}
+  .aff-title{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.025em}
+  .aff-notice{margin:5px 0 10px;font-size:11px;font-weight:700;line-height:1.5;color:#9a3412;background:#fff4ec;border:1px solid #f7dcc6;border-radius:9px;padding:7px 9px}
+  .aff-rows{display:flex;flex-direction:column;gap:7px}
+  .aff-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit}
+  .aff-row:active{background:#f7f8ff}
+  .aff-ico{flex:0 0 auto;font-size:17px;line-height:1}
+  .aff-txt{flex:1 1 auto;min-width:0}
+  .aff-txt b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .aff-txt span{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:1px}
+  .aff-go{flex:0 0 auto;color:var(--brand);font-weight:800;font-size:15px}
+  .aff-foot{margin:9px 0 0;font-size:11px;color:var(--muted);line-height:1.55}
+  .affbox.cp{background:#fffaf5;border-color:#ffd9c2}
+  .affbox.cp .aff-go{color:#e0622b}
+  /* 동전파스 카드에 다는 쿠팡 링크 */
+  .cp-link{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:8px;border:1px solid #ffd9c2;background:#fffaf5;color:#c2410c;border-radius:11px;padding:9px;font-family:var(--font);font-size:12.5px;font-weight:800;text-decoration:none;letter-spacing:-.02em}
+  .cp-link:active{background:#fff1e8}
+  .cp-link:focus-visible{outline:2px solid #e0622b;outline-offset:1px}
+  .cp-note{margin:6px 0 0;font-size:10px;line-height:1.5;color:#a16207;letter-spacing:-.005em}
+
   /* photo zoom */
   .bzoom{position:fixed;inset:0;z-index:90;background:rgba(10,10,20,.94);display:flex;align-items:center;justify-content:center;padding:20px 18px;cursor:zoom-out}
   .bzoom[hidden]{display:none}
@@ -584,6 +608,7 @@
       <div class="chips" id="itemCatChips"></div>
       <div class="sortbar" id="itemSortBar" role="group" aria-label="정렬"></div>
       <div class="count-line"><span id="itemCount"></span><button type="button" id="itemReset">초기화</button></div>
+      <button type="button" class="aff-slim" id="affSlimCta"><span id="affSlimText">✈️ 도쿄 쇼핑 여행 준비 (eSIM · 스카이라이너 · 신주쿠 숙소) · 제휴 →</span></button>
       <div class="item-list" id="itemRows"></div>
       <div class="note" style="margin-top:12px">
         <span class="ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.1"/></svg></span>
@@ -654,6 +679,42 @@
       <div class="warnbox" id="careBox"></div>
       <div class="section-title"><h2 id="prepTitle">출국 전 체크리스트</h2><span id="prepSub">6개</span></div>
       <div class="checklist" id="prepList"></div>
+
+      <div class="affbox" id="affCard">
+        <p class="aff-title" id="affTitle">일본 쇼핑 여행 준비 (제휴)</p>
+        <p class="aff-notice" id="affNotice">제휴 링크 포함 · 예약·구매 시 추가 비용 없이 사이트 운영에 도움이 됩니다</p>
+        <div class="aff-rows">
+          <a class="aff-row" href="https://3ha.in/r/973283" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="aff-ico" aria-hidden="true">📶</span>
+            <span class="aff-txt"><b id="affEsimName">유심사 일본 eSIM</b><span id="affEsimSub">현지 데이터로 매장·면세 카운터 확인</span></span>
+            <span class="aff-go" aria-hidden="true">→</span>
+          </a>
+          <a class="aff-row" href="https://3ha.in/r/973265" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="aff-ico" aria-hidden="true">🚄</span>
+            <span class="aff-txt"><b id="affSkylinerName">게이세이 스카이라이너</b><span id="affSkylinerSub">나리타공항 ↔ 우에노·아사쿠사 공항특급</span></span>
+            <span class="aff-go" aria-hidden="true">→</span>
+          </a>
+          <a class="aff-row" href="https://3ha.in/r/973276" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="aff-ico" aria-hidden="true">🏨</span>
+            <span class="aff-txt"><b id="affHotelName">APA 호텔 신주쿠 가부키초 타워</b><span id="affHotelSub">돈키호테·드럭스토어가 가까운 신주쿠 숙소 (아고다)</span></span>
+            <span class="aff-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="aff-foot" id="affFoot">링크로 예약·구매해도 결제 금액은 같고, 사이트 운영에 일부 수수료가 돌아옵니다. 필요하지 않으면 건너뛰셔도 됩니다.</p>
+      </div>
+
+      <div class="affbox cp" id="affCoupang">
+        <p class="aff-title" id="cpTitle">한국에서 미리 사 두면 좋은 것 · 동전파스</p>
+        <p class="aff-notice" id="cpNotice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <div class="aff-rows">
+          <a class="aff-row" href="https://link.coupang.com/a/i3Z2bLZ7Nk" target="_blank" rel="noopener noreferrer sponsored">
+            <span class="aff-ico" aria-hidden="true">🩹</span>
+            <span class="aff-txt"><b id="cpRoihiName">로이히츠보코 동전파스 156매</b><span id="cpRoihiSub">여행에서 돌아온 뒤에도 쓰는 온감 파스</span></span>
+            <span class="aff-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="aff-foot" id="cpFoot">일본에서 사 온 재고가 떨어졌을 때 쓰는 링크입니다. 가격·배송은 쿠팡 기준이고, 필요하지 않으면 건너뛰셔도 됩니다.</p>
+      </div>
     </section>
 
     <a class="home-banner" id="crossBanner" href="https://jpsave.com/whisky/">
@@ -745,6 +806,22 @@
       tfYes: '면세 O', tfNo: '면세 X', tfUnknown: '면세 미확인',
       copyJa: '일본어 이름 복사', openMap: '지도 열기', copied: '일본어 이름을 복사했습니다',
       tipsTitle: '쇼핑 팁', tipsSub: '면세·반입',
+      affSlimText: '✈️ 도쿄 쇼핑 여행 준비 (eSIM · 스카이라이너 · 신주쿠 숙소) · 제휴 →',
+      affTitle: '일본 쇼핑 여행 준비 (제휴)',
+      affNotice: '제휴 링크 포함 · 예약·구매 시 추가 비용 없이 사이트 운영에 도움이 됩니다',
+      affEsimName: '유심사 일본 eSIM',
+      affEsimSub: '현지 데이터로 매장·면세 카운터 확인',
+      affSkylinerName: '게이세이 스카이라이너',
+      affSkylinerSub: '나리타공항 ↔ 우에노·아사쿠사 공항특급',
+      affHotelName: 'APA 호텔 신주쿠 가부키초 타워',
+      affHotelSub: '돈키호테·드럭스토어가 가까운 신주쿠 숙소 (아고다)',
+      affFoot: '링크로 예약·구매해도 결제 금액은 같고, 사이트 운영에 일부 수수료가 돌아옵니다. 필요하지 않으면 건너뛰셔도 됩니다.',
+      cpTitle: '한국에서 미리 사 두면 좋은 것 · 동전파스',
+      cpNotice: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+      cpRoihiName: '로이히츠보코 동전파스 156매',
+      cpRoihiSub: '여행에서 돌아온 뒤에도 쓰는 온감 파스',
+      cpFoot: '일본에서 사 온 재고가 떨어졌을 때 쓰는 링크입니다. 가격·배송은 쿠팡 기준이고, 필요하지 않으면 건너뛰셔도 됩니다.',
+      cpLink: '쿠팡에서 보기 →',
       bagTitle: '기내·위탁 반입', bagSub: '짐싸기',
       careTitle: '사기 전에 확인', careSub: '주의',
       prepTitle: '출국 전 체크리스트', prepSub: '6개',
@@ -794,6 +871,22 @@
       tfYes: 'Tax-free', tfNo: 'No tax-free', tfUnknown: 'Tax-free unconfirmed',
       copyJa: 'Copy Japanese name', openMap: 'Open map', copied: 'Japanese name copied',
       tipsTitle: 'Shopping tips', tipsSub: 'tax & import',
+      affSlimText: '✈️ Japan shopping-trip prep (eSIM · Skyliner · Shinjuku stay) · affiliate →',
+      affTitle: 'Japan shopping-trip prep (affiliate)',
+      affNotice: 'Affiliate links · supports this free guide at no extra cost',
+      affEsimName: 'Japan eSIM (Usimsa)',
+      affEsimSub: 'Data for shops and tax-free counters',
+      affSkylinerName: 'Keisei Skyliner',
+      affSkylinerSub: 'Narita Airport ↔ Ueno · Asakusa airport express',
+      affHotelName: 'APA Hotel Shinjuku Kabukicho Tower',
+      affHotelSub: 'Shinjuku base near Don Quijote and drugstores (Agoda)',
+      affFoot: 'Booking or buying through these links costs you the same and sends a small commission to this site. Skip them if you do not need them.',
+      cpTitle: 'Worth buying before you go · pain-relief patches',
+      cpNotice: 'As a Coupang Partners member, we earn from qualifying purchases.',
+      cpRoihiName: 'Roihi-Tsuboko patches, 156',
+      cpRoihiSub: 'Warm patches you keep using after the trip',
+      cpFoot: 'For when the box you brought back runs out. Prices and shipping follow Coupang; skip it if you do not need it.',
+      cpLink: 'View on Coupang →',
       bagTitle: 'Cabin vs checked bag', bagSub: 'packing',
       careTitle: 'Check before you buy', careSub: 'care',
       prepTitle: 'Before you fly', prepSub: '6 items',
@@ -1211,6 +1304,10 @@
         '<div class="iwhere"><span class="lb">' + esc(t('whereL')) + '</span><ol>' + whereRows + '</ol></div>' +
         '<p class="inote">' + esc(convMoney(it.note)) + '</p>' +
         '<button type="button" class="add-calc" data-add="' + esc(it.id) + '">' + esc(t('addCalc')) + '</button>' +
+        (it.id === 'roihi'
+          ? '<a class="cp-link" href="https://link.coupang.com/a/i3Z2bLZ7Nk" target="_blank" rel="noopener noreferrer sponsored">' + esc(t('cpLink')) + '</a>' +
+            '<p class="cp-note">' + esc(t('cpNotice')) + '</p>'
+          : '') +
       '</article>';
     }).join('');
     if (!rows.length) box.innerHTML = '<p class="empty">' + esc(t('emptyItems')) + '</p>';
@@ -1437,7 +1534,9 @@
     var ids = ['brandTitle', 'brandSub', 'calcTitle', 'calcNote',
       'tipsTitle', 'tipsSub', 'bagTitle', 'bagSub', 'careTitle', 'careSub', 'prepTitle', 'prepSub',
       'refundTitle', 'refundSub', 'crossKicker', 'crossTitle', 'footSources', 'footHours', 'footDisclaimer',
-      'footJmh', 'footPk', 'footWh', 'itemFoot'];
+      'footJmh', 'footPk', 'footWh', 'itemFoot',
+      'affSlimText', 'affTitle', 'affNotice', 'affEsimName', 'affEsimSub', 'affSkylinerName', 'affSkylinerSub',
+      'affHotelName', 'affHotelSub', 'affFoot', 'cpTitle', 'cpNotice', 'cpRoihiName', 'cpRoihiSub', 'cpFoot'];
     ids.forEach(function (id) { var el = $(id); if (el && d[id]) el.textContent = d[id]; });
     /* 하단 탭 4개 — DOM id(tabItemsL…)와 번역 키(tabItems…)가 달라 따로 연결 */
     $('tabItemsL').textContent = d.tabItems;
@@ -1529,6 +1628,16 @@
 
   $('itemSearch').addEventListener('input', renderItems);
   $('shopSearch').addEventListener('input', renderShops);
+  /* 인기템 탭 슬림 배너 → 쇼핑 팁 탭의 제휴 카드로 이동 */
+  $('affSlimCta').onclick = function () {
+    showTab('tips');
+    var affEl = $('affCard');
+    if (affEl && affEl.scrollIntoView) {
+      setTimeout(function () {
+        try { affEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { affEl.scrollIntoView(); }
+      }, 80);
+    }
+  };
   $('itemReset').onclick = function () { cat = 'all'; sort = 'default'; $('itemSearch').value = ''; renderCatChips(); renderSortChips(); renderItems(); };
   $('shopReset').onclick = function () { city = 'all'; $('shopSearch').value = ''; renderCityChips(); renderShops(); };
 
