@@ -496,6 +496,25 @@
   .btn.map{background:var(--brand);border-color:var(--brand);color:#fff}
   .btn svg{width:14px;height:14px}
 
+  /* 숙소(호텔) 카드 — 쇼핑 동선 도보 5분 안팎 */
+  .section-title.htl-head h2{font-size:15.5px;letter-spacing:-.035em}
+  .htl-intro{margin:0 0 10px;font-size:12.5px;line-height:1.6;color:var(--muted);font-weight:700}
+  .htl-list{display:flex;flex-direction:column;gap:12px}
+  .htl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .htl-photo{display:block;background:#eef0f6;line-height:0}
+  .htl-photo img{display:block;width:100%;height:auto;aspect-ratio:320/200;object-fit:cover}
+  .htl-body{padding:11px 14px 13px}
+  .htl-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .htl-aff{display:inline-flex;align-items:center;font-size:11px;font-weight:800;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:3px 8px;line-height:1.25}
+  .htl-name{margin:7px 0 0;font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.34}
+  .htl-ja{margin:2px 0 0;font-size:12px;color:var(--muted);font-weight:600;line-height:1.4;letter-spacing:0}
+  .htl-why{margin:7px 0 0;font-size:13px;line-height:1.58;color:var(--ink-2);font-weight:700}
+  .htl-meta{margin:3px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+  .htl-cta{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px;background:#ea580c;color:#fff;text-decoration:none;border-radius:12px;padding:11px 12px;font-family:var(--font);font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;box-shadow:0 2px 8px rgba(234,88,12,.26)}
+  .htl-cta:active{transform:scale(.99)}
+  .htl-cta:focus-visible{outline:2px solid #ea580c;outline-offset:2px}
+  .htl-note{margin:10px 0 0;font-size:11px;line-height:1.55;color:var(--muted)}
+
   /* tips */
   .kv{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;margin-top:12px;box-shadow:var(--shadow)}
   .kv dl{margin:0}
@@ -763,6 +782,11 @@
       <div class="chips" id="shopCityChips"></div>
       <div class="count-line"><span id="shopCount"></span><button type="button" id="shopReset">초기화</button></div>
       <div class="shop-list" id="shopRows"></div>
+
+      <div class="section-title htl-head" style="margin-top:22px"><h2 id="hotelTitle">🏨 쇼핑 동선 도보 5분 안팎 가성비 숙소</h2><span id="hotelSub">6곳</span></div>
+      <p class="htl-intro" id="hotelIntro">도쿄·오사카·후쿠오카 6곳. 돈키호테·드럭스토어에서 걸어서 5분 안팎이라 짐 들고 돌아오기 편한 비즈니스 호텔입니다.</p>
+      <div class="htl-list" id="hotelRows"></div>
+      <p class="htl-note" id="hotelNote">도보 시간은 2026-11-30 Google 지도 기준이고, 사진은 같은 지도에 등록된 호텔 사진입니다. 아고다 링크로 예약해도 결제 금액은 같고 사이트 운영에 일부 수수료가 돌아옵니다.</p>
     </section>
 
     <!-- ============ TIPS ============ -->
@@ -794,7 +818,7 @@
           </a>
           <a class="aff-row" href="https://3ha.in/r/973276" target="_blank" rel="noopener noreferrer sponsored">
             <span class="aff-thumb" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcHotel"/></svg></span>
-            <span class="aff-txt"><b id="affHotelName">APA 호텔 신주쿠 가부키초 타워</b><span class="aff-hook" id="affHotelSub">가부키초 중심 · 돈키·식당 도보 3분</span><span class="aff-cta" id="affCtaDeal">혜택 보기 →</span></span>
+            <span class="aff-txt"><b id="affHotelName">APA 호텔 신주쿠 가부키초 타워</b><span class="aff-hook" id="affHotelSub">가부키초 중심 · 돈키·식당 도보 5분</span><span class="aff-cta" id="affCtaDeal">혜택 보기 →</span></span>
           </a>
         </div>
         <p class="aff-foot" id="affFoot">링크로 예약·구매해도 결제 금액은 같고, 사이트 운영에 일부 수수료가 돌아옵니다. 필요하지 않으면 건너뛰셔도 됩니다.</p>
@@ -906,6 +930,10 @@
       shopCheapL: '여기가 싼 것', hoursL: '영업', walk: '도보', walkMin: '{n}분', inStation: '역내',
       tfYes: '면세 O', tfNo: '면세 X', tfUnknown: '면세 미확인',
       copyJa: '일본어 이름 복사', openMap: '지도 열기', copied: '일본어 이름을 복사했습니다',
+      hotelTitle: '🏨 쇼핑 동선 도보 5분 안팎 가성비 숙소',
+      hotelIntro: '도쿄·오사카·후쿠오카 6곳. 돈키호테·드럭스토어에서 걸어서 5분 안팎이라 짐 들고 돌아오기 편한 비즈니스 호텔입니다.',
+      hotelCta: '아고다에서 요금 보기 →', hotelCtaAff: '아고다 최저가 보기 →', hotelAffTag: '제휴', hotelCount: '{n}곳',
+      hotelNote: '도보 시간은 2026-11-30 Google 지도 기준이고, 사진은 같은 지도에 등록된 호텔 사진입니다. 아고다 링크로 예약해도 결제 금액은 같고 사이트 운영에 일부 수수료가 돌아옵니다.',
       tipsTitle: '쇼핑 팁', tipsSub: '면세·반입',
       affBarEsim: 'eSIM 할인',
       affBarTrain: '스카이라이너',
@@ -919,7 +947,7 @@
       affSkylinerName: '게이세이 스카이라이너',
       affSkylinerSub: '나리타 → 우에노 41분 직통 · QR 바로 탑승',
       affHotelName: 'APA 호텔 신주쿠 가부키초 타워',
-      affHotelSub: '가부키초 중심 · 돈키·식당 도보 3분',
+      affHotelSub: '가부키초 중심 · 돈키·식당 도보 5분',
       affFoot: '링크로 예약·구매해도 결제 금액은 같고, 사이트 운영에 일부 수수료가 돌아옵니다. 필요하지 않으면 건너뛰셔도 됩니다.',
       cpTitle: '한국에서 미리 사 두면 좋은 것 · 동전파스',
       cpNotice: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
@@ -980,6 +1008,10 @@
       shopCheapL: 'Cheapest for', hoursL: 'Hours', walk: 'Walk', walkMin: '{n} min', inStation: 'in station',
       tfYes: 'Tax-free', tfNo: 'No tax-free', tfUnknown: 'Tax-free unconfirmed',
       copyJa: 'Copy Japanese name', openMap: 'Open map', copied: 'Japanese name copied',
+      hotelTitle: '🏨 Budget hotels a 5-min walk from the shopping run',
+      hotelIntro: 'Six business hotels in Tokyo, Osaka and Fukuoka, about five minutes on foot from a Don Quijote or drugstore — easy to get back to with bags.',
+      hotelCta: 'Check rates on Agoda →', hotelCtaAff: 'See best price on Agoda →', hotelAffTag: 'Affiliate', hotelCount: '{n} hotels',
+      hotelNote: 'Walking times are from Google Maps as of 2026-11-30, and the photos are the ones attached to each hotel on Google Maps. Booking through an Agoda link costs you the same and sends a small commission to this site.',
       tipsTitle: 'Shopping tips', tipsSub: 'tax & import',
       affBarEsim: 'eSIM',
       affBarTrain: 'Skyliner',
@@ -993,7 +1025,7 @@
       affSkylinerName: 'Keisei Skyliner',
       affSkylinerSub: 'Narita → Ueno 41 min · QR boarding',
       affHotelName: 'APA Hotel Shinjuku Kabukicho Tower',
-      affHotelSub: 'Central Shinjuku · 3 min walk to Donki',
+      affHotelSub: 'Central Shinjuku · 5 min walk to Donki',
       affFoot: 'Booking or buying through these links costs you the same and sends a small commission to this site. Skip them if you do not need them.',
       cpTitle: 'Worth buying before you go · pain-relief patches',
       cpNotice: 'As a Coupang Partners member, we earn from qualifying purchases.',
@@ -1207,6 +1239,47 @@
      hl:'하카타역 앞 5층. 110엔 균일', hlEn:'Five floors at Hakata Station — flat ¥110',
      cheap:'여행 잡화', cheapEn:'travel goods',
      pid:'ChIJpT07zMeRQTUR-qvo2M2BMO8'}
+  ];
+
+  /* 숙소: 쇼핑 동선 도보 5분 안팎 비즈니스 호텔. 도보 시간·평점은 2026-11-30 Google 지도 기준.
+     aff:1 이면 3ha.in 제휴 링크, 없으면 아고다 검색 링크(나중에 3ha.in으로 교체). */
+  var HOTELS = [
+    {id:'apa-shinjuku', city:'도쿄', cityEn:'Tokyo', ja:'アパホテル〈新宿 歌舞伎町タワー〉', ko:'APA 호텔 신주쿠 가부키초 타워', en:'APA Hotel Shinjuku Kabukicho Tower',
+     why:'돈키호테 가부키초 도보 5분 · 28층 대욕전·노천 · 가부키초 한복판',
+     whyEn:'Don Quijote Kabukicho 5 min on foot · 28th-floor bath and open-air tub · in Kabukicho',
+     meta:'신주쿠역 동구 도보 7분 · 구글 3.8 (리뷰 4,897)',
+     metaEn:'Shinjuku Stn east exit 7 min · Google 3.8 (4,897 reviews)',
+     href:'https://3ha.in/r/973276', aff:1},
+    {id:'apa-ueno', city:'도쿄', cityEn:'Tokyo', ja:'アパホテル〈上野駅前〉', ko:'APA 호텔 우에노 에키마에', en:'APA Hotel Ueno Ekimae',
+     why:'아메요코 도보 5분 · OS드럭 도보 6분 · 15층 노천 대욕전',
+     whyEn:'Ameyoko 5 min on foot · OS Drug 6 min · open-air bath on the 15th floor',
+     meta:'우에노역 3분 · 구글 4.1 (리뷰 2,021)',
+     metaEn:'Ueno Stn 3 min · Google 4.1 (2,021 reviews)',
+     href:'https://www.agoda.com/search?text=APA%20Hotel%20Ueno%20Ekimae'},
+    {id:'sotetsu-ginza', city:'도쿄', cityEn:'Tokyo', ja:'相鉄フレッサイン 銀座七丁目', ko:'소테츠 프레사 인 긴자 7초메', en:'Sotetsu Fresa Inn Ginza-Nanachome',
+     why:'돈키호테 긴자 본관 도보 3분 · 24시간 매장 · 긴자 7초메',
+     whyEn:'Don Quijote Ginza main store 3 min on foot · open 24 hours · Ginza 7-chome',
+     meta:'신바시역 7분 · 구글 4.1 (리뷰 1,591)',
+     metaEn:'Shimbashi Stn 7 min · Google 4.1 (1,591 reviews)',
+     href:'https://www.agoda.com/search?text=Sotetsu%20Fresa%20Inn%20Ginza%20Nanachome'},
+    {id:'apa-namba', city:'오사카', cityEn:'Osaka', ja:'アパホテル〈なんば心斎橋〉', ko:'APA 호텔 난바 신사이바시', en:'APA Hotel Namba-Shinsaibashi',
+     why:'돈키호테 도톤보리 도보 6분 · 신사이바시 도보 8분 · 1초 체크인',
+     whyEn:'Don Quijote Dotonbori 6 min on foot · Shinsaibashi 8 min · 1-second check-in',
+     meta:'난바역 도보 4분 · 구글 3.8 (리뷰 1,659)',
+     metaEn:'Namba Stn 4 min · Google 3.8 (1,659 reviews)',
+     href:'https://www.agoda.com/search?text=APA%20Hotel%20Namba%20Shinsaibashi'},
+    {id:'respire-umeda', city:'오사카', cityEn:'Osaka', ja:'ホテル阪急レスパイア大阪', ko:'호텔 한큐 리스파이어 오사카', en:'Hotel Hankyu RESPIRE Osaka',
+     why:'요도바시 우메다 도보 4분 · 오사카역 도보 5분 · 돈키 우메다 도보 9분',
+     whyEn:'Yodobashi Umeda 4 min on foot · Osaka Stn 5 min · Don Quijote Umeda 9 min',
+     meta:'오사카역 도보 5분 · 구글 4.3 (리뷰 4,643)',
+     metaEn:'Osaka Stn 5 min · Google 4.3 (4,643 reviews)',
+     href:'https://www.agoda.com/search?text=Hotel%20Hankyu%20Respire%20Osaka'},
+    {id:'dormy-hakata', city:'후쿠오카', cityEn:'Fukuoka', ja:'天然温泉 御笠の湯 ドーミーイン博多祇園', ko:'도미 인 하카타 기온', en:'Dormy Inn Hakata Gion',
+     why:'캐널시티 도보 6분 · 천연온천 대욕장·사우나 · 하카타역 도보 10분',
+     whyEn:'Canal City 6 min on foot · natural hot-spring bath and sauna · Hakata Stn 10 min',
+     meta:'구글 4.2 (리뷰 2,007) · 조식 뷔페',
+     metaEn:'Google 4.2 (2,007 reviews) · breakfast buffet',
+     href:'https://www.agoda.com/search?text=Dormy%20Inn%20Hakata%20Gion'}
   ];
 
   var RULES = {
@@ -1604,6 +1677,30 @@
     }).join('');
   }
 
+  /* ------------------------------------------------------------------ hotels */
+  function renderHotels() {
+    var rows = HOTELS.filter(function (h) { return city === 'all' || h.city === city; });
+    var box = $('hotelRows');
+    box.innerHTML = rows.map(function (h) {
+      var name = lang === 'ko' ? h.ko : h.en;
+      var rel = h.aff ? 'noopener noreferrer sponsored' : 'noopener nofollow';
+      return '<article class="htl">' +
+        '<div class="htl-photo"><img src="img/hotel-' + h.id + '.webp" alt="' + esc(name) + '" width="320" height="200" loading="lazy" decoding="async"></div>' +
+        '<div class="htl-body">' +
+          '<div class="htl-top"><span class="tag city">' + esc(lang === 'ko' ? h.city : h.cityEn) + '</span>' +
+            (h.aff ? '<span class="htl-aff">' + esc(t('hotelAffTag')) + '</span>' : '') + '</div>' +
+          '<h3 class="htl-name">' + esc(name) + '</h3>' +
+          '<p class="htl-ja">' + esc(h.ja) + '</p>' +
+          '<p class="htl-why">' + esc(lang === 'ko' ? h.why : h.whyEn) + '</p>' +
+          '<p class="htl-meta">' + esc(lang === 'ko' ? h.meta : h.metaEn) + '</p>' +
+          '<a class="htl-cta" href="' + h.href + '" target="_blank" rel="' + rel + '">' + esc(h.aff ? t('hotelCtaAff') : t('hotelCta')) + '</a>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    if (!rows.length) box.innerHTML = '<p class="empty">' + esc(t('emptyShops')) + '</p>';
+    $('hotelSub').textContent = t('hotelCount', rows.length);
+  }
+
   /* ------------------------------------------------------------------ tips */
   function renderTips() {
     $('ruleList').innerHTML = RULES[lang].map(function (p) { return '<dt>' + esc(p[0]) + '</dt><dd>' + esc(p[1]) + '</dd>'; }).join('');
@@ -1682,7 +1779,7 @@
       'affBarEsim', 'affBarTrain', 'affBarHotel', 'affBarNote', 'affTitle', 'affNotice', 'affEsimName', 'affEsimSub', 'affSkylinerName', 'affSkylinerSub',
       'affHotelName', 'affHotelSub', 'affFoot', 'cpTitle', 'cpNotice', 'cpRoihiName', 'cpRoihiSub', 'cpFoot',
       'cpnTitle', 'cpnSub', 'cpnBadge', 'cpnFoot',
-      'affCtaDeal', 'cpCtaCoupang'];
+      'affCtaDeal', 'cpCtaCoupang', 'hotelTitle', 'hotelIntro', 'hotelNote'];
     ids.forEach(function (id) { var el = $(id); if (el && d[id]) el.textContent = d[id]; });
     /* 하단 탭 4개 — DOM id(tabItemsL…)와 번역 키(tabItems…)가 달라 따로 연결 */
     $('tabItemsL').textContent = d.tabItems;
@@ -1729,6 +1826,7 @@
     renderItems();
     renderCityChips();
     renderShops();
+    renderHotels();
     renderTips();
     renderCart();
     renderCoupons();
@@ -1776,7 +1874,7 @@
   $('itemSearch').addEventListener('input', renderItems);
   $('shopSearch').addEventListener('input', renderShops);
   $('itemReset').onclick = function () { cat = 'all'; sort = 'default'; $('itemSearch').value = ''; renderCatChips(); renderSortChips(); renderItems(); };
-  $('shopReset').onclick = function () { city = 'all'; $('shopSearch').value = ''; renderCityChips(); renderShops(); };
+  $('shopReset').onclick = function () { city = 'all'; $('shopSearch').value = ''; renderCityChips(); renderShops(); renderHotels(); };
 
   $('itemCatChips').addEventListener('click', function (e) {
     var b = e.target.closest('[data-cat]');
@@ -1796,7 +1894,7 @@
     var b = e.target.closest('[data-city]');
     if (!b) return;
     city = b.getAttribute('data-city');
-    renderCityChips(); renderShops();
+    renderCityChips(); renderShops(); renderHotels();
   });
 
   $('itemRows').addEventListener('click', function (e) {
