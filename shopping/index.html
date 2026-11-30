@@ -568,6 +568,9 @@
     scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
   }
   .mid-tabs::-webkit-scrollbar{display:none}
+  .mid-tabs.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 20px);mask-image:linear-gradient(to right,transparent 0,#000 20px)}
+  .mid-tabs.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 20px);mask-image:linear-gradient(to left,transparent 0,#000 20px)}
+  .mid-tabs.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)}
   .mid-tab{
     flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
     height:40px;padding:0 13px;border-radius:999px;
@@ -688,6 +691,7 @@
     <button class="mid-tab is-active" type="button" role="tab" data-tab="items" aria-selected="true" aria-controls="panel-items"><span id="midItemsL">인기템 랭킹</span></button>
     <button class="mid-tab" type="button" role="tab" data-tab="calc" aria-selected="false" aria-controls="panel-calc"><span id="midCalcL">면세·쿠폰</span></button>
     <button class="mid-tab" type="button" role="tab" data-tab="shops" aria-selected="false" aria-controls="panel-shops"><span id="midShopsL">핵심 매장</span></button>
+    <button class="mid-tab" type="button" role="tab" data-tab="hotels" aria-selected="false" aria-controls="panel-hotels"><span id="midHotelsL">쇼핑하기 좋은 숙소</span></button>
     <button class="mid-tab" type="button" role="tab" data-tab="tips" aria-selected="false" aria-controls="panel-tips"><span id="midTipsL">쇼핑 팁</span></button>
   </nav>
 
@@ -782,8 +786,12 @@
       <div class="chips" id="shopCityChips"></div>
       <div class="count-line"><span id="shopCount"></span><button type="button" id="shopReset">초기화</button></div>
       <div class="shop-list" id="shopRows"></div>
+    </section>
 
-      <div class="section-title htl-head" style="margin-top:22px"><h2 id="hotelTitle">🏨 쇼핑 동선 도보 5분 안팎 가성비 숙소</h2><span id="hotelSub">6곳</span></div>
+    <!-- ============ HOTELS ============ -->
+    <section class="panel" id="panel-hotels" role="tabpanel" aria-labelledby="tab-hotels" hidden>
+      <div class="section-title" style="margin-top:6px"><h2 id="hotelTitle">쇼핑하기 좋은 숙소</h2><span id="hotelSub">6곳</span></div>
+      <div class="chips" id="hotelCityChips"></div>
       <p class="htl-intro" id="hotelIntro">도쿄·오사카·후쿠오카 6곳. 돈키호테·드럭스토어에서 걸어서 5분 안팎이라 짐 들고 돌아오기 편한 비즈니스 호텔입니다.</p>
       <div class="htl-list" id="hotelRows"></div>
       <p class="htl-note" id="hotelNote">도보 시간은 2026-11-30 Google 지도 기준이고, 사진은 같은 지도에 등록된 호텔 사진입니다. 아고다 링크로 예약해도 결제 금액은 같고 사이트 운영에 일부 수수료가 돌아옵니다.</p>
@@ -864,6 +872,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 12 4l8 5.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 21v-6h5v6"/></svg>
       <span id="tabShopsL">핵심 매장</span>
     </button>
+    <button class="tab" role="tab" id="tab-hotels" data-tab="hotels" aria-selected="false" aria-controls="panel-hotels" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg>
+      <span id="tabHotelsL">쇼핑 숙소</span>
+    </button>
     <button class="tab" role="tab" id="tab-tips" data-tab="tips" aria-selected="false" aria-controls="panel-tips" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9.5 7V5.5a2.5 2.5 0 0 1 5 0V7"/></svg>
       <span id="tabTipsL">쇼핑 팁</span>
@@ -930,7 +942,7 @@
       shopCheapL: '여기가 싼 것', hoursL: '영업', walk: '도보', walkMin: '{n}분', inStation: '역내',
       tfYes: '면세 O', tfNo: '면세 X', tfUnknown: '면세 미확인',
       copyJa: '일본어 이름 복사', openMap: '지도 열기', copied: '일본어 이름을 복사했습니다',
-      hotelTitle: '🏨 쇼핑 동선 도보 5분 안팎 가성비 숙소',
+      hotelTitle: '쇼핑하기 좋은 숙소', hotelEmpty: '조건에 맞는 숙소가 없습니다.',
       hotelIntro: '도쿄·오사카·후쿠오카 6곳. 돈키호테·드럭스토어에서 걸어서 5분 안팎이라 짐 들고 돌아오기 편한 비즈니스 호텔입니다.',
       hotelCta: '아고다에서 요금 보기 →', hotelCtaAff: '아고다 최저가 보기 →', hotelAffTag: '제휴', hotelCount: '{n}곳',
       hotelNote: '도보 시간은 2026-11-30 Google 지도 기준이고, 사진은 같은 지도에 등록된 호텔 사진입니다. 아고다 링크로 예약해도 결제 금액은 같고 사이트 운영에 일부 수수료가 돌아옵니다.',
@@ -964,7 +976,8 @@
       footSources: '출처: 각 제조사 공식 가격(고와·에스에스·히사미쓰·라이온·료각산·다이닛폰스미토모·로트·가오·넷슬레·부르봉·오리히로·로이즈·이치란·다이소), ものログ 실구매 레시트 집계(2025-11~2026-10), 価格.com·요도바시·그린빈스 온라인가, 국내 약국가(발키리)·쿠팡 최저가, Google 지도(2026-11-29).',
       footHours: '영업시간은 2026-11-29 Google 지도 기준(다음 7일)입니다. 임시 휴업·단축 영업이 있을 수 있어 출발 전 한 번 더 확인하세요. 면세 표시는 공식·현지 안내로 확인된 매장만 O로 적었습니다.',
       footDisclaimer: '판매·중개를 하지 않는 정보 사이트입니다. 가격·영업시간·재고는 조회 시점 기준이며 실제와 다를 수 있습니다. 의약품은 한국 반입 규정(성분·수량)을 확인하고, 만 19세 이상만 구매할 수 있는 품목이 있습니다.',
-      tabItems: '인기템 랭킹', tabCalc: '면세·쿠폰', tabShops: '핵심 매장', tabTips: '쇼핑 팁',
+      tabItems: '인기템 랭킹', tabCalc: '면세·쿠폰', tabShops: '핵심 매장', tabHotels: '쇼핑 숙소', tabTips: '쇼핑 팁',
+      midHotels: '쇼핑하기 좋은 숙소',
       footJmh: '일본 마운자로 방문 도우미', footPk: '포켓몬 카드샵 방문 도우미', footWh: '일본 위스키 방문 도우미'
     },
     en: {
@@ -1008,7 +1021,7 @@
       shopCheapL: 'Cheapest for', hoursL: 'Hours', walk: 'Walk', walkMin: '{n} min', inStation: 'in station',
       tfYes: 'Tax-free', tfNo: 'No tax-free', tfUnknown: 'Tax-free unconfirmed',
       copyJa: 'Copy Japanese name', openMap: 'Open map', copied: 'Japanese name copied',
-      hotelTitle: '🏨 Budget hotels a 5-min walk from the shopping run',
+      hotelTitle: 'Shopping Hotels', hotelEmpty: 'No hotel matches.',
       hotelIntro: 'Six business hotels in Tokyo, Osaka and Fukuoka, about five minutes on foot from a Don Quijote or drugstore — easy to get back to with bags.',
       hotelCta: 'Check rates on Agoda →', hotelCtaAff: 'See best price on Agoda →', hotelAffTag: 'Affiliate', hotelCount: '{n} hotels',
       hotelNote: 'Walking times are from Google Maps as of 2026-11-30, and the photos are the ones attached to each hotel on Google Maps. Booking through an Agoda link costs you the same and sends a small commission to this site.',
@@ -1042,7 +1055,8 @@
       footSources: 'Sources: maker list prices (Kowa, SS, Hisamitsu, Lion, Ryukakusan, Dainihon Sumitomo, Rohto, Kao, Nestlé, Bourbon, Orihiro, Royce, Ichiran, Daiso), ものログ receipt averages (Nov 2025–Oct 2026), kakaku.com / Yodobashi / GreenBeans online prices, Korean pharmacy and Coupang lows, Google Maps (2026-11-29).',
       footHours: 'Hours are from Google Maps as of 2026-11-29 (next 7 days); temporary closures happen, so check once more before you go. Tax-free is marked only where official or local sources confirm it.',
       footDisclaimer: 'An information site — we do not sell or broker. Prices, hours and stock are as checked and may differ. Check Korea import rules (ingredients, quantity) for medicines, and some items are 19+.',
-      tabItems: 'Rankings', tabCalc: 'Tax-Free', tabShops: 'Shops', tabTips: 'Tips',
+      tabItems: 'Rankings', tabCalc: 'Tax-Free', tabShops: 'Shops', tabHotels: 'Hotels', tabTips: 'Tips',
+      midHotels: 'Shopping Hotels',
       footJmh: 'Japan Mounjaro visit helper', footPk: 'Pokémon card shop helper', footWh: 'Japan whisky shop helper'
     }
   };
@@ -1367,6 +1381,7 @@
   var cat = 'all';
   var sort = 'default';
   var city = 'all';
+  var hotelCity = 'all';
   var cart = [];
   var coupon = 0;
 
@@ -1678,8 +1693,17 @@
   }
 
   /* ------------------------------------------------------------------ hotels */
+  var HOTEL_CITY_ORDER = [{ id: 'all', ko: '전체', en: 'All' }];
+  function renderHotelCityChips() {
+    var cities = HOTEL_CITY_ORDER.slice();
+    var seen = {};
+    HOTELS.forEach(function (h) { if (!seen[h.city]) { seen[h.city] = 1; cities.push({ id: h.city, ko: h.city, en: h.cityEn }); } });
+    $('hotelCityChips').innerHTML = cities.map(function (c) {
+      return '<button type="button" class="chip' + (hotelCity === c.id ? ' is-active' : '') + '" data-hcity="' + esc(c.id) + '">' + esc(lang === 'ko' ? c.ko : c.en) + '</button>';
+    }).join('');
+  }
   function renderHotels() {
-    var rows = HOTELS.filter(function (h) { return city === 'all' || h.city === city; });
+    var rows = HOTELS.filter(function (h) { return hotelCity === 'all' || h.city === hotelCity; });
     var box = $('hotelRows');
     box.innerHTML = rows.map(function (h) {
       var name = lang === 'ko' ? h.ko : h.en;
@@ -1697,7 +1721,7 @@
         '</div>' +
       '</article>';
     }).join('');
-    if (!rows.length) box.innerHTML = '<p class="empty">' + esc(t('emptyShops')) + '</p>';
+    if (!rows.length) box.innerHTML = '<p class="empty">' + esc(t('hotelEmpty')) + '</p>';
     $('hotelSub').textContent = t('hotelCount', rows.length);
   }
 
@@ -1713,6 +1737,14 @@
   }
 
   /* ------------------------------------------------------------------ tabs */
+  function updateMidFade() {
+    var wrap = $('midTabs');
+    if (!wrap || !wrap.classList) return;
+    var max = wrap.scrollWidth - wrap.clientWidth;
+    wrap.classList.toggle('can-l', max > 1 && wrap.scrollLeft > 1);
+    wrap.classList.toggle('can-r', max > 1 && wrap.scrollLeft < max - 1);
+  }
+
   function syncMidTabs(name) {
     var wrap = $('midTabs');
     if (!wrap || !wrap.querySelectorAll) return;
@@ -1729,12 +1761,20 @@
     var left = act.offsetLeft - (wrap.clientWidth - act.offsetWidth) / 2;
     var max = wrap.scrollWidth - wrap.clientWidth;
     left = Math.max(0, Math.min(left, max > 0 ? max : 0));
-    if (wrap.scrollTo) { try { wrap.scrollTo({ left: left, behavior: 'smooth' }); return; } catch (e) { } }
+    if (wrap.scrollTo) {
+      try {
+        wrap.scrollTo({ left: left, behavior: 'smooth' });
+        setTimeout(updateMidFade, 120);
+        setTimeout(updateMidFade, 380);
+        return;
+      } catch (e) { }
+    }
     wrap.scrollLeft = left;
+    setTimeout(updateMidFade, 60);
   }
 
   function showTab(name) {
-    ['items', 'calc', 'shops', 'tips'].forEach(function (n) {
+    ['items', 'calc', 'shops', 'hotels', 'tips'].forEach(function (n) {
       var panel = $('panel-' + n), btn = $('tab-' + n);
       var on = n === name;
       if (panel) panel.hidden = !on;
@@ -1781,16 +1821,19 @@
       'cpnTitle', 'cpnSub', 'cpnBadge', 'cpnFoot',
       'affCtaDeal', 'cpCtaCoupang', 'hotelTitle', 'hotelIntro', 'hotelNote'];
     ids.forEach(function (id) { var el = $(id); if (el && d[id]) el.textContent = d[id]; });
-    /* 하단 탭 4개 — DOM id(tabItemsL…)와 번역 키(tabItems…)가 달라 따로 연결 */
+    /* 하단 탭 5개 — DOM id(tabItemsL…)와 번역 키(tabItems…)가 달라 따로 연결 */
     $('tabItemsL').textContent = d.tabItems;
     $('tabCalcL').textContent = d.tabCalc;
     $('tabShopsL').textContent = d.tabShops;
+    $('tabHotelsL').textContent = d.tabHotels;
     $('tabTipsL').textContent = d.tabTips;
-    /* 중간 큰 탭 4개 — 하단과 같은 라벨 */
+    /* 중간 큰 탭 5개 — 하단과 같은 라벨 */
     $('midItemsL').textContent = d.tabItems;
     $('midCalcL').textContent = d.tabCalc;
     $('midShopsL').textContent = d.tabShops;
+    $('midHotelsL').textContent = d.midHotels;
     $('midTipsL').textContent = d.tabTips;
+    setTimeout(updateMidFade, 0);
     $('tabbarNav').setAttribute('aria-label', d.tabbarAria);
     $('midTabs').setAttribute('aria-label', d.tabbarAria);
     syncQs(l);
@@ -1825,6 +1868,7 @@
     renderSortChips();
     renderItems();
     renderCityChips();
+    renderHotelCityChips();
     renderShops();
     renderHotels();
     renderTips();
@@ -1863,6 +1907,7 @@
   $('tab-items').onclick = function () { showTab('items'); };
   $('tab-calc').onclick = function () { showTab('calc'); };
   $('tab-shops').onclick = function () { showTab('shops'); };
+  $('tab-hotels').onclick = function () { showTab('hotels'); };
   $('tab-tips').onclick = function () { showTab('tips'); };
   (function bindMidTabs() {
     var tabs = document.querySelectorAll('#midTabs .mid-tab');
@@ -1870,11 +1915,16 @@
       tabs[i].onclick = function () { showTab(this.getAttribute('data-tab')); };
     }
   })();
-
+  (function bindMidFade() {
+    var wrap = $('midTabs');
+    if (wrap) wrap.addEventListener('scroll', updateMidFade, { passive: true });
+    window.addEventListener('resize', updateMidFade);
+    setTimeout(updateMidFade, 80);
+  })();
   $('itemSearch').addEventListener('input', renderItems);
   $('shopSearch').addEventListener('input', renderShops);
   $('itemReset').onclick = function () { cat = 'all'; sort = 'default'; $('itemSearch').value = ''; renderCatChips(); renderSortChips(); renderItems(); };
-  $('shopReset').onclick = function () { city = 'all'; $('shopSearch').value = ''; renderCityChips(); renderShops(); renderHotels(); };
+  $('shopReset').onclick = function () { city = 'all'; $('shopSearch').value = ''; renderCityChips(); renderShops(); };
 
   $('itemCatChips').addEventListener('click', function (e) {
     var b = e.target.closest('[data-cat]');
@@ -1894,7 +1944,13 @@
     var b = e.target.closest('[data-city]');
     if (!b) return;
     city = b.getAttribute('data-city');
-    renderCityChips(); renderShops(); renderHotels();
+    renderCityChips(); renderShops();
+  });
+  $('hotelCityChips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-hcity]');
+    if (!b) return;
+    hotelCity = b.getAttribute('data-hcity');
+    renderHotelCityChips(); renderHotels();
   });
 
   $('itemRows').addEventListener('click', function (e) {
