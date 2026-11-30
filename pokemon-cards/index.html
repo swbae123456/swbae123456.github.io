@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4338ca">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#4338ca" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <title>포켓몬 카드샵 방문 도우미 — 일본 카드숍 23곳·팩별 시세·PSA 10</title>
 <meta name="description" content="일본 포켓몬 카드숍 23곳(도쿄·오사카·후쿠오카·나고야)의 위치·영업시간·오리파 정보와 1999~2026 팩 28종·3,750장 시세를 한 화면에서. 급등락, PSA 10 비교, 일판·한판 환율 계산기, 내 카드 보관함까지 무료.">
@@ -56,7 +57,7 @@
     {
       "@type": "Dataset",
       "@id": "https://jpsave.com/pokemon-cards/#dataset",
-      "name": "포켓몬 카드 시세 스냅샷 (2026-11-28)",
+      "name": "포켓몬 카드 시세 스냅샷",
       "description": "TCGdex API(TCGplayer 시장가)와 PriceCharting(미등급(Raw)·PSA 10) 공개 값으로 만든 포켓몬 카드 가격 데이터셋.",
       "url": "https://jpsave.com/pokemon-cards/cards.json",
       "creator": { "@type": "Organization", "name": "jpsave.com" },
@@ -587,6 +588,236 @@
   .home-banner:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
   .skeleton{background:linear-gradient(90deg,#eef1f8 25%,#f7f9fc 37%,#eef1f8 63%);background-size:400% 100%;animation:sk 1.2s infinite;border-radius:9px}
   @keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+
+  /* ---------- KREAM-style 3-column tile grid ---------- */
+  .cardgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+  .tile{
+    display:flex;flex-direction:column;gap:6px;min-width:0;padding:0;border:0;background:transparent;
+    font-family:var(--font);color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .tile .t-thumb{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    width:100%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;
+    background:#f4f4f5;border:1px solid #ebebee;
+    box-shadow:0 1px 2px rgba(15,23,42,.05);
+    background-image:linear-gradient(100deg,#eef0f2 0%,#fbfbfc 42%,#eef0f2 84%);
+    background-size:240% 100%;background-repeat:no-repeat;background-position:0% 0;
+    animation:thumbShimmer 1.6s linear infinite alternate;
+    transition:transform .12s ease;
+  }
+  .tile .t-thumb.is-loaded{animation:none;background:#f4f4f5;background-image:none}
+  @media (prefers-reduced-motion:reduce){.tile .t-thumb{animation:none}}
+  .tile .t-thumb img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+  .tile:active .t-thumb{transform:scale(.985)}
+  .tile:focus-visible{outline:0}
+  .tile:focus-visible .t-thumb{outline:2px solid var(--brand);outline-offset:2px}
+  .tile .t-rank{
+    position:absolute;left:5px;top:5px;z-index:2;min-width:18px;height:18px;padding:0 4px;border-radius:7px;
+    background:rgba(255,255,255,.95);color:#64748b;font-size:10.5px;font-weight:800;line-height:18px;
+    text-align:center;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+    box-shadow:0 1px 3px rgba(15,23,42,.18);
+  }
+  .tile .t-rank.t1{background:#f59e0b;color:#fff}
+  .tile .t-rank.t2{background:#94a3b8;color:#fff}
+  .tile .t-rank.t3{background:#c2703f;color:#fff}
+  .tile .t-pill{
+    position:absolute;right:5px;bottom:5px;z-index:2;border-radius:7px;padding:2px 5px;
+    font-size:10px;font-weight:800;line-height:1.25;letter-spacing:-.02em;white-space:nowrap;
+    font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(15,23,42,.2);
+  }
+  .tile .t-pill.up{background:#dc2626;color:#fff}
+  .tile .t-pill.down{background:#2563eb;color:#fff}
+  .tile .t-pill.flat{background:#e2e8f0;color:#475569}
+  .tile.gain .t-thumb{border-color:#a7f3d0}
+  .tile.lose .t-thumb{border-color:#fca5a5}
+  .tile .t-body{display:block;min-width:0;padding:0 1px}
+  .tile .t-nm{
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+    font-size:12px;font-weight:700;line-height:1.32;letter-spacing:-.02em;color:var(--ink);
+    min-height:31.7px;overflow-wrap:break-word;word-break:break-word;
+  }
+  .tile .t-meta{
+    display:block;margin-top:3px;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.3;
+    letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .tile .t-meta .dot{opacity:.45;margin:0 3px}
+  .tile .t-px{
+    display:block;margin-top:3px;font-family:var(--num);font-size:13px;font-weight:800;
+    letter-spacing:-.025em;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+
+  /* 보기 방식 토글 (3열 그리드 | 리스트) */
+  .viewbar{display:flex;justify-content:flex-end;margin:-1px 0 9px}
+  .vtog{display:inline-flex;gap:2px;background:#eef1f8;border:1px solid var(--line);border-radius:999px;padding:2px}
+  .vtog button{
+    border:0;background:transparent;font-family:var(--font);font-size:10.5px;font-weight:800;color:var(--muted);
+    padding:5px 9px;border-radius:999px;cursor:pointer;line-height:1.1;letter-spacing:-.02em;white-space:nowrap;
+  }
+  .vtog button.is-active{background:#fff;color:var(--brand-2);box-shadow:0 1px 4px rgba(15,23,42,.12)}
+  .vtog button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  .count-line .vtog{margin-left:auto;margin-right:8px}
+
+  /* ---------- dark mode ---------- */
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b0f19;
+      --card:#141c2b;
+      --surface:#182030;
+      --ink:#f1f5f9;
+      --ink-2:#cbd5e1;
+      --muted:#94a3b8;
+      --line:rgba(255,255,255,.12);
+      --line-2:rgba(255,255,255,.07);
+      --brand:#6366f1;
+      --brand-2:#a5b4fc;
+      --brand-soft:rgba(99,102,241,.18);
+      --gold:#fbbf24;
+      --gold-bg:rgba(245,158,11,.16);
+      --up:#f87171;
+      --up-bg:rgba(220,38,38,.2);
+      --down:#60a5fa;
+      --down-bg:rgba(37,99,235,.22);
+      --tile:#1e293b;
+      --tile-line:rgba(255,255,255,.08);
+      --shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 30px -20px rgba(0,0,0,.9);
+    }
+    body{background:#080b12;color:var(--ink)}
+    .page-bg{background:linear-gradient(168deg,#0d1220 0%,#0b0f19 38%,#0d1124 68%,#090d16 100%)}
+    .page-bg::after{opacity:.06}
+    .shell{box-shadow:none}
+    /* header / switchers */
+    .app-header{background:rgba(11,15,25,.94)}
+    .logo{background:linear-gradient(150deg,#1e293b 0%,#161f2e 100%);border-color:rgba(255,255,255,.12);box-shadow:0 2px 7px rgba(0,0,0,.5)}
+    .lang-switch{background:rgba(255,255,255,.06)}
+    .lang-btn{color:var(--muted)}
+    .lang-btn.is-active{background:#334155;color:#f1f5f9;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+    .qs-bar{background:#0b0f19}
+    .qs-pill{background:#1a2233;border-color:rgba(255,255,255,.12);color:var(--ink-2);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+    .qs-pill.is-active{background:#4f46e5;border-color:#6366f1;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.5),0 4px 12px rgba(79,70,229,.45)}
+    .pill{background:rgba(255,255,255,.06);border-color:var(--line)}
+    .pill b{color:#e2e8f0}
+    .pill-link{background:var(--brand-soft);border-color:rgba(129,140,248,.4);color:#c7d2fe}
+    .cur-switch{background:rgba(255,255,255,.06)}
+    .cur-btn.is-active{background:#4f46e5;color:#fff}
+    .mid-tab{background:#1a2233;border-color:var(--line);color:var(--ink-2)}
+    .mid-tab.is-active{background:#f1f5f9;border-color:#f1f5f9;color:#0b0f19}
+    .tabbar{background:rgba(11,15,25,.96);border-top-color:var(--line);box-shadow:0 -6px 22px rgba(0,0,0,.55)}
+    .tab.is-active{background:rgba(99,102,241,.22);color:#c7d2fe}
+    /* surfaces */
+    .card{background:var(--card);border-color:var(--line)}
+    .row{background:var(--card);border-color:var(--line);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+    .row:active{background:#1b2333}
+    .row.gain{background:linear-gradient(174deg,#0e2a22 0%,#101d1a 52%,#141c2b 100%);border-color:#14532d;box-shadow:inset 4px 0 0 #10b981,0 2px 10px rgba(16,185,129,.14),0 1px 2px rgba(0,0,0,.5)}
+    .row.lose{background:linear-gradient(174deg,#2c1214 0%,#1f1316 52%,#141c2b 100%);border-color:#7f1d1d;box-shadow:inset 4px 0 0 #ef4444,0 2px 10px rgba(239,68,68,.14),0 1px 2px rgba(0,0,0,.5)}
+    .row.rk{background:linear-gradient(174deg,#161d33 0%,#141a27 55%,#141c2b 100%);border-color:rgba(129,140,248,.3);box-shadow:0 2px 9px rgba(0,0,0,.5)}
+    .row.rk.t1{background:linear-gradient(174deg,#2a2210 0%,#1c1a17 55%,#141c2b 100%);border-color:rgba(245,158,11,.45);box-shadow:inset 4px 0 0 #f59e0b,0 3px 12px rgba(0,0,0,.5)}
+    .row.rk.t2{background:linear-gradient(174deg,#1c2330 0%,#171d26 55%,#141c2b 100%);border-color:rgba(148,163,184,.4);box-shadow:inset 4px 0 0 #94a3b8,0 2px 10px rgba(0,0,0,.5)}
+    .row.rk.t3{background:linear-gradient(174deg,#2a1e17 0%,#1d1917 55%,#141c2b 100%);border-color:rgba(194,112,63,.45);box-shadow:inset 4px 0 0 #c2703f,0 2px 10px rgba(0,0,0,.5)}
+    .row.gain:active{background:#0b3029}
+    .row.lose:active{background:#3a1418}
+    .row.rk:active{background:#1b2340}
+    .thumb{background:#1e293b;background-image:linear-gradient(100deg,#1c2534 0%,#243146 42%,#1c2534 84%);box-shadow:0 1px 3px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07)}
+    .thumb.is-loaded{background:#1e293b;background-image:none}
+    .tag{background:rgba(255,255,255,.07);border-color:var(--line)}
+    .badge.flat{color:#cbd5e1;background:rgba(255,255,255,.08)}
+    .badge.gain{color:#6ee7b7;background:rgba(16,185,129,.18);box-shadow:inset 0 0 0 1px rgba(52,211,153,.35)}
+    .badge.lose{color:#fca5a5;background:rgba(239,68,68,.2);box-shadow:inset 0 0 0 1px rgba(248,113,113,.35)}
+    .rank{color:#8b97ad}
+    .rank.t1{color:#fbbf24}
+    .rank.t2{color:#cbd5e1}
+    .rank.t3{color:#e8a06a}
+    /* controls */
+    .search input,select.sel{background:#1a2233;border-color:var(--line);color:var(--ink)}
+    .search input::placeholder{color:#7c8aa3}
+    .search input:focus{outline:2px solid rgba(99,102,241,.3);border-color:#6366f1}
+    .chip{background:#1a2233;border-color:var(--line);color:var(--ink-2)}
+    .chip.is-active{background:#4f46e5;border-color:#6366f1;color:#fff}
+    .more{background:var(--card);border-color:var(--line);color:#c7d2fe}
+    .count-line button{color:#a5b4fc}
+    .seg{background:rgba(255,255,255,.06)}
+    .seg button.is-active{background:#334155;color:#c7d2fe;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+    .seg button.is-active.up{color:#34d399}
+    .seg button.is-active.down{color:#fb7185}
+    .vtog{background:rgba(255,255,255,.06)}
+    .vtog button.is-active{background:#334155;color:#c7d2fe;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+    .tile .t-thumb{background:#1e293b;border-color:rgba(255,255,255,.1);box-shadow:0 1px 2px rgba(0,0,0,.5);background-image:linear-gradient(100deg,#1c2534 0%,#243146 42%,#1c2534 84%)}
+    .tile .t-thumb.is-loaded{background:#1e293b;background-image:none}
+    .tile .t-rank{background:rgba(15,23,42,.9);color:#e2e8f0;box-shadow:0 1px 3px rgba(0,0,0,.6)}
+    .tile .t-rank.t1{background:#f59e0b;color:#1a1204}
+    .tile .t-rank.t2{background:#cbd5e1;color:#0f172a}
+    .tile .t-rank.t3{background:#c2703f;color:#fff}
+    .tile.gain .t-thumb{border-color:rgba(16,185,129,.45)}
+    .tile.lose .t-thumb{border-color:rgba(239,68,68,.45)}
+    .note{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.32);color:#fcd34d}
+    .note b{color:#fde68a}
+    .note .ic{color:#fbbf24}
+    /* psa */
+    .psa-row{background:linear-gradient(174deg,#191b33 0%,#151827 52%,#141c2b 100%);border-color:rgba(129,140,248,.28);box-shadow:0 2px 10px rgba(0,0,0,.5)}
+    .psa-row .mult b{color:#c7d2fe}
+    .psa-row .mult b.thin{color:#fbbf24}
+    .cmp{color:var(--ink-2)}
+    .cmp .cell{background:#1a2233;border-color:rgba(255,255,255,.1)}
+    .cmp .lbl{color:#94a3b8}
+    .cmp .cell.psa{background:rgba(99,102,241,.18);border-color:rgba(165,180,252,.4)}
+    .cmp .cell.psa .lbl{color:#c7d2fe}
+    .cmp .cell.psa .v{color:#e0e7ff}
+    .cmp .arw{color:#64748b}
+    /* fx / calc */
+    .rate{background:var(--card);border-color:var(--line)}
+    .calc{background:var(--card);border-color:var(--line)}
+    .calc input{background:#1a2233;border-color:var(--line);color:var(--ink)}
+    .calc input:focus{outline:2px solid rgba(99,102,241,.3);border-color:#6366f1}
+    /* bag */
+    .bag-item{background:var(--card);border-color:var(--line)}
+    .qty{border-color:var(--line)}
+    .qty button{background:#1e293b;color:var(--ink-2)}
+    .gchip{background:#1e293b;border-color:var(--line);color:var(--ink-2)}
+    .gchip.is-on{background:#4f46e5;border-color:#6366f1;color:#fff}
+    .bag-item .del{color:#64748b}
+    .refbox{background:var(--card);border-color:var(--line)}
+    /* shops */
+    .shop{background:var(--card);border-color:var(--line)}
+    .shop-tags span{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--ink-2)}
+    .shop-tags span.t-pokemon{color:#c7d2fe;background:rgba(99,102,241,.2);border-color:rgba(129,140,248,.4)}
+    .shop-tags span.t-oripa{color:#fdba74;background:rgba(249,115,22,.18);border-color:rgba(251,146,60,.38)}
+    .shop-tags span.t-gacha{color:#f9a8d4;background:rgba(236,72,153,.16);border-color:rgba(244,114,182,.36)}
+    .shop-loc .dot,.shop-hours .dot{color:#475569}
+    .shop-hours .closed{background:rgba(16,185,129,.16);color:#6ee7b7}
+    .shop-hours .closed.shut{background:rgba(239,68,68,.18);color:#fca5a5}
+    .sbtn{background:var(--card);border-color:var(--line);color:var(--ink-2)}
+    .sbtn:active{background:#1b2333}
+    .sbtn.primary{background:#4f46e5;border-color:#6366f1;color:#fff}
+    .sbtn.primary:active{background:#4338ca}
+    /* affiliate */
+    .aff-bar,.affbox{background:var(--card);border-color:var(--line)}
+    .aff-row{background:var(--surface);border-color:var(--line-2)}
+    .aff-row:active{background:#1f2a3d}
+    .aff-thumb{background:#1e293b;border-color:rgba(255,255,255,.08)}
+    .aff-notice{background:var(--brand-soft);border-color:rgba(129,140,248,.4);color:#c7d2fe}
+    .affbox.cp{background:#1d1a19;border-color:rgba(234,88,12,.4)}
+    .affbox.cp .aff-thumb{background:#241d1a;border-color:rgba(234,88,12,.35)}
+    .affbox.cp .aff-notice{background:rgba(234,88,12,.16);border-color:rgba(234,88,12,.4);color:#fdba74}
+    .home-banner{background:var(--card);border-color:var(--line)}
+    .home-banner-title{color:#c7d2fe}
+    /* modal */
+    .modal{background:rgba(3,6,14,.72)}
+    .modal-card{background:#131b2b}
+    .modal-head img,.modal-head .mimg{background:#1e293b}
+    .modal-head .close{background:#1e293b;color:var(--ink-2)}
+    .pblock div{background:#1a2233;border-color:rgba(255,255,255,.08)}
+    .links a{background:var(--card);border-color:var(--line);color:var(--ink-2)}
+    .links a:active{background:#1b2333}
+    .btn-primary{background:#4f46e5;color:#fff}
+    .btn-primary:active{background:#4338ca}
+    .btn-ghost{background:var(--card);color:var(--ink-2);border-color:var(--line)}
+    .zoom{background:rgba(2,5,12,.96)}
+    .zoom img{background:#131b2b}
+    .empty{color:var(--muted)}
+    .site-foot{border-top-color:var(--line)}
+    .site-foot a{color:#a5b4fc}
+    .skeleton{background:linear-gradient(90deg,#1c2534 25%,#243146 37%,#1c2534 63%);background-size:400% 100%}
+  }
 </style>
 </head>
 <body>
@@ -739,6 +970,12 @@
         <button id="segUp" class="is-active up" type="button">급등 TOP 10</button>
         <button id="segDown" type="button">급락 TOP 10</button>
       </div>
+      <div class="viewbar">
+        <div class="vtog" role="group" aria-label="보기 방식">
+          <button type="button" data-view="grid" class="is-active" aria-pressed="true">3열 그리드</button>
+          <button type="button" data-view="list" aria-pressed="false">리스트</button>
+        </div>
+      </div>
       <div class="rows" id="moverRows"></div>
     </section>
 
@@ -755,7 +992,13 @@
       <div class="filters">
         <select class="sel" id="setSelect" aria-label="팩 선택" style="max-width:100%;width:100%"></select>
       </div>
-      <div class="count-line"><span id="rankCount"></span><button type="button" id="rankReset">초기화</button></div>
+      <div class="count-line"><span id="rankCount"></span>
+        <div class="vtog" role="group" aria-label="보기 방식">
+          <button type="button" data-view="grid" class="is-active" aria-pressed="true">3열 그리드</button>
+          <button type="button" data-view="list" aria-pressed="false">리스트</button>
+        </div>
+        <button type="button" id="rankReset">초기화</button>
+      </div>
       <div class="rows" id="rankRows"></div>
       <button class="more" id="rankMore" type="button" hidden></button>
     </section>
@@ -956,7 +1199,7 @@
       heroK: "Today's Movers",
       heroBig: '오늘의 급등 · 급락',
       heroSub: 'PriceCharting이 직전 업데이트 대비 공개한 미등급(Raw) 가격 차이로 계산했습니다.',
-      baseNote: '<b>기준선 Day 1 저장(2026-11-28).</b> 지금 보는 %는 PriceCharting 직전 업데이트 대비 변동이고, 우리 사이트의 일별 24시간 변동은 이 기준선과 비교해 다음 갱신부터 표시됩니다.',
+      baseNote: '<b>기준선 Day 1 저장({baseline}).</b> 지금 보는 %는 PriceCharting 직전 업데이트 대비 변동이고, 우리 사이트의 일별 24시간 변동은 이 기준선과 비교해 다음 갱신부터 표시됩니다.',
       statTracked: '변동 추적 카드', statCards: '수집 카드', statSets: '팩',
       segUp: '급등 TOP 10', segDown: '급락 TOP 10',
       tabMovers: '급등락', tabRank: '랭킹', tabPsa: 'PSA', tabFx: '환율', tabBag: '보관함', tabShops: '카드숍',
@@ -998,7 +1241,8 @@
       linkKream: 'KREAM 검색', linkEbay: 'eBay 검색', linkBuyee: 'Buyee(일본)', linkPc: 'PriceCharting',
       srcTC: 'TCGplayer', srcPC: 'PriceCharting',
       noPsa: '이 카드는 검증된 PSA 10 시세가 없습니다.',
-      footSources: '자료: TCGdex API(TCGplayer 시장가) · PriceCharting(미등급(Raw)·PSA 10) · ExchangeRate-API(환율). 가격 기준 2026-11-28 07:16 KST.',
+      footSources: '자료: TCGdex API(TCGplayer 시장가) · PriceCharting(미등급(Raw)·PSA 10) · ExchangeRate-API(환율). 가격 기준 {price}.',
+      viewGrid: '3열 그리드', viewList: '리스트',
       footDisclaimer: '카드 가격은 공개 시세이며 실제 거래가·등급 판정과 다를 수 있습니다. 이 사이트는 판매·중개·감정을 하지 않고 투자 권유도 하지 않습니다.',
       footPrivacy: '입력한 금액·보관함은 브라우저 안에서만 계산되고 서버로 전송되지 않습니다. 방문 통계는 GoatCounter(익명 카운터)로 집계합니다. 카드 이미지는 TCGdex에서 불러옵니다.',
       footJmh: '일본 마운자로 방문 도우미',
@@ -1051,7 +1295,7 @@
       heroK: "Today's Movers",
       heroBig: "Today's biggest movers",
       heroSub: "Percent moves computed from PriceCharting's published change since its last update (ungraded).",
-      baseNote: '<b>Day-1 baseline saved (2026-11-28).</b> The percentages here are PriceCharting\'s change since its last update. Our own 24h change will be computed against this baseline from the next daily refresh.',
+      baseNote: '<b>Day-1 baseline saved ({baseline}).</b> The percentages here are PriceCharting\'s change since its last update. Our own 24h change will be computed against this baseline from the next daily refresh.',
       statTracked: 'cards with change', statCards: 'cards', statSets: 'sets',
       segUp: 'Top 10 gainers', segDown: 'Top 10 losers',
       tabMovers: 'Movers', tabRank: 'Ranking', tabPsa: 'PSA', tabFx: 'FX', tabBag: 'Portfolio', tabShops: 'Card shops',
@@ -1093,7 +1337,8 @@
       linkKream: 'KREAM search', linkEbay: 'eBay search', linkBuyee: 'Buyee (Japan)', linkPc: 'PriceCharting',
       srcTC: 'TCGplayer', srcPC: 'PriceCharting',
       noPsa: 'No verified PSA 10 price for this card.',
-      footSources: 'Sources: TCGdex API (TCGplayer market), PriceCharting (raw & PSA 10), ExchangeRate-API (FX). Prices as of 2026-11-28 07:16 KST.',
+      footSources: 'Sources: TCGdex API (TCGplayer market), PriceCharting (raw & PSA 10), ExchangeRate-API (FX). Prices as of {price}.',
+      viewGrid: '3-col grid', viewList: 'List',
       footDisclaimer: 'Prices are public market data and may differ from actual sales or grades. This site does not sell, broker or grade cards, and is not investment advice.',
       footPrivacy: 'Amounts you type and your portfolio stay in your browser. Traffic is counted anonymously with GoatCounter. Card images load from TCGdex.',
       footJmh: 'Japan Mounjaro Helper',
@@ -1139,7 +1384,7 @@
 
   var state = {
     lang: 'ko', cur: 'KRW', tab: 'shops', moverDir: 'up',
-    rankQ: '', era: 'all', set: 'all', sort: 'price', rankLimit: 40,
+    rankQ: '', era: 'all', set: 'all', sort: 'price', rankLimit: 40, view: 'grid',
     psaQ: '', psaSort: 'psa', psaLimit: 30,
     fxFrom: 'JPY', fxAmount: 10000,
     bag: [], shopQ: '', shopCity: 'all'
@@ -1161,7 +1406,25 @@
   }
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, html) { var d = document.createElement(tag); if (cls) d.className = cls; if (html != null) d.innerHTML = html; return d; }
-  var IMG_PH = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 90" width="64" height="90"><rect width="64" height="90" rx="9" fill="#f1f4fa"/><circle cx="32" cy="45" r="15.5" fill="none" stroke="#c7d2fe" stroke-width="2.6"/><path d="M16.5 45h31" stroke="#c7d2fe" stroke-width="2.6"/><circle cx="32" cy="45" r="4.4" fill="#c7d2fe"/></svg>');
+  /* cards.json meta: date the data actually carries (never a hardcoded day) */
+  function metaDate(k) {
+    if (!DATA || !DATA.meta || DATA.meta[k] == null) return '—';
+    return String(DATA.meta[k]);
+  }
+  function syncView() {
+    Array.prototype.forEach.call(document.querySelectorAll('.vtog [data-view]'), function (b) {
+      var on = b.getAttribute('data-view') === state.view;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setView(v) {
+    state.view = v === 'list' ? 'list' : 'grid';
+    save('pcr_view', state.view);
+    syncView();
+    renderMovers(); renderRank();
+  }
+  var IMG_PH = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 90" width="64" height="90"><rect width="64" height="90" rx="9" fill="none"/><circle cx="32" cy="45" r="15.5" fill="none" stroke="#c7d2fe" stroke-width="2.6"/><path d="M16.5 45h31" stroke="#c7d2fe" stroke-width="2.6"/><circle cx="32" cy="45" r="4.4" fill="#c7d2fe"/></svg>');
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function nf(n, d) {
     if (n == null || isNaN(n)) return '—';
@@ -1245,11 +1508,15 @@
     syncQs(lang);
     $('langKo').classList.toggle('is-active', lang === 'ko');
     $('langEn').classList.toggle('is-active', lang === 'en');
-    $('pillDate').innerHTML = t('pillDate') + ' <b>' + (DATA ? DATA.meta.snapshot : '2026-11-28') + '</b>';
+    $('pillDate').innerHTML = t('pillDate') + ' <b>' + esc(metaDate('snapshot')) + '</b>';
     $('heroK').textContent = t('heroK');
     $('heroBig').textContent = t('heroBig');
     $('heroSub').textContent = t('heroSub');
-    $('baseNoteText').innerHTML = t('baseNote');
+    $('baseNoteText').innerHTML = t('baseNote').replace('{baseline}', esc(metaDate('baseline')));
+    Array.prototype.forEach.call(document.querySelectorAll('.vtog [data-view]'), function (b) {
+      b.textContent = t(b.getAttribute('data-view') === 'grid' ? 'viewGrid' : 'viewList');
+    });
+    syncView();
     $('segUp').textContent = t('segUp');
     $('segDown').textContent = t('segDown');
     $('rankTitle').textContent = t('rankTitle');
@@ -1275,7 +1542,7 @@
       '<a href="https://www.coupang.com/np/search?q=' + encodeURIComponent('탑로더 고투명') + '" target="_blank" rel="noopener nofollow">' + esc(t('refToploader')) + '</a>' +
       '<a href="https://www.coupang.com/np/search?q=' + encodeURIComponent('포켓몬 카드 바인더 9포켓') + '" target="_blank" rel="noopener nofollow">' + esc(t('refBinder')) + '</a>' +
       '<a href="https://kream.co.kr/search?keyword=' + encodeURIComponent('포켓몬 카드') + '" target="_blank" rel="noopener nofollow">' + esc(t('refKream')) + '</a>';
-    $('footSources').textContent = t('footSources');
+    $('footSources').textContent = t('footSources').replace('{price}', metaDate('priceUpdatedKst'));
     $('footDisclaimer').textContent = t('footDisclaimer');
     $('footPrivacy').textContent = t('footPrivacy');
     $('footJmhLink').textContent = t('footJmh');
@@ -1315,6 +1582,8 @@
     state.cur = load('pcr_cur', null) || (state.lang === 'ko' ? 'KRW' : 'USD');
     state.bag = load('pcr_bag', []);
     if (!Array.isArray(state.bag)) state.bag = [];
+    state.view = load('pcr_view', 'grid') === 'list' ? 'list' : 'grid';
+    syncView();
     Array.prototype.forEach.call(document.querySelectorAll('.cur-btn'), function (b) {
       b.classList.toggle('is-active', b.getAttribute('data-cur') === state.cur);
     });
@@ -1364,7 +1633,7 @@
 
   /* stop the thumbnail shimmer as soon as the picture has painted (hit, miss or placeholder) */
   function markThumb(scope) {
-    var im = scope && scope.querySelector ? scope.querySelector('.thumb img') : null;
+    var im = scope && scope.querySelector ? scope.querySelector('.thumb img, .t-thumb img') : null;
     if (!im) return;
     var done = function () { if (im.parentNode && im.parentNode.classList) im.parentNode.classList.add('is-loaded'); };
     if (im.complete) done();
@@ -1374,6 +1643,49 @@
     return '<span class="thumb"' + (w === 64 ? '' : ' style="width:' + w + 'px;height:' + h + 'px"') + '><img ' +
       (priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') +
       ' decoding="async" width="' + w + '" height="' + h + '" src="' + esc(src) + '" alt=""></span>';
+  }
+
+  function paintCards(wrap, list, makeOpts) {
+    var grid = state.view === 'grid';
+    wrap.className = grid ? 'cardgrid' : 'rows';
+    wrap.innerHTML = '';
+    if (!list.length) {
+      wrap.className = 'rows';
+      wrap.appendChild(el('div', 'card pad small muted', esc(t('empty'))));
+      return;
+    }
+    list.forEach(function (c, i) {
+      wrap.appendChild(grid ? cardTile(c, makeOpts(c, i)) : cardRow(c, makeOpts(c, i)));
+    });
+  }
+
+  /* KREAM-style tile: image-first, rank/% in the corner, name · set · price below */
+  function cardTile(c, opts) {
+    opts = opts || {};
+    var s = setsById[c.set] || {};
+    var price = opts.priceUsd != null ? opts.priceUsd : c.usd;
+    var rank = opts.rank ? '<span class="t-rank' + (opts.rank <= 3 ? ' t' + opts.rank : '') + '">' + opts.rank + '</span>' : '';
+    var pill = '';
+    if (opts.pct != null) {
+      pill = '<span class="t-pill ' + (opts.pct > 0 ? 'up' : (opts.pct < 0 ? 'down' : 'flat')) + '">' +
+        (opts.pct > 0 ? '+' : '') + nf(opts.pct, 1) + '%</span>';
+    }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tile' + (opts.tone ? ' ' + opts.tone : '');
+    btn.setAttribute('data-card', c.id);
+    btn.innerHTML =
+      '<span class="t-thumb">' + rank + pill +
+        '<img ' + (opts.priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') +
+        ' decoding="async" src="' + esc(c.img || IMG_PH) + '" alt="">' +
+      '</span>' +
+      '<span class="t-body">' +
+        '<span class="t-nm">' + esc(c.n) + '</span>' +
+        '<span class="t-meta">' + esc(s.name || c.set) + '<span class="dot">·</span>#' + esc(c.num) + '</span>' +
+        '<span class="t-px">' + money(price) + '</span>' +
+      '</span>';
+    markThumb(btn);
+    return btn;
   }
 
   function cardRow(c, opts) {
@@ -1404,14 +1716,17 @@
       '<div class="stat"><b>' + nf(DATA.meta.cardCount) + '</b><span>' + esc(t('statCards')) + '</span></div>' +
       '<div class="stat"><b>' + nf(DATA.meta.setCount) + '</b><span>' + esc(t('statSets')) + '</span></div>';
     var list = (state.moverDir === 'up' ? m.up : m.down).slice(0, 10);
-    var wrap = $('moverRows');
-    wrap.innerHTML = '';
-    if (!list.length) { wrap.appendChild(el('div', 'card pad small muted', esc(t('empty')))); return; }
-    list.forEach(function (c, i) {
+    var wrap0 = $('moverRows');
+    if (!list.length) {
+      wrap0.className = 'rows'; wrap0.innerHTML = '';
+      wrap0.appendChild(el('div', 'card pad small muted', esc(t('empty'))));
+      return;
+    }
+    paintCards(wrap0, list, function (c, i) {
       var tone = state.moverDir === 'down' ? 'lose' : 'gain';
       var badge = pctBadge(c.pc.rawChgPct, tone === 'lose' ? 'lose' : 'gain');
       var psaLine = (c.pc.psa10ChgPct != null && Math.abs(c.pc.psa10ChgPct) >= 0.05) ? '<span class="tag">PSA 10 ' + (c.pc.psa10ChgPct > 0 ? '+' : '') + nf(c.pc.psa10ChgPct, 1) + '%</span>' : '';
-      wrap.appendChild(cardRow(c, { rank: i + 1, priceUsd: c.pc.raw, badge: badge + psaLine, tone: tone, priority: i < 6 }));
+      return { rank: i + 1, priceUsd: c.pc.raw, badge: badge + psaLine, pct: c.pc.rawChgPct, tone: tone, priority: i < 6 };
     });
   }
 
@@ -1483,11 +1798,8 @@
     var list = rankFiltered();
     var shown = list.slice(0, state.rankLimit);
     $('rankCount').textContent = t('count')(list.length);
-    var wrap = $('rankRows');
-    wrap.innerHTML = '';
-    if (!list.length) { wrap.appendChild(el('div', 'card pad small muted', esc(t('empty')))); }
-    shown.forEach(function (c, i) {
-      wrap.appendChild(cardRow(c, { rank: i + 1, tag: c.src === 'PC' ? t('srcPC') : '', tone: 'rk', topRank: true, priority: i < 6 }));
+    paintCards($('rankRows'), shown, function (c, i) {
+      return { rank: i + 1, tag: c.src === 'PC' ? t('srcPC') : '', tone: 'rk', topRank: true, priority: i < 6 };
     });
     var more = $('rankMore');
     if (list.length > state.rankLimit) {
@@ -1894,6 +2206,8 @@
     if (closeBtn) { closeCard(); return; }
     var addBtn = tgt.closest ? tgt.closest('[data-add]') : null;
     if (addBtn) { var id = addBtn.getAttribute('data-add'); closeCard(); addToBag(id); return; }
+    var viewBtn = tgt.closest ? tgt.closest('[data-view]') : null;
+    if (viewBtn) { setView(viewBtn.getAttribute('data-view')); return; }
     var tabBtn = tgt.closest ? tgt.closest('.tab, .mid-tab') : null;
     if (tabBtn) { setTab(tabBtn.getAttribute('data-tab')); return; }
     var curBtn = tgt.closest ? tgt.closest('.cur-btn') : null;
