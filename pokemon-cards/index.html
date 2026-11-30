@@ -217,6 +217,65 @@
   .section-title{display:flex;align-items:baseline;gap:8px;margin:2px 0 10px}
   .section-title h2{font-size:16px;margin:0;letter-spacing:-.035em;font-weight:800}
   .section-title span{font-size:11px;color:var(--muted);font-weight:600}
+
+  /* ---------- 🔥 최근 핫한 카드 · 신상 (KREAM-style dark glass showcase) ---------- */
+  .hotshow{margin:0 0 9px;min-width:0}
+  .hot-head{display:flex;align-items:baseline;gap:7px;margin:0 1px 7px}
+  .hot-head h3{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+  .hot-head .hot-hint{margin-left:auto;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
+  .hot-track{
+    display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    margin:0 -14px;padding:2px 14px 6px;scrollbar-width:none;
+  }
+  .hot-track::-webkit-scrollbar{display:none}
+  .hotc{
+    flex:0 0 116px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;min-width:0;
+    padding:7px 7px 8px;border-radius:15px;border:1px solid rgba(255,255,255,.09);
+    background:linear-gradient(160deg,#111827 0%,#1e293b 100%);
+    box-shadow:0 8px 20px -13px rgba(15,23,42,.75),inset 0 1px 0 rgba(255,255,255,.07);
+    font-family:var(--font);color:#f8fafc;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:transform .1s ease;
+  }
+  .hotc:active{transform:scale(.985)}
+  .hotc:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px}
+  /* acrylic inner frame: silver gradient edge + hairline inner line around the card art */
+  .hot-frame{
+    position:relative;display:block;padding:3px;border-radius:10px;
+    background:linear-gradient(145deg,rgba(255,255,255,.72) 0%,rgba(148,163,184,.22) 38%,rgba(255,255,255,.5) 72%,rgba(203,213,225,.28) 100%);
+    box-shadow:0 3px 10px rgba(0,0,0,.42);
+  }
+  .hot-frame::after{
+    content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;
+    background:linear-gradient(115deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 42%);
+  }
+  .hot-art{
+    position:relative;display:block;border-radius:7px;overflow:hidden;aspect-ratio:3/4;
+    background:#0b1220;box-shadow:inset 0 0 0 1px rgba(15,23,42,.55);
+  }
+  .hot-art img{display:block;width:100%;height:100%;object-fit:contain}
+  .hot-badge{
+    position:absolute;left:3px;top:3px;z-index:2;display:inline-block;padding:2px 5px;border-radius:6px;
+    font-size:9px;font-weight:800;line-height:1.25;letter-spacing:-.02em;white-space:nowrap;
+    font-variant-numeric:tabular-nums;border:1px solid rgba(255,255,255,.28);
+    box-shadow:0 1px 5px rgba(0,0,0,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  }
+  .hot-badge.gain{background:rgba(220,38,38,.92);color:#fff;border-color:rgba(254,202,202,.45)}
+  .hot-badge.new{background:rgba(245,158,11,.94);color:#1f2937;border-color:rgba(253,230,138,.6)}
+  .hot-badge.top{background:linear-gradient(140deg,#f1f5f9,#cbd5e1);color:#0f172a;border-color:rgba(255,255,255,.75)}
+  .hot-nm{
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;
+    font-size:11.5px;font-weight:800;letter-spacing:-.025em;line-height:1.3;color:#f8fafc;margin-top:1px;
+  }
+  .hot-px{
+    display:block;font-family:var(--num);font-size:12.5px;font-weight:800;letter-spacing:-.03em;
+    line-height:1.2;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .hot-sub{
+    display:block;font-size:9px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:#94a3b8;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;
+  }
+  .hot-sub b{color:#fcd34d;font-weight:800}
+  @media (prefers-reduced-motion:reduce){.hotc{transition:none}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
   .pad{padding:15px 15px}
   .muted{color:var(--muted)}
@@ -980,6 +1039,13 @@
     </section>
 
     <section class="panel" id="panel-rank" role="tabpanel" aria-labelledby="tab-rank" hidden>
+      <div class="hotshow" id="hotShow" aria-labelledby="hotTitle">
+        <div class="hot-head">
+          <h3 id="hotTitle">🔥 최근 핫한 카드 · 신상</h3>
+          <span class="hot-hint" id="hotHint">좌우로 넘기기 →</span>
+        </div>
+        <div class="hot-track" id="hotTrack"></div>
+      </div>
       <div class="section-title"><h2 id="rankTitle">팩별 가격 랭킹</h2><span id="rankSub"></span></div>
       <div class="filters">
         <label class="search">
@@ -1206,6 +1272,8 @@
       midShops: '카드숍', midMovers: '급등락', midRank: '랭킹', midPsa: 'PSA', midFx: '환율', midBag: '보관함',
       tabbarAria: '주요 메뉴',
       rankTitle: '팩별 가격 랭킹', rankSub: '연도·팩·이름으로 찾기',
+      hotTitle: '🔥 최근 핫한 카드 · 신상', hotHint: '좌우로 넘기기 →',
+      hotTop: '최고가', hotNew: '2026 신상', hotAria: '카드 상세 보기',
       searchPh: '카드 이름 검색 (예: Charizard)',
       sortPrice: '가격 높은순', sortPriceAsc: '가격 낮은순', sortName: '이름순', sortYear: '연도순',
       eraAll: '전체 연도',
@@ -1302,6 +1370,8 @@
       midShops: 'Shops', midMovers: 'Movers', midRank: 'Rankings', midPsa: 'PSA', midFx: 'FX', midBag: 'Vault',
       tabbarAria: 'Main menu',
       rankTitle: 'Price ranking by set', rankSub: 'Filter by year, set, name',
+      hotTitle: '🔥 Hot cards · new releases', hotHint: 'Swipe →',
+      hotTop: 'Top price', hotNew: 'New 2026', hotAria: 'Open card details',
       searchPh: 'Search card name (e.g. Charizard)',
       sortPrice: 'Price: high to low', sortPriceAsc: 'Price: low to high', sortName: 'Name', sortYear: 'Year',
       eraAll: 'All years',
@@ -1521,6 +1591,8 @@
     $('segDown').textContent = t('segDown');
     $('rankTitle').textContent = t('rankTitle');
     $('rankSub').textContent = t('rankSub');
+    $('hotTitle').textContent = t('hotTitle');
+    $('hotHint').textContent = t('hotHint');
     $('rankSearch').placeholder = t('searchPh');
     $('psaSearch').placeholder = t('searchPh');
     $('rankReset').textContent = t('reset');
@@ -1566,7 +1638,7 @@
     if (DATA) {
       $('pillCards').innerHTML = t('pillCards') + ' <b>' + nf(DATA.meta.cardCount) + '</b>';
       buildEraChips(); buildSetSelect(); buildSortSelects();
-      renderMovers(); renderRank(); renderPsa(); renderFx(); renderBag();
+      renderMovers(); renderRank(); renderPsa(); renderFx(); renderBag(); renderHot();
     }
     if (fromUser) {
       save('pcr_lang', lang);
@@ -1615,7 +1687,7 @@
       .then(function (j) {
         if (j && j.result === 'success' && j.rates && j.rates.KRW && j.rates.JPY) {
           RATES.KRW = j.rates.KRW; RATES.JPY = j.rates.JPY; FX_TS = j.time_last_update_utc || ''; FX_LIVE = true;
-          renderFx(); renderMovers(); renderRank(); renderPsa(); renderBag();
+          renderFx(); renderMovers(); renderRank(); renderPsa(); renderBag(); renderHot();
         }
       })
       .catch(function () { });
@@ -1728,6 +1800,56 @@
       var psaLine = (c.pc.psa10ChgPct != null && Math.abs(c.pc.psa10ChgPct) >= 0.05) ? '<span class="tag">PSA 10 ' + (c.pc.psa10ChgPct > 0 ? '+' : '') + nf(c.pc.psa10ChgPct, 1) + '%</span>' : '';
       return { rank: i + 1, priceUsd: c.pc.raw, badge: badge + psaLine, pct: c.pc.rawChgPct, tone: tone, priority: i < 6 };
     });
+  }
+
+  /* ---------------------------------------------- 🔥 hot showcase (KREAM-style) */
+  /* Mixed on every load from cards.json: the single most expensive card, the
+     top 2026 new-set cards (30th Celebration + Ascended Heroes) and today's
+     biggest raw gainers. Every tile opens the same card detail modal. */
+  function hotPicks() {
+    var used = {}, out = [];
+    var all = (DATA.cards || []).filter(function (c) { return c.img && c.usd; });
+    function take(c, kind) {
+      if (!c || used[c.id]) return false;
+      used[c.id] = 1; out.push({ c: c, kind: kind }); return true;
+    }
+    take(all.slice().sort(function (a, b) { return b.usd - a.usd; })[0], 'top');
+    var nw = all.filter(function (c) { return c.set === '30th' || c.set === 'me02.5'; })
+                .sort(function (a, b) { return b.usd - a.usd; });
+    var one30 = false, me = 0;
+    nw.forEach(function (c) {
+      if (c.set === '30th') { if (!one30 && take(c, 'new')) one30 = true; return; }
+      if (me < 2 && take(c, 'new')) me++;
+    });
+    var gain = all.filter(function (c) { return c.pc && c.pc.rawChgPct > 0 && c.pc.raw >= 20; })
+                  .sort(function (a, b) { return b.pc.rawChgPct - a.pc.rawChgPct; });
+    for (var i = 0, g = 0; i < gain.length && g < 4; i++) { if (take(gain[i], 'gain')) g++; }
+    for (var j = 0; j < nw.length && out.length < 8; j++) take(nw[j], 'new');
+    return out;
+  }
+
+  function renderHot() {
+    var wrap = $('hotTrack');
+    if (!wrap || !DATA) return;
+    var picks = hotPicks();
+    wrap.innerHTML = picks.map(function (p) {
+      var c = p.c, s = setsById[c.set] || {};
+      var label = p.kind === 'top' ? '👑 ' + t('hotTop')
+        : (p.kind === 'new' ? '✨ ' + t('hotNew') : '🔥 +' + nf(c.pc.rawChgPct, 1) + '%');
+      var sub = p.kind === 'gain'
+        ? esc(s.name || c.set) + ' · #' + esc(c.num)
+        : (c.pc && c.pc.psa10 ? 'PSA 10 <b>' + esc(moneyC(c.pc.psa10)) + '</b>'
+                              : esc(s.name || c.set) + ' · #' + esc(c.num));
+      return '<button class="hotc" type="button" data-card="' + esc(c.id) + '" aria-label="' + esc(c.n) + ' — ' + esc(t('hotAria')) + '">' +
+        '<span class="hot-frame"><span class="hot-art">' +
+          '<span class="hot-badge ' + p.kind + '">' + esc(label) + '</span>' +
+          '<img loading="lazy" decoding="async" src="' + esc(c.img) + '" alt="">' +
+        '</span></span>' +
+        '<span class="hot-nm">' + esc(c.n) + '</span>' +
+        '<span class="hot-px">' + money(c.usd) + '</span>' +
+        '<span class="hot-sub">' + sub + '</span>' +
+        '</button>';
+    }).join('');
   }
 
   /* -------------------------------------------------------------- ranking */
@@ -2161,7 +2283,7 @@
       if (b) { b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); }
     });
     syncMidTabs(tab);
-    if (tab === 'rank') { buildSetSelect(); renderRank(); }
+    if (tab === 'rank') { buildSetSelect(); renderHot(); renderRank(); }
     if (tab === 'psa') renderPsa();
     if (tab === 'fx') renderFx();
     if (tab === 'bag') renderBag();
@@ -2214,7 +2336,7 @@
     if (curBtn) {
       state.cur = curBtn.getAttribute('data-cur'); save('pcr_cur', state.cur);
       Array.prototype.forEach.call(document.querySelectorAll('.cur-btn'), function (b) { b.classList.toggle('is-active', b === curBtn); });
-      renderMovers(); renderRank(); renderPsa(); renderFx(); renderBag(); return;
+      renderMovers(); renderRank(); renderPsa(); renderFx(); renderBag(); renderHot(); return;
     }
     var fxBtn = tgt.closest ? tgt.closest('[data-fx]') : null;
     if (fxBtn) { state.fxAmount = Number(fxBtn.getAttribute('data-fx')); $('fxAmount').value = nf(state.fxAmount); renderFx(); return; }
