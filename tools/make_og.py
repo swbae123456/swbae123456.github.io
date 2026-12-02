@@ -52,11 +52,11 @@ CARDS = [
          kicker='JPSAVE.COM · POKÉMON', title='Check the price<br>before you buy', sub='23 card shops · set-by-set prices · PSA 10',
          chips=['23 shops', '3,750+ cards', 'PSA 10 vs raw']),
     dict(slug='mounjaro', lang='ko', accent='#0f766e', icon='/icon-512.png',
-         icon_path='../japan-mounjaro-helper/icon-512.png', out='../japan-mounjaro-helper/img/og',
+         icon_path='img/icon-mounjaro-3d.webp', out='../japan-mounjaro-helper/img/og',
          kicker='JPSAVE.COM · 마운자로', title='일본 마운자로,<br>클리닉 11곳 가격 비교', sub='공개가 비교 · 예약 문구 · 기내 반입 체크',
          chips=['클리닉 11곳', '공개가 비교', '반입 체크리스트']),
     dict(slug='mounjaro', lang='en', accent='#0f766e', icon='/icon-512.png',
-         icon_path='../japan-mounjaro-helper/icon-512.png', out='../japan-mounjaro-helper/img/og',
+         icon_path='img/icon-mounjaro-3d.webp', out='../japan-mounjaro-helper/img/og',
          kicker='JPSAVE.COM · MOUNJARO', title='Mounjaro in Japan,<br>11 clinics compared', sub='Published prices · booking phrases · import checklist',
          chips=['11 clinics', 'real prices', 'import checklist']),
 ]
