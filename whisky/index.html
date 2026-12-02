@@ -1,8 +1,31 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-page-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- lang-router: 비한국어 방문자는 /en/ 으로 보낸다 (크롤러·한국어 사용자·KO 선택자는 제자리) -->
+<script>
+(function(){
+  try{
+    var ua=(navigator.userAgent||'');
+    if(navigator.webdriver||/(bot|crawler|spider|crawl|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|naver|yeti|gptbot|chatgpt|perplexitybot|claudebot|anthropic|applebot|bytespider|petalbot|semrush|ahrefs|mj12bot)/i.test(ua))return;
+    var p=new URLSearchParams(location.search),q=(p.get('lang')||'').toString().toLowerCase();
+    if(q.indexOf('ko')===0)return;
+    if(q.indexOf('en')!==0){
+      var m=null;try{m=localStorage.getItem('jpsave_lang_manual');}catch(e){}
+      if(m==='ko')return;
+      var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+      for(var i=0;i<ls.length;i++){if(String(ls[i]||'').toLowerCase().indexOf('ko')===0)return;}
+    }
+    var path=location.pathname.replace(/index\.html$/,'');
+    if(path.charAt(path.length-1)!=='/')path+='/';
+    try{p.delete('lang');}catch(e){}
+    var qs=p.toString();
+    location.replace(path+'en/'+(qs?'?'+qs:'')+(location.hash||''));
+  }catch(e){}
+})();
+</script>
+<!-- /lang-router -->
 <meta name="theme-color" content="#b45309">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -10,7 +33,7 @@
 <meta name="description" content="도쿄·오사카·후쿠오카 위스키 리쿼샵 23곳의 영업시간·역에서 도보 시간·면세 여부와, 야마자키·하쿠슈·히비키·요이치·이치로스 등 유명 일본 위스키 18종의 종류·일본 정가·리쿼샵 실판매가·한국 시세 비교, 2L·$400 주류 면세 한도 계산기까지 한 화면에서.">
 <link rel="canonical" href="https://jpsave.com/whisky/">
 <link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/">
-<link rel="alternate" hreflang="en" href="https://jpsave.com/whisky/?lang=en">
+<link rel="alternate" hreflang="en" href="https://jpsave.com/whisky/en/">
 <link rel="alternate" hreflang="x-default" href="https://jpsave.com/whisky/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="일본 위스키 방문 도우미">
@@ -1530,7 +1553,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-qs-href]'), function (a) {
       var base = a.getAttribute('data-qs-href');
       if (!base) return;
-      a.setAttribute('href', l === 'en' ? base + (base.indexOf('?') < 0 ? '?lang=en' : '&lang=en') : base);
+      a.setAttribute('href', l === 'en' ? base + 'en/' : base);
     });
   }
   function fmt(n, d) {
@@ -1900,6 +1923,8 @@
       if (q.indexOf('ko') === 0) return 'ko';
       if (q.indexOf('en') === 0) return 'en';
     }
+    var pg = document.documentElement.getAttribute('data-page-lang');
+    if (pg === 'ko' || pg === 'en') return pg;
     var s = saved(KEY_LANG);
     if (s === 'ko' || s === 'en') return s;
     var navs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
@@ -1928,6 +1953,7 @@
       'footSources', 'footHours', 'footDisclaimer', 'footJmh', 'footPk', 'footPolicy'];
     ids.forEach(function (id) { var el = $(id); if (el && d[id]) el.textContent = d[id]; });
     syncQs(l);
+    localizeSiteLinks();
     $('tabbarNav').setAttribute('aria-label', d.tabbarAria);
     $('curKrw').textContent = l === 'en' ? '₩' : '원';
     $('tabShopsL').textContent = d.tabShops;
@@ -1979,8 +2005,39 @@
   }
 
   /* ------------------------------------------------------------------ events */
-  $('langKo').onclick = function () { applyLang('ko', true); };
-  $('langEn').onclick = function () { applyLang('en', true); };
+  /* ── 언어 이동 ────────────────────────────────────────────────────────
+     같은 페이지의 한국어 URL ↔ /en/ URL 로 이동한다. 명시적으로 고른 언어는
+     jpsave_lang_manual 에 남겨 자동 리다이렉트가 되돌리지 않게 한다. */
+  function langPath(l) {
+    var p = location.pathname.replace(/index\.html$/, '');
+    if (p.charAt(p.length - 1) !== '/') p += '/';
+    if (l === 'en') return /(^|\/)en\/$/.test(p) ? p : p + 'en/';
+    return p.replace(/en\/$/, '');
+  }
+  function goLang(l) {
+    var cur = document.documentElement.getAttribute('data-page-lang') || 'ko';
+    try { localStorage.setItem('jpsave_lang_manual', l); } catch (e) { }
+    if (l === cur) { applyLang(l, false); return; }
+    var qs = location.search.replace(/([?&])lang=[^&#]*&?/, '$1').replace(/[?&]$/, '');
+    location.href = langPath(l) + (qs ? (qs.charAt(0) === '?' ? qs : '?' + qs) : '') + (location.hash || '');
+  }
+  /* 영어 화면에서 사이트 안 상호 링크(홈·네 도구)는 /en/ 짝으로 보낸다 */
+  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1 };
+  function localizeSiteLinks() {
+    if ((document.documentElement.getAttribute('data-page-lang') || 'ko') !== 'en') return;
+    var as = document.querySelectorAll('a[href]'), host = location.hostname;
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i], raw = a.getAttribute('href'), u;
+      if (!raw || raw.charAt(0) === '#') continue;
+      try { u = new URL(raw, location.href); } catch (e) { continue; }
+      if (u.hostname !== 'jpsave.com' && u.hostname !== host) continue;
+      if (!SITE_PATHS[u.pathname]) continue;
+      u.pathname = u.pathname + 'en/';
+      a.setAttribute('href', raw.charAt(0) === '/' ? u.pathname + u.search + u.hash : u.toString());
+    }
+  }
+  $('langKo').onclick = function () { goLang('ko'); };
+  $('langEn').onclick = function () { goLang('en'); };
 
   (function bindCur() {
     var btns = document.querySelectorAll('.cur-btn');

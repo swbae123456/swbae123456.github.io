@@ -1,8 +1,31 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-page-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- lang-router: 비한국어 방문자는 /en/ 으로 보낸다 (크롤러·한국어 사용자·KO 선택자는 제자리) -->
+<script>
+(function(){
+  try{
+    var ua=(navigator.userAgent||'');
+    if(navigator.webdriver||/(bot|crawler|spider|crawl|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|naver|yeti|gptbot|chatgpt|perplexitybot|claudebot|anthropic|applebot|bytespider|petalbot|semrush|ahrefs|mj12bot)/i.test(ua))return;
+    var p=new URLSearchParams(location.search),q=(p.get('lang')||'').toString().toLowerCase();
+    if(q.indexOf('ko')===0)return;
+    if(q.indexOf('en')!==0){
+      var m=null;try{m=localStorage.getItem('jpsave_lang_manual');}catch(e){}
+      if(m==='ko')return;
+      var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+      for(var i=0;i<ls.length;i++){if(String(ls[i]||'').toLowerCase().indexOf('ko')===0)return;}
+    }
+    var path=location.pathname.replace(/index\.html$/,'');
+    if(path.charAt(path.length-1)!=='/')path+='/';
+    try{p.delete('lang');}catch(e){}
+    var qs=p.toString();
+    location.replace(path+'en/'+(qs?'?'+qs:'')+(location.hash||''));
+  }catch(e){}
+})();
+</script>
+<!-- /lang-router -->
 <meta name="theme-color" content="#4338ca">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -10,7 +33,7 @@
 <meta name="description" content="도쿄·오사카·후쿠오카 드럭스토어·돈키호테 18곳의 영업시간·면세 여부와, 카베진·로이히츠보코·사론파스·휴족시간·퍼펙트휩·비오레UV·멜라노CC·이치란·다이소 110엔템 등 인기 20종의 일본 참고가·한국 최저가·절약률, 어디서 사면 싼지 매장 1·2·3순위, 5,500엔 면세 달성 계산기까지 한 화면에서.">
 <link rel="canonical" href="https://jpsave.com/shopping/">
 <link rel="alternate" hreflang="ko" href="https://jpsave.com/shopping/">
-<link rel="alternate" hreflang="en" href="https://jpsave.com/shopping/?lang=en">
+<link rel="alternate" hreflang="en" href="https://jpsave.com/shopping/en/">
 <link rel="alternate" hreflang="x-default" href="https://jpsave.com/shopping/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="일본 쇼핑 방문 도우미">
@@ -1166,83 +1189,83 @@
     {id:'roihi', cat:'med', ko:'로이히츠보코 동전파스 156매', en:'Roihi-Tsuboko 156 patches', ja:'ロイヒつぼ膏 156枚', size:'156매', jp:906, kr:12000,
      t:'어깨·허리에 붙이는 지름 2.8cm 온감 파스. 한국인이 가장 많이 사는 품목', tEn:'Warm 2.8cm round patches for shoulders and lower back — the Korean tourist staple',
      where:[['🥇','돈키호테 현장가 649엔','Don Quijote ¥649 on the shelf'],['🥈','선드럭 657엔 + 면세','Sundrug ¥657 + tax-free'],['🥉','OS드럭 — 현금 최저, 면세 없음','OS Drug — cheapest cash, no tax-free']],
-     note:'全国 평균 906엔(ものログ). 한국 약국 최저 12,000원, 직구 7,700원'},
+     note:'全国 평균 906엔(ものログ). 한국 약국 최저 12,000원, 직구 7,700원', noteEn:'Japan average ¥906 (Monolog); cheapest Korean pharmacy ₩12,000, direct import ₩7,700'},
     {id:'cabegin', cat:'med', ko:'카베진 코와 α플러스 300정', en:'Cabagin Kowa α Plus 300 tablets', ja:'キャベジンコーワαプラス 300錠', size:'300정', jp:2325, kr:17900,
      t:'위 점막을 고치는 MMSC 성분. 300정 대용량이 한국에서 가장 비싸게 팔리는 품목', tEn:'MMSC repairs the stomach lining; the 300-tablet box carries the biggest Korean markup',
      where:[['🥇','다이코쿠드럭 1,980엔','Daikoku Drug ¥1,980'],['🥈','마츠키요 2,178엔 + 쿠폰','Matsukiyo ¥2,178 + coupon'],['🥉','돈키호테 — 24시간·면세','Don Quijote — 24h, tax-free']],
-     note:'全国 평균 2,325엔. 국내 약국 최저 17,000원(평균 19,700원)'},
+     note:'全国 평균 2,325엔. 국내 약국 최저 17,000원(평균 19,700원)', noteEn:'Japan average ¥2,325; cheapest Korean pharmacy ₩17,000 (average ₩19,700)'},
     {id:'salonpas', cat:'med', ko:'사론파스 Ae 140매', en:'Salonpas Ae 140 patches', ja:'サロンパスAe 140枚', size:'140매', jp:1738, kr:16900,
      t:'비타민E 배합 냉감 파스. 140매 대용량 박스가 여행 필수품', tEn:'Cooling patches with vitamin E — the 140-sheet box is a trip essential',
      where:[['🥇','이온·대형마트 1,738엔','Aeon / hypermarket ¥1,738'],['🥈','마츠키요·선드럭 면세 + 5~7% 쿠폰','Matsukiyo·Sundrug tax-free + 5–7% coupon'],['🥉','돈키호테 — 늦은 시간까지','Don Quijote — open late']],
-     note:'정가 2,068엔, 할인가 1,738엔. 국내 직구 16,900원'},
+     note:'정가 2,068엔, 할인가 1,738엔. 국내 직구 16,900원', noteEn:'List ¥2,068, discounted ¥1,738; Korean direct import ₩16,900'},
     {id:'kitkat', cat:'food', ko:'킷캣 미니 진한 말차 10매', en:'KitKat Mini Deep Matcha 10 pcs', ja:'キットカットミニ オトナの甘さ 濃い抹茶 10枚', size:'10매', jp:298, kr:5300,
      t:'우지 녹차를 쓴 쌉싸름한 말차. 일본에서만 파는 기념품 초콜릿', tEn:'Bitter Uji matcha — a souvenir chocolate sold only in Japan',
      where:[['🥇','OK스토어 269엔','OK Store ¥269'],['🥈','돈키호테 270엔','Don Quijote ¥270'],['🥉','마츠키요·이온 298엔','Matsukiyo·Aeon ¥298']],
-     note:'全国 평균 298엔. 국내 직구 5,300원'},
+     note:'全国 평균 298엔. 국내 직구 5,300원', noteEn:'Japan average ¥298; Korean direct import ₩5,300'},
     {id:'perfectwhip', cat:'beauty', ko:'센카 퍼펙트휩 120g', en:'Senka Perfect Whip 120g', ja:'SENKA パーフェクトホイップ 120g', size:'120g', jp:489, kr:6290,
      t:'치약처럼 짜서 쓰는 거품형 세안. 한국 올리브영보다 절반 이하', tEn:'A dense foam cleanser in a toothpaste-like tube — under half the Korean price',
      where:[['🥇','이온 398엔','Aeon ¥398'],['🥈','돈키호테 428엔','Don Quijote ¥428'],['🥉','마츠키요 547엔','Matsukiyo ¥547']],
-     note:'全国 평균 489엔. 쿠팡 6,290원'},
+     note:'全国 평균 489엔. 쿠팡 6,290원', noteEn:'Japan average ¥489; Coupang ₩6,290'},
     {id:'bioreuv', cat:'beauty', ko:'비오레 UV 아쿠아리치 워터리 에센스 70g', en:'Biore UV Aqua Rich Watery Essence 70g', ja:'ビオレUV アクアリッチ ウォータリーエッセンス 70g', size:'70g', jp:915, kr:9010,
      t:'SPF50+·PA++++ 수분 타입 선크림. 여름·겨울 상관없이 인기', tEn:'SPF50+ PA++++ watery sunscreen that sells all year',
      where:[['🥇','라쿠텐·아마존 902엔','Rakuten / Amazon ¥902'],['🥈','마츠키요·선드럭 면세','Matsukiyo·Sundrug tax-free'],['🥉','돈키호테 — 매장별 할인','Don Quijote — per-shop discounts']],
-     note:'全国 평균 915엔(70g). 에누리 최저 9,010원'},
+     note:'全国 평균 915엔(70g). 에누리 최저 9,010원', noteEn:'Japan average ¥915 (70 g); lowest Korean listing ₩9,010'},
     {id:'melano', cat:'beauty', ko:'멜라노CC 약용 심기미 집중 프리미엄 미용액 20ml', en:'Melano CC Premium Essence 20ml', ja:'メラノCC 薬用しみ集中対策プレミアム美容液 20ml', size:'20ml', jp:1538, kr:19000,
      t:'활성 비타민C 유도체 배합 미용액. 얼굴에 바를 때 눈에 띄게 빨리 준다', tEn:'Vitamin C derivative essence — the fast-moving Korean pick',
      where:[['🥇','OS드럭 999엔 — 현금만','OS Drug ¥999 — cash only'],['🥈','돈키호테 1,280엔','Don Quijote ¥1,280'],['🥉','선드럭 1,581엔','Sundrug ¥1,581']],
-     note:'全国 평균 1,538엔. 국내 직구 19,000원'},
+     note:'全国 평균 1,538엔. 국내 직구 19,000원', noteEn:'Japan average ¥1,538; Korean direct import ₩19,000'},
     {id:'kyusoku', cat:'med', ko:'휴족시간 쿨링시트 18매', en:'Kyusoku Jikan cooling sheets 18', ja:'休足時間 足すっきりシート 18枚', size:'18매', jp:896, kr:9700,
      t:'걸어 다닌 날 밤에 붙이는 다리용 냉각 시트. 여행 마지막 날 필수', tEn:'Cooling leg sheets for the night after a long walking day',
      where:[['🥇','마츠키요 신사이바시 877엔','Matsukiyo Shinsaibashi ¥877'],['🥈','선드럭 921엔','Sundrug ¥921'],['🥉','돈키호테 — 매장별 차이','Don Quijote — varies by shop']],
-     note:'全国 평균 896엔. 쿠팡 9,700원'},
+     note:'全国 평균 896엔. 쿠팡 9,700원', noteEn:'Japan average ¥896; Coupang ₩9,700'},
     {id:'ryukakusan', cat:'med', ko:'료각산 다이렉트 스틱 민트 16포', en:'Ryukakusan Direct Stick Mint 16', ja:'龍角散ダイレクト スティック ミント 16包', size:'16포', jp:675, kr:9690,
      t:'물 없이 먹는 목 건조·기침 과립. 비행기 안에서도 먹기 좋다', tEn:'Throat granules you take without water — handy on the plane',
      where:[['🥇','마츠키요 니시신주쿠 657엔','Matsumotokiyoshi Nishi-Shinjuku ¥657'],['🥈','스기약국 712엔','Sugi Pharmacy ¥712'],['🥉','돈키호테 — 여행용 묶음 판매','Don Quijote — travel multipacks']],
-     note:'全国 평균 675엔. 국내 직구 9,690원'},
+     note:'全国 평균 675엔. 국내 직구 9,690원', noteEn:'Japan average ¥675; Korean direct import ₩9,690'},
     {id:'arinamin', cat:'med', ko:'아리나민 EX 플러스 60정', en:'Arinamin EX Plus 60 tablets', ja:'アリナミンEXプラス 60錠', size:'60정', jp:2070, kr:24990,
      t:'비타민 B1·B6·B12 주력. 눈의 피로·어깨결림에 쓰는 일본 대표 영양제', tEn:'B-vitamin complex for eye strain and stiff shoulders',
      where:[['🥇','요도바시 1,800엔','Yodobashi ¥1,800'],['🥈','스기약국 2,068엔','Sugi Pharmacy ¥2,068'],['🥉','돈키호테 — 세트 할인','Don Quijote — bundle deals']],
-     note:'정가 2,398엔, 全国 평균 2,070엔. 국내 직구 24,990원'},
+     note:'정가 2,398엔, 全国 평균 2,070엔. 국내 직구 24,990원', noteEn:'List ¥2,398, Japan average ¥2,070; Korean direct import ₩24,990'},
     {id:'gokujyun', cat:'beauty', ko:'하다라보 극윤 히알루론액 170ml', en:'Hada Labo Gokujyun Lotion 170ml', ja:'肌ラボ 極潤ヒアルロン液 170ml', size:'170ml', jp:902, kr:9300,
      t:'무향·무착색 히알루론 화장수. 대용량이지만 가벼워 캐리어에 부담 없음', tEn:'Fragrance-free hyaluronic lotion in a light 170ml bottle',
      where:[['🥇','라쿠텐 823엔','Rakuten ¥823'],['🥈','마츠키요 902엔','Matsukiyo ¥902'],['🥉','돈키호테 — 세트 구성','Don Quijote — sets']],
-     note:'정가 902엔, 온라인 823엔. 쿠팡 9,300원'},
+     note:'정가 902엔, 온라인 823엔. 쿠팡 9,300원', noteEn:'List ¥902, online ¥823; Coupang ₩9,300'},
     {id:'nivea', cat:'beauty', ko:'니베아 크림 169g (청통)', en:'Nivea Creme 169g blue tin', ja:'ニベアクリーム 169g', size:'169g', jp:594, kr:10000,
      t:'일본판 청통. 한국 가격의 절반 수준이라 여러 개 사는 사람이 많다', tEn:'The Japanese blue tin — often bought three or four at a time',
      where:[['🥇','라쿠텐 526엔','Rakuten ¥526'],['🥈','드럭세임스 599엔','Drug Seims ¥599'],['🥉','마츠키요 657엔','Matsukiyo ¥657']],
-     note:'온라인 최저 526엔, 요도바시 594엔. 쿠팡 10,000원'},
+     note:'온라인 최저 526엔, 요도바시 594엔. 쿠팡 10,000원', noteEn:'Online from ¥526, Yodobashi ¥594; Coupang ₩10,000'},
     {id:'ichiran', cat:'food', ko:'이치란 라멘 박다 세면 스트레이트 5식', en:'Ichiran Hakata thin noodles, 5 servings', ja:'一蘭ラーメン 博多細麺ストレート 5食入', size:'5식', jp:2300, kr:16740,
      t:'이치란 매장에서만 파는 기념품 라멘. 5식 박스가 선물용 기본', tEn:'The take-home ramen from Ichiran — the 5-serving box is the default gift',
      where:[['🥇','이치란 직영점·공식 2,300엔','Ichiran shops / official ¥2,300'],['🥈','돈키호테 일부 매장','Some Don Quijote stores'],['🥉','한국은 쿠팡이 더 쌈 16,740원','In Korea Coupang is cheaper (₩16,740)']],
-     note:'정가 2,300엔(세금 포함). 국내 쿠팡 16,740원 — 일본이 더 비쌀 수 있음'},
+     note:'정가 2,300엔(세금 포함). 국내 쿠팡 16,740원 — 일본이 더 비쌀 수 있음', noteEn:'List ¥2,300 (tax included); Coupang Korea ₩16,740 — Japan can be the dearer side'},
     {id:'royce', cat:'food', ko:'로이즈 생초콜릿 오레 20입', en:"Royce' Nama Chocolate Ore 20 pcs", ja:'ロイズ 生チョコレート[オーレ] 20粒', size:'20입', jp:1215, kr:20440,
      t:'홋카이도 생크림 생초콜릿. 냉장 필수라 마지막 날 사야 한다', tEn:'Hokkaido cream nama chocolate — buy it on your last day, it needs refrigeration',
      where:[['🥇','로이즈 공식 1,215엔','Royce official ¥1,215'],['🥈','돈키호테 냉장 진열 매장','Don Quijote chilled shelves'],['🥉','백화점·공항 기념품점','Department stores / airport shops']],
-     note:'정가 1,215엔. 국내 쿠팡 직배송 20,440원'},
+     note:'정가 1,215엔. 국내 쿠팡 직배송 20,440원', noteEn:'List ¥1,215; Coupang Korea direct delivery ₩20,440'},
     {id:'orihiro', cat:'food', ko:'오리히로 푸룬토 곤약젤리 12개입', en:'Orihiro Purunto Konjac Jelly 12 pcs', ja:'オリヒロ ぷるんと蒟蒻ゼリー パウチ 12個', size:'12개', jp:228, kr:14980,
      t:'한입에 짜먹는 곤약젤리. 냉동 아니어도 되지만 기내 액체류 규정 확인', tEn:'Squeeze-pouch konjac jelly — check the cabin liquid rule before you pack it',
      where:[['🥇','요도바시 218엔','Yodobashi ¥218'],['🥈','선드럭 235엔','Sundrug ¥235'],['🥉','돈키호테 — 대량 진열','Don Quijote — bulk shelves']],
-     note:'정가 267엔, 全国 평균 228엔. 국내 수입 12개 14,980원(쿠팡)'},
+     note:'정가 267엔, 全国 평균 228엔. 국내 수입 12개 14,980원(쿠팡)', noteEn:'List ¥267, Japan average ¥228; imported 12-pack in Korea ₩14,980 (Coupang)'},
     {id:'alfort', cat:'food', ko:'부르봉 알포트 미니 초콜릿 12개입', en:'Bourbon Alfort mini chocolate 12', ja:'ブルボン アルフォートミニチョコレート 12個', size:'12개', jp:148, kr:2500,
      t:'통밀 비스킷에 초콜릿을 올린 100엔 안팎의 간식. 박스째 사는 사람이 많다', tEn:'Wholemeal biscuit with chocolate — the classic cheap souvenir snack',
      where:[['🥇','OK스토어 101엔','OK Store ¥101'],['🥈','마츠키요 116엔','Matsukiyo ¥116'],['🥉','돈키호테 179엔','Don Quijote ¥179']],
-     note:'全国 중앙값 148엔. 국내 2,500원'},
+     note:'全国 중앙값 148엔. 국내 2,500원', noteEn:'Japan median ¥148; Korea ₩2,500'},
     {id:'daiso-hanger', cat:'daiso', ko:'다이소 접이식 옷걸이 (집게 포함)', en:'Daiso folding hanger with pinch', ja:'折りたたみハンガー（ピンチ付）', size:'1개', jp:110, kr:1000,
      t:'7×13.5cm로 접혀 가방에 들어가는 여행용 옷걸이. 110엔 균일가', tEn:'Folds to 7×13.5cm — a travel hanger for the 110-yen flat price',
      where:[['🥇','다이소 전 매장 110엔','Any Daiso ¥110'],['🥈','캔두·왓츠 동급 110엔','Can Do / Watts ¥110'],['🥉','돈키호테 유사품 200~300엔','Don Quijote equivalents ¥200–300']],
-     note:'다이소 정가 110엔(세금 포함). 한국 다이소 1,000원'},
+     note:'다이소 정가 110엔(세금 포함). 한국 다이소 1,000원', noteEn:'Daiso list ¥110 (tax included); Daiso Korea ₩1,000'},
     {id:'daiso-pouch', cat:'daiso', ko:'다이소 말아서 정리하는 분리 파우치', en:'Daiso roll-up sorting pouch', ja:'くるっとまとまる仕分けポーチ（fun trip）', size:'1개', jp:110, kr:1000,
      t:'3칸으로 나뉘고 고무줄로 말아 묶는 여행 파우치. 화장품·상비품 정리에 최적', tEn:'Three pockets that roll up with an elastic band — for cosmetics and pills',
      where:[['🥇','다이소 전 매장 110엔','Any Daiso ¥110'],['🥈','다이소 하라주쿠·신사이바시 재고 많음','Best stock at Harajuku / Shinsaibashi'],['🥉','돈키호테 유사품 300~500엔','Don Quijote equivalents ¥300–500']],
-     note:'다이소 정가 110엔. 한국 다이소 1,000원'},
+     note:'다이소 정가 110엔. 한국 다이소 1,000원', noteEn:'Daiso list ¥110; Daiso Korea ₩1,000'},
     {id:'daiso-dust', cat:'daiso', ko:'다이소 먼지 미니 랙 (봉투 걸이 휴지통)', en:'Daiso dust mini rack', ja:'ダストミニラック', size:'1개', jp:110, kr:1000,
      t:'비닐봉투를 걸면 작은 휴지통이 되는 34.5cm 랙. 호텔 방·차 안에 좋다', tEn:'Hang a plastic bag and it becomes a small bin — 34.5cm tall',
      where:[['🥇','다이소 전 매장 110엔','Any Daiso ¥110'],['🥈','다이소 대형점(원목·신사이바시)','Bigger Daiso stores'],['🥉','돈키호테 유사품 300~500엔','Don Quijote equivalents ¥300–500']],
-     note:'다이소 정가 110엔. 한국 다이소 1,000원'},
+     note:'다이소 정가 110엔. 한국 다이소 1,000원', noteEn:'Daiso list ¥110; Daiso Korea ₩1,000'},
     {id:'daiso-box', cat:'daiso', ko:'다이소 쌓을 수 있는 수납 박스 (화이트)', en:'Daiso stackable storage box (white)', ja:'積み重ね収納ボックス（ホワイト）15.2×21.5×8.3cm', size:'1개', jp:110, kr:1000,
      t:'15.2×21.5×8.3cm. 서랍·책상 정리에 쓰는 110엔 기본 박스', tEn:'15.2×21.5×8.3cm — the 110-yen box for drawers and desks',
      where:[['🥇','다이소 전 매장 110엔','Any Daiso ¥110'],['🥈','다이소 수납 코너 재고 많음','Daiso storage aisle'],['🥉','돈키호테 유사품 300~500엔','Don Quijote equivalents ¥300–500']],
-     note:'다이소 정가 110엔. 한국 다이소 1,000원'}
+     note:'다이소 정가 110엔. 한국 다이소 1,000원', noteEn:'Daiso list ¥110; Daiso Korea ₩1,000'}
   ];
 
   var CATS = [
@@ -1501,7 +1524,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-qs-href]'), function (a) {
       var base = a.getAttribute('data-qs-href');
       if (!base) return;
-      a.setAttribute('href', l === 'en' ? base + (base.indexOf('?') < 0 ? '?lang=en' : '&lang=en') : base);
+      a.setAttribute('href', l === 'en' ? base + 'en/' : base);
     });
   }
   function fmt(n, d) {
@@ -1614,7 +1637,7 @@
         '</div>' +
         '<div class="judge ' + cls + '"><span>' + esc(t('vsKr')) + '</span><span>' + esc(word) + ' <b>' + fmt(pct) + '%</b><small>' + (lang === 'ko' ? '면세 기준' : 'tax-free') + '</small></span></div>' +
         '<div class="iwhere"><span class="lb">' + esc(t('whereL')) + '</span><ol>' + whereRows + '</ol></div>' +
-        '<p class="inote">' + esc(convMoney(it.note)) + '</p>' +
+        '<p class="inote">' + esc(convMoney(lang === 'ko' ? it.note : (it.noteEn || it.note))) + '</p>' +
         '<button type="button" class="add-calc" data-add="' + esc(it.id) + '">' + esc(t('addCalc')) + '</button>' +
         (it.id === 'roihi'
           ? '<a class="cp-link" href="https://link.coupang.com/a/i3Z2bLZ7Nk" target="_blank" rel="noopener noreferrer sponsored">' + esc(t('cpLink')) + '</a>' +
@@ -1908,6 +1931,8 @@
       if (q.indexOf('ko') === 0) return 'ko';
       if (q.indexOf('en') === 0) return 'en';
     }
+    var pg = document.documentElement.getAttribute('data-page-lang');
+    if (pg === 'ko' || pg === 'en') return pg;
     var s = saved(KEY_LANG);
     if (s === 'ko' || s === 'en') return s;
     var navs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
@@ -1930,6 +1955,10 @@
       'cpnTitle', 'cpnSub', 'cpnBadge', 'cpnFoot',
       'affCtaDeal', 'cpCtaCoupang', 'hotelTitle', 'hotelIntro', 'hotelNote'];
     ids.forEach(function (id) { var el = $(id); if (el && d[id]) el.textContent = d[id]; });
+    /* 제휴 카드 3장이 같은 id(affCtaDeal)를 쓰고 있어 $()는 첫 장만 바꾼다 — 나머지도 함께 */
+    Array.prototype.forEach.call(document.querySelectorAll('.aff-cta'), function (el) {
+      if (d.affCtaDeal) el.textContent = d.affCtaDeal;
+    });
     /* 하단 탭 5개 — DOM id(tabItemsL…)와 번역 키(tabItems…)가 달라 따로 연결 */
     $('tabItemsL').textContent = d.tabItems;
     $('tabCalcL').textContent = d.tabCalc;
@@ -1946,6 +1975,7 @@
     $('tabbarNav').setAttribute('aria-label', d.tabbarAria);
     $('midTabs').setAttribute('aria-label', d.tabbarAria);
     syncQs(l);
+    localizeSiteLinks();
     $('pillDate').innerHTML = '<span id="pillDateL">' + esc(t('pillDate')) + '</span> <b>' + RATE_DATE + '</b>';
     $('pillCountTxt').innerHTML = esc(t('pillCount'))
       .replace('{i}', '<b>' + ITEMS.length + '</b>')
@@ -2004,8 +2034,39 @@
   }
 
   /* ------------------------------------------------------------------ events */
-  $('langKo').onclick = function () { applyLang('ko', true); };
-  $('langEn').onclick = function () { applyLang('en', true); };
+  /* ── 언어 이동 ────────────────────────────────────────────────────────
+     같은 페이지의 한국어 URL ↔ /en/ URL 로 이동한다. 명시적으로 고른 언어는
+     jpsave_lang_manual 에 남겨 자동 리다이렉트가 되돌리지 않게 한다. */
+  function langPath(l) {
+    var p = location.pathname.replace(/index\.html$/, '');
+    if (p.charAt(p.length - 1) !== '/') p += '/';
+    if (l === 'en') return /(^|\/)en\/$/.test(p) ? p : p + 'en/';
+    return p.replace(/en\/$/, '');
+  }
+  function goLang(l) {
+    var cur = document.documentElement.getAttribute('data-page-lang') || 'ko';
+    try { localStorage.setItem('jpsave_lang_manual', l); } catch (e) { }
+    if (l === cur) { applyLang(l, false); return; }
+    var qs = location.search.replace(/([?&])lang=[^&#]*&?/, '$1').replace(/[?&]$/, '');
+    location.href = langPath(l) + (qs ? (qs.charAt(0) === '?' ? qs : '?' + qs) : '') + (location.hash || '');
+  }
+  /* 영어 화면에서 사이트 안 상호 링크(홈·네 도구)는 /en/ 짝으로 보낸다 */
+  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1 };
+  function localizeSiteLinks() {
+    if ((document.documentElement.getAttribute('data-page-lang') || 'ko') !== 'en') return;
+    var as = document.querySelectorAll('a[href]'), host = location.hostname;
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i], raw = a.getAttribute('href'), u;
+      if (!raw || raw.charAt(0) === '#') continue;
+      try { u = new URL(raw, location.href); } catch (e) { continue; }
+      if (u.hostname !== 'jpsave.com' && u.hostname !== host) continue;
+      if (!SITE_PATHS[u.pathname]) continue;
+      u.pathname = u.pathname + 'en/';
+      a.setAttribute('href', raw.charAt(0) === '/' ? u.pathname + u.search + u.hash : u.toString());
+    }
+  }
+  $('langKo').onclick = function () { goLang('ko'); };
+  $('langEn').onclick = function () { goLang('en'); };
   (function bindCur() {
     var btns = document.querySelectorAll('.cur-btn');
     for (var i = 0; i < btns.length; i++) {

@@ -1,8 +1,31 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-page-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- lang-router: 비한국어 방문자는 /en/ 으로 보낸다 (크롤러·한국어 사용자·KO 선택자는 제자리) -->
+<script>
+(function(){
+  try{
+    var ua=(navigator.userAgent||'');
+    if(navigator.webdriver||/(bot|crawler|spider|crawl|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|naver|yeti|gptbot|chatgpt|perplexitybot|claudebot|anthropic|applebot|bytespider|petalbot|semrush|ahrefs|mj12bot)/i.test(ua))return;
+    var p=new URLSearchParams(location.search),q=(p.get('lang')||'').toString().toLowerCase();
+    if(q.indexOf('ko')===0)return;
+    if(q.indexOf('en')!==0){
+      var m=null;try{m=localStorage.getItem('jpsave_lang_manual');}catch(e){}
+      if(m==='ko')return;
+      var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+      for(var i=0;i<ls.length;i++){if(String(ls[i]||'').toLowerCase().indexOf('ko')===0)return;}
+    }
+    var path=location.pathname.replace(/index\.html$/,'');
+    if(path.charAt(path.length-1)!=='/')path+='/';
+    try{p.delete('lang');}catch(e){}
+    var qs=p.toString();
+    location.replace(path+'en/'+(qs?'?'+qs:'')+(location.hash||''));
+  }catch(e){}
+})();
+</script>
+<!-- /lang-router -->
 <meta name="naver-site-verification" content="992fe1d474c63472ef3f0ee8414281c0d81fe2ba" />
 <meta name="naver-site-verification" content="72aa0728cbb0cbc9cc098616c1e51496f895ff4a" />
 <meta name="google-site-verification" content="R8ZkyKWnUjYzxGQ7e05lfaKOGyCMMrprvXJchOBnHaQ" />
@@ -14,7 +37,7 @@
 <meta name="description" content="일본 여행·쇼핑, 아는 만큼 아끼세요. 쇼핑 도우미(돈키·드럭스토어 20템 면세 계산), 마운자로 클리닉 11곳 공개가 비교, 위스키 리쿼샵 23곳 영업시간·한일 시세, 포켓몬 카드숍 23곳 위치·팩별 시세·PSA 10까지 한곳에 모았습니다.">
 <link rel="canonical" href="https://jpsave.com/">
 <link rel="alternate" hreflang="ko" href="https://jpsave.com/">
-<link rel="alternate" hreflang="en" href="https://jpsave.com/?lang=en">
+<link rel="alternate" hreflang="en" href="https://jpsave.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://jpsave.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="jpsave.com">
@@ -475,6 +498,8 @@
       if (q.indexOf('ko') === 0) return 'ko';
       if (q.indexOf('en') === 0) return 'en';
     }
+    var pg = document.documentElement.getAttribute('data-page-lang');
+    if (pg === 'ko' || pg === 'en') return pg;
     var s = saved();
     if (s) return s;
     var navs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
@@ -494,10 +519,16 @@
       var k = nodes[i].getAttribute('data-i18n');
       if (d[k] !== undefined) nodes[i].textContent = d[k];
     }
-    $('linkMounjaro').href = SUB.mounjaro + '?lang=' + l;
-    $('linkPokemon').href = SUB.pokemon + '?lang=' + l;
-    $('linkWhisky').href = SUB.whisky + '?lang=' + l;
-    $('linkShopping').href = SUB.shopping + '?lang=' + l;
+    var sfx = (l === 'en' ? 'en/' : '');
+    $('linkMounjaro').href = SUB.mounjaro + sfx;
+    $('linkPokemon').href = SUB.pokemon + sfx;
+    $('linkWhisky').href = SUB.whisky + sfx;
+    $('linkShopping').href = SUB.shopping + sfx;
+    /* 카드 아래 경로 표시도 실제 언어 주소로 (영어면 jpsave.com/shopping/en/) */
+    Array.prototype.forEach.call(document.querySelectorAll('a.app'), function (a) {
+      var gp = a.querySelector('.go-path');
+      if (gp) gp.textContent = 'jpsave.com' + a.getAttribute('href');
+    });
     $('langKo').classList.toggle('is-active', l === 'ko');
     $('langEn').classList.toggle('is-active', l === 'en');
     $('langKo').setAttribute('aria-pressed', l === 'ko' ? 'true' : 'false');
@@ -514,8 +545,39 @@
     }
   }
 
-  $('langKo').onclick = function () { apply('ko', true); };
-  $('langEn').onclick = function () { apply('en', true); };
+  /* ── 언어 이동 ────────────────────────────────────────────────────────
+     같은 페이지의 한국어 URL ↔ /en/ URL 로 이동한다. 명시적으로 고른 언어는
+     jpsave_lang_manual 에 남겨 자동 리다이렉트가 되돌리지 않게 한다. */
+  function langPath(l) {
+    var p = location.pathname.replace(/index\.html$/, '');
+    if (p.charAt(p.length - 1) !== '/') p += '/';
+    if (l === 'en') return /(^|\/)en\/$/.test(p) ? p : p + 'en/';
+    return p.replace(/en\/$/, '');
+  }
+  function goLang(l) {
+    var cur = document.documentElement.getAttribute('data-page-lang') || 'ko';
+    try { localStorage.setItem('jpsave_lang_manual', l); } catch (e) { }
+    if (l === cur) { apply(l, false); return; }
+    var qs = location.search.replace(/([?&])lang=[^&#]*&?/, '$1').replace(/[?&]$/, '');
+    location.href = langPath(l) + (qs ? (qs.charAt(0) === '?' ? qs : '?' + qs) : '') + (location.hash || '');
+  }
+  /* 영어 화면에서 사이트 안 상호 링크(홈·네 도구)는 /en/ 짝으로 보낸다 */
+  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1 };
+  function localizeSiteLinks() {
+    if ((document.documentElement.getAttribute('data-page-lang') || 'ko') !== 'en') return;
+    var as = document.querySelectorAll('a[href]'), host = location.hostname;
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i], raw = a.getAttribute('href'), u;
+      if (!raw || raw.charAt(0) === '#') continue;
+      try { u = new URL(raw, location.href); } catch (e) { continue; }
+      if (u.hostname !== 'jpsave.com' && u.hostname !== host) continue;
+      if (!SITE_PATHS[u.pathname]) continue;
+      u.pathname = u.pathname + 'en/';
+      a.setAttribute('href', raw.charAt(0) === '/' ? u.pathname + u.search + u.hash : u.toString());
+    }
+  }
+  $('langKo').onclick = function () { goLang('ko'); };
+  $('langEn').onclick = function () { goLang('en'); };
   apply(detect(), false);
 })();
 </script>

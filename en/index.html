@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" data-page-lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>jpsave.com — Japan Shopping, Mounjaro, Whisky & Pokémon Card Shop Helpers</title>
+<meta name="description" content="Free Japan travel tools that run in the browser: 20 drugstore and Don Quijote picks with Japan–Korea prices and a duty-free calculator, mounjaro clinic prices published by 11 clinics, 23 liquor shops with Japan–Korea whisky prices, and 23 Pokémon card shops with set-by-set prices and PSA 10 comparisons.">
+<link rel="canonical" href="https://jpsave.com/en/">
+<link rel="alternate" hreflang="ko" href="https://jpsave.com/">
+<link rel="alternate" hreflang="en" href="https://jpsave.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://jpsave.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jpsave.com">
+<meta property="og:title" content="jpsave.com — Japan shopping, mounjaro, whisky & Pokémon card helpers">
+<meta property="og:description" content="Four free Japan trip tools: shopping prices and tax-free math, mounjaro clinics, whisky shops and Pokémon card shops. No install.">
+<meta property="og:url" content="https://jpsave.com/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image" content="https://jpsave.com/jpsave-logo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="jpsave.com logo — JP seal in a red circle">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="jpsave.com — Japan travel tool set">
+<meta name="twitter:description" content="Japan shopping, mounjaro, whisky and Pokémon card shop helpers. Free information site.">
+<meta name="twitter:image" content="https://jpsave.com/jpsave-logo.png">
+<meta name="twitter:image:alt" content="jpsave.com logo — JP seal in a red circle">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://jpsave.com/en/#website",
+      "url": "https://jpsave.com/en/",
+      "name": "jpsave.com — Japan travel & shopping helpers",
+      "alternateName": "일본 여행·쇼핑 방문 도우미",
+      "description": "A free information site that collects the prices, shop locations, tax-free rules and import notes needed for shopping, mounjaro, whisky and Pokémon cards in Japan.",
+      "inLanguage": [
+        "en",
+        "ko"
+      ],
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://jpsave.com/#org",
+        "name": "jpsave.com",
+        "url": "https://jpsave.com/",
+        "logo": "https://jpsave.com/jpsave-logo.png",
+        "email": "swbae123456@users.noreply.github.com"
+      }
+    }
+  ]
+}</script>
+<meta name="naver-site-verification" content="992fe1d474c63472ef3f0ee8414281c0d81fe2ba" />
+<meta name="naver-site-verification" content="72aa0728cbb0cbc9cc098616c1e51496f895ff4a" />
+<meta name="google-site-verification" content="R8ZkyKWnUjYzxGQ7e05lfaKOGyCMMrprvXJchOBnHaQ" />
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" type="image/png" href="/jpsave-logo.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  @font-face{
+    font-family:'PretendardQS';
+    src:url('/fonts/pretendard-qs.woff2') format('woff2');
+    font-weight:45 920; font-style:normal; font-display:swap;
+  }
+  :root {
+    --bg: #f6f7fb;
+    --glow: #e7ecff;
+    --glow-0: rgba(231, 236, 255, 0);
+    --card: #ffffff;
+    --card-alt: #ffffff;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --line: #e3e8f0;
+    --line-soft: #eff3f9;
+    --brand: #ec2e16;
+    --indigo: #4338ca;
+    --indigo-soft: #eef2ff;
+    --indigo-line: #dfe4ff;
+    --switch-bg: #f1f3f9;
+    --switch-on: #ffffff;
+    --radius: 20px;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 12px 28px rgba(15, 23, 42, .07);
+    --font: 'PretendardQS', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Hiragino Sans', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background:
+      radial-gradient(900px 420px at 50% -12%, var(--glow) 0%, var(--glow-0) 70%),
+      var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.55;
+    letter-spacing: -.01em;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    min-height: 100dvh;
+    padding: 26px 16px calc(30px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; }
+  .brand-logo {
+    width: 32px; height: 32px; border-radius: 9px; flex: 0 0 auto;
+    display: block; box-shadow: 0 2px 8px rgba(236, 46, 22, .18);
+  }
+  .brand-name {
+    font-size: 16px; font-weight: 800; letter-spacing: -.03em;
+    color: var(--ink); line-height: 1;
+  }
+  .brand-name .dot { color: var(--brand); }
+  .lang-switch {
+    margin-left: auto; flex: 0 0 auto; display: flex; gap: 2px;
+    background: var(--switch-bg); border: 1px solid var(--line);
+    padding: 3px; border-radius: 999px;
+  }
+  .lang-btn {
+    border: 0; background: transparent; font-family: var(--font);
+    font-size: 11px; font-weight: 800; color: var(--muted);
+    padding: 5px 8px; border-radius: 999px; cursor: pointer;
+    line-height: 1.1; min-width: 34px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lang-btn.is-active { background: var(--switch-on); color: var(--brand); box-shadow: 0 1px 4px rgba(15, 23, 42, .16); }
+  .lang-btn:focus-visible { outline: 2px solid var(--indigo); outline-offset: 1px; }
+  .mark {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: .02em;
+    color: var(--indigo); background: var(--indigo-soft);
+    border: 1px solid var(--indigo-line); border-radius: 999px; padding: 6px 12px;
+  }
+  .eyebrow {
+    margin: 15px 0 0; font-size: 10.5px; font-weight: 800;
+    letter-spacing: .15em; text-transform: uppercase; color: var(--brand);
+    line-height: 1.2;
+  }
+  h1 {
+    font-size: 28px; line-height: 1.24; letter-spacing: -.035em; margin: 7px 0 11px;
+    word-break: keep-all; -webkit-text-wrap: balance; text-wrap: balance;
+  }
+  h1 .dot { color: var(--indigo); }
+  .lead { font-size: 15px; line-height: 1.7; color: #334155; margin: 0 0 22px;
+    -webkit-text-wrap: balance; text-wrap: balance; }
+
+  .apps { display: grid; gap: 14px; }
+
+  a.app {
+    position: relative; display: block; overflow: hidden;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 19px 17px 16px;
+    text-decoration: none; color: inherit;
+    box-shadow: var(--shadow);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .apps .app:nth-child(2n) { background: var(--card-alt); }
+  a.app::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  }
+  a.app::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 130px;
+    background: radial-gradient(150px 96px at 6% 0%, var(--accent-soft) 0%, rgba(255, 255, 255, 0) 72%);
+    pointer-events: none; z-index: 0;
+  }
+  a.app > * { position: relative; z-index: 1; }
+  a.app:active { transform: scale(.99); }
+  a.app:hover { border-color: var(--accent-line); }
+  a.app:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .app .top { display: flex; align-items: center; gap: 13px; }
+  .app .ico {
+    width: 52px; height: 52px; border-radius: 14px; flex: 0 0 auto;
+    display: block; background: #fff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .08), 0 7px 16px -7px rgba(15, 23, 42, .3), 0 0 0 1px rgba(15, 23, 42, .07);
+    position: relative; overflow: hidden;
+  }
+  .app .ico img { display: block; width: 52px; height: 52px; object-fit: cover; }
+
+  .app h2 { font-size: 18.5px; font-weight: 800; margin: 0; letter-spacing: -.03em; line-height: 1.3; color: var(--ink); }
+  .app .kicker { font-size: 12.5px; color: #475569; font-weight: 700; letter-spacing: .01em; margin: 5px 0 0; }
+
+  .app ul { list-style: none; margin: 15px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .app li {
+    font-size: 14.5px; font-weight: 500; color: #1e293b; line-height: 1.5;
+    padding: 9.5px 0 9.5px 20px; position: relative;
+  }
+  .app li + li { border-top: 1px solid var(--line-soft); }
+  .app li::before {
+    content: ""; position: absolute; left: 5px; top: 17px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--dot);
+  }
+  html[lang="en"] .app li { letter-spacing: -.015em; font-size: 14px; }
+
+  .app .go {
+    margin-top: 14px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+  }
+  .app .go-path {
+    font-size: 11px; font-weight: 600; letter-spacing: 0; color: var(--muted);
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .app .pill {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    color: #fff; font-size: 12.8px; font-weight: 800; letter-spacing: -.02em;
+    padding: 9px 14px; border-radius: 999px; line-height: 1;
+    box-shadow: 0 7px 15px -7px var(--pill-shadow), inset 0 1px 0 rgba(255, 255, 255, .26);
+    transition: transform .15s ease;
+  }
+  .app .pill .arw { font-style: normal; font-size: 13px; line-height: 1; opacity: .95; transform: translateY(-.5px); }
+  a.app:active .pill { transform: scale(.96); }
+
+  /* ---- per-card accent ---- */
+  .app.shopping {
+    --accent: #4f46e5; --accent-2: #3730a3; --dot: #4f46e5;
+    --accent-soft: rgba(99, 102, 241, .13); --accent-line: #c7d2fe;
+    --pill-shadow: rgba(79, 70, 229, .55);
+  }
+  .app.mounjaro {
+    --accent: #0d9488; --accent-2: #115e59; --dot: #0d9488;
+    --accent-soft: rgba(20, 184, 166, .14); --accent-line: #99f6e4;
+    --pill-shadow: rgba(13, 148, 136, .55);
+  }
+  .app.whisky {
+    --accent: #d97706; --accent-2: #92400e; --dot: #d97706;
+    --accent-soft: rgba(245, 158, 11, .16); --accent-line: #fde68a;
+    --pill-shadow: rgba(217, 119, 6, .55);
+  }
+  .app.pokemon {
+    --accent: #dc2626; --accent-2: #991b1b; --dot: #dc2626;
+    --accent-soft: rgba(239, 68, 68, .14); --accent-line: #fecaca;
+    --pill-shadow: rgba(220, 38, 38, .55);
+  }
+
+  footer {
+    margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
+    font-size: 11.5px; line-height: 1.7; color: var(--muted);
+  }
+  footer p { margin: 0 0 6px; }
+  footer .foot-legal { margin-top: 9px; }
+  footer .foot-legal a { color: var(--ink-2); text-decoration: none; font-weight: 700; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+  footer .foot-legal a:hover { color: var(--brand); border-color: var(--brand); }
+
+  /* ---- dark mode ---- */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0f19;
+      --glow: rgba(79, 70, 229, .22);
+      --glow-0: rgba(79, 70, 229, 0);
+      --card: #1e293b;
+      --card-alt: #182030;
+      --ink: #f8fafc;
+      --ink-2: #cbd5e1;
+      --muted: #94a3b8;
+      --line: rgba(255, 255, 255, .14);
+      --line-soft: rgba(255, 255, 255, .08);
+      --brand: #ff6b52;
+      --indigo: #a5b4fc;
+      --indigo-soft: rgba(99, 102, 241, .18);
+      --indigo-line: rgba(165, 180, 252, .38);
+      --switch-bg: rgba(255, 255, 255, .07);
+      --switch-on: #334155;
+      --shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 20px 40px -22px rgba(0, 0, 0, .95);
+    }
+    .lang-btn.is-active { color: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
+    .lead { color: #cbd5e1; }
+    .app h2 { color: #f1f5f9; }
+    .app li { color: #e2e8f0; }
+    .app .kicker, .app .go-path { color: #94a3b8; }
+    a.app:hover { border-color: var(--accent-line); }
+    .app.shopping { --dot: #818cf8; --accent-line: rgba(129, 140, 248, .55); }
+    .app.mounjaro { --dot: #2dd4bf; --accent-line: rgba(45, 212, 191, .5); }
+    .app.whisky   { --dot: #fbbf24; --accent-line: rgba(251, 191, 36, .5); }
+    .app.pokemon  { --dot: #f87171; --accent-line: rgba(248, 113, 113, .5); }
+    .app .ico {
+      box-shadow: 0 10px 22px -8px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .16);
+    }
+  }
+</style>
+
+</head>
+<body >
+<div class="wrap">
+  <header class="brand">
+    <img class="brand-logo" src="/jpsave-logo.png" alt="jpsave.com 로고" width="32" height="32" decoding="async">
+    <span class="brand-name">jpsave<span class="dot">.com</span></span>
+    <div class="lang-switch" role="group" aria-label="언어 / Language">
+      <button class="lang-btn" id="langKo" type="button" aria-pressed="false">KO</button>
+      <button class="lang-btn is-active" id="langEn" type="button" aria-pressed="true">EN</button>
+    </div>
+  </header>
+  <p class="mark" data-i18n="badge">Free information site · no install, right in your browser</p>
+  <p class="eyebrow" data-i18n="kicker">Welcome to JPSAVE</p>
+  <h1><span data-i18n="h1">Save smarter on Japan travel &amp; shopping</span><span class="dot">.</span></h1>
+  <p class="lead" data-i18n="lead">Just the prices and locations you need for Japan travel &amp; shopping.</p>
+
+  <div class="apps">
+    <a class="app shopping" id="linkShopping" href="/shopping/en/">
+      <div class="top">
+        <div class="ico">
+          <img src="/img/icon-shopping-3d.webp" alt="일본 쇼핑 방문 도우미 아이콘 — 할인 태그와 엔화 동전이 달린 장바구니" width="52" height="52" decoding="async">
+        </div>
+        <div>
+          <h2 data-i18n="shTitle">Japan shopping visit helper</h2>
+          <p class="kicker" data-i18n="shKicker">Japan Shopping Helper · Korean / English</p>
+        </div>
+      </div>
+      <ul>
+        <li data-i18n="sh1">20 drugstore, Don Quijote and Daiso picks with prices</li>
+        <li data-i18n="sh2">Cheapest shop ranking 1 · 2 · 3 on every item</li>
+        <li data-i18n="sh3">¥5,500 duty-free gauge and coupon calculator</li>
+      </ul>
+      <div class="go"><span class="go-path">jpsave.com/shopping/en/</span><span class="pill"><b data-i18n="open">Open</b><i class="arw">→</i></span></div>
+    </a>
+
+    <a class="app mounjaro" id="linkMounjaro" href="/Japan-mounjaro-helper/en/">
+      <div class="top">
+        <div class="ico">
+          <img src="/img/icon-mounjaro-3d.webp" alt="일본 마운자로 방문 도우미 아이콘 — 마운자로 펜과 초록 플러스" width="52" height="52" decoding="async">
+        </div>
+        <div>
+          <h2 data-i18n="mjTitle">Japan Mounjaro visit helper</h2>
+          <p class="kicker" data-i18n="mjKicker">Japan Mounjaro Helper · Korean / English</p>
+        </div>
+      </div>
+      <ul>
+        <li data-i18n="mj1">Published prices for 11 clinics in one table</li>
+        <li data-i18n="mj2">Japanese sentences for your booking notes</li>
+        <li data-i18n="mj3">Carry-on packing checklist before you fly</li>
+      </ul>
+      <div class="go"><span class="go-path">jpsave.com/Japan-mounjaro-helper/en/</span><span class="pill"><b data-i18n="open">Open</b><i class="arw">→</i></span></div>
+    </a>
+
+    <a class="app whisky" id="linkWhisky" href="/whisky/en/">
+      <div class="top">
+        <div class="ico">
+          <img src="/img/icon-whisky-3d.webp" alt="일본 위스키 방문 도우미 아이콘 — 얼음 든 위스키 잔과 오크통" width="52" height="52" decoding="async">
+        </div>
+        <div>
+          <h2 data-i18n="whTitle">Japan whisky shop visit helper</h2>
+          <p class="kicker" data-i18n="whKicker">Japan Whisky Shop Helper · Korean / English</p>
+        </div>
+      </div>
+      <ul>
+        <li data-i18n="wh1">23 liquor shops in Tokyo, Osaka, Fukuoka — hours &amp; walk time</li>
+        <li data-i18n="wh2">Yamazaki, Hakushu and 16 more: Japan vs Korea prices</li>
+        <li data-i18n="wh3">Duty-free cap (2L · US$400) and excess-tax calculator</li>
+      </ul>
+      <div class="go"><span class="go-path">jpsave.com/whisky/en/</span><span class="pill"><b data-i18n="open">Open</b><i class="arw">→</i></span></div>
+    </a>
+
+    <a class="app pokemon" id="linkPokemon" href="/pokemon-cards/en/">
+      <div class="top">
+        <div class="ico">
+          <img src="/pokemon-cards/icon.svg" alt="포켓몬 카드샵 방문 도우미 아이콘 — 몬스터볼" width="52" height="52" decoding="async">
+        </div>
+        <div>
+          <h2 data-i18n="pcTitle">Pokémon card shop visit helper</h2>
+          <p class="kicker" data-i18n="pcKicker">Pokémon Card Shop Helper · Korean / English</p>
+        </div>
+      </div>
+      <ul>
+        <li data-i18n="pc1">23 well-known card shops, maps &amp; directions</li>
+        <li data-i18n="pc2">Set-by-set prices, PSA 10 vs raw cards</li>
+        <li data-i18n="pc3">Your card collection, saved on device</li>
+      </ul>
+      <div class="go"><span class="go-path">jpsave.com/pokemon-cards/en/</span><span class="pill"><b data-i18n="open">Open</b><i class="arw">→</i></span></div>
+    </a>
+
+  </div>
+
+
+  <footer>
+    <p data-i18n="foot1">All four sites are informational only — no sales, brokerage or medical referrals. Prices are as published when checked and may differ from what you are charged.</p>
+    <p data-i18n="foot2">Talk to a doctor before any decision about medication. Card and whisky prices are for reference only and are not investment advice.</p>
+    <p class="foot-legal"><a href="/privacy/"><span data-i18n="footPolicy">Privacy &amp; disclaimer</span></a></p>
+  </footer>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  var I18N = {
+    ko: {
+      title: 'jpsave.com — 일본 쇼핑 · 마운자로 · 위스키 · 포켓몬 카드샵 방문 도우미',
+      badge: '무료 정보 사이트 · 설치 없이 브라우저에서',
+      kicker: 'Welcome to JPSAVE',
+      h1: '일본 여행·쇼핑, 아는 만큼 아끼세요',
+      lead: '일본 여행·쇼핑에 꼭 필요한 가격과 위치 정보만 딱 모았습니다.',
+      mjTitle: '일본 마운자로 방문 도우미',
+      mjKicker: 'Japan Mounjaro Helper · 한국어 / English',
+      mj1: '도쿄·오사카 등 클리닉 11곳 공개가 비교',
+      mj2: '예약 시 필요한 일본어 문구 생성기 제공',
+      mj3: '출국 기내반입 전 준비물 체크리스트',
+      pcTitle: '포켓몬 카드샵 방문 도우미',
+      pcKicker: 'Pokémon Card Shop Helper · 한국어 / English',
+      pc1: '도쿄·오사카 등 유명 카드샵 23곳 위치·길찾기',
+      pc2: '연도·팩별 시세 & PSA 10 vs 미등급',
+      pc3: '내 카드 보관함(기기 저장)',
+      whTitle: '일본 위스키 방문 도우미',
+      whKicker: 'Japan Whisky Shop Helper · 한국어 / English',
+      wh1: '도쿄·오사카·후쿠오카 리쿼샵 23곳 영업시간·도보 시간',
+      wh2: '야마자키·하쿠슈 등 일본 위스키 18종 한·일 시세 비교',
+      wh3: '2L·$400 면세 한도와 초과 세금 계산기',
+      shTitle: '일본 쇼핑 방문 도우미',
+      shKicker: 'Japan Shopping Helper · 한국어 / English',
+      sh1: '돈키호테·드럭스토어·다이소 인기 20종 가격',
+      sh2: '어디서 사면 싼지 매장 1·2·3순위',
+      sh3: '5,500엔 면세 달성 게이지·쿠폰 계산기',
+      open: '바로 열기',
+      foot1: '네 사이트 모두 판매·중개·의료 알선을 하지 않는 정보 사이트입니다. 시세와 공개가는 조회 시점 기준이며 실제 거래가와 다를 수 있습니다.',
+      foot2: '투약 결정은 반드시 의료진과 상담하세요. 카드·위스키 가격은 참고용이며 투자 권유가 아닙니다.',
+      footPolicy: '개인정보처리방침 · 면책'
+    },
+    en: {
+      title: 'jpsave.com — Japan shopping, mounjaro, whisky and Pokémon card helpers',
+      badge: 'Free information site · no install, right in your browser',
+      kicker: 'Welcome to JPSAVE',
+      h1: 'Save smarter on Japan travel & shopping',
+      lead: 'Just the prices and locations you need for Japan travel & shopping.',
+      mjTitle: 'Japan Mounjaro visit helper',
+      mjKicker: 'Japan Mounjaro Helper · Korean / English',
+      mj1: 'Published prices for 11 clinics in one table',
+      mj2: 'Japanese sentences for your booking notes',
+      mj3: 'Carry-on packing checklist before you fly',
+      pcTitle: 'Pokémon card shop visit helper',
+      pcKicker: 'Pokémon Card Shop Helper · Korean / English',
+      pc1: '23 well-known card shops, maps & directions',
+      pc2: 'Set-by-set prices, PSA 10 vs raw cards',
+      pc3: 'Your card collection, saved on device',
+      whTitle: 'Japan whisky shop visit helper',
+      whKicker: 'Japan Whisky Shop Helper · Korean / English',
+      wh1: '23 liquor shops in Tokyo, Osaka, Fukuoka — hours & walk time',
+      wh2: 'Yamazaki, Hakushu and 16 more: Japan vs Korea prices',
+      wh3: 'Duty-free cap (2L · US$400) and excess-tax calculator',
+      shTitle: 'Japan shopping visit helper',
+      shKicker: 'Japan Shopping Helper · Korean / English',
+      sh1: '20 drugstore, Don Quijote and Daiso picks with prices',
+      sh2: 'Cheapest shop ranking 1 · 2 · 3 on every item',
+      sh3: '¥5,500 duty-free gauge and coupon calculator',
+      open: 'Open',
+      foot1: 'All four sites are informational only — no sales, brokerage or medical referrals. Prices are as published when checked and may differ from what you are charged.',
+      foot2: 'Talk to a doctor before any decision about medication. Card and whisky prices are for reference only and are not investment advice.',
+      footPolicy: 'Privacy & disclaimer'
+    }
+  };
+
+  var KEY = 'jpsave_lang';
+  var SUB = { mounjaro: '/Japan-mounjaro-helper/', pokemon: '/pokemon-cards/', whisky: '/whisky/', shopping: '/shopping/' };
+  var lang = 'ko';
+
+  function $(id) { return document.getElementById(id); }
+
+  function saved() {
+    try {
+      var v = localStorage.getItem(KEY);
+      return v === 'ko' || v === 'en' ? v : null;
+    } catch (e) { return null; }
+  }
+
+  function detect() {
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('lang'); } catch (e) { q = null; }
+    if (q) {
+      q = String(q).toLowerCase();
+      if (q.indexOf('ko') === 0) return 'ko';
+      if (q.indexOf('en') === 0) return 'en';
+    }
+    var pg = document.documentElement.getAttribute('data-page-lang');
+    if (pg === 'ko' || pg === 'en') return pg;
+    var s = saved();
+    if (s) return s;
+    var navs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < navs.length; i++) {
+      if (String(navs[i] || '').toLowerCase().indexOf('ko') === 0) return 'ko';
+    }
+    return 'en';
+  }
+
+  function apply(l, fromUser) {
+    lang = l;
+    var d = I18N[l];
+    document.documentElement.lang = l;
+    document.title = d.title;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-i18n');
+      if (d[k] !== undefined) nodes[i].textContent = d[k];
+    }
+    var sfx = (l === 'en' ? 'en/' : '');
+    $('linkMounjaro').href = SUB.mounjaro + sfx;
+    $('linkPokemon').href = SUB.pokemon + sfx;
+    $('linkWhisky').href = SUB.whisky + sfx;
+    $('linkShopping').href = SUB.shopping + sfx;
+    /* 카드 아래 경로 표시도 실제 언어 주소로 (영어면 jpsave.com/shopping/en/) */
+    Array.prototype.forEach.call(document.querySelectorAll('a.app'), function (a) {
+      var gp = a.querySelector('.go-path');
+      if (gp) gp.textContent = 'jpsave.com' + a.getAttribute('href');
+    });
+    $('langKo').classList.toggle('is-active', l === 'ko');
+    $('langEn').classList.toggle('is-active', l === 'en');
+    $('langKo').setAttribute('aria-pressed', l === 'ko' ? 'true' : 'false');
+    $('langEn').setAttribute('aria-pressed', l === 'en' ? 'true' : 'false');
+    if (fromUser) {
+      try { localStorage.setItem(KEY, l); } catch (e) { }
+      try {
+        var u = new URL(location.href);
+        if (u.searchParams.get('lang')) {
+          u.searchParams.set('lang', l);
+          history.replaceState(null, '', u.toString());
+        }
+      } catch (e) { }
+    }
+  }
+
+  /* ── 언어 이동 ────────────────────────────────────────────────────────
+     같은 페이지의 한국어 URL ↔ /en/ URL 로 이동한다. 명시적으로 고른 언어는
+     jpsave_lang_manual 에 남겨 자동 리다이렉트가 되돌리지 않게 한다. */
+  function langPath(l) {
+    var p = location.pathname.replace(/index\.html$/, '');
+    if (p.charAt(p.length - 1) !== '/') p += '/';
+    if (l === 'en') return /(^|\/)en\/$/.test(p) ? p : p + 'en/';
+    return p.replace(/en\/$/, '');
+  }
+  function goLang(l) {
+    var cur = document.documentElement.getAttribute('data-page-lang') || 'ko';
+    try { localStorage.setItem('jpsave_lang_manual', l); } catch (e) { }
+    if (l === cur) { apply(l, false); return; }
+    var qs = location.search.replace(/([?&])lang=[^&#]*&?/, '$1').replace(/[?&]$/, '');
+    location.href = langPath(l) + (qs ? (qs.charAt(0) === '?' ? qs : '?' + qs) : '') + (location.hash || '');
+  }
+  /* 영어 화면에서 사이트 안 상호 링크(홈·네 도구)는 /en/ 짝으로 보낸다 */
+  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1 };
+  function localizeSiteLinks() {
+    if ((document.documentElement.getAttribute('data-page-lang') || 'ko') !== 'en') return;
+    var as = document.querySelectorAll('a[href]'), host = location.hostname;
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i], raw = a.getAttribute('href'), u;
+      if (!raw || raw.charAt(0) === '#') continue;
+      try { u = new URL(raw, location.href); } catch (e) { continue; }
+      if (u.hostname !== 'jpsave.com' && u.hostname !== host) continue;
+      if (!SITE_PATHS[u.pathname]) continue;
+      u.pathname = u.pathname + 'en/';
+      a.setAttribute('href', raw.charAt(0) === '/' ? u.pathname + u.search + u.hash : u.toString());
+    }
+  }
+  $('langKo').onclick = function () { goLang('ko'); };
+  $('langEn').onclick = function () { goLang('en'); };
+  apply(detect(), false);
+})();
+</script>
+
+<script data-goatcounter="https://swbae12345.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+</body>
+</html>

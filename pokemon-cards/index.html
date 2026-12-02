@@ -1,8 +1,31 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-page-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- lang-router: 비한국어 방문자는 /en/ 으로 보낸다 (크롤러·한국어 사용자·KO 선택자는 제자리) -->
+<script>
+(function(){
+  try{
+    var ua=(navigator.userAgent||'');
+    if(navigator.webdriver||/(bot|crawler|spider|crawl|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|naver|yeti|gptbot|chatgpt|perplexitybot|claudebot|anthropic|applebot|bytespider|petalbot|semrush|ahrefs|mj12bot)/i.test(ua))return;
+    var p=new URLSearchParams(location.search),q=(p.get('lang')||'').toString().toLowerCase();
+    if(q.indexOf('ko')===0)return;
+    if(q.indexOf('en')!==0){
+      var m=null;try{m=localStorage.getItem('jpsave_lang_manual');}catch(e){}
+      if(m==='ko')return;
+      var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+      for(var i=0;i<ls.length;i++){if(String(ls[i]||'').toLowerCase().indexOf('ko')===0)return;}
+    }
+    var path=location.pathname.replace(/index\.html$/,'');
+    if(path.charAt(path.length-1)!=='/')path+='/';
+    try{p.delete('lang');}catch(e){}
+    var qs=p.toString();
+    location.replace(path+'en/'+(qs?'?'+qs:'')+(location.hash||''));
+  }catch(e){}
+})();
+</script>
+<!-- /lang-router -->
 <meta name="theme-color" content="#4338ca" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -11,7 +34,7 @@
 <meta name="description" content="일본 포켓몬 카드숍 23곳(도쿄·오사카·후쿠오카·나고야)의 위치·영업시간·오리파 정보와 1999~2026 팩 28종·3,750여 장 시세를 한 화면에서. 급등락, PSA 10 비교, 일판·한판 환율 계산기, 내 카드 보관함까지 무료.">
 <link rel="canonical" href="https://jpsave.com/pokemon-cards/">
 <link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/">
-<link rel="alternate" hreflang="en" href="https://jpsave.com/pokemon-cards/?lang=en">
+<link rel="alternate" hreflang="en" href="https://jpsave.com/pokemon-cards/en/">
 <link rel="alternate" hreflang="x-default" href="https://jpsave.com/pokemon-cards/">
 <link rel="preconnect" href="https://assets.tcgdex.net" crossorigin>
 <link rel="dns-prefetch" href="https://assets.tcgdex.net">
@@ -1557,7 +1580,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-qs-href]'), function (a) {
       var base = a.getAttribute('data-qs-href');
       if (!base) return;
-      a.setAttribute('href', lang === 'en' ? base + (base.indexOf('?') < 0 ? '?lang=en' : '&lang=en') : base);
+      a.setAttribute('href', lang === 'en' ? base + 'en/' : base);
     });
   }
   function $(id) { return document.getElementById(id); }
@@ -1598,6 +1621,7 @@
     cur = cur || state.cur;
     var v = usdTo(usd, cur);
     if (cur === 'KRW') {
+      if (state.lang === 'en') return nf(Math.round(v)) + ' KRW';
       if (opts && opts.compact && v >= 10000) return nf(Math.round(v / 1000)) + '천원';
       return nf(Math.round(v)) + '원';
     }
@@ -1610,6 +1634,7 @@
     cur = cur || state.cur;
     var v = usdTo(usd, cur);
     if (cur === 'KRW') {
+      if (state.lang === 'en') return nf(Math.round(v)) + ' KRW';
       if (v >= 1e8) return nf(v / 1e8, v >= 1e9 ? 0 : 2) + '억원';
       if (v >= 1e4) return nf(Math.round(v / 1e4)) + '만원';
       return nf(Math.round(v)) + '원';
@@ -1623,7 +1648,7 @@
   }
   function smallMoney(usd) {
     var parts = [];
-    if (state.cur !== 'KRW') parts.push(nf(Math.round(usd * RATES.KRW)) + '원');
+    if (state.cur !== 'KRW') parts.push(nf(Math.round(usd * RATES.KRW)) + krwUnit());
     if (state.cur !== 'USD') parts.push('$' + nf(usd, usd >= 100 ? 0 : 2));
     if (state.cur !== 'JPY') parts.push('¥' + nf(Math.round(usd * RATES.JPY)));
     return parts.join(' · ');
@@ -1647,6 +1672,8 @@
   function detectLang() {
     var q = new URLSearchParams(location.search).get('lang');
     if (q === 'en' || q === 'ko') return q;
+    var pg = document.documentElement.getAttribute('data-page-lang');
+    if (pg === 'ko' || pg === 'en') return pg;
     var saved = load('pcr_lang', null);
     if (saved === 'en' || saved === 'ko') return saved;
     var nav = (navigator.language || '').toLowerCase();
@@ -1662,6 +1689,10 @@
     $('brandTitle').textContent = t('brandTitle');
     $('brandSub').textContent = t('brandSub');
     syncQs(lang);
+    localizeSiteLinks();
+    /* 통화 버튼의 원 표시 — 영어 화면에서는 ₩ 기호로 */
+    var krwBtn = document.querySelector('.cur-btn[data-cur="KRW"]');
+    if (krwBtn) krwBtn.textContent = lang === 'en' ? '₩' : '원';
     $('langKo').classList.toggle('is-active', lang === 'ko');
     $('langEn').classList.toggle('is-active', lang === 'en');
     $('pillDate').innerHTML = t('pillDate') + ' <b>' + esc(metaDate('snapshot')) + '</b>';
@@ -1736,6 +1767,13 @@
     }
   }
 
+  function imgAbs(p) {
+    if (!p) return p;
+    p = String(p);
+    if (/^(https?:|data:|\/)/.test(p)) return p;
+    return '/pokemon-cards/' + p.replace(/^\.\//, '');
+  }
+
   function boot() {
     state.lang = detectLang();
     state.cur = load('pcr_cur', null) || (state.lang === 'ko' ? 'KRW' : 'USD');
@@ -1753,7 +1791,12 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
         DATA = d;
-        (d.cards || []).forEach(function (c) { cardsById[c.id] = c; (bySet[c.set] = bySet[c.set] || []).push(c); });
+        /* 카드 이미지 경로(./img/…·img/…)를 루트 절대 경로로 — /pokemon-cards/en/ 같은
+           하위 경로에서도 이미지가 깨지지 않게 한다(tcgdex 절대 URL은 그대로). */
+        (d.cards || []).forEach(function (c) {
+          c.img = imgAbs(c.img); c.imgh = imgAbs(c.imgh);
+          cardsById[c.id] = c; (bySet[c.set] = bySet[c.set] || []).push(c);
+        });
         Object.keys(d.sets).forEach(function (k) { setsById[k] = d.sets[k]; });
         if (d.meta && d.meta.fx && d.meta.fx.rates) {
           RATES.KRW = d.meta.fx.rates.KRW; RATES.JPY = d.meta.fx.rates.JPY;
@@ -1940,6 +1983,16 @@
   }
 
   /* -------------------------------------------------------------- ranking */
+  /* 세트 연대 라벨은 cards.json에 한국어로 들어 있다 — 영어 화면용 대응표 */
+  var ERA_EN = {
+    '1세대 · 클래식': 'Gen 1 · Classic', '2세대 · 네오': 'Gen 2 · Neo', 'e카드': 'e-Card',
+    'EX 시리즈': 'EX series', '다이아몬드&펄': 'Diamond & Pearl', '플래티넘': 'Platinum',
+    '하트골드&소울실버': 'HeartGold & SoulSilver', '블랙&화이트': 'Black & White',
+    '썬&문': 'Sun & Moon', '소드&실드': 'Sword & Shield', '스칼렛&바이올렛': 'Scarlet & Violet',
+    '메가에볼루션': 'Mega Evolution'
+  };
+  function eraLabel(e) { return state.lang === 'en' ? (ERA_EN[e] || e) : e; }
+  function krwUnit() { return state.lang === 'en' ? ' KRW' : '원'; }
   function eras() {
     var seen = {}, list = [];
     Object.keys(setsById).forEach(function (k) {
@@ -1956,7 +2009,7 @@
     all.onclick = function () { state.era = 'all'; state.rankLimit = 40; buildEraChips(); renderRank(); };
     box.appendChild(all);
     eras().forEach(function (e) {
-      var b = el('button', 'chip' + (state.era === e.key ? ' is-active' : ''), esc(e.label));
+      var b = el('button', 'chip' + (state.era === e.key ? ' is-active' : ''), esc(eraLabel(e.label)));
       b.type = 'button';
       b.onclick = function () { state.era = e.key; state.rankLimit = 40; buildEraChips(); renderRank(); };
       box.appendChild(b);
@@ -2071,17 +2124,17 @@
   /* ------------------------------------------------------------------- fx */
   function fmtCur(v, cur) {
     if (v == null || isNaN(v)) return '—';
-    if (cur === 'KRW') return nf(Math.round(v)) + '원';
+    if (cur === 'KRW') return nf(Math.round(v)) + krwUnit();
     if (cur === 'JPY') return '¥' + nf(Math.round(v));
     return '$' + nf(v, 2);
   }
   function renderFx() {
     var k = RATES.KRW, j = RATES.JPY;
     $('rateGrid').innerHTML =
-      '<div class="rate"><span>USD → KRW</span><b>' + nf(Math.round(k)) + '원</b><i>1달러</i></div>' +
-      '<div class="rate"><span>USD → JPY</span><b>¥' + nf(Math.round(j)) + '</b><i>1달러</i></div>' +
-      '<div class="rate"><span>100 JPY → KRW</span><b>' + nf(Math.round(k / j * 100)) + '원</b><i>100엔</i></div>' +
-      '<div class="rate"><span>JPY → KRW</span><b>' + nf(k / j * 1, 2) + '원</b><i>1엔 · ' + (FX_LIVE ? t('fxLive') : t('fxSaved')) + '</i></div>';
+      '<div class="rate"><span>USD → KRW</span><b>' + nf(Math.round(k)) + krwUnit() + '</b><i>' + (state.lang === 'en' ? 'per US$1' : '1달러') + '</i></div>' +
+      '<div class="rate"><span>USD → JPY</span><b>¥' + nf(Math.round(j)) + '</b><i>' + (state.lang === 'en' ? 'per US$1' : '1달러') + '</i></div>' +
+      '<div class="rate"><span>100 JPY → KRW</span><b>' + nf(Math.round(k / j * 100)) + krwUnit() + '</b><i>' + (state.lang === 'en' ? 'per ¥100' : '100엔') + '</i></div>' +
+      '<div class="rate"><span>JPY → KRW</span><b>' + nf(k / j * 1, 2) + krwUnit() + '</b><i>' + (state.lang === 'en' ? 'per ¥1 · ' : '1엔 · ') + (FX_LIVE ? t('fxLive') : t('fxSaved')) + '</i></div>';
     var amt = Number(String(state.fxAmount).replace(/[^0-9.]/g, '')) || 0;
     var usd;
     if (state.fxFrom === 'KRW') usd = amt / k;
@@ -2092,12 +2145,14 @@
     if (state.fxFrom !== 'JPY') rows.push(['JPY', usd * j]);
     if (state.fxFrom !== 'USD') rows.push(['USD', usd]);
     $('fxRes').innerHTML = rows.map(function (r) {
-      var label = r[0] === 'KRW' ? '한국 원 (KRW)' : (r[0] === 'JPY' ? '일본 엔 (JPY)' : '미국 달러 (USD)');
+      var label = state.lang === 'en'
+        ? (r[0] === 'KRW' ? 'Korean won (KRW)' : (r[0] === 'JPY' ? 'Japanese yen (JPY)' : 'US dollar (USD)'))
+        : (r[0] === 'KRW' ? '한국 원 (KRW)' : (r[0] === 'JPY' ? '일본 엔 (JPY)' : '미국 달러 (USD)'));
       return '<div><span>' + esc(label) + '</span><b>' + fmtCur(r[1], r[0]) + '</b></div>';
     }).join('');
     var presets = state.fxFrom === 'JPY' ? [1000, 5000, 10000, 30000, 50000] : (state.fxFrom === 'KRW' ? [10000, 30000, 50000, 100000] : [10, 50, 100, 500]);
     $('fxPresets').innerHTML = presets.map(function (p) {
-      return '<button class="chip" type="button" data-fx="' + p + '">' + (state.fxFrom === 'KRW' ? nf(p) + '원' : (state.fxFrom === 'JPY' ? '¥' + nf(p) : '$' + nf(p))) + '</button>';
+      return '<button class="chip" type="button" data-fx="' + p + '">' + (state.fxFrom === 'KRW' ? nf(p) + krwUnit() : (state.fxFrom === 'JPY' ? '¥' + nf(p) : '$' + nf(p))) + '</button>';
     }).join('');
   }
 
@@ -2285,7 +2340,7 @@
         return '<span class="t-' + k + '">' + esc(TAGLBL[k][state.lang]) + '</span>';
       }).join('');
       return '<article class="shop">' +
-        '<div class="shop-top"><div class="shop-name"><b>' + esc(s.ko) + '</b><span class="ja">' + esc(s.ja) + '</span></div>' +
+        '<div class="shop-top"><div class="shop-name"><b>' + esc(state.lang === 'en' ? s.ja : s.ko) + '</b>' + (state.lang === 'en' ? '' : '<span class="ja">' + esc(s.ja) + '</span>') + '</div>' +
         '<span class="citytag">' + esc(CITY[s.city][state.lang]) + '</span></div>' +
         '<p class="shop-loc">' + esc(s.area[state.lang]) + '<span class="dot">·</span>' + esc(s.st[state.lang]) + ' ' + esc(t('walk')(s.walk)) + '</p>' +
         '<div class="shop-tags">' + tags + '</div>' +
@@ -2460,8 +2515,39 @@
     if (!$('modal').hidden) closeCard();
   });
 
-  $('langKo').onclick = function () { applyLang('ko', true); };
-  $('langEn').onclick = function () { applyLang('en', true); };
+  /* ── 언어 이동 ────────────────────────────────────────────────────────
+     같은 페이지의 한국어 URL ↔ /en/ URL 로 이동한다. 명시적으로 고른 언어는
+     jpsave_lang_manual 에 남겨 자동 리다이렉트가 되돌리지 않게 한다. */
+  function langPath(l) {
+    var p = location.pathname.replace(/index\.html$/, '');
+    if (p.charAt(p.length - 1) !== '/') p += '/';
+    if (l === 'en') return /(^|\/)en\/$/.test(p) ? p : p + 'en/';
+    return p.replace(/en\/$/, '');
+  }
+  function goLang(l) {
+    var cur = document.documentElement.getAttribute('data-page-lang') || 'ko';
+    try { localStorage.setItem('jpsave_lang_manual', l); } catch (e) { }
+    if (l === cur) { applyLang(l, false); return; }
+    var qs = location.search.replace(/([?&])lang=[^&#]*&?/, '$1').replace(/[?&]$/, '');
+    location.href = langPath(l) + (qs ? (qs.charAt(0) === '?' ? qs : '?' + qs) : '') + (location.hash || '');
+  }
+  /* 영어 화면에서 사이트 안 상호 링크(홈·네 도구)는 /en/ 짝으로 보낸다 */
+  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1 };
+  function localizeSiteLinks() {
+    if ((document.documentElement.getAttribute('data-page-lang') || 'ko') !== 'en') return;
+    var as = document.querySelectorAll('a[href]'), host = location.hostname;
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i], raw = a.getAttribute('href'), u;
+      if (!raw || raw.charAt(0) === '#') continue;
+      try { u = new URL(raw, location.href); } catch (e) { continue; }
+      if (u.hostname !== 'jpsave.com' && u.hostname !== host) continue;
+      if (!SITE_PATHS[u.pathname]) continue;
+      u.pathname = u.pathname + 'en/';
+      a.setAttribute('href', raw.charAt(0) === '/' ? u.pathname + u.search + u.hash : u.toString());
+    }
+  }
+  $('langKo').onclick = function () { goLang('ko'); };
+  $('langEn').onclick = function () { goLang('en'); };
   $('segUp').onclick = function () { state.moverDir = 'up'; $('segUp').classList.add('is-active'); $('segDown').classList.remove('is-active'); renderMovers(); };
   $('segDown').onclick = function () { state.moverDir = 'down'; $('segDown').classList.add('is-active'); $('segDown').classList.add('down'); $('segUp').classList.remove('is-active'); renderMovers(); };
   $('rankSearch').oninput = function (e) { state.rankQ = e.target.value; state.rankLimit = 40; renderRank(); };

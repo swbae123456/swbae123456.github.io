@@ -1,0 +1,405 @@
+#!/usr/bin/env python3
+"""Build the English SEO pages (/en/) from the Korean source pages.
+
+For every configured page this script:
+  1. takes the Korean page (the single source of truth for markup + app logic),
+  2. swaps the <head> metadata for an English block (title, description, canonical,
+     hreflang, OG/Twitter, JSON-LD) and marks <html lang="en" data-page-lang="en">,
+  3. rewrites relative asset paths to root-absolute ones so nothing 404s from /en/,
+  4. pre-renders the page in headless Chromium at 390 px with the app in English, and
+     saves the rendered DOM as the static English page — so crawlers get real English
+     text and visitors see English on the first paint (no Korean flash).
+
+Re-run after changing the Korean page:  python3 tools/build_en_pages.py
+Requires: python3 with playwright (chromium installed).
+
+This copy lives in swbae123456.github.io (4 pages). The same script ships in the
+Japan-mounjaro-helper repo for that page.
+"""
+from __future__ import annotations
+
+import functools
+import http.server
+import json
+import posixpath
+import re
+import socketserver
+import sys
+import threading
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+REPO = Path(__file__).resolve().parents[1]
+ORIGIN = 'https://jpsave.com'
+
+PAGES = [
+    {
+        'ko': 'index.html',
+        'base': '',
+        'slug': 'en',
+        'title': 'jpsave.com — Japan Shopping, Mounjaro, Whisky & Pokémon Card Shop Helpers',
+        'desc': ('Free Japan travel tools that run in the browser: 20 drugstore and Don Quijote picks '
+                 'with Japan–Korea prices and a duty-free calculator, mounjaro clinic prices published '
+                 'by 11 clinics, 23 liquor shops with Japan–Korea whisky prices, and 23 Pokémon card '
+                 'shops with set-by-set prices and PSA 10 comparisons.'),
+        'og_title': 'jpsave.com — Japan shopping, mounjaro, whisky & Pokémon card helpers',
+        'og_desc': ('Four free Japan trip tools: shopping prices and tax-free math, mounjaro clinics, '
+                    'whisky shops and Pokémon card shops. No install.'),
+        'tw_title': 'jpsave.com — Japan travel tool set',
+        'tw_desc': 'Japan shopping, mounjaro, whisky and Pokémon card shop helpers. Free information site.',
+        'site_name': 'jpsave.com',
+        'app_type': 'WebSite',
+        'app_name': 'jpsave.com — Japan travel & shopping helpers',
+        'app_alt': '일본 여행·쇼핑 방문 도우미',
+        'app_desc': ('A free information site that collects the prices, shop locations, tax-free rules and '
+                     'import notes needed for shopping, mounjaro, whisky and Pokémon cards in Japan.'),
+        'og_image': '/jpsave-logo.png',
+        'og_image_alt': 'jpsave.com logo — JP seal in a red circle',
+        'faq': None,
+        'ready': "document.documentElement.lang === 'en'",
+    },
+    {
+        'ko': 'shopping/index.html',
+        'base': 'shopping',
+        'slug': 'en',
+        'title': 'Japan Shopping Visit Helper — 20 drugstore picks, shop rankings, tax-free math',
+        'desc': ('20 popular drugstore, Don Quijote and Daiso items with Japan reference prices and Korean '
+                 'prices, the cheapest shop 1·2·3 for each item, 18 shops with opening hours and tax-free '
+                 'status, and a ¥5,500 tax-free / coupon calculator.'),
+        'og_title': 'Japan Shopping Visit Helper — 20 items, shop rankings, tax-free calculator',
+        'og_desc': ('Japan prices vs Korean prices for 20 drugstore and Don Quijote items, the cheapest '
+                    'shop for each, 18 shops with hours, and the ¥5,500 tax-free calculator.'),
+        'tw_title': 'Japan Shopping Visit Helper — 20 items, shop rankings, tax-free math',
+        'tw_desc': '20 items with Japan and Korean prices · 18 drugstore and Don Quijote shops · ¥5,500 tax-free calculator.',
+        'site_name': 'Japan Shopping Visit Helper',
+        'app_type': 'WebApplication',
+        'app_name': 'Japan Shopping Visit Helper',
+        'app_alt': '일본 쇼핑 방문 도우미',
+        'app_desc': ('Opening hours and tax-free status for 18 drugstores and Don Quijote shops in Tokyo, '
+                     'Osaka and Fukuoka, Japan and Korean prices for 20 popular shopping items, the cheapest '
+                     'shop for each item, and the ¥5,500 tax-free / coupon calculation on one screen.'),
+        'og_image': '/jpsave-logo.png',
+        'og_image_alt': 'jpsave.com Japan Shopping Visit Helper logo',
+        'faq': 'qa',
+        'ready': "document.querySelectorAll('#itemRows > *').length > 5",
+    },
+    {
+        'ko': 'whisky/index.html',
+        'base': 'whisky',
+        'slug': 'en',
+        'title': 'Japan Whisky Shop Visit Helper — 23 liquor shops, 18 Japanese whiskies, duty-free math',
+        'desc': ('23 whisky and liquor shops in Tokyo, Osaka and Fukuoka with opening hours, walk time from '
+                 'the station and tax-free status, plus 18 Japanese whiskies — Yamazaki, Hakushu, Hibiki, '
+                 'Yoichi, Ichiro’s Malt and more — with Japan and Korean prices and a 2 L / US$400 duty-free calculator.'),
+        'og_title': 'Japan Whisky Shop Visit Helper — 23 shops, 18 whiskies, duty-free calculator',
+        'og_desc': ('23 whisky shops with hours and walk time, 18 Japanese whiskies with Japan and Korean '
+                    'prices, and the 2 L / US$400 duty-free calculator.'),
+        'tw_title': 'Japan Whisky Shop Visit Helper — 23 shops, 18 whiskies',
+        'tw_desc': '23 liquor shops in Tokyo, Osaka and Fukuoka · 18 Japanese whisky price comparisons · 2 L / US$400 duty-free calculator.',
+        'site_name': 'Japan Whisky Shop Visit Helper',
+        'app_type': 'WebApplication',
+        'app_name': 'Japan Whisky Shop Visit Helper',
+        'app_alt': '일본 위스키 방문 도우미',
+        'app_desc': ('Opening hours and walk time from the station for 23 whisky and liquor shops in Tokyo, '
+                     'Osaka and Fukuoka, Japan and Korean prices for 18 Japanese whiskies, and the 2 L / '
+                     'US$400 duty-free allowance with an excess-tax calculator.'),
+        'og_image': '/jpsave-logo.png',
+        'og_image_alt': 'jpsave.com Japan Whisky Shop Visit Helper logo',
+        'faq': 'qa',
+        'ready': "document.querySelectorAll('#priceRows > *').length > 5",
+    },
+    {
+        'ko': 'pokemon-cards/index.html',
+        'base': 'pokemon-cards',
+        'slug': 'en',
+        'title': 'Japan Pokémon Card Shop Helper — 23 card shops, set prices, PSA 10 vs raw',
+        'desc': ('23 Pokémon card shops in Tokyo, Osaka, Fukuoka and Nagoya with location, hours and '
+                 'original-pack stock, set-by-set prices for 28 sets and 3,750+ cards, recent gainers and '
+                 'drops, PSA 10 against raw prices, and a JPY/KRW/USD converter.'),
+        'og_title': 'Japan Pokémon Card Shop Helper — 23 shops, set prices, PSA 10',
+        'og_desc': ('23 card shops with location and hours, 3,750+ card prices by set, PSA 10 vs raw, '
+                    'recent movers and a currency converter.'),
+        'tw_title': 'Pokémon Card Shop Helper — 23 shops in Japan, set prices',
+        'tw_desc': '23 Pokémon card shops in Japan · prices for 28 sets and 3,750+ cards · PSA 10 vs raw · JPY/KRW/USD.',
+        'site_name': 'Japan Pokémon Card Shop Visit Helper',
+        'app_type': 'WebApplication',
+        'app_name': 'Japan Pokémon Card Shop Visit Helper',
+        'app_alt': '포켓몬 카드샵 방문 도우미',
+        'app_desc': ('Locations, hours and original-pack stock for 23 Pokémon card shops in Tokyo, Osaka, '
+                     'Fukuoka and Nagoya, set-by-set prices for 3,750+ cards, PSA 10 against raw prices and '
+                     'a JPY/KRW/USD converter.'),
+        'og_image': '/pokemon-cards/icon-512.png',
+        'og_image_alt': 'Japan Pokémon Card Shop Visit Helper app icon',
+        'faq': 'qa',
+        'ready': "document.querySelectorAll('#rankRows > *').length > 3",
+    },
+]
+
+
+# ---------------------------------------------------------------- helpers
+def absolutize(value: str, base: str) -> str:
+    """Turn a relative URL on a page at /<base>/ into a root-absolute path."""
+    v = value.strip()
+    if not v or v.startswith(('#', '/', 'http:', 'https:', '//', 'data:', 'mailto:', 'tel:', 'javascript:')):
+        return value
+    if any(t in v for t in ("' +", "+ '", "${", "<", ">", " ")):
+        return value  # template / JS expression, handled separately
+    root = '/' + (base + '/' if base else '')
+    return posixpath.normpath(posixpath.join(root, v))
+
+
+ATTR_RE = re.compile(r'(?P<pre>\b(?:href|src|data-zoom)=")(?P<val>[^"]*)(?P<post>")')
+CSS_URL_RE = re.compile(r'url\((?P<q>["\']?)(?P<val>[^)"\']+)(?P=q)\)')
+
+
+def rewrite_urls(html: str, base: str) -> str:
+    def attr(m):
+        return m.group('pre') + absolutize(m.group('val'), base) + m.group('post')
+
+    def css(m):
+        return 'url(' + m.group('q') + absolutize(m.group('val'), base) + m.group('q') + ')'
+
+    html = ATTR_RE.sub(attr, html)
+    html = CSS_URL_RE.sub(css, html)
+    # relative paths built inside JS strings
+    if base:
+        html = html.replace('"img/', '"' + '/' + base + '/img/')
+        html = html.replace("'img/", "'" + '/' + base + '/img/')
+    html = html.replace("fetch('cards.json'", "fetch('/pokemon-cards/cards.json'")
+    html = html.replace("fetch('./clinics.json'", "fetch('/Japan-mounjaro-helper/clinics.json'")
+    html = html.replace("register('./sw.js')", "register('/Japan-mounjaro-helper/sw.js')")
+    return html
+
+
+def split_doc(html: str):
+    m = re.search(r'<head>(.*?)</head>', html, re.S)
+    if not m:
+        raise SystemExit('no <head> found')
+    head = m.group(1)
+    rest = html[m.end():]
+    bm = re.search(r'<body([^>]*)>(.*)</body>', rest, re.S)
+    if not bm:
+        raise SystemExit('no <body> found')
+    return head, bm.group(1), bm.group(2)
+
+
+def keep_head_lines(head: str):
+    """Head lines worth keeping: charset, viewport, verification, theme, icons, preloads."""
+    out, skip_ld, skip_router = [], False, False
+    for line in head.split('\n'):
+        s = line.strip()
+        if skip_router:
+            if '<!-- /lang-router -->' in s:
+                skip_router = False
+            continue
+        if '<!-- lang-router' in s:
+            skip_router = True
+            continue
+        if skip_ld:
+            if '</script>' in s:
+                skip_ld = False
+            continue
+        if s.startswith('<script type="application/ld+json">'):
+            if '</script>' not in s:
+                skip_ld = True
+            continue
+        if re.match(r'<title>', s):
+            continue
+        if re.match(r'<meta name="description"', s):
+            continue
+        if re.match(r'<link rel="canonical"', s):
+            continue
+        if re.match(r'<link rel="alternate" hreflang=', s):
+            continue
+        if re.match(r'<meta (property|name)="(og|twitter):', s):
+            continue
+        out.append(line)
+    return out
+
+
+def en_head(cfg) -> str:
+    ko_url = ORIGIN + '/' + (cfg['base'] + '/' if cfg['base'] else '')
+    en_url = ko_url + cfg['slug'] + '/'
+    img_url = ORIGIN + cfg['og_image'] if cfg['og_image'].startswith('/') else cfg['og_image']
+    ko_lines = keep_head_lines(cfg['_head'])
+    # drop the router script block that sits in the Korean head
+    ko_lines = [ln for ln in ko_lines if 'lang-router' not in ln]
+    block = f"""<title>{cfg['title']}</title>
+<meta name="description" content="{cfg['desc']}">
+<link rel="canonical" href="{en_url}">
+<link rel="alternate" hreflang="ko" href="{ko_url}">
+<link rel="alternate" hreflang="en" href="{en_url}">
+<link rel="alternate" hreflang="x-default" href="{ko_url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{cfg['site_name']}">
+<meta property="og:title" content="{cfg['og_title']}">
+<meta property="og:description" content="{cfg['og_desc']}">
+<meta property="og:url" content="{en_url}">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image" content="{img_url}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="{cfg['og_image_alt']}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{cfg['tw_title']}">
+<meta name="twitter:description" content="{cfg['tw_desc']}">
+<meta name="twitter:image" content="{img_url}">
+<meta name="twitter:image:alt" content="{cfg['og_image_alt']}">
+<script type="application/ld+json">__LDJSON__</script>"""
+    # insert the English block right after the viewport line, then the rest
+    lines, inserted = [], False
+    for ln in ko_lines:
+        lines.append(ln)
+        if not inserted and 'name="viewport"' in ln:
+            lines.append(block)
+            inserted = True
+    if not inserted:
+        lines.insert(0, block)
+    return '\n'.join(lines)
+
+
+def build_ldjson(cfg, en_url: str, faq) -> str:
+    ko_url = ORIGIN + '/' + (cfg['base'] + '/' if cfg['base'] else '')
+    graph = [{
+        '@type': cfg['app_type'],
+        '@id': en_url + ('#website' if cfg['app_type'] == 'WebSite' else '#webapp'),
+        'url': en_url,
+        'name': cfg['app_name'],
+        'alternateName': cfg['app_alt'],
+        'description': cfg['app_desc'],
+        'inLanguage': ['en', 'ko'],
+        'isAccessibleForFree': True,
+    }]
+    if cfg['app_type'] == 'WebSite':
+        graph[0]['publisher'] = {
+            '@type': 'Organization', '@id': ORIGIN + '/#org', 'name': 'jpsave.com',
+            'url': ORIGIN + '/', 'logo': ORIGIN + '/jpsave-logo.png',
+            'email': 'swbae123456@users.noreply.github.com',
+        }
+    else:
+        graph[0].update({
+            'applicationCategory': cfg.get('app_category', 'UtilitiesApplication'),
+            'operatingSystem': 'Any (web browser)',
+            'browserRequirements': 'Requires JavaScript',
+            'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'KRW'},
+        })
+    if faq:
+        graph.append({
+            '@type': 'FAQPage',
+            '@id': en_url + '#faq',
+            'inLanguage': 'en',
+            'mainEntity': [{
+                '@type': 'Question',
+                'name': q['q'],
+                'acceptedAnswer': {'@type': 'Answer', 'text': q['a']},
+            } for q in faq],
+        })
+    data = {'@context': 'https://schema.org', '@graph': graph}
+    return json.dumps(data, ensure_ascii=False, indent=2)
+
+
+FAQ_JS = r"""
+(kind) => {
+  const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+  const out = [];
+  if (kind === 'qa') {
+    document.querySelectorAll('details').forEach((d) => {
+      const q = d.querySelector('.qa-qe'), a = d.querySelector('.qa-be');
+      if (q && a) out.push({ q: clean(q.textContent), a: clean(a.textContent) });
+    });
+  } else if (kind === 'jmh') {
+    document.querySelectorAll('#faqList details').forEach((d) => {
+      const s = d.querySelector('summary'), b = d.querySelector('.faq-body');
+      if (!s || !b) return;
+      const c = s.cloneNode(true);
+      c.querySelectorAll('.idx,.chev').forEach((x) => x.remove());
+      out.push({ q: clean(c.textContent), a: clean(b.textContent) });
+    });
+  }
+  return out;
+}
+"""
+
+
+def serve(root: Path):
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root))
+    httpd = socketserver.ThreadingTCPServer(('127.0.0.1', 0), handler)
+    httpd.daemon_threads = True
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd, httpd.server_address[1]
+
+
+def main():
+    only = sys.argv[1] if len(sys.argv) > 1 else None
+    httpd, port = serve(REPO)
+    print('serving', REPO, 'on', port)
+    problems = []
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            for cfg in PAGES:
+                if only and only not in cfg['ko']:
+                    continue
+                ko_path = REPO / cfg['ko']
+                ko_html = ko_path.read_text(encoding='utf-8')
+                head, body_attrs, _ = split_doc(ko_html)
+                cfg['_head'] = head
+                en_path = ko_path.parent / cfg['slug'] / 'index.html'
+                en_path.parent.mkdir(parents=True, exist_ok=True)
+
+                # stage: Korean body + English head, so the app runs in English at the real URL
+                stage = ('<!DOCTYPE html>\n<html lang="en" data-page-lang="en">\n<head>\n'
+                         + en_head(cfg) + '\n</head>\n<body' + body_attrs + '>'
+                         + KO_BODY(ko_html) + '</body>\n</html>\n')
+                en_path.write_text(rewrite_urls(stage, cfg['base']), encoding='utf-8')
+
+                ctx = browser.new_context(viewport={'width': 390, 'height': 844},
+                                          device_scale_factor=2, is_mobile=True, has_touch=True,
+                                          locale='en-US', timezone_id='Asia/Seoul')
+                page = ctx.new_page()
+                errs = []
+                page.on('console', lambda m, e=errs: e.append(m.text) if m.type == 'error' else None)
+                page.on('pageerror', lambda ex, e=errs: e.append('pageerror: ' + str(ex)))
+                url = f'http://127.0.0.1:{port}/{cfg["base"] + "/" if cfg["base"] else ""}{cfg["slug"]}/'
+                page.goto(url, wait_until='load', timeout=45000)
+                page.wait_for_function(cfg['ready'], timeout=20000)
+                page.wait_for_timeout(600)
+                faq = page.evaluate(FAQ_JS, cfg['faq']) if cfg['faq'] else []
+                en_url = ORIGIN + '/' + (cfg['base'] + '/' if cfg['base'] else '') + cfg['slug'] + '/'
+                body_html = page.evaluate('document.body.innerHTML')
+                attrs = page.evaluate(
+                    "Array.from(document.body.attributes).map(a => a.name + '=\"' + a.value + '\"').join(' ')")
+                ctx.close()
+
+                page_html = ('<!DOCTYPE html>\n<html lang="en" data-page-lang="en">\n<head>\n'
+                             + en_head(cfg).replace('__LDJSON__', build_ldjson(cfg, en_url, faq))
+                             + '\n</head>\n<body ' + attrs + '>' + body_html + '</body>\n</html>\n')
+                page_html = rewrite_urls(page_html, cfg['base'])
+                en_path.write_text(page_html, encoding='utf-8')
+                size = en_path.stat().st_size
+                print(f'built {en_path.relative_to(REPO)}  {size/1024:.0f} KB  faq={len(faq)}  '
+                      f'console_errors={len(errs)}')
+                if errs:
+                    problems.append((cfg['ko'], errs[:5]))
+            browser.close()
+    finally:
+        httpd.shutdown()
+
+    if problems:
+        print('\n!! console errors during pre-render:')
+        for ko, errs in problems:
+            print(' ', ko, errs)
+        return 1
+    print('\nOK')
+    return 0
+
+
+def KO_BODY(html: str) -> str:
+    return re.search(r'<body([^>]*)>(.*)</body>', html, re.S).group(2)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
