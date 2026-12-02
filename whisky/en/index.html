@@ -4,7 +4,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Japan Whisky Shop Visit Helper — 23 liquor shops, 18 Japanese whiskies, duty-free math</title>
+<title>Japan Whisky Helper — 23 Shops, Duty-Free Math</title>
 <meta name="description" content="23 whisky and liquor shops in Tokyo, Osaka and Fukuoka with opening hours, walk time from the station and tax-free status, plus 18 Japanese whiskies — Yamazaki, Hakushu, Hibiki, Yoichi, Ichiro’s Malt and more — with Japan and Korean prices and a 2 L / US$400 duty-free calculator.">
 <link rel="canonical" href="https://jpsave.com/whisky/en/">
 <link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/">
@@ -17,16 +17,16 @@
 <meta property="og:url" content="https://jpsave.com/whisky/en/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
-<meta property="og:image" content="https://jpsave.com/jpsave-logo.png">
+<meta property="og:image" content="https://jpsave.com/img/og/whisky-en.png">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
-<meta property="og:image:alt" content="jpsave.com Japan Whisky Shop Visit Helper logo">
-<meta name="twitter:card" content="summary">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Japan Whisky Shop Visit Helper — Japanese whisky, priced shop by shop">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Japan Whisky Shop Visit Helper — 23 shops, 18 whiskies">
 <meta name="twitter:description" content="23 liquor shops in Tokyo, Osaka and Fukuoka · 18 Japanese whisky price comparisons · 2 L / US$400 duty-free calculator.">
-<meta name="twitter:image" content="https://jpsave.com/jpsave-logo.png">
-<meta name="twitter:image:alt" content="jpsave.com Japan Whisky Shop Visit Helper logo">
+<meta name="twitter:image" content="https://jpsave.com/img/og/whisky-en.png">
+<meta name="twitter:image:alt" content="Japan Whisky Shop Visit Helper — Japanese whisky, priced shop by shop">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -565,6 +565,23 @@
   .kv dt:first-child{margin-top:0}
   .kv dd{margin:2px 0 0;font-size:13px;line-height:1.62;color:var(--ink-2)}
 
+  /* 다음에 도움되는 도구 — 한 도구를 쓰고 나서 다른 도구로 이어지는 크로스 링크 */
+  .cross-tools{margin:18px 0 0}
+  .cross-kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+  .cross-title{margin:3px 0 9px;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .cross-list{display:flex;flex-direction:column;gap:8px}
+  .cross-card{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--line);
+    border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+  .cross-card:active{transform:scale(.995)}
+  .cross-card:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  .cross-ico{flex:0 0 auto;width:38px;height:38px;padding:4px;border-radius:11px;background:#fff;
+    border:1px solid var(--line);object-fit:contain}
+  .cross-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+  .cross-tx b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .cross-tx small{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.35}
+  .cross-arw{flex:0 0 auto;color:var(--brand);font-size:17px;font-weight:900;line-height:1}
+  .cross-all{display:block;margin-top:9px;font-size:11.5px;font-weight:700;color:var(--brand-2);text-decoration:none}
+
   /* cross link + footer */
   .home-banner{
     display:flex;flex-direction:column;gap:3px;margin-top:16px;padding:13px 15px;
@@ -602,6 +619,9 @@
     scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
   }
   .mid-tabs::-webkit-scrollbar{display:none}
+  .mid-tabs.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30px);mask-image:linear-gradient(to right,transparent 0,#000 30px)}
+  .mid-tabs.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 30px);mask-image:linear-gradient(to left,transparent 0,#000 30px)}
+  .mid-tabs.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%)}
   .mid-tab{
     flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
     height:40px;padding:0 13px;border-radius:999px;
@@ -611,6 +631,19 @@
   }
   .mid-tab:active{transform:scale(.985)}
   .mid-tab.is-active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:800}
+  .mid-scroll{position:relative}
+  .mid-scroll .mid-hint{
+    position:absolute;right:2px;top:50%;margin-top:-11px;width:22px;height:22px;z-index:3;
+    display:flex;align-items:center;justify-content:center;border-radius:999px;
+    background:#111827;color:#fff;font-size:12.5px;font-weight:900;line-height:1;padding-right:1px;
+    opacity:0;transform:translateX(-6px);transition:opacity .18s ease,transform .18s ease;pointer-events:none;
+    box-shadow:0 2px 8px rgba(15,23,42,.28);
+  }
+  .mid-scroll.can-r .mid-hint{opacity:.9;transform:none}
+  @media (max-width:430px){
+    .mid-tabs{gap:6px;padding:4px 12px 0}
+    .mid-tab{padding:0 12px}
+  }
 
   .toast-wrap{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none;z-index:60}
   .toast{
@@ -755,12 +788,15 @@
     </div>
   </header>
 
-  <nav class="mid-tabs" id="midTabs" role="tablist" aria-label="Main menu">
-    <button class="mid-tab is-active" type="button" role="tab" data-tab="shops" aria-selected="true" aria-controls="panel-shops"><span id="midShopsL">Shops</span></button>
-    <button class="mid-tab" type="button" role="tab" data-tab="prices" aria-selected="false" aria-controls="panel-prices"><span id="midPricesL">Prices</span></button>
-    <button class="mid-tab" type="button" role="tab" data-tab="tax" aria-selected="false" aria-controls="panel-tax"><span id="midTaxL">Tax calc</span></button>
-    <button class="mid-tab" type="button" role="tab" data-tab="prep" aria-selected="false" aria-controls="panel-prep"><span id="midPrepL">Prep</span></button>
-  </nav>
+  <div class="mid-scroll" id="midScroll">
+    <nav class="mid-tabs" id="midTabs" role="tablist" aria-label="Main menu">
+      <button class="mid-tab is-active" type="button" role="tab" data-tab="shops" aria-selected="true" aria-controls="panel-shops"><span id="midShopsL">Shops</span></button>
+      <button class="mid-tab" type="button" role="tab" data-tab="prices" aria-selected="false" aria-controls="panel-prices"><span id="midPricesL">Prices</span></button>
+      <button class="mid-tab" type="button" role="tab" data-tab="tax" aria-selected="false" aria-controls="panel-tax"><span id="midTaxL">Tax calc</span></button>
+      <button class="mid-tab" type="button" role="tab" data-tab="prep" aria-selected="false" aria-controls="panel-prep"><span id="midPrepL">Prep</span></button>
+    </nav>
+    <span class="mid-hint" aria-hidden="true">›</span>
+  </div>
 
   <main>
     <!-- ============ SHOPS ============ -->
@@ -898,10 +934,28 @@
       </div>
     </section>
 
-    <a class="home-banner" id="crossBanner" href="https://jpsave.com/pokemon-cards/en/">
-      <span class="home-banner-kicker" id="crossKicker">More Japan helpers · jpsave.com</span>
-      <span class="home-banner-title" id="crossTitle">Pokémon card shops (23) · set-by-set prices →</span>
-    </a>
+    <section class="cross-tools" aria-labelledby="crossTitle">
+      <span class="cross-kicker" id="crossKicker">MORE JPSAVE TOOLS</span>
+      <h2 class="cross-title" id="crossTitle">Other Japan travel helpers</h2>
+      <div class="cross-list">
+        <a class="cross-card" href="https://jpsave.com/shopping/en/">
+          <img class="cross-ico" src="/img/icon-shopping-3d.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+          <span class="cross-tx"><b data-en-tx="Shopping picks (20)">Shopping picks (20)</b><small data-en-tx="cheapest shop · tax-free math">cheapest shop · tax-free math</small></span>
+          <span class="cross-arw" aria-hidden="true">›</span>
+        </a>
+        <a class="cross-card" href="https://jpsave.com/Japan-mounjaro-helper/en/">
+          <img class="cross-ico" src="/img/icon-mounjaro-3d.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+          <span class="cross-tx"><b data-en-tx="Mounjaro clinics (11)">Mounjaro clinics (11)</b><small data-en-tx="published prices · import checklist">published prices · import checklist</small></span>
+          <span class="cross-arw" aria-hidden="true">›</span>
+        </a>
+        <a class="cross-card" href="https://jpsave.com/pokemon-cards/en/">
+          <img class="cross-ico" src="/pokemon-cards/icon.svg" alt="" width="38" height="38" loading="lazy" decoding="async">
+          <span class="cross-tx"><b data-en-tx="Pokémon card shops (23)">Pokémon card shops (23)</b><small data-en-tx="set prices · PSA 10">set prices · PSA 10</small></span>
+          <span class="cross-arw" aria-hidden="true">›</span>
+        </a>
+      </div>
+      <a class="cross-all" href="/en/" data-en-tx="jpsave.com home — all four tools →">jpsave.com home — all four tools →</a>
+    </section>
 
     <details class="qa-faq" id="qaFaq">
       <summary>
@@ -1085,8 +1139,8 @@
       cpCtaCoupang: '쿠팡에서 보기 →',
       cpFoot: '여행에서 돌아온 뒤 마실 때 쓰는 잔입니다. 가격·배송은 쿠팡 기준이고, 필요하지 않으면 건너뛰셔도 됩니다.',
       ruleTitle: '2026년 11월부터 달라진 일본 면세',
-      crossKicker: '일본 여행 다른 도우미 · jpsave.com',
-      crossTitle: '포켓몬 카드샵 23곳 · 팩별 시세 보기 →',
+      crossKicker: '다음에 도움되는 도구 · jpsave.com',
+      crossTitle: '일본 여행 다른 도우미 3곳',
       footSources: '출처: Google 지도(영업시간·도보, 2026-11-28) · 산토리·닛카·맥캘란 공식 가격 · 위스키핫·데일리샷 국내 시세 · 관세청 여행자 휴대품 안내.',
       footDisclaimer: '판매·중개를 하지 않는 정보 사이트입니다. 가격·영업시간은 조회 시점 기준이며 실제와 다를 수 있습니다. 주류는 만 19세 이상 구매할 수 있고, 반입 규정은 출국 전 관세청 안내로 확인하세요.',
       tabShops: '리쿼샵',
@@ -1203,8 +1257,8 @@
       cpCtaCoupang: 'View on Coupang →',
       cpFoot: 'A glass for drinking what you brought back. Prices and shipping follow Coupang; skip it if you do not need one.',
       ruleTitle: 'Japan tax-free changed in Nov 2026',
-      crossKicker: 'More Japan helpers · jpsave.com',
-      crossTitle: 'Pokémon card shops (23) · set-by-set prices →',
+      crossKicker: 'MORE JPSAVE TOOLS',
+      crossTitle: 'Other Japan travel helpers',
       footSources: 'Sources: Google Maps hours and walking times (2026-11-28); Suntory, Nikka and Macallan published prices; Whisky Hot and Dailyshot Korean listings; Korea Customs traveller guidance.',
       footDisclaimer: 'An information site — we do not sell or broker. Prices and hours are as checked and may differ. Alcohol is for adults 19+; confirm import rules with Korea Customs before you fly.',
       tabShops: 'Shops',
@@ -1787,7 +1841,7 @@
       : (SHOPS.length + ' shops · ' + jp + ' whiskies · duty-free calc');
     document.title = ko
       ? ('일본 위스키 방문 도우미 — 리쿼샵 ' + SHOPS.length + '곳·일본 위스키 ' + jp + '종 가격·면세 계산')
-      : ('Japan Whisky Shop Helper — ' + SHOPS.length + ' shops, ' + jp + ' Japanese whiskies, duty-free math');
+      : ('Japan Whisky: ' + SHOPS.length + ' shops, ' + jp + ' bottles, duty-free');
   }
 
   /* ------------------------------------------------------------------ tax calculator */
@@ -1884,6 +1938,31 @@
   }
 
   /* ------------------------------------------------------------------ tabs */
+  function updateMidFade() {
+    var wrap = $('midTabs');
+    if (!wrap || !wrap.classList) return;
+    var max = wrap.scrollWidth - wrap.clientWidth;
+    var canL = max > 1 && wrap.scrollLeft > 1;
+    var canR = max > 1 && wrap.scrollLeft < max - 1;
+    wrap.classList.toggle('can-l', canL);
+    wrap.classList.toggle('can-r', canR);
+    var sc = wrap.closest ? wrap.closest('.mid-scroll') : null;
+    if (sc) {
+      sc.classList.toggle('can-l', canL);
+      sc.classList.toggle('can-r', canR);
+    }
+  }
+
+  (function bindMidFade() {
+    var wrap = $('midTabs');
+    if (!wrap) return;
+    wrap.addEventListener('scroll', updateMidFade, { passive: true });
+    window.addEventListener('resize', updateMidFade);
+    window.addEventListener('load', updateMidFade);
+    setTimeout(updateMidFade, 80);
+    setTimeout(updateMidFade, 600);
+  })();
+
   function syncMidTabs(name) {
     var wrap = $('midTabs');
     if (!wrap || !wrap.querySelectorAll) return;
@@ -2042,6 +2121,8 @@
       u.pathname = u.pathname + 'en/';
       a.setAttribute('href', raw.charAt(0) === '/' ? u.pathname + u.search + u.hash : u.toString());
     }
+    var tx = document.querySelectorAll('[data-en-tx]');
+    for (var j = 0; j < tx.length; j++) tx[j].textContent = tx[j].getAttribute('data-en-tx');
   }
   $('langKo').onclick = function () { goLang('ko'); };
   $('langEn').onclick = function () { goLang('en'); };

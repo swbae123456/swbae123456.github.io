@@ -44,15 +44,15 @@
 <meta property="og:description" content="일본 카드숍 23곳(도쿄·오사카·후쿠오카·나고야) 위치·영업시간·오리파 정보와 포켓몬 카드 3,750여 장 시세·PSA 10 비교.">
 <meta property="og:url" content="https://jpsave.com/pokemon-cards/">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://jpsave.com/pokemon-cards/icon-512.png">
+<meta property="og:image" content="https://jpsave.com/img/og/pokemon-ko.png">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
-<meta property="og:image:alt" content="포켓몬 카드샵 방문 도우미 앱 아이콘">
-<meta name="twitter:card" content="summary">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="포켓몬 카드샵 방문 도우미 — 카드숍 23곳·시세·PSA 10">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="포켓몬 카드샵 방문 도우미 — 일본 카드숍 23곳·팩별 시세">
 <meta name="twitter:description" content="일본 포켓몬 카드숍 23곳 안내 · 팩 28종 3,750여 장 시세 랭킹 · PSA 10 비교 · 환율.">
-<meta name="twitter:image" content="https://jpsave.com/pokemon-cards/icon-512.png">
+<meta name="twitter:image" content="https://jpsave.com/img/og/pokemon-ko.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -570,6 +570,9 @@
     scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
   }
   .mid-tabs::-webkit-scrollbar{display:none}
+  .mid-tabs.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30px);mask-image:linear-gradient(to right,transparent 0,#000 30px)}
+  .mid-tabs.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 30px);mask-image:linear-gradient(to left,transparent 0,#000 30px)}
+  .mid-tabs.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%)}
   .mid-tab{
     flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
     height:40px;padding:0 13px;border-radius:999px;
@@ -579,6 +582,19 @@
   }
   .mid-tab:active{transform:scale(.985)}
   .mid-tab.is-active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:800}
+  .mid-scroll{position:relative}
+  .mid-scroll .mid-hint{
+    position:absolute;right:2px;top:50%;margin-top:-11px;width:22px;height:22px;z-index:3;
+    display:flex;align-items:center;justify-content:center;border-radius:999px;
+    background:#111827;color:#fff;font-size:12.5px;font-weight:900;line-height:1;padding-right:1px;
+    opacity:0;transform:translateX(-6px);transition:opacity .18s ease,transform .18s ease;pointer-events:none;
+    box-shadow:0 2px 8px rgba(15,23,42,.28);
+  }
+  .mid-scroll.can-r .mid-hint{opacity:.9;transform:none}
+  @media (max-width:430px){
+    .mid-tabs{gap:6px;padding:4px 12px 0}
+    .mid-tab{padding:0 12px}
+  }
   .mid-tab:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
   /* shops */
@@ -693,6 +709,23 @@
   .aff-bar .ab-ic svg{display:block;width:100%;height:100%}
   .aff-bar .ab-lb{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .aff-bar .ab-note{margin:4px 0 0;text-align:center;font-size:9.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--muted)}
+
+  /* 다음에 도움되는 도구 — 한 도구를 쓰고 나서 다른 도구로 이어지는 크로스 링크 */
+  .cross-tools{margin:18px 0 0}
+  .cross-kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+  .cross-title{margin:3px 0 9px;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .cross-list{display:flex;flex-direction:column;gap:8px}
+  .cross-card{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--line);
+    border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+  .cross-card:active{transform:scale(.995)}
+  .cross-card:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  .cross-ico{flex:0 0 auto;width:38px;height:38px;padding:4px;border-radius:11px;background:#fff;
+    border:1px solid var(--line);object-fit:contain}
+  .cross-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+  .cross-tx b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .cross-tx small{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.35}
+  .cross-arw{flex:0 0 auto;color:var(--brand);font-size:17px;font-weight:900;line-height:1}
+  .cross-all{display:block;margin-top:9px;font-size:11.5px;font-weight:700;color:var(--brand-2);text-decoration:none}
 
   .home-banner{display:block;margin:16px 0 0;padding:13px 15px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .06s}
   .home-banner-kicker{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
@@ -1082,14 +1115,17 @@
     </div>
   </header>
 
-  <nav class="mid-tabs" id="midTabs" role="tablist" aria-label="주요 메뉴">
-    <button class="mid-tab is-active" type="button" role="tab" data-tab="shops" aria-selected="true" aria-controls="panel-shops"><span data-mid="midShops">카드숍</span></button>
-    <button class="mid-tab" type="button" role="tab" data-tab="movers" aria-selected="false" aria-controls="panel-movers"><span data-mid="midMovers">급등락</span></button>
-    <button class="mid-tab" type="button" role="tab" data-tab="rank" aria-selected="false" aria-controls="panel-rank"><span data-mid="midRank">랭킹</span></button>
-    <button class="mid-tab" type="button" role="tab" data-tab="psa" aria-selected="false" aria-controls="panel-psa"><span data-mid="midPsa">PSA</span></button>
-    <button class="mid-tab" type="button" role="tab" data-tab="fx" aria-selected="false" aria-controls="panel-fx"><span data-mid="midFx">환율</span></button>
-    <button class="mid-tab" type="button" role="tab" data-tab="bag" aria-selected="false" aria-controls="panel-bag"><span data-mid="midBag">보관함</span></button>
-  </nav>
+  <div class="mid-scroll" id="midScroll">
+    <nav class="mid-tabs" id="midTabs" role="tablist" aria-label="주요 메뉴">
+      <button class="mid-tab is-active" type="button" role="tab" data-tab="shops" aria-selected="true" aria-controls="panel-shops"><span data-mid="midShops">카드숍</span></button>
+      <button class="mid-tab" type="button" role="tab" data-tab="movers" aria-selected="false" aria-controls="panel-movers"><span data-mid="midMovers">급등락</span></button>
+      <button class="mid-tab" type="button" role="tab" data-tab="rank" aria-selected="false" aria-controls="panel-rank"><span data-mid="midRank">랭킹</span></button>
+      <button class="mid-tab" type="button" role="tab" data-tab="psa" aria-selected="false" aria-controls="panel-psa"><span data-mid="midPsa">PSA</span></button>
+      <button class="mid-tab" type="button" role="tab" data-tab="fx" aria-selected="false" aria-controls="panel-fx"><span data-mid="midFx">환율</span></button>
+      <button class="mid-tab" type="button" role="tab" data-tab="bag" aria-selected="false" aria-controls="panel-bag"><span data-mid="midBag">보관함</span></button>
+    </nav>
+    <span class="mid-hint" aria-hidden="true">&#8250;</span>
+  </div>
 
   <main>
     <section class="panel" id="panel-movers" role="tabpanel" aria-labelledby="tab-movers" hidden>
@@ -1276,10 +1312,28 @@
         <p class="aff-foot" data-t="cpFoot">일본에서 산 카드를 한국에서 정리할 때 쓰는 준비물입니다. 가격·배송은 쿠팡 기준이고, 필요하지 않으면 건너뛰셔도 됩니다.</p>
       </div>
 
-    <a class="home-banner" id="crossBanner" href="https://jpsave.com/Japan-mounjaro-helper/">
-      <span class="home-banner-kicker" id="crossKicker">일본 여행 다른 도우미 · jpsave.com</span>
-      <span class="home-banner-title" id="crossTitle">일본 마운자로 클리닉 11곳 비교 보기 →</span>
-    </a>
+    <section class="cross-tools" aria-labelledby="crossTitle">
+      <span class="cross-kicker" id="crossKicker">다음에 도움되는 도구 · jpsave.com</span>
+      <h2 class="cross-title" id="crossTitle">일본 여행 다른 도우미 3곳</h2>
+      <div class="cross-list">
+        <a class="cross-card" href="https://jpsave.com/shopping/">
+          <img class="cross-ico" src="/img/icon-shopping-3d.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+          <span class="cross-tx"><b data-en-tx="Shopping picks (20)">일본 쇼핑 인기 20템</b><small data-en-tx="cheapest shop · tax-free math">매장 1·2·3순위 · 면세 계산</small></span>
+          <span class="cross-arw" aria-hidden="true">&#8250;</span>
+        </a>
+        <a class="cross-card" href="https://jpsave.com/Japan-mounjaro-helper/">
+          <img class="cross-ico" src="/img/icon-mounjaro-3d.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+          <span class="cross-tx"><b data-en-tx="Mounjaro clinics (11)">일본 마운자로 클리닉 11곳</b><small data-en-tx="published prices · import checklist">공개가 비교 · 반입 체크리스트</small></span>
+          <span class="cross-arw" aria-hidden="true">&#8250;</span>
+        </a>
+        <a class="cross-card" href="https://jpsave.com/whisky/">
+          <img class="cross-ico" src="/img/icon-whisky-3d.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
+          <span class="cross-tx"><b data-en-tx="Whisky shops (23)">일본 위스키 리쿼샵 23곳</b><small data-en-tx="Yamazaki &amp; Hakushu prices">야마자키·하쿠슈 시세 비교</small></span>
+          <span class="cross-arw" aria-hidden="true">&#8250;</span>
+        </a>
+      </div>
+      <a class="cross-all" href="/" data-en-tx="jpsave.com home — all four tools →">jpsave.com 홈 — 네 도구 한눈에 보기 →</a>
+    </section>
 
     <details class="qa-faq" id="qaFaq">
       <summary>
@@ -1366,8 +1420,8 @@
       brandSub: '일본 카드숍 23곳 · 팩별 시세 · PSA 10',
       pillHome: 'jpsave.com 홈',
       qsHome: '홈', qsJmh: '마운자로', qsPk: '포켓몬', qsWhisky: '위스키', qsShopping: '쇼핑',
-      crossKicker: '일본 여행 다른 도우미 · jpsave.com',
-      crossTitle: '일본 마운자로 클리닉 11곳 비교 보기 →',
+      crossKicker: '다음에 도움되는 도구 · jpsave.com',
+      crossTitle: '일본 여행 다른 도우미 3곳',
       pillDate: '기준', pillCards: '카드',
       heroK: "Today's Movers",
       heroBig: '오늘의 급등 · 급락',
@@ -1465,8 +1519,8 @@
       brandSub: '23 card shops · set prices · PSA 10',
       pillHome: 'jpsave.com',
       qsHome: 'Home', qsJmh: 'Mounjaro', qsPk: 'Cards', qsWhisky: 'Whisky', qsShopping: 'Shop',
-      crossKicker: 'More on jpsave.com',
-      crossTitle: 'Japan Mounjaro Visit Helper (11 clinics) →',
+      crossKicker: 'MORE JPSAVE TOOLS',
+      crossTitle: 'Other Japan travel helpers',
       pillDate: 'As of', pillCards: 'Cards',
       heroK: "Today's Movers",
       heroBig: "Today's biggest movers",
@@ -1685,7 +1739,7 @@
     document.documentElement.lang = lang;
     document.title = lang === 'ko'
       ? '포켓몬 카드샵 방문 도우미 — 일본 카드숍 23곳·팩별 시세·PSA 10 비교·환율 계산기'
-      : 'Japan Pokémon Card Shop Helper — 23 shops, set prices, PSA 10 vs raw, JPY/KRW/USD';
+      : 'Japan Pokémon Card Shops — prices, PSA 10, FX';
     $('brandTitle').textContent = t('brandTitle');
     $('brandSub').textContent = t('brandSub');
     syncQs(lang);
@@ -2395,6 +2449,31 @@
   }
 
   /* ---------------------------------------------------------------- tabs */
+  function updateMidFade() {
+    var wrap = $('midTabs');
+    if (!wrap || !wrap.classList) return;
+    var max = wrap.scrollWidth - wrap.clientWidth;
+    var canL = max > 1 && wrap.scrollLeft > 1;
+    var canR = max > 1 && wrap.scrollLeft < max - 1;
+    wrap.classList.toggle('can-l', canL);
+    wrap.classList.toggle('can-r', canR);
+    var sc = wrap.closest ? wrap.closest('.mid-scroll') : null;
+    if (sc) {
+      sc.classList.toggle('can-l', canL);
+      sc.classList.toggle('can-r', canR);
+    }
+  }
+
+  (function bindMidFade() {
+    var wrap = $('midTabs');
+    if (!wrap) return;
+    wrap.addEventListener('scroll', updateMidFade, { passive: true });
+    window.addEventListener('resize', updateMidFade);
+    window.addEventListener('load', updateMidFade);
+    setTimeout(updateMidFade, 80);
+    setTimeout(updateMidFade, 600);
+  })();
+
   function syncMidTabs(tab) {
     var wrap = $('midTabs');
     if (!wrap || !wrap.querySelectorAll) return;
@@ -2545,6 +2624,8 @@
       u.pathname = u.pathname + 'en/';
       a.setAttribute('href', raw.charAt(0) === '/' ? u.pathname + u.search + u.hash : u.toString());
     }
+    var tx = document.querySelectorAll('[data-en-tx]');
+    for (var j = 0; j < tx.length; j++) tx[j].textContent = tx[j].getAttribute('data-en-tx');
   }
   $('langKo').onclick = function () { goLang('ko'); };
   $('langEn').onclick = function () { goLang('en'); };

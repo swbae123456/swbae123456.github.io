@@ -38,7 +38,7 @@ PAGES = [
         'ko': 'index.html',
         'base': '',
         'slug': 'en',
-        'title': 'jpsave.com — Japan Shopping, Mounjaro, Whisky & Pokémon Card Shop Helpers',
+        'title': 'Japan Travel Tools: Shopping, Mounjaro, Whisky, Cards',
         'desc': ('Free Japan travel tools that run in the browser: 20 drugstore and Don Quijote picks '
                  'with Japan–Korea prices and a duty-free calculator, mounjaro clinic prices published '
                  'by 11 clinics, 23 liquor shops with Japan–Korea whisky prices, and 23 Pokémon card '
@@ -54,8 +54,8 @@ PAGES = [
         'app_alt': '일본 여행·쇼핑 방문 도우미',
         'app_desc': ('A free information site that collects the prices, shop locations, tax-free rules and '
                      'import notes needed for shopping, mounjaro, whisky and Pokémon cards in Japan.'),
-        'og_image': '/jpsave-logo.png',
-        'og_image_alt': 'jpsave.com logo — JP seal in a red circle',
+        'og_image': '/img/og/home-en.png',
+        'og_image_alt': 'jpsave.com — Japan travel tools: shopping, mounjaro, whisky, Pokémon cards',
         'faq': None,
         'ready': "document.documentElement.lang === 'en'",
     },
@@ -63,7 +63,7 @@ PAGES = [
         'ko': 'shopping/index.html',
         'base': 'shopping',
         'slug': 'en',
-        'title': 'Japan Shopping Visit Helper — 20 drugstore picks, shop rankings, tax-free math',
+        'title': 'Japan Shopping Helper — Prices, Shops, Tax-Free',
         'desc': ('20 popular drugstore, Don Quijote and Daiso items with Japan reference prices and Korean '
                  'prices, the cheapest shop 1·2·3 for each item, 18 shops with opening hours and tax-free '
                  'status, and a ¥5,500 tax-free / coupon calculator.'),
@@ -79,8 +79,8 @@ PAGES = [
         'app_desc': ('Opening hours and tax-free status for 18 drugstores and Don Quijote shops in Tokyo, '
                      'Osaka and Fukuoka, Japan and Korean prices for 20 popular shopping items, the cheapest '
                      'shop for each item, and the ¥5,500 tax-free / coupon calculation on one screen.'),
-        'og_image': '/jpsave-logo.png',
-        'og_image_alt': 'jpsave.com Japan Shopping Visit Helper logo',
+        'og_image': '/img/og/shopping-en.png',
+        'og_image_alt': 'Japan Shopping Visit Helper — where to buy in Japan',
         'faq': 'qa',
         'ready': "document.querySelectorAll('#itemRows > *').length > 5",
     },
@@ -88,7 +88,7 @@ PAGES = [
         'ko': 'whisky/index.html',
         'base': 'whisky',
         'slug': 'en',
-        'title': 'Japan Whisky Shop Visit Helper — 23 liquor shops, 18 Japanese whiskies, duty-free math',
+        'title': 'Japan Whisky Helper — 23 Shops, Duty-Free Math',
         'desc': ('23 whisky and liquor shops in Tokyo, Osaka and Fukuoka with opening hours, walk time from '
                  'the station and tax-free status, plus 18 Japanese whiskies — Yamazaki, Hakushu, Hibiki, '
                  'Yoichi, Ichiro’s Malt and more — with Japan and Korean prices and a 2 L / US$400 duty-free calculator.'),
@@ -104,8 +104,8 @@ PAGES = [
         'app_desc': ('Opening hours and walk time from the station for 23 whisky and liquor shops in Tokyo, '
                      'Osaka and Fukuoka, Japan and Korean prices for 18 Japanese whiskies, and the 2 L / '
                      'US$400 duty-free allowance with an excess-tax calculator.'),
-        'og_image': '/jpsave-logo.png',
-        'og_image_alt': 'jpsave.com Japan Whisky Shop Visit Helper logo',
+        'og_image': '/img/og/whisky-en.png',
+        'og_image_alt': 'Japan Whisky Shop Visit Helper — Japanese whisky, priced shop by shop',
         'faq': 'qa',
         'ready': "document.querySelectorAll('#priceRows > *').length > 5",
     },
@@ -113,7 +113,7 @@ PAGES = [
         'ko': 'pokemon-cards/index.html',
         'base': 'pokemon-cards',
         'slug': 'en',
-        'title': 'Japan Pokémon Card Shop Helper — 23 card shops, set prices, PSA 10 vs raw',
+        'title': 'Japan Pokémon Card Shop Helper — Prices, PSA 10',
         'desc': ('23 Pokémon card shops in Tokyo, Osaka, Fukuoka and Nagoya with location, hours and '
                  'original-pack stock, set-by-set prices for 28 sets and 3,750+ cards, recent gainers and '
                  'drops, PSA 10 against raw prices, and a JPY/KRW/USD converter.'),
@@ -129,8 +129,8 @@ PAGES = [
         'app_desc': ('Locations, hours and original-pack stock for 23 Pokémon card shops in Tokyo, Osaka, '
                      'Fukuoka and Nagoya, set-by-set prices for 3,750+ cards, PSA 10 against raw prices and '
                      'a JPY/KRW/USD converter.'),
-        'og_image': '/pokemon-cards/icon-512.png',
-        'og_image_alt': 'Japan Pokémon Card Shop Visit Helper app icon',
+        'og_image': '/img/og/pokemon-en.png',
+        'og_image_alt': 'Japan Pokémon Card Shop Helper — check the price before you buy',
         'faq': 'qa',
         'ready': "document.querySelectorAll('#rankRows > *').length > 3",
     },
@@ -240,10 +240,10 @@ def en_head(cfg) -> str:
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:image" content="{img_url}">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{cfg['og_image_alt']}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{cfg['tw_title']}">
 <meta name="twitter:description" content="{cfg['tw_desc']}">
 <meta name="twitter:image" content="{img_url}">
