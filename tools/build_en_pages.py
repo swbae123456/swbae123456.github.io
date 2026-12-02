@@ -39,10 +39,8 @@ PAGES = [
         'base': '',
         'slug': 'en',
         'title': 'Japan Travel Tools: Shopping, Mounjaro, Whisky, Cards',
-        'desc': ('Free Japan travel tools that run in the browser: 20 drugstore and Don Quijote picks '
-                 'with Japan–Korea prices and a duty-free calculator, mounjaro clinic prices published '
-                 'by 11 clinics, 23 liquor shops with Japan–Korea whisky prices, and 23 Pokémon card '
-                 'shops with set-by-set prices and PSA 10 comparisons.'),
+        'desc': ('Free Japan travel tools: shopping prices and tax-free math, mounjaro clinic '
+                 'prices, whisky shops and Pokémon card shop prices. No install.'),
         'og_title': 'jpsave.com — Japan shopping, mounjaro, whisky & Pokémon card helpers',
         'og_desc': ('Four free Japan trip tools: shopping prices and tax-free math, mounjaro clinics, '
                     'whisky shops and Pokémon card shops. No install.'),
@@ -64,9 +62,8 @@ PAGES = [
         'base': 'shopping',
         'slug': 'en',
         'title': 'Japan Shopping Helper — Prices, Shops, Tax-Free',
-        'desc': ('20 popular drugstore, Don Quijote and Daiso items with Japan reference prices and Korean '
-                 'prices, the cheapest shop 1·2·3 for each item, 18 shops with opening hours and tax-free '
-                 'status, and a ¥5,500 tax-free / coupon calculator.'),
+        'desc': ('20 drugstore and Don Quijote items with Japan vs Korean prices, the cheapest shop for '
+                 'each, 18 shops with hours, and the ¥5,500 tax-free calculator.'),
         'og_title': 'Japan Shopping Visit Helper — 20 items, shop rankings, tax-free calculator',
         'og_desc': ('Japan prices vs Korean prices for 20 drugstore and Don Quijote items, the cheapest '
                     'shop for each, 18 shops with hours, and the ¥5,500 tax-free calculator.'),
@@ -89,9 +86,8 @@ PAGES = [
         'base': 'whisky',
         'slug': 'en',
         'title': 'Japan Whisky Helper — 23 Shops, Duty-Free Math',
-        'desc': ('23 whisky and liquor shops in Tokyo, Osaka and Fukuoka with opening hours, walk time from '
-                 'the station and tax-free status, plus 18 Japanese whiskies — Yamazaki, Hakushu, Hibiki, '
-                 'Yoichi, Ichiro’s Malt and more — with Japan and Korean prices and a 2 L / US$400 duty-free calculator.'),
+        'desc': ('23 whisky shops in Tokyo, Osaka and Fukuoka with hours and walk time, 18 Japanese '
+                 'whiskies priced against Korea, and the 2 L / US$400 duty-free calculator.'),
         'og_title': 'Japan Whisky Shop Visit Helper — 23 shops, 18 whiskies, duty-free calculator',
         'og_desc': ('23 whisky shops with hours and walk time, 18 Japanese whiskies with Japan and Korean '
                     'prices, and the 2 L / US$400 duty-free calculator.'),
@@ -114,9 +110,8 @@ PAGES = [
         'base': 'pokemon-cards',
         'slug': 'en',
         'title': 'Japan Pokémon Card Shop Helper — Prices, PSA 10',
-        'desc': ('23 Pokémon card shops in Tokyo, Osaka, Fukuoka and Nagoya with location, hours and '
-                 'original-pack stock, set-by-set prices for 28 sets and 3,750+ cards, recent gainers and '
-                 'drops, PSA 10 against raw prices, and a JPY/KRW/USD converter.'),
+        'desc': ('23 Pokémon card shops with hours and original-pack stock, prices for 3,750+ cards by '
+                 'set, PSA 10 vs raw, and a JPY/KRW/USD converter.'),
         'og_title': 'Japan Pokémon Card Shop Helper — 23 shops, set prices, PSA 10',
         'og_desc': ('23 card shops with location and hours, 3,750+ card prices by set, PSA 10 vs raw, '
                     'recent movers and a currency converter.'),

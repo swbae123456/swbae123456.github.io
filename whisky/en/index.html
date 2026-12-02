@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Japan Whisky Helper — 23 Shops, Duty-Free Math</title>
-<meta name="description" content="23 whisky and liquor shops in Tokyo, Osaka and Fukuoka with opening hours, walk time from the station and tax-free status, plus 18 Japanese whiskies — Yamazaki, Hakushu, Hibiki, Yoichi, Ichiro’s Malt and more — with Japan and Korean prices and a 2 L / US$400 duty-free calculator.">
+<meta name="description" content="23 whisky shops in Tokyo, Osaka and Fukuoka with hours and walk time, 18 Japanese whiskies priced against Korea, and the 2 L / US$400 duty-free calculator.">
 <link rel="canonical" href="https://jpsave.com/whisky/en/">
 <link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/">
 <link rel="alternate" hreflang="en" href="https://jpsave.com/whisky/en/">
@@ -565,6 +565,10 @@
   .kv dt:first-child{margin-top:0}
   .kv dd{margin:2px 0 0;font-size:13px;line-height:1.62;color:var(--ink-2)}
 
+  /* 필터 칩 줄이 화면보다 길 때만 보이는 가장자리 페이드 */
+  .chips.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px);mask-image:linear-gradient(to right,transparent 0,#000 26px)}
+  .chips.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px);mask-image:linear-gradient(to left,transparent 0,#000 26px)}
+  .chips.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
   /* 다음에 도움되는 도구 — 한 도구를 쓰고 나서 다른 도구로 이어지는 크로스 링크 */
   .cross-tools{margin:18px 0 0}
   .cross-kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
@@ -1961,6 +1965,26 @@
     window.addEventListener('load', updateMidFade);
     setTimeout(updateMidFade, 80);
     setTimeout(updateMidFade, 600);
+  })();
+
+  /* 필터 칩 줄: 넘칠 때만 가장자리 페이드 (지시 없이 글자가 잘려 보이던 문제) */
+  (function chipCue() {
+    function mark(el) {
+      var max = el.scrollWidth - el.clientWidth;
+      el.classList.toggle('can-l', max > 1 && el.scrollLeft > 1);
+      el.classList.toggle('can-r', max > 1 && el.scrollLeft < max - 1);
+    }
+    function all() {
+      var rs = document.querySelectorAll('.chips');
+      for (var i = 0; i < rs.length; i++) mark(rs[i]);
+    }
+    all();
+    document.addEventListener('scroll', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('chips')) mark(t);
+    }, true);
+    window.addEventListener('resize', all);
+    document.addEventListener('click', function () { setTimeout(all, 60); }, true);
   })();
 
   function syncMidTabs(name) {

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Japan Pokémon Card Shop Helper — Prices, PSA 10</title>
-<meta name="description" content="23 Pokémon card shops in Tokyo, Osaka, Fukuoka and Nagoya with location, hours and original-pack stock, set-by-set prices for 28 sets and 3,750+ cards, recent gainers and drops, PSA 10 against raw prices, and a JPY/KRW/USD converter.">
+<meta name="description" content="23 Pokémon card shops with hours and original-pack stock, prices for 3,750+ cards by set, PSA 10 vs raw, and a JPY/KRW/USD converter.">
 <link rel="canonical" href="https://jpsave.com/pokemon-cards/en/">
 <link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/">
 <link rel="alternate" hreflang="en" href="https://jpsave.com/pokemon-cards/en/">
@@ -704,6 +704,10 @@
   .aff-bar .ab-lb{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .aff-bar .ab-note{margin:4px 0 0;text-align:center;font-size:9.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--muted)}
 
+  /* 필터 칩 줄이 화면보다 길 때만 보이는 가장자리 페이드 */
+  .chips.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px);mask-image:linear-gradient(to right,transparent 0,#000 26px)}
+  .chips.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px);mask-image:linear-gradient(to left,transparent 0,#000 26px)}
+  .chips.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
   /* 다음에 도움되는 도구 — 한 도구를 쓰고 나서 다른 도구로 이어지는 크로스 링크 */
   .cross-tools{margin:18px 0 0}
   .cross-kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
@@ -2466,6 +2470,26 @@
     window.addEventListener('load', updateMidFade);
     setTimeout(updateMidFade, 80);
     setTimeout(updateMidFade, 600);
+  })();
+
+  /* 필터 칩 줄: 넘칠 때만 가장자리 페이드 (지시 없이 글자가 잘려 보이던 문제) */
+  (function chipCue() {
+    function mark(el) {
+      var max = el.scrollWidth - el.clientWidth;
+      el.classList.toggle('can-l', max > 1 && el.scrollLeft > 1);
+      el.classList.toggle('can-r', max > 1 && el.scrollLeft < max - 1);
+    }
+    function all() {
+      var rs = document.querySelectorAll('.chips');
+      for (var i = 0; i < rs.length; i++) mark(rs[i]);
+    }
+    all();
+    document.addEventListener('scroll', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('chips')) mark(t);
+    }, true);
+    window.addEventListener('resize', all);
+    document.addEventListener('click', function () { setTimeout(all, 60); }, true);
   })();
 
   function syncMidTabs(tab) {

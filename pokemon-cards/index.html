@@ -31,7 +31,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <title>포켓몬 카드샵 방문 도우미 — 일본 카드숍 23곳·팩별 시세·PSA 10</title>
-<meta name="description" content="일본 포켓몬 카드숍 23곳(도쿄·오사카·후쿠오카·나고야)의 위치·영업시간·오리파 정보와 1999~2026 팩 28종·3,750여 장 시세를 한 화면에서. 급등락, PSA 10 비교, 일판·한판 환율 계산기, 내 카드 보관함까지 무료.">
+<meta name="description" content="일본 카드숍 23곳 위치·영업시간·오리파 정보와 팩 28종·3,750장 시세, 급등락·PSA 10 비교·환율 계산기까지 무료.">
 <link rel="canonical" href="https://jpsave.com/pokemon-cards/">
 <link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/">
 <link rel="alternate" hreflang="en" href="https://jpsave.com/pokemon-cards/en/">
@@ -710,6 +710,10 @@
   .aff-bar .ab-lb{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .aff-bar .ab-note{margin:4px 0 0;text-align:center;font-size:9.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--muted)}
 
+  /* 필터 칩 줄이 화면보다 길 때만 보이는 가장자리 페이드 */
+  .chips.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px);mask-image:linear-gradient(to right,transparent 0,#000 26px)}
+  .chips.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px);mask-image:linear-gradient(to left,transparent 0,#000 26px)}
+  .chips.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
   /* 다음에 도움되는 도구 — 한 도구를 쓰고 나서 다른 도구로 이어지는 크로스 링크 */
   .cross-tools{margin:18px 0 0}
   .cross-kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
@@ -2472,6 +2476,26 @@
     window.addEventListener('load', updateMidFade);
     setTimeout(updateMidFade, 80);
     setTimeout(updateMidFade, 600);
+  })();
+
+  /* 필터 칩 줄: 넘칠 때만 가장자리 페이드 (지시 없이 글자가 잘려 보이던 문제) */
+  (function chipCue() {
+    function mark(el) {
+      var max = el.scrollWidth - el.clientWidth;
+      el.classList.toggle('can-l', max > 1 && el.scrollLeft > 1);
+      el.classList.toggle('can-r', max > 1 && el.scrollLeft < max - 1);
+    }
+    function all() {
+      var rs = document.querySelectorAll('.chips');
+      for (var i = 0; i < rs.length; i++) mark(rs[i]);
+    }
+    all();
+    document.addEventListener('scroll', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('chips')) mark(t);
+    }, true);
+    window.addEventListener('resize', all);
+    document.addEventListener('click', function () { setTimeout(all, 60); }, true);
   })();
 
   function syncMidTabs(tab) {

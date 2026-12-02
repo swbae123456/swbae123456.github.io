@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Japan Shopping Helper — Prices, Shops, Tax-Free</title>
-<meta name="description" content="20 popular drugstore, Don Quijote and Daiso items with Japan reference prices and Korean prices, the cheapest shop 1·2·3 for each item, 18 shops with opening hours and tax-free status, and a ¥5,500 tax-free / coupon calculator.">
+<meta name="description" content="20 drugstore and Don Quijote items with Japan vs Korean prices, the cheapest shop for each, 18 shops with hours, and the ¥5,500 tax-free calculator.">
 <link rel="canonical" href="https://jpsave.com/shopping/en/">
 <link rel="alternate" hreflang="ko" href="https://jpsave.com/shopping/">
 <link rel="alternate" hreflang="en" href="https://jpsave.com/shopping/en/">
@@ -587,6 +587,10 @@
   .warnbox ul{margin:6px 0 0;padding-left:18px}
   .warnbox li{margin:2px 0}
 
+  /* 필터 칩 줄이 화면보다 길 때만 보이는 가장자리 페이드 */
+  .chips.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px);mask-image:linear-gradient(to right,transparent 0,#000 26px)}
+  .chips.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px);mask-image:linear-gradient(to left,transparent 0,#000 26px)}
+  .chips.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
   /* 다음에 도움되는 도구 — 한 도구를 쓰고 나서 다른 도구로 이어지는 크로스 링크 */
   .cross-tools{margin:18px 0 0}
   .cross-kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
@@ -820,7 +824,7 @@
           <input type="search" id="itemSearch" placeholder="Search item or brand (e.g. Cabagin, 休足時間)" autocomplete="off" enterkeyhint="search">
         </label>
       </div>
-      <div class="chips" id="itemCatChips"><button type="button" class="chip is-active" data-cat="all">All</button><button type="button" class="chip" data-cat="med">Medicine</button><button type="button" class="chip" data-cat="beauty">Beauty</button><button type="button" class="chip" data-cat="food">Snacks</button><button type="button" class="chip" data-cat="daiso">Daiso ¥110</button></div>
+      <div class="chips can-r" id="itemCatChips"><button type="button" class="chip is-active" data-cat="all">All</button><button type="button" class="chip" data-cat="med">Medicine</button><button type="button" class="chip" data-cat="beauty">Beauty</button><button type="button" class="chip" data-cat="food">Snacks</button><button type="button" class="chip" data-cat="daiso">Daiso ¥110</button></div>
       <div class="sortbar" id="itemSortBar" role="group" aria-label="정렬"><button type="button" class="sort-chip is-active" data-sort="default" aria-pressed="true">Default</button><button type="button" class="sort-chip" data-sort="save" aria-pressed="false">Best savings</button><button type="button" class="sort-chip" data-sort="low" aria-pressed="false">Price: low</button><button type="button" class="sort-chip" data-sort="high" aria-pressed="false">Price: high</button></div>
       <div class="count-line"><span id="itemCount">20 items</span><button type="button" id="itemReset">Reset</button></div>
       <div class="aff-bar" id="affSlimCta">
@@ -1941,6 +1945,26 @@
       sc.classList.toggle('can-r', canR);
     }
   }
+
+  /* 필터 칩 줄: 넘칠 때만 가장자리 페이드 (지시 없이 글자가 잘려 보이던 문제) */
+  (function chipCue() {
+    function mark(el) {
+      var max = el.scrollWidth - el.clientWidth;
+      el.classList.toggle('can-l', max > 1 && el.scrollLeft > 1);
+      el.classList.toggle('can-r', max > 1 && el.scrollLeft < max - 1);
+    }
+    function all() {
+      var rs = document.querySelectorAll('.chips');
+      for (var i = 0; i < rs.length; i++) mark(rs[i]);
+    }
+    all();
+    document.addEventListener('scroll', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('chips')) mark(t);
+    }, true);
+    window.addEventListener('resize', all);
+    document.addEventListener('click', function () { setTimeout(all, 60); }, true);
+  })();
 
   function syncMidTabs(name) {
     var wrap = $('midTabs');

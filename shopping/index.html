@@ -30,7 +30,7 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <title>일본 쇼핑 방문 도우미 — 돈키호테·드럭스토어 인기템 20종 가격·매장 랭킹·면세 계산</title>
-<meta name="description" content="도쿄·오사카·후쿠오카 드럭스토어·돈키호테 18곳의 영업시간·면세 여부와, 카베진·로이히츠보코·사론파스·휴족시간·퍼펙트휩·비오레UV·멜라노CC·이치란·다이소 110엔템 등 인기 20종의 일본 참고가·한국 최저가·절약률, 어디서 사면 싼지 매장 1·2·3순위, 5,500엔 면세 달성 계산기까지 한 화면에서.">
+<meta name="description" content="돈키호테·드럭스토어·다이소 인기 20종의 일본 참고가와 한국 최저가, 어디서 사면 싼지 매장 순위, 5,500엔 면세 계산기까지 무료.">
 <link rel="canonical" href="https://jpsave.com/shopping/">
 <link rel="alternate" hreflang="ko" href="https://jpsave.com/shopping/">
 <link rel="alternate" hreflang="en" href="https://jpsave.com/shopping/en/">
@@ -580,6 +580,10 @@
   .warnbox ul{margin:6px 0 0;padding-left:18px}
   .warnbox li{margin:2px 0}
 
+  /* 필터 칩 줄이 화면보다 길 때만 보이는 가장자리 페이드 */
+  .chips.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px);mask-image:linear-gradient(to right,transparent 0,#000 26px)}
+  .chips.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px);mask-image:linear-gradient(to left,transparent 0,#000 26px)}
+  .chips.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
   /* 다음에 도움되는 도구 — 한 도구를 쓰고 나서 다른 도구로 이어지는 크로스 링크 */
   .cross-tools{margin:18px 0 0}
   .cross-kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
@@ -1934,6 +1938,26 @@
       sc.classList.toggle('can-r', canR);
     }
   }
+
+  /* 필터 칩 줄: 넘칠 때만 가장자리 페이드 (지시 없이 글자가 잘려 보이던 문제) */
+  (function chipCue() {
+    function mark(el) {
+      var max = el.scrollWidth - el.clientWidth;
+      el.classList.toggle('can-l', max > 1 && el.scrollLeft > 1);
+      el.classList.toggle('can-r', max > 1 && el.scrollLeft < max - 1);
+    }
+    function all() {
+      var rs = document.querySelectorAll('.chips');
+      for (var i = 0; i < rs.length; i++) mark(rs[i]);
+    }
+    all();
+    document.addEventListener('scroll', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('chips')) mark(t);
+    }, true);
+    window.addEventListener('resize', all);
+    document.addEventListener('click', function () { setTimeout(all, 60); }, true);
+  })();
 
   function syncMidTabs(name) {
     var wrap = $('midTabs');
