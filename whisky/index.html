@@ -20,6 +20,10 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://jpsave.com/jpsave-logo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="jpsave.com 일본 위스키 방문 도우미 로고">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="일본 위스키 방문 도우미 — 리쿼샵 23곳·일본 위스키 18종 가격">
 <meta name="twitter:description" content="리쿼샵 23곳 영업시간·도보 시간·면세 여부 · 일본 위스키 18종 종류·정가·실판매가·한국 시세 · 2L·$400 면세 계산기.">
@@ -836,6 +840,7 @@
       <p id="footHours"></p>
       <p id="footDisclaimer"></p>
       <p><a href="/">jpsave.com</a> · <a href="/Japan-mounjaro-helper/" id="footJmh">일본 마운자로 방문 도우미</a> · <a href="/pokemon-cards/" id="footPk">포켓몬 카드샵 방문 도우미</a></p>
+      <p><a href="/privacy/" id="footPolicy">개인정보처리방침 · 면책</a></p>
     </footer>
   </main>
 
@@ -993,7 +998,8 @@
       tabPrep: '여행준비',
       midShops: '리쿼샵', midPrices: '시세비교', midTax: '세금계산', midPrep: '여행준비',
       footJmh: '일본 마운자로 방문 도우미',
-      footPk: '포켓몬 카드샵 방문 도우미'
+      footPk: '포켓몬 카드샵 방문 도우미',
+      footPolicy: '개인정보처리방침 · 면책'
     },
     en: {
       brandTitle: 'Japan Whisky Shop Helper',
@@ -1110,7 +1116,8 @@
       tabPrep: 'Prep',
       midShops: 'Shops', midPrices: 'Prices', midTax: 'Tax calc', midPrep: 'Prep',
       footJmh: 'Japan Mounjaro visit helper',
-      footPk: 'Pokémon card shop helper'
+      footPk: 'Pokémon card shop helper',
+      footPolicy: 'Privacy & disclaimer'
     }
   };
 
@@ -1851,7 +1858,7 @@
       'lbPrice', 'lbVol', 'lbQty', 'addBtn', 'tipTitle', 'prepTitle', 'affTitle', 'affNotice', 'affEsimName', 'affEsimSub',
       'affSkylinerName', 'affSkylinerSub', 'affHotelName', 'affHotelSub', 'affFoot', 'ruleTitle', 'crossKicker', 'crossTitle',
       'cpTitle', 'cpNotice', 'cpGlassName', 'cpGlassSub', 'cpFoot', 'affCtaDeal', 'cpCtaCoupang',
-      'footSources', 'footHours', 'footDisclaimer', 'footJmh', 'footPk'];
+      'footSources', 'footHours', 'footDisclaimer', 'footJmh', 'footPk', 'footPolicy'];
     ids.forEach(function (id) { var el = $(id); if (el && d[id]) el.textContent = d[id]; });
     syncQs(l);
     $('tabbarNav').setAttribute('aria-label', d.tabbarAria);

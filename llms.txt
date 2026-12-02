@@ -15,7 +15,8 @@
 - For each item, which shop is cheapest (1st, 2nd and 3rd), plus 18 shops with opening hours, walk time from the station and tax-free status.
 - Duty-free and coupon calculator: the ¥5,500 tax-included line (¥5,000 before tax, one shop, one day), the refund method that applies from 2026-11-01, and estimated refund.
 - Official discount coupon entry pages (Don Quijote, Matsumotokiyoshi) with the steps to show the barcode at the till.
-- Shopping tips: liquids in the cabin, what to keep sealed, Korean import limits for medicines.
+- A fifth tab, “shopping-friendly stays”: 6 hotels near the main shopping streets with a city filter, walking notes and an Agoda booking link (affiliate).
+- Shopping tips: liquids in the cabin, what to keep sealed, Korean import limits for medicines — including an inline customs warning that appears when you search “EVE” / “이브” / “두통약” (EVE A and EVE Quick contain apronal and have been blocked by Korea Customs since April 2025).
 
 ## Japan Mounjaro Helper (일본 마운자로 방문 도우미)
 
@@ -29,19 +30,20 @@
 
 - URL: https://jpsave.com/whisky/ · English: https://jpsave.com/whisky/?lang=en
 - 23 liquor shops in Tokyo, Osaka and Fukuoka with opening hours, walk time from the station, a typical bottle list and rough street prices.
-- Japan-versus-Korea price comparison for well-known bottles (Yamazaki, Hakushu and others), in KRW, JPY or USD.
+- 24 bottles compared Japan versus Korea in KRW, JPY or USD: 18 Japanese whiskies (Yamazaki, Hakushu, Hibiki, Yoichi, Ichiro's Malt and others) and 6 imported bottles (Macallan, Balvenie, Kavalan, Johnnie Walker Blue).
 - Duty-free cap (2 L and US$400 per person) and an excess-tax calculator for what goes over it.
 
 ## Japan Pokémon Card Shop Helper (포켓몬 카드샵 방문 도우미)
 
 - URL: https://jpsave.com/pokemon-cards/ · English: https://jpsave.com/pokemon-cards/?lang=en
 - 23 card shops in Tokyo, Osaka and Fukuoka with location, directions and copy-ready Japanese shop names.
-- Set-by-set and era price views, PSA 10 graded versus raw card prices, and a movers list of recent gains and drops.
+- Set-by-set and era price views over 28 sets and 3,754 cards (snapshot 2026-12-02, refreshed daily), PSA 10 graded versus raw card prices, and a movers list of recent gains and drops.
 - A personal collection box saved on the device, and a JPY/KRW/USD converter.
 
 ## Pages and technical notes
 
 - Home: https://jpsave.com/ (lists the four tools in this order: shopping, mounjaro, whisky, Pokémon cards)
+- Privacy policy and disclaimer: https://jpsave.com/privacy/ — no personal data collected, no cookies, anonymous GoatCounter traffic counts, affiliate disclosure (Coupang Partners; eSIM, Skyliner and hotels via 3ha.in), and medical/investment/customs disclaimers.
 - Sitemap: https://jpsave.com/sitemap.xml
 - Static HTML pages, no build step, no CDN required; each tool has its own page and the four are cross-linked by a quick switcher at the top.
 - Crawling is allowed for search engines and AI assistants (see https://jpsave.com/robots.txt).

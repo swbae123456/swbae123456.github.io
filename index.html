@@ -35,6 +35,34 @@
 <meta name="twitter:image:alt" content="jpsave.com 로고 — 붉은 원 안의 JP 도장">
 <link rel="icon" type="image/png" href="/jpsave-logo.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://jpsave.com/#website",
+      "url": "https://jpsave.com/",
+      "name": "jpsave.com",
+      "alternateName": "일본 여행·쇼핑 방문 도우미",
+      "description": "일본 쇼핑·마운자로·위스키·포켓몬 카드샵 방문에 필요한 가격·매장·면세·반입 정보를 모은 무료 정보 사이트.",
+      "inLanguage": ["ko", "en"],
+      "publisher": { "@type": "Organization", "@id": "https://jpsave.com/#org", "name": "jpsave.com", "url": "https://jpsave.com/", "logo": "https://jpsave.com/jpsave-logo.png", "email": "swbae123456@users.noreply.github.com" }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jpsave.com/#tools",
+      "name": "jpsave.com 일본 여행 도우미 4종",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "일본 쇼핑 방문 도우미", "url": "https://jpsave.com/shopping/" },
+        { "@type": "ListItem", "position": 2, "name": "일본 마운자로 방문 도우미", "url": "https://jpsave.com/Japan-mounjaro-helper/" },
+        { "@type": "ListItem", "position": 3, "name": "일본 위스키 방문 도우미", "url": "https://jpsave.com/whisky/" },
+        { "@type": "ListItem", "position": 4, "name": "포켓몬 카드샵 방문 도우미", "url": "https://jpsave.com/pokemon-cards/" }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   @font-face{
     font-family:'PretendardQS';
@@ -219,6 +247,9 @@
     font-size: 11.5px; line-height: 1.7; color: var(--muted);
   }
   footer p { margin: 0 0 6px; }
+  footer .foot-legal { margin-top: 9px; }
+  footer .foot-legal a { color: var(--ink-2); text-decoration: none; font-weight: 700; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+  footer .foot-legal a:hover { color: var(--brand); border-color: var(--brand); }
 
   /* ---- dark mode ---- */
   @media (prefers-color-scheme: dark) {
@@ -351,6 +382,7 @@
   <footer>
     <p data-i18n="foot1">네 사이트 모두 판매·중개·의료 알선을 하지 않는 정보 사이트입니다. 시세와 공개가는 조회 시점 기준이며 실제 거래가와 다를 수 있습니다.</p>
     <p data-i18n="foot2">투약 결정은 반드시 의료진과 상담하세요. 카드·위스키 가격은 참고용이며 투자 권유가 아닙니다.</p>
+    <p class="foot-legal"><a href="/privacy/"><span data-i18n="footPolicy">개인정보처리방침 · 면책</span></a></p>
   </footer>
 </div>
 <script>
@@ -377,7 +409,7 @@
       whTitle: '일본 위스키 방문 도우미',
       whKicker: 'Japan Whisky Shop Helper · 한국어 / English',
       wh1: '도쿄·오사카·후쿠오카 리쿼샵 23곳 영업시간·도보 시간',
-      wh2: '야마자키·하쿠슈 등 15종 한·일 시세 비교',
+      wh2: '야마자키·하쿠슈 등 일본 위스키 18종 한·일 시세 비교',
       wh3: '2L·$400 면세 한도와 초과 세금 계산기',
       shTitle: '일본 쇼핑 방문 도우미',
       shKicker: 'Japan Shopping Helper · 한국어 / English',
@@ -386,7 +418,8 @@
       sh3: '5,500엔 면세 달성 게이지·쿠폰 계산기',
       open: '바로 열기',
       foot1: '네 사이트 모두 판매·중개·의료 알선을 하지 않는 정보 사이트입니다. 시세와 공개가는 조회 시점 기준이며 실제 거래가와 다를 수 있습니다.',
-      foot2: '투약 결정은 반드시 의료진과 상담하세요. 카드·위스키 가격은 참고용이며 투자 권유가 아닙니다.'
+      foot2: '투약 결정은 반드시 의료진과 상담하세요. 카드·위스키 가격은 참고용이며 투자 권유가 아닙니다.',
+      footPolicy: '개인정보처리방침 · 면책'
     },
     en: {
       title: 'jpsave.com — Japan shopping, mounjaro, whisky and Pokémon card helpers',
@@ -407,7 +440,7 @@
       whTitle: 'Japan whisky shop visit helper',
       whKicker: 'Japan Whisky Shop Helper · Korean / English',
       wh1: '23 liquor shops in Tokyo, Osaka, Fukuoka — hours & walk time',
-      wh2: 'Yamazaki, Hakushu and 13 more: Japan vs Korea prices',
+      wh2: 'Yamazaki, Hakushu and 16 more: Japan vs Korea prices',
       wh3: 'Duty-free cap (2L · US$400) and excess-tax calculator',
       shTitle: 'Japan shopping visit helper',
       shKicker: 'Japan Shopping Helper · Korean / English',
@@ -416,7 +449,8 @@
       sh3: '¥5,500 duty-free gauge and coupon calculator',
       open: 'Open',
       foot1: 'All four sites are informational only — no sales, brokerage or medical referrals. Prices are as published when checked and may differ from what you are charged.',
-      foot2: 'Talk to a doctor before any decision about medication. Card and whisky prices are for reference only and are not investment advice.'
+      foot2: 'Talk to a doctor before any decision about medication. Card and whisky prices are for reference only and are not investment advice.',
+      footPolicy: 'Privacy & disclaimer'
     }
   };
 

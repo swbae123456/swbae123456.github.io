@@ -20,6 +20,10 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://jpsave.com/jpsave-logo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="jpsave.com 일본 쇼핑 방문 도우미 로고">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="일본 쇼핑 방문 도우미 — 인기템 20종 가격·매장 랭킹·면세 계산">
 <meta name="twitter:description" content="인기 20종 일본 참고가·한국 최저가·절약률 · 매장 18곳 영업시간·면세 · 5,500엔 면세 계산기.">
@@ -436,6 +440,17 @@
   .res li span:last-child{font-family:var(--num);font-variant-numeric:tabular-nums;font-weight:800;text-align:right}
   .res .res-note{margin:10px 0 0;padding-top:8px;border-top:1px solid rgba(25,26,44,.07);font-size:12px;line-height:1.6;color:var(--muted)}
   .empty{padding:26px 14px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+
+  /* 이브 계열 반입 금지 — 검색 결과 맨 위 경고 카드 */
+  .eve-warn{margin:0 0 12px;padding:14px 15px;border-radius:14px;background:#fff5f5;border:1.5px solid #fca5a5;box-shadow:0 2px 10px rgba(185,28,28,.06)}
+  .eve-warn-head{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+  .eve-warn-tag{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.04em;color:#fff;background:#dc2626;border-radius:999px;padding:3px 9px;line-height:1.3}
+  .eve-warn h3{margin:0;font-size:14.5px;line-height:1.4;color:#7f1d1d;letter-spacing:-.02em;font-weight:800}
+  .eve-warn p{margin:0 0 8px;font-size:13px;line-height:1.62;color:#7c2d12}
+  .eve-warn ul{margin:0 0 10px;padding-left:17px}
+  .eve-warn li{font-size:12.5px;line-height:1.6;color:#7c2d12;margin:0 0 3px}
+  .eve-alt{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:10px;border:1px solid #fca5a5;background:#fff;color:#b91c1c;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+  .eve-alt:active{transform:scale(.98)}
 
   /* 공식 할인 쿠폰 카드 */
   .cpn{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px 12px;margin-top:12px;box-shadow:var(--shadow)}
@@ -856,6 +871,7 @@
       <p id="footHours"></p>
       <p id="footDisclaimer"></p>
       <p><a href="/">jpsave.com</a> · <a href="/Japan-mounjaro-helper/" id="footJmh">일본 마운자로 방문 도우미</a> · <a href="/pokemon-cards/" id="footPk">포켓몬 카드샵 방문 도우미</a> · <a href="/whisky/" id="footWh">일본 위스키 방문 도우미</a></p>
+      <p><a href="/privacy/" id="footPolicy">개인정보처리방침 · 면책</a></p>
     </footer>
   </main>
 
@@ -911,6 +927,12 @@
       all: '전체', reset: '초기화',
       countItems: '{n}종', countItemsFound: '검색 결과 {n}종',
       emptyItems: '조건에 맞는 아이템이 없습니다. 검색어나 분류를 바꿔 보세요.',
+      eveTag: '반입 금지',
+      eveTitle: '이브 A정·이브 퀵은 한국에 가져갈 수 없습니다',
+      eveBody: '알릴이소프로필아세틸우레아(아프로날) 성분이 들어 있어 2025년 4월부터 관세청이 국내 반입을 차단했습니다. 성분표에 アリルイソプロピルアセチル尿素가 보이면 구매하지 마세요.',
+      eveLi1: '일본 매장에서 팔고 있어도, 한국에 들어올 때 세관에서 막힙니다.',
+      eveLi2: '이 사이트 랭킹에는 반입이 가능한 의약품만 담았습니다.',
+      eveAlt: '반입 가능한 의약품만 보기',
       sortDefault: '기본순', sortSave: '절약률순', sortLow: '가격 낮은순', sortHigh: '가격 높은순',
       jpRef: '일본 참고가', taxFree: '면세 시', krLow: '한국 최저가',
       vsKr: '한국 대비', saveWord: '절약', lossWord: '비쌈', sameWord: '비슷',
@@ -978,7 +1000,8 @@
       footDisclaimer: '판매·중개를 하지 않는 정보 사이트입니다. 가격·영업시간·재고는 조회 시점 기준이며 실제와 다를 수 있습니다. 의약품은 한국 반입 규정(성분·수량)을 확인하고, 만 19세 이상만 구매할 수 있는 품목이 있습니다.',
       tabItems: '인기템 랭킹', tabCalc: '면세·쿠폰', tabShops: '핵심 매장', tabHotels: '쇼핑 숙소', tabTips: '쇼핑 팁',
       midHotels: '쇼핑하기 좋은 숙소',
-      footJmh: '일본 마운자로 방문 도우미', footPk: '포켓몬 카드샵 방문 도우미', footWh: '일본 위스키 방문 도우미'
+      footJmh: '일본 마운자로 방문 도우미', footPk: '포켓몬 카드샵 방문 도우미', footWh: '일본 위스키 방문 도우미',
+      footPolicy: '개인정보처리방침 · 면책'
     },
     en: {
       brandTitle: 'Japan Shopping Visit Helper',
@@ -990,6 +1013,12 @@
       all: 'All', reset: 'Reset',
       countItems: '{n} items', countItemsFound: '{n} found',
       emptyItems: 'No item matches. Try another word or category.',
+      eveTag: 'IMPORT BAN',
+      eveTitle: 'EVE A and EVE Quick cannot be brought into Korea',
+      eveBody: 'They contain allylisopropylacetylurea (apronal), and Korea Customs has blocked imports since April 2025. If the label lists アリルイソプロピルアセチル尿素, do not buy it.',
+      eveLi1: 'They are still sold in Japan, but customs will stop them when you enter Korea.',
+      eveLi2: 'This ranking lists only medicines that can be brought back.',
+      eveAlt: 'Show importable medicines only',
       sortDefault: 'Default', sortSave: 'Best savings', sortLow: 'Price: low', sortHigh: 'Price: high',
       jpRef: 'Japan ref. price', taxFree: 'Tax-free', krLow: 'Korea lowest',
       vsKr: 'vs Korea', saveWord: 'cheaper', lossWord: 'dearer', sameWord: 'about same',
@@ -1057,7 +1086,8 @@
       footDisclaimer: 'An information site — we do not sell or broker. Prices, hours and stock are as checked and may differ. Check Korea import rules (ingredients, quantity) for medicines, and some items are 19+.',
       tabItems: 'Rankings', tabCalc: 'Tax-Free', tabShops: 'Shops', tabHotels: 'Hotels', tabTips: 'Tips',
       midHotels: 'Shopping Hotels',
-      footJmh: 'Japan Mounjaro visit helper', footPk: 'Pokémon card shop helper', footWh: 'Japan whisky shop helper'
+      footJmh: 'Japan Mounjaro visit helper', footPk: 'Pokémon card shop helper', footWh: 'Japan whisky shop helper',
+      footPolicy: 'Privacy & disclaimer'
     }
   };
 
@@ -1457,6 +1487,17 @@
   }
 
   /* ------------------------------------------------------------------ items */
+  /* '이브'·'eve'·'두통약'을 검색하면 결과 맨 위에 반입 금지 안내를 띄운다.
+     (이브 A정·이브 퀵은 아프로날 성분으로 2025-04부터 국내 반입 차단) */
+  var RE_EVE = /이브|イブ|두통약|頭痛薬|頭痛藥|아프로날|apronal|アリルイソプロピルアセチル尿素|(^|[^a-z])eve([^a-z]|$)/i;
+  function eveWarning() {
+    return '<aside class="eve-warn" role="note">' +
+      '<div class="eve-warn-head"><span class="eve-warn-tag">' + esc(t('eveTag')) + '</span><h3>' + esc(t('eveTitle')) + '</h3></div>' +
+      '<p>' + esc(t('eveBody')) + '</p>' +
+      '<ul><li>' + esc(t('eveLi1')) + '</li><li>' + esc(t('eveLi2')) + '</li></ul>' +
+      '<button type="button" class="eve-alt" data-eve-alt="1">' + esc(t('eveAlt')) + '</button>' +
+    '</aside>';
+  }
   function renderItems() {
     var q = ($('itemSearch').value || '').trim().toLowerCase();
     var rows = ITEMS.filter(function (it) {
@@ -1471,7 +1512,8 @@
     else if (sort === 'save') rows.sort(function (a, b) { return savePct(b) - savePct(a); });
 
     var box = $('itemRows');
-    box.innerHTML = rows.map(function (it, i) {
+    var showEve = RE_EVE.test(q);
+    box.innerHTML = (showEve ? eveWarning() : '') + rows.map(function (it, i) {
       var rank = i + 1;
       var rankCls = 'irank' + (rank <= 3 ? ' r' + rank : '');
       var tf = taxFreeYen(it.jp);
@@ -1513,7 +1555,7 @@
           : '') +
       '</article>';
     }).join('');
-    if (!rows.length) box.innerHTML = '<p class="empty">' + esc(t('emptyItems')) + '</p>';
+    if (!rows.length && !showEve) box.innerHTML = '<p class="empty">' + esc(t('emptyItems')) + '</p>';
     Array.prototype.forEach.call(box.querySelectorAll('.ithumb'), function (b) {
       var im = b.querySelector('img');
       if (!im) return;
@@ -1815,7 +1857,7 @@
     var ids = ['brandTitle', 'brandSub', 'calcTitle', 'calcNote',
       'tipsTitle', 'tipsSub', 'bagTitle', 'bagSub', 'careTitle', 'careSub', 'prepTitle', 'prepSub',
       'refundTitle', 'refundSub', 'crossKicker', 'crossTitle', 'footSources', 'footHours', 'footDisclaimer',
-      'footJmh', 'footPk', 'footWh', 'itemFoot',
+      'footJmh', 'footPk', 'footWh', 'footPolicy', 'itemFoot',
       'affBarEsim', 'affBarTrain', 'affBarHotel', 'affBarNote', 'affTitle', 'affNotice', 'affEsimName', 'affEsimSub', 'affSkylinerName', 'affSkylinerSub',
       'affHotelName', 'affHotelSub', 'affFoot', 'cpTitle', 'cpNotice', 'cpRoihiName', 'cpRoihiSub', 'cpFoot',
       'cpnTitle', 'cpnSub', 'cpnBadge', 'cpnFoot',
@@ -1954,6 +1996,13 @@
   });
 
   $('itemRows').addEventListener('click', function (e) {
+    var eveAlt = e.target.closest('[data-eve-alt]');
+    if (eveAlt) {
+      cat = 'med';
+      $('itemSearch').value = '';
+      renderCatChips(); renderItems();
+      return;
+    }
     var add = e.target.closest('[data-add]');
     if (add) {
       addToCart(add.getAttribute('data-add'));
