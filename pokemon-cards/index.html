@@ -117,6 +117,56 @@
           "acceptedAnswer": { "@type": "Answer", "text": "매장 카드의 태그로 고르면 됩니다. 미개봉 팩(오리파)은 LAMB 이케부쿠로·하레츠 아키하바라 타워·래키트레카 시부야·호비스테이션 마치다, PSA 감정품은 LAMB·카데크스 오사카·트레카블루 하카타·트레카캠프 오스에서 눈에 띕니다. 가챠는 호비스테이션 마치다·PAO 마치다·도라고운 하카타, 대전 공간은 하레츠·도라고운·magi 텐진·트레카캠프 오스입니다. 매장 이름은 일본어로 복사해 지도 앱에 붙여 넣으면 바로 길찾기가 됩니다." }
         }
       ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://jpsave.com/pokemon-cards/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "jpsave.com",
+          "item": "https://jpsave.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "포켓몬 카드샵 방문 도우미",
+          "item": "https://jpsave.com/pokemon-cards/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jpsave.com/pokemon-cards/#compare",
+      "name": "포켓몬 카드샵 방문 도우미 비교 항목",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "카드 시세 3,750여 장·팩 28종 랭킹",
+          "url": "https://jpsave.com/pokemon-cards/?tab=rank"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "카드숍 23곳 위치·영업시간",
+          "url": "https://jpsave.com/pokemon-cards/?tab=shops"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PSA 10과 미등급 가격 차이",
+          "url": "https://jpsave.com/pokemon-cards/?tab=psa"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "일판·한판·영판 환율 계산",
+          "url": "https://jpsave.com/pokemon-cards/?tab=fx"
+        }
+      ]
     }
   ]
 }
@@ -1862,6 +1912,7 @@
         }
         applyLang(state.lang, false);
         refreshFxRate();
+        initialTab();
       })
       .catch(function () {
         $('moverRows').innerHTML = '<div class="card pad small" style="color:#b91c1c">' + esc(t('loadFail')) +
@@ -2534,6 +2585,21 @@
     if (tab === 'bag') renderBag();
     if (tab === 'shops') { buildShopChips(); renderShops(); }
     window.scrollTo(0, 0);
+  }
+
+  /* ---- 대문 딥링크: ?tab=rank 처럼 들어오면 그 탭을 바로 연다 ----
+     (대문 카드의 세부 바로가기 칩이 이 주소로 연결된다. 모르는 값이면 무시) */
+  function initialTab() {
+    var name = null;
+    try { name = new URLSearchParams(location.search).get('tab'); } catch (e) { name = null; }
+    if (!name) {
+      var h = String(location.hash || '').replace(/^#(?:tab[-=])?/, '');
+      if (h && /^[a-z]+$/.test(h)) name = h;
+    }
+    if (!name) return;
+    name = String(name).toLowerCase();
+    if (!document.getElementById('panel-' + name)) return;
+    setTab(name);
   }
 
   /* --------------------------------------------------------------- events */

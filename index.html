@@ -176,7 +176,7 @@
 
   .apps { display: grid; gap: 14px; }
 
-  a.app {
+  .app {
     position: relative; display: block; overflow: hidden;
     background: var(--card); border: 1px solid var(--line);
     border-radius: var(--radius); padding: 19px 17px 16px;
@@ -186,19 +186,25 @@
     transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
   }
   .apps .app:nth-child(2n) { background: var(--card-alt); }
-  a.app::before {
+  .app::before {
     content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
     background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
   }
-  a.app::after {
+  .app::after {
     content: ""; position: absolute; left: 0; right: 0; top: 0; height: 130px;
     background: radial-gradient(150px 96px at 6% 0%, var(--accent-soft) 0%, rgba(255, 255, 255, 0) 72%);
     pointer-events: none; z-index: 0;
   }
-  a.app > * { position: relative; z-index: 1; }
-  a.app:active { transform: scale(.99); }
-  a.app:hover { border-color: var(--accent-line); }
-  a.app:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .app > .top, .app > ul, .app > .go { position: relative; z-index: 1; }
+  /* 카드 전체를 여는 링크는 카드 안에 깔아 두고(z-index 2),
+     세부 바로가기 칩만 그 위(z-index 3)에 올려 칩과 겹치지 않게 한다. */
+  .app-open {
+    position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 2;
+    border-radius: inherit; -webkit-tap-highlight-color: transparent;
+  }
+  .app:active { transform: scale(.99); }
+  .app:hover { border-color: var(--accent-line); }
+  .app-open:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
   .app .top { display: flex; align-items: center; gap: 13px; }
   .app .ico {
@@ -241,7 +247,24 @@
     transition: transform .15s ease;
   }
   .app .pill .arw { font-style: normal; font-size: 13px; line-height: 1; opacity: .95; transform: translateY(-.5px); }
-  a.app:active .pill { transform: scale(.96); }
+  .app:active .pill { transform: scale(.96); }
+
+  /* 세부 바로가기 칩 — 카드 안에서 해당 도구의 탭으로 바로 이동 */
+  .app .chips {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px;
+    position: relative; z-index: 3;
+  }
+  .app .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--accent-soft); border: 1px solid var(--accent-line);
+    color: var(--accent); font-size: 11.8px; font-weight: 800; letter-spacing: -.02em;
+    padding: 7px 10px; border-radius: 999px; line-height: 1;
+    text-decoration: none; -webkit-tap-highlight-color: transparent;
+    transition: background .15s ease, transform .15s ease;
+  }
+  .app .chip:active { transform: scale(.96); }
+  .app .chip:hover { background: var(--accent-line); }
+  .app .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
   /* ---- per-card accent ---- */
   .app.shopping {
@@ -300,7 +323,9 @@
     .app h2 { color: #f1f5f9; }
     .app li { color: #e2e8f0; }
     .app .kicker, .app .go-path { color: #94a3b8; }
-    a.app:hover { border-color: var(--accent-line); }
+    .app:hover { border-color: var(--accent-line); }
+    .app .chip { color: var(--dot); background: rgba(255, 255, 255, .06); }
+    .app .chip:hover { background: rgba(255, 255, 255, .13); }
     .app.shopping { --dot: #818cf8; --accent-line: rgba(129, 140, 248, .55); }
     .app.mounjaro { --dot: #2dd4bf; --accent-line: rgba(45, 212, 191, .5); }
     .app.whisky   { --dot: #fbbf24; --accent-line: rgba(251, 191, 36, .5); }
@@ -327,7 +352,8 @@
   <p class="lead" data-i18n="lead">일본 여행·쇼핑에 꼭 필요한 가격과 위치 정보만 딱 모았습니다.</p>
 
   <div class="apps">
-    <a class="app shopping" id="linkShopping" href="/shopping/">
+    <div class="app shopping" id="linkShopping" data-kind="shopping" data-base="/shopping/">
+      <a class="app-open" href="/shopping/" aria-label="일본 쇼핑 방문 도우미"></a>
       <div class="top">
         <div class="ico">
           <img src="/img/icon-shopping-3d.webp" alt="일본 쇼핑 방문 도우미 아이콘 — 할인 태그와 엔화 동전이 달린 장바구니" width="52" height="52" decoding="async">
@@ -342,10 +368,16 @@
         <li data-i18n="sh2">어디서 사면 싼지 매장 1·2·3순위</li>
         <li data-i18n="sh3">5,500엔 면세 달성 게이지·쿠폰 계산기</li>
       </ul>
+      <div class="chips">
+        <a class="chip" href="/shopping/?tab=items" data-tab="items"><span data-i18n="shChip1">인기템 20종</span></a>
+        <a class="chip" href="/shopping/?tab=calc" data-tab="calc"><span data-i18n="shChip2">면세 쿠폰</span></a>
+        <a class="chip" href="/shopping/?tab=hotels" data-tab="hotels"><span data-i18n="shChip3">쇼핑 숙소</span></a>
+      </div>
       <div class="go"><span class="go-path">jpsave.com/shopping/</span><span class="pill"><b data-i18n="open">바로 열기</b><i class="arw">→</i></span></div>
-    </a>
+    </div>
 
-    <a class="app mounjaro" id="linkMounjaro" href="/Japan-mounjaro-helper/">
+    <div class="app mounjaro" id="linkMounjaro" data-kind="mounjaro" data-base="/Japan-mounjaro-helper/">
+      <a class="app-open" href="/Japan-mounjaro-helper/" aria-label="일본 마운자로 방문 도우미"></a>
       <div class="top">
         <div class="ico">
           <img src="/img/icon-mounjaro-3d.webp" alt="일본 마운자로 방문 도우미 아이콘 — 마운자로 펜과 초록 플러스" width="52" height="52" decoding="async">
@@ -360,10 +392,16 @@
         <li data-i18n="mj2">예약 시 필요한 일본어 문구 생성기 제공</li>
         <li data-i18n="mj3">출국 기내반입 전 준비물 체크리스트</li>
       </ul>
+      <div class="chips">
+        <a class="chip" href="/Japan-mounjaro-helper/?tab=clinics" data-tab="clinics"><span data-i18n="mjChip1">클리닉 11곳</span></a>
+        <a class="chip" href="/Japan-mounjaro-helper/?tab=import" data-tab="import"><span data-i18n="mjChip2">반입 체크</span></a>
+        <a class="chip" href="/Japan-mounjaro-helper/?tab=booking" data-tab="booking"><span data-i18n="mjChip3">예약 문구</span></a>
+      </div>
       <div class="go"><span class="go-path">jpsave.com/Japan-mounjaro-helper/</span><span class="pill"><b data-i18n="open">바로 열기</b><i class="arw">→</i></span></div>
-    </a>
+    </div>
 
-    <a class="app whisky" id="linkWhisky" href="/whisky/">
+    <div class="app whisky" id="linkWhisky" data-kind="whisky" data-base="/whisky/">
+      <a class="app-open" href="/whisky/" aria-label="일본 위스키 방문 도우미"></a>
       <div class="top">
         <div class="ico">
           <img src="/img/icon-whisky-3d.webp" alt="일본 위스키 방문 도우미 아이콘 — 얼음 든 위스키 잔과 오크통" width="52" height="52" decoding="async">
@@ -378,10 +416,16 @@
         <li data-i18n="wh2">야마자키·하쿠슈 등 15종 한·일 시세 비교</li>
         <li data-i18n="wh3">2L·$400 면세 한도와 초과 세금 계산기</li>
       </ul>
+      <div class="chips">
+        <a class="chip" href="/whisky/?tab=prices" data-tab="prices"><span data-i18n="whChip1">위스키 시세</span></a>
+        <a class="chip" href="/whisky/?tab=shops" data-tab="shops"><span data-i18n="whChip2">리쿼샵 23곳</span></a>
+        <a class="chip" href="/whisky/?tab=tax" data-tab="tax"><span data-i18n="whChip3">세금 계산</span></a>
+      </div>
       <div class="go"><span class="go-path">jpsave.com/whisky/</span><span class="pill"><b data-i18n="open">바로 열기</b><i class="arw">→</i></span></div>
-    </a>
+    </div>
 
-    <a class="app pokemon" id="linkPokemon" href="/pokemon-cards/">
+    <div class="app pokemon" id="linkPokemon" data-kind="pokemon" data-base="/pokemon-cards/">
+      <a class="app-open" href="/pokemon-cards/" aria-label="포켓몬 카드샵 방문 도우미"></a>
       <div class="top">
         <div class="ico">
           <img src="/pokemon-cards/icon.svg" alt="포켓몬 카드샵 방문 도우미 아이콘 — 몬스터볼" width="52" height="52" decoding="async">
@@ -396,8 +440,13 @@
         <li data-i18n="pc2">연도·팩별 시세 &amp; PSA 10 vs 미등급</li>
         <li data-i18n="pc3">내 카드 보관함(기기 저장)</li>
       </ul>
+      <div class="chips">
+        <a class="chip" href="/pokemon-cards/?tab=rank" data-tab="rank"><span data-i18n="pcChip1">카드 시세</span></a>
+        <a class="chip" href="/pokemon-cards/?tab=shops" data-tab="shops"><span data-i18n="pcChip2">카드샵 23곳</span></a>
+        <a class="chip" href="/pokemon-cards/?tab=psa" data-tab="psa"><span data-i18n="pcChip3">PSA 10</span></a>
+      </div>
       <div class="go"><span class="go-path">jpsave.com/pokemon-cards/</span><span class="pill"><b data-i18n="open">바로 열기</b><i class="arw">→</i></span></div>
-    </a>
+    </div>
 
   </div>
 
@@ -439,6 +488,18 @@
       sh1: '돈키호테·드럭스토어·다이소 인기 20종 가격',
       sh2: '어디서 사면 싼지 매장 1·2·3순위',
       sh3: '5,500엔 면세 달성 게이지·쿠폰 계산기',
+      shChip1: '인기템 20종',
+      shChip2: '면세 쿠폰',
+      shChip3: '쇼핑 숙소',
+      mjChip1: '클리닉 11곳',
+      mjChip2: '반입 체크',
+      mjChip3: '예약 문구',
+      whChip1: '위스키 시세',
+      whChip2: '리쿼샵 23곳',
+      whChip3: '세금 계산',
+      pcChip1: '카드 시세',
+      pcChip2: '카드샵 23곳',
+      pcChip3: 'PSA 10',
       open: '바로 열기',
       foot1: '네 사이트 모두 판매·중개·의료 알선을 하지 않는 정보 사이트입니다. 시세와 공개가는 조회 시점 기준이며 실제 거래가와 다를 수 있습니다.',
       foot2: '투약 결정은 반드시 의료진과 상담하세요. 카드·위스키 가격은 참고용이며 투자 권유가 아닙니다.',
@@ -470,6 +531,18 @@
       sh1: '20 drugstore, Don Quijote and Daiso picks with prices',
       sh2: 'Cheapest shop ranking 1 · 2 · 3 on every item',
       sh3: '¥5,500 duty-free gauge and coupon calculator',
+      shChip1: '20 items',
+      shChip2: 'Tax-free & coupons',
+      shChip3: 'Shopping hotels',
+      mjChip1: '11 clinics',
+      mjChip2: 'Carry-on check',
+      mjChip3: 'Booking notes',
+      whChip1: 'Whisky prices',
+      whChip2: '23 liquor shops',
+      whChip3: 'Duty-free math',
+      pcChip1: 'Card prices',
+      pcChip2: '23 card shops',
+      pcChip3: 'PSA 10',
       open: 'Open',
       foot1: 'All four sites are informational only — no sales, brokerage or medical referrals. Prices are as published when checked and may differ from what you are charged.',
       foot2: 'Talk to a doctor before any decision about medication. Card and whisky prices are for reference only and are not investment advice.',
@@ -520,14 +593,21 @@
       if (d[k] !== undefined) nodes[i].textContent = d[k];
     }
     var sfx = (l === 'en' ? 'en/' : '');
-    $('linkMounjaro').href = SUB.mounjaro + sfx;
-    $('linkPokemon').href = SUB.pokemon + sfx;
-    $('linkWhisky').href = SUB.whisky + sfx;
-    $('linkShopping').href = SUB.shopping + sfx;
-    /* 카드 아래 경로 표시도 실제 언어 주소로 (영어면 jpsave.com/shopping/en/) */
-    Array.prototype.forEach.call(document.querySelectorAll('a.app'), function (a) {
-      var gp = a.querySelector('.go-path');
-      if (gp) gp.textContent = 'jpsave.com' + a.getAttribute('href');
+    /* 카드 하나하나: 전체 열기 링크·세부 바로가기 칩·경로 표시를 같은 언어 주소로 맞춘다. */
+    var TITLE_KEY = { shopping: 'shTitle', mounjaro: 'mjTitle', whisky: 'whTitle', pokemon: 'pcTitle' };
+    Array.prototype.forEach.call(document.querySelectorAll('.app'), function (card) {
+      var base = card.getAttribute('data-base') || '/', tk = TITLE_KEY[card.getAttribute('data-kind') || ''];
+      var open = card.querySelector('.app-open');
+      if (open) {
+        open.setAttribute('href', base + sfx);
+        if (tk && d[tk]) open.setAttribute('aria-label', d[tk]);
+      }
+      Array.prototype.forEach.call(card.querySelectorAll('a.chip'), function (ch) {
+        var tab = ch.getAttribute('data-tab');
+        ch.setAttribute('href', base + sfx + (tab ? '?tab=' + tab : ''));
+      });
+      var gp = card.querySelector('.go-path');
+      if (gp) gp.textContent = 'jpsave.com' + base + sfx;
     });
     $('langKo').classList.toggle('is-active', l === 'ko');
     $('langEn').classList.toggle('is-active', l === 'en');

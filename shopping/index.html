@@ -106,6 +106,56 @@
           "acceptedAnswer": { "@type": "Answer", "text": "의약품은 1인당 수량 제한이 있고 보통 6개 기준으로 봅니다. 상자와 설명서를 버리지 말고 원포장 그대로 두면 세관에서 성분 확인이 빠릅니다. 처방약·향정 성분은 여행자 반입 규정이 다르고, 같은 성분의 국내 허가 제품이 있으면 그쪽이 안전합니다. 진통제·감기약은 성분표를 사진으로 남겨 두세요." }
         }
       ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://jpsave.com/shopping/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "jpsave.com",
+          "item": "https://jpsave.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "일본 쇼핑 방문 도우미",
+          "item": "https://jpsave.com/shopping/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jpsave.com/shopping/#compare",
+      "name": "일본 쇼핑 방문 도우미 비교 항목",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "인기 쇼핑 아이템 20종 한·일 가격 비교",
+          "url": "https://jpsave.com/shopping/?tab=items"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "5,500엔 면세선과 쿠폰 계산",
+          "url": "https://jpsave.com/shopping/?tab=calc"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "드럭스토어·돈키호테 매장 18곳 영업시간·면세",
+          "url": "https://jpsave.com/shopping/?tab=shops"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "쇼핑 여행 숙소",
+          "url": "https://jpsave.com/shopping/?tab=hotels"
+        }
+      ]
     }
   ]
 }
@@ -2001,6 +2051,21 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---- 대문 딥링크: ?tab=items 처럼 들어오면 그 탭을 바로 연다 ----
+     (대문 카드의 세부 바로가기 칩이 이 주소로 연결된다. 모르는 값이면 무시) */
+  function initialTab() {
+    var name = null;
+    try { name = new URLSearchParams(location.search).get('tab'); } catch (e) { name = null; }
+    if (!name) {
+      var h = String(location.hash || '').replace(/^#(?:tab[-=])?/, '');
+      if (h && /^[a-z]+$/.test(h)) name = h;
+    }
+    if (!name) return;
+    name = String(name).toLowerCase();
+    if (!document.getElementById('panel-' + name)) return;
+    showTab(name);
+  }
+
   /* ------------------------------------------------------------------ language & currency */
   function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function save(key, val) { try { localStorage.setItem(key, val); } catch (e) { } }
@@ -2315,6 +2380,7 @@
   applyLang(detectLang(), false);
   applyCur(sc === 'JPY' || sc === 'USD' || sc === 'KRW' ? sc : 'KRW', false);
   fx();
+  initialTab();
 })();
 </script>
 </body>

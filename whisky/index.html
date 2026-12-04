@@ -106,6 +106,56 @@
           "acceptedAnswer": { "@type": "Answer", "text": "2026-11-01 구매분부터 매장 즉시 면세가 아니라, 세금 포함 가격으로 결제하고 출국할 때 세관 확인을 거쳐 돌려받는 리펀드(환급) 방식입니다. 세전 5,000엔 이상 한 번의 구매가 대상이고, 구매일부터 90일 안에 출국해야 하며 영수증 물품을 하나라도 빼면 그 영수증 전체가 환급에서 빠집니다. 일본에서 돌려받는 소비세는 한국 입국 주류 면세(2L·400달러)와 다른 제도이니 따로 계산하세요." }
         }
       ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://jpsave.com/whisky/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "jpsave.com",
+          "item": "https://jpsave.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "일본 위스키 방문 도우미",
+          "item": "https://jpsave.com/whisky/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jpsave.com/whisky/#compare",
+      "name": "일본 위스키 방문 도우미 비교 항목",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "일본 위스키 18종 한·일 시세 비교",
+          "url": "https://jpsave.com/whisky/?tab=prices"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "리쿼샵 23곳 영업시간·도보 시간",
+          "url": "https://jpsave.com/whisky/?tab=shops"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2L·US$400 면세 한도와 초과 세금 계산",
+          "url": "https://jpsave.com/whisky/?tab=tax"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "여행 준비·기내 반입",
+          "url": "https://jpsave.com/whisky/?tab=prep"
+        }
+      ]
     }
   ]
 }
@@ -2014,6 +2064,21 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---- 대문 딥링크: ?tab=items 처럼 들어오면 그 탭을 바로 연다 ----
+     (대문 카드의 세부 바로가기 칩이 이 주소로 연결된다. 모르는 값이면 무시) */
+  function initialTab() {
+    var name = null;
+    try { name = new URLSearchParams(location.search).get('tab'); } catch (e) { name = null; }
+    if (!name) {
+      var h = String(location.hash || '').replace(/^#(?:tab[-=])?/, '');
+      if (h && /^[a-z]+$/.test(h)) name = h;
+    }
+    if (!name) return;
+    name = String(name).toLowerCase();
+    if (!document.getElementById('panel-' + name)) return;
+    showTab(name);
+  }
+
   /* ------------------------------------------------------------------ language & currency */
   function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function save(key, val) { try { localStorage.setItem(key, val); } catch (e) { } }
@@ -2311,6 +2376,7 @@
   applyLang(detectLang(), false);
   applyCur(sc === 'JPY' || sc === 'USD' || sc === 'KRW' ? sc : 'KRW', false);
   fx();
+  initialTab();
 })();
 </script>
 </body>

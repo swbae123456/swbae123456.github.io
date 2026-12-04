@@ -54,6 +54,15 @@ PAGES = [
                      'import notes needed for shopping, mounjaro, whisky and Pokémon cards in Japan.'),
         'og_image': '/img/og/home-en.png',
         'og_image_alt': 'jpsave.com — Japan travel tools: shopping, mounjaro, whisky, Pokémon cards',
+        'itemlist': {
+            'name': 'Japan travel helpers on jpsave.com',
+            'items': [
+                ('Japan shopping visit helper', '/shopping/en/'),
+                ('Japan mounjaro visit helper', '/Japan-mounjaro-helper/en/'),
+                ('Japan whisky shop visit helper', '/whisky/en/'),
+                ('Japan Pokémon card shop visit helper', '/pokemon-cards/en/'),
+            ],
+        },
         'faq': None,
         'ready': "document.documentElement.lang === 'en'",
     },
@@ -78,6 +87,19 @@ PAGES = [
                      'shop for each item, and the ¥5,500 tax-free / coupon calculation on one screen.'),
         'og_image': '/img/og/shopping-en.png',
         'og_image_alt': 'Japan Shopping Visit Helper — where to buy in Japan',
+        'breadcrumb': [
+            ('jpsave.com', 'https://jpsave.com/'),
+            ('Japan shopping visit helper', 'https://jpsave.com/shopping/en/'),
+        ],
+        'itemlist': {
+            'name': 'Japan shopping helper — comparison topics',
+            'items': [
+                ('20 popular items, Japan vs Korean prices', '?tab=items'),
+                ('¥5,500 tax-free line and coupon calculator', '?tab=calc'),
+                ('18 drugstore and Don Quijote shops with hours', '?tab=shops'),
+                ('Where to stay on a shopping trip', '?tab=hotels'),
+            ],
+        },
         'faq': 'qa',
         'ready': "document.querySelectorAll('#itemRows > *').length > 5",
     },
@@ -102,6 +124,19 @@ PAGES = [
                      'US$400 duty-free allowance with an excess-tax calculator.'),
         'og_image': '/img/og/whisky-en.png',
         'og_image_alt': 'Japan Whisky Shop Visit Helper — Japanese whisky, priced shop by shop',
+        'breadcrumb': [
+            ('jpsave.com', 'https://jpsave.com/'),
+            ('Japan whisky shop visit helper', 'https://jpsave.com/whisky/en/'),
+        ],
+        'itemlist': {
+            'name': 'Japan whisky helper — comparison topics',
+            'items': [
+                ('18 Japanese whiskies, Japan vs Korean prices', '?tab=prices'),
+                ('23 liquor shops with hours and walk time', '?tab=shops'),
+                ('2 L / US$400 duty-free and excess-tax calculator', '?tab=tax'),
+                ('Trip prep and carry-on rules', '?tab=prep'),
+            ],
+        },
         'faq': 'qa',
         'ready': "document.querySelectorAll('#priceRows > *').length > 5",
     },
@@ -126,6 +161,19 @@ PAGES = [
                      'a JPY/KRW/USD converter.'),
         'og_image': '/img/og/pokemon-en.png',
         'og_image_alt': 'Japan Pokémon Card Shop Helper — check the price before you buy',
+        'breadcrumb': [
+            ('jpsave.com', 'https://jpsave.com/'),
+            ('Japan Pokémon card shop visit helper', 'https://jpsave.com/pokemon-cards/en/'),
+        ],
+        'itemlist': {
+            'name': 'Japan Pokémon card shop helper — comparison topics',
+            'items': [
+                ('3,750+ card prices by set, with a ranking', '?tab=rank'),
+                ('23 card shops with locations and hours', '?tab=shops'),
+                ('PSA 10 against raw prices', '?tab=psa'),
+                ('JPY / KRW / USD converter', '?tab=fx'),
+            ],
+        },
         'faq': 'qa',
         'ready': "document.querySelectorAll('#rankRows > *').length > 3",
     },
@@ -292,8 +340,39 @@ def build_ldjson(cfg, en_url: str, faq) -> str:
                 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']},
             } for q in faq],
         })
+    crumb = cfg.get('breadcrumb')
+    if crumb:
+        graph.append({
+            '@type': 'BreadcrumbList',
+            '@id': en_url + '#breadcrumb',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': _ld_url(u, en_url)}
+                for i, (n, u) in enumerate(crumb)
+            ],
+        })
+    ilist = cfg.get('itemlist')
+    if ilist:
+        graph.append({
+            '@type': 'ItemList',
+            '@id': en_url + '#compare',
+            'name': ilist['name'],
+            'numberOfItems': len(ilist['items']),
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': i + 1, 'name': n, 'url': _ld_url(u, en_url)}
+                for i, (n, u) in enumerate(ilist['items'])
+            ],
+        })
     data = {'@context': 'https://schema.org', '@graph': graph}
     return json.dumps(data, ensure_ascii=False, indent=2)
+
+
+def _ld_url(u: str, en_url: str) -> str:
+    """Fully-qualified URL for a structured-data entry: '?tab=x' follows the page itself."""
+    if u.startswith('?'):
+        return en_url + u
+    if u.startswith('http'):
+        return u
+    return ORIGIN + u
 
 
 FAQ_JS = r"""
