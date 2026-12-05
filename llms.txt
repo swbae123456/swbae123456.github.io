@@ -27,7 +27,8 @@
 - Prescription and dose are decided by the doctor who sees the patient; the site does not broker, book, or advertise medicine.
 - City guide pages, each listing only that city's clinics with the published one-month (4-pen) prices, consultation fees, booking route, Korean/English support, city-specific checks and FAQ:
   Tokyo `https://jpsave.com/Japan-mounjaro-helper/tokyo/` (EN `/en/tokyo/`), Osaka `/osaka/` (EN `/en/osaka/`), Fukuoka `/fukuoka/` (EN `/en/fukuoka/`).
-- Deep links: the app accepts `?region=tokyo|osaka|fukuoka|other|tsushima` on the clinics tab, and the shopping, whisky and Pokémon tools accept `?city=tokyo|osaka|fukuoka` (Pokémon also `nagoya`).
+- Deep links: the app accepts `?region=tokyo|osaka|fukuoka|other|tsushima` on the clinics tab, and the shopping, whisky and Pokémon tools accept `?city=tokyo|osaka|fukuoka` (Pokémon also `nagoya`). Each city guide page links back to that filtered view.
+- City guide pages are plain static HTML (no JavaScript needed to read them) and carry `BreadcrumbList`, `WebPage`, `ItemList` and `FAQPage` structured data.
 
 ## Japan Whisky Shop Helper (일본 위스키 방문 도우미)
 
@@ -35,6 +36,8 @@
 - 23 liquor shops in Tokyo, Osaka and Fukuoka with opening hours, walk time from the station, a typical bottle list and rough street prices.
 - 24 bottles compared Japan versus Korea in KRW, JPY or USD: 18 Japanese whiskies (Yamazaki, Hakushu, Hibiki, Yoichi, Ichiro's Malt and others) and 6 imported bottles (Macallan, Balvenie, Kavalan, Johnnie Walker Blue).
 - Duty-free cap (2 L and US$400 per person) and an excess-tax calculator for what goes over it.
+- City guide pages, each listing only that city's shops with hours, walk time, tax-free status and typical bottles, six bottles priced against Korea, the 2 L / US$400 rules and 4 city FAQs:
+  Tokyo `https://jpsave.com/whisky/tokyo/` (EN `https://jpsave.com/whisky/en/tokyo/`), Osaka `/whisky/osaka/` (EN `/whisky/en/osaka/`), Fukuoka `/whisky/fukuoka/` (EN `/whisky/en/fukuoka/`).
 
 ## Japan Pokémon Card Shop Helper (포켓몬 카드샵 방문 도우미)
 
@@ -42,6 +45,8 @@
 - 23 card shops in Tokyo, Osaka and Fukuoka with location, directions and copy-ready Japanese shop names.
 - Set-by-set and era price views over 28 sets and 3,754 cards (snapshot 2026-12-02, refreshed daily), PSA 10 graded versus raw card prices, and a movers list of recent gains and drops.
 - A personal collection box saved on the device, and a JPY/KRW/USD converter.
+- City guide pages, each listing only that city's shops with location, hours, walking time and what they carry (sealed packs, singles, PSA-graded cards, gacha, play space), the top card prices ungraded vs PSA 10, and 4 city FAQs:
+  Tokyo `https://jpsave.com/pokemon-cards/tokyo/` (EN `https://jpsave.com/pokemon-cards/en/tokyo/`), Osaka `/pokemon-cards/osaka/` (EN `/pokemon-cards/en/osaka/`), Fukuoka `/pokemon-cards/fukuoka/` (EN `/pokemon-cards/en/fukuoka/`).
 
 ## Pages and technical notes
 

@@ -501,6 +501,17 @@
     border:1px solid var(--line);background:#fff;border-radius:12px;padding:0 9px;height:40px;
     font-family:var(--font);font-size:12px;font-weight:700;color:var(--ink-2);max-width:44%;
   }
+  /* 도시별 가이드 — 정적 도시 페이지(SEO)로 바로 가는 링크 */
+  .city-guide{display:flex;align-items:center;gap:8px;margin-top:9px;padding:9px 10px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  .cg-k{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+  .cg-row{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
+  .cg-a{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;text-decoration:none;border-radius:999px;background:var(--brand-soft);color:var(--brand-2);font-size:11.5px;font-weight:800;letter-spacing:-.02em}
+  .cg-a em{font-style:normal;font-size:10px;font-weight:700;color:var(--brand);opacity:.8}
+  .cg-a:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  .cg-en{display:none}
+  html[lang="en"] .cg-ko{display:none}
+  html[lang="en"] .cg-en{display:inline-flex}
+
   .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .chips::-webkit-scrollbar{display:none}
   .chip{
@@ -1308,6 +1319,11 @@
         </label>
       </div>
       <div class="chips" id="shopCityChips"><button type="button" class="chip is-active" data-shopcity="all">All</button><button type="button" class="chip" data-shopcity="tokyo">Tokyo</button><button type="button" class="chip" data-shopcity="osaka">Osaka</button><button type="button" class="chip" data-shopcity="fukuoka">Fukuoka</button><button type="button" class="chip" data-shopcity="nagoya">Nagoya</button></div>
+      <nav class="city-guide" aria-label="도시별 가이드" data-en-aria="City guides">
+        <span class="cg-k"><span class="qa-qk">도시별 가이드</span><span class="qa-qe">City guides</span></span>
+        <div class="cg-row"><a class="cg-a cg-ko" href="/pokemon-cards/tokyo/">도쿄 <em>12곳</em></a><a class="cg-a cg-ko" href="/pokemon-cards/osaka/">오사카 <em>4곳</em></a><a class="cg-a cg-ko" href="/pokemon-cards/fukuoka/">후쿠오카 <em>4곳</em></a><a class="cg-a cg-en" href="/pokemon-cards/en/tokyo/">Tokyo <em>12</em></a><a class="cg-a cg-en" href="/pokemon-cards/en/osaka/">Osaka <em>4</em></a><a class="cg-a cg-en" href="/pokemon-cards/en/fukuoka/">Fukuoka <em>4</em></a></div>
+      </nav>
+      
       <div class="count-line"><span id="shopCount">23 shops</span><button type="button" id="shopReset">Reset</button></div>
       <div class="aff-bar" id="affSlimCta">
         <div class="ab-row">

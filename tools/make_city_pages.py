@@ -1,0 +1,1412 @@
+#!/usr/bin/env python3
+"""Build the city guide pages for the whisky and Pokémon card helpers.
+
+Reads the data straight out of the two app pages (single source of truth) and
+writes 12 static pages:
+
+    /whisky/tokyo/  /whisky/osaka/  /whisky/fukuoka/          (Korean)
+    /whisky/en/tokyo/ …                                      (English)
+    /pokemon-cards/tokyo/ …  /pokemon-cards/en/tokyo/ …
+
+Nothing new is invented: shops, hours, walk times, tax-free flags, bottle
+prices and card prices all come from SHOPS / PRICES in the app HTML and
+pokemon-cards/cards.json. Re-run after those change:
+
+    python3 tools/make_city_pages.py
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+ORIGIN = 'https://jpsave.com'
+TODAY = '2026-12-05'
+
+
+# --------------------------------------------------------------- JS literals
+class _P:
+    __slots__ = ('s', 'i')
+
+    def __init__(self, s: str, i: int = 0):
+        self.s = s
+        self.i = i
+
+
+def _ws(p: _P) -> None:
+    s = p.s
+    while p.i < len(s):
+        c = s[p.i]
+        if c in ' \t\r\n\ufeff':
+            p.i += 1
+        elif s.startswith('/*', p.i):
+            j = s.find('*/', p.i + 2)
+            p.i = len(s) if j < 0 else j + 2
+        elif s.startswith('//', p.i):
+            j = s.find('\n', p.i)
+            p.i = len(s) if j < 0 else j + 1
+        else:
+            return
+
+
+def _string(p: _P) -> str:
+    q = p.s[p.i]
+    p.i += 1
+    out = []
+    while True:
+        c = p.s[p.i]
+        if c == '\\':
+            n = p.s[p.i + 1]
+            p.i += 2
+            if n == 'n':
+                out.append('\n')
+            elif n == 't':
+                out.append('\t')
+            elif n == 'r':
+                out.append('\r')
+            elif n == 'u':
+                out.append(chr(int(p.s[p.i:p.i + 4], 16)))
+                p.i += 4
+            elif n == 'b':
+                out.append('\b')
+            elif n == 'f':
+                out.append('\f')
+            else:
+                out.append(n)
+            continue
+        if c == q:
+            p.i += 1
+            return ''.join(out)
+        out.append(c)
+        p.i += 1
+
+
+def _number(p: _P):
+    m = re.match(r'-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?', p.s[p.i:])
+    if not m:
+        raise ValueError('bad number at %d: %r' % (p.i, p.s[p.i:p.i + 30]))
+    p.i += m.end()
+    raw = m.group(0)
+    return float(raw) if ('.' in raw or 'e' in raw.lower()) else int(raw)
+
+
+def _value(p: _P):
+    _ws(p)
+    c = p.s[p.i]
+    if c == '{':
+        p.i += 1
+        obj = {}
+        while True:
+            _ws(p)
+            if p.s[p.i] == '}':
+                p.i += 1
+                return obj
+            if p.s[p.i] in '"\'':
+                k = _string(p)
+            else:
+                m = re.match(r'[A-Za-z_$][\w$]*', p.s[p.i:])
+                k = m.group(0)
+                p.i += m.end()
+            _ws(p)
+            if p.s[p.i] != ':':
+                raise ValueError('expected : at %d' % p.i)
+            p.i += 1
+            obj[k] = _value(p)
+            _ws(p)
+            if p.s[p.i] == ',':
+                p.i += 1
+    if c == '[':
+        p.i += 1
+        arr = []
+        while True:
+            _ws(p)
+            if p.s[p.i] == ']':
+                p.i += 1
+                return arr
+            arr.append(_value(p))
+            _ws(p)
+            if p.s[p.i] == ',':
+                p.i += 1
+    if c in '"\'':
+        return _string(p)
+    if c.isdigit() or c == '-':
+        return _number(p)
+    for word, val in (('true', True), ('false', False), ('null', None), ('undefined', None)):
+        if p.s.startswith(word, p.i):
+            p.i += len(word)
+            return val
+    raise ValueError('unexpected %r at %d' % (p.s[p.i:p.i + 20], p.i))
+
+
+def js_var(src: str, name: str):
+    """Parse `var NAME = …` out of a JS source blob."""
+    m = re.search(r'\b%s\s*=\s*' % re.escape(name), src)
+    if not m:
+        raise SystemExit('could not find %s' % name)
+    return _value(_P(src, m.end()))
+
+
+# ------------------------------------------------------------------- helpers
+def esc(v) -> str:
+    return html.escape(str(v), quote=True)
+
+
+def yen(n) -> str:
+    return '¥' + format(int(round(n)), ',')
+
+
+def won(n) -> str:
+    return '₩' + format(int(round(n)), ',')
+
+
+def usd(n) -> str:
+    return 'US$' + format(int(round(n)), ',')
+
+
+def won_short(n) -> str:
+    """Compact won for card prices: exact below 10,000, 만 below 1억, 억 above."""
+    n = float(n)
+    if n >= 100_000_000:
+        return f'₩{n / 100_000_000:.2f}억'
+    if n >= 10_000:
+        return f'₩{round(n / 10_000):,}만'
+    return f'₩{round(n):,}'
+
+
+def multi(n: float) -> str:
+    return f'{n:.1f}배'
+
+
+# -------------------------------------------------------------------- data in
+WHISKY_HTML = REPO / 'whisky' / 'index.html'
+POKEMON_HTML = REPO / 'pokemon-cards' / 'index.html'
+CARDS_JSON = REPO / 'pokemon-cards' / 'cards.json'
+
+
+def load_whisky():
+    src = WHISKY_HTML.read_text('utf-8')
+    shops = js_var(src, 'var SHOPS')
+    prices = js_var(src, 'var PRICES')
+    rate = js_var(src, 'var rate')
+    m = re.search(r"var RATE_DATE = '([^']+)'", src)
+    rate_date = m.group(1) if m else '2026-11-28'
+    return shops, prices, rate, rate_date
+
+
+def load_pokemon():
+    src = POKEMON_HTML.read_text('utf-8')
+    shops = js_var(src, 'var SHOPS')
+    data = json.loads(CARDS_JSON.read_text('utf-8'))
+    return shops, data
+
+
+# ------------------------------------------------------------------ copy ----
+CITY = {
+    'tokyo': {'ko': '도쿄', 'en': 'Tokyo', 'label_ko': '도쿄', 'label_en': 'Tokyo'},
+    'osaka': {'ko': '오사카', 'en': 'Osaka', 'label_ko': '오사카', 'label_en': 'Osaka'},
+    'fukuoka': {'ko': '후쿠오카', 'en': 'Fukuoka', 'label_ko': '후쿠오카', 'label_en': 'Fukuoka'},
+}
+
+WH = {
+    'ko': {
+        'site': '일본 위스키 방문 도우미',
+        'oshort': '위스키',
+        'checked': '확인 2026-11-28',
+        'crumb': '위스키 방문 도우미',
+        'shop_sec': '리쿼샵',
+        'shop_sub': '영업시간 · 도보 · 면세',
+        'hours': '영업시간',
+        'bottles': '대표 취급 병',
+        'map': '지도',
+        'app_open': '앱에서 이 도시 필터로 열기',
+        'taxfree': '면세 O',
+        'no_taxfree': '면세 미확인',
+        'walk': '도보',
+        'price_sec': '대표 위스키 6종, 일본 참고가 vs 한국 시세',
+        'price_sub': '참고가 · 2026-11 실측',
+        'bottle_col': '병',
+        'jp_col': '일본 참고가',
+        'kr_col': '한국 시세',
+        'cmp_col': '배수',
+        'price_note': ('일본 참고가는 2026-10~11 도쿄·오사카 리쿼샵 실측과 라쿠텐·아마존 최저가에서 본 참고가이고, '
+                       '한국 시세는 2026-11-27~28 국내 최저 매물가입니다. 배수는 한국 시세 ÷ 일본 참고가(원화 환산)입니다. '
+                       '매장 재고와 가격은 매일 바뀌고, 인기 병은 일본에서도 추첨·1인 1병 제한이 붙습니다.'),
+        'duty_sec': '면세 한도와 환급',
+        'duty_sub': '2026-11-01부터',
+        'duty': [
+            ('한국 입국 주류 면세는 2L · US$400', '술은 병수와 상관없이 합계 2L 이하이면서 총 가격 US$400 이하일 때 면세입니다. 2025-03-21부터 병수 제한(2병)은 폐지되어 용량과 금액으로 판정합니다. 일반물품 800달러 면세와는 따로 계산합니다.'),
+            ('초과분이 아니라 병 단위로 과세', '한도를 넘으면 병 단위로 면세·과세를 나누고, 과세되는 병은 그 병 가격 전체가 과세가격이 됩니다. 위스키에는 관세 20%·주세 72%·교육세·부가세 10%가 붙고, 자진신고하면 관세의 30%(최대 20만 원)를 감면받습니다.'),
+            ('일본 소비세는 출국 후 환급', '2026-11-01 구매분부터 매장에서 세금을 빼주지 않고, 세금 포함 가격으로 결제한 뒤 출국할 때 세관 확인을 거쳐 돌려받습니다. 세전 5,000엔 이상 한 번의 구매가 대상이고, 구매일부터 90일 안에 출국해야 합니다.'),
+            ('700ml 병은 기내 반입 불가', '국제선 기내 액체류는 용기 100ml 이하·1L 지퍼백 1개라 700ml 병은 위탁 수하물로 부쳐야 합니다. 2026-11-01부터는 출국 전 세관 확인이 필수이니 짐을 부치기 전에 받으세요.'),
+        ],
+        'tips_sec': '에서 살 때 확인할 것',
+        'tips_sub': '동선 · 재고',
+        'faq_sec': '자주 묻는 질문',
+        'app_cta_b': '앱에서 {city} 리쿼샵만 필터로 열기',
+        'app_cta_p': '매장 검색·영업시간·2L·US$400 면세 계산기·여행 준비 체크리스트가 한 앱에 있습니다.',
+        'app_cta_a': '{city} 리쿼샵 열기',
+        'nav_title': '다른 도시·전체 보기',
+        'all': '전체 {n}곳',
+        'foot': ('출처: Google 지도 영업시간·도보(2026-11-28) · 산토리·닛카·기린·맥캘란 공개 가격 · '
+                 '위스키핫·데일리샷 국내 시세 · 관세청 여행자 휴대품 안내. 정보 도우미이며 판매·알선하지 않습니다.'),
+        'privacy': '개인정보처리방침 · 면책',
+        'stat3': '면세 가능',
+        'lead_price_src': '',
+    },
+    'en': {
+        'site': 'Japan Whisky Shop Visit Helper',
+        'oshort': 'Whisky',
+        'checked': 'Checked 2026-11-28',
+        'crumb': 'Whisky shop helper',
+        'shop_sec': 'Liquor shops',
+        'shop_sub': 'hours · walk · tax-free',
+        'hours': 'Hours',
+        'bottles': 'Typical bottles',
+        'map': 'Map',
+        'app_open': 'Open this city in the app',
+        'taxfree': 'Tax-free',
+        'no_taxfree': 'Tax-free unconfirmed',
+        'walk': 'walk',
+        'price_sec': 'Six bottles: Japan reference price vs Korea',
+        'price_sub': 'reference · Nov 2026',
+        'bottle_col': 'Bottle',
+        'jp_col': 'Japan (ref.)',
+        'kr_col': 'Korea',
+        'cmp_col': 'Ratio',
+        'price_note': ('Japan figures are reference street prices seen in Tokyo and Osaka shops in Oct–Nov 2026 '
+                       'plus Rakuten/Amazon lows; Korean figures are the lowest domestic listings on 2026-11-27~28. '
+                       'The ratio is the Korean price divided by the Japanese price converted to won. Shelves and '
+                       'prices move daily, and popular bottles are lottery or one-per-person even in Japan.'),
+        'duty_sec': "Korea's allowance and Japan's refund",
+        'duty_sub': 'from 2026-11-01',
+        'duty': [
+            ('Korea: 2 L and US$400', "Liquor is duty-free when the total is 2 L or less and worth US$400 or less — bottle count no longer matters since 21 March 2025. It is worked out separately from the US$800 allowance for ordinary goods."),
+            ('Taxed bottle by bottle', 'Over the line, bottles are split one by one and a taxed bottle is charged on its full price. Whisky carries 20% duty, 72% liquor tax, an education tax and 10% VAT; declaring voluntarily cuts 30% of the duty, up to KRW 200,000.'),
+            ('Japan: refunded at departure', 'Purchases from 1 Nov 2026 are paid tax-included, and the consumption tax is refunded after customs confirms the goods when you leave. One purchase of ¥5,000 before tax qualifies, and you must depart within 90 days.'),
+            ('A 700 ml bottle cannot fly in the cabin', 'Cabin liquids are capped at 100 ml per container in one 1 L bag, so a 700 ml bottle goes in checked luggage. From 1 Nov 2026 customs must see the goods before you check the bag.'),
+        ],
+        'tips_sec': ' before you go',
+        'tips_sub': 'route · stock',
+        'faq_sec': 'Frequently asked',
+        'app_cta_b': 'Open only the {city} shops in the app',
+        'app_cta_p': 'Shop search, hours, the 2 L / US$400 duty-free calculator and a trip-prep checklist in one app.',
+        'app_cta_a': 'Open {city} shops',
+        'nav_title': 'Other cities & all shops',
+        'all': 'All {n} shops',
+        'foot': ('Sources: Google Maps hours and walk times (2026-11-28); Suntory, Nikka, Kirin and Macallan published '
+                 'prices; Whisky Hot and Dailyshot Korean listings; Korea Customs traveller guidance. An information '
+                 'helper — it does not sell or broker.'),
+        'privacy': 'Privacy policy & disclaimer',
+        'stat3': 'Tax-free',
+        'lead_price_src': '',
+    },
+}
+
+PK = {
+    'ko': {
+        'site': '포켓몬 카드샵 방문 도우미',
+        'oshort': '포켓몬',
+        'checked': '시세 2026-12-05',
+        'crumb': '포켓몬 카드샵 방문 도우미',
+        'shop_sec': '카드숍',
+        'shop_sub': '위치 · 영업시간 · 취급',
+        'hours': '영업시간',
+        'daily': '연중무휴',
+        'walk': '도보',
+        'map': '지도',
+        'web': '웹사이트',
+        'app_open': '앱에서 이 도시 필터로 열기',
+        'price_sec': '대표 카드 시세',
+        'price_sub': '2026-12-05 스냅샷',
+        'card_col': '카드',
+        'set_col': '세트',
+        'raw_col': '미등급',
+        'psa_col': 'PSA 10',
+        'price_note': ('TCGdex(TCGplayer 시장가)와 PriceCharting(미등급·PSA 10) 공개 값을 2026-12-05 09:00 KST에 '
+                       '갱신한 스냅샷입니다. 달러 표시이고 옆의 원화는 같은 날 환율로 환산한 참고 금액입니다. '
+                       '실제 매장·거래 가격과 다를 수 있습니다.'),
+        'tips_sec': '에서 확인할 것',
+        'tips_sub': '오리파 · PSA · 미등급',
+        'faq_sec': '자주 묻는 질문',
+        'app_cta_b': '앱에서 {city} 카드숍만 필터로 열기',
+        'app_cta_p': '팩 28종·3,750여 장 시세, PSA 10 비교, 급등락, JPY·KRW·USD 환산이 한 앱에 있습니다.',
+        'app_cta_a': '{city} 카드숍 열기',
+        'nav_title': '다른 도시·전체 보기',
+        'all': '전체 {n}곳',
+        'foot': ('출처: Google 지도 위치·영업시간(2026-11-28) · 매장 공식 페이지 · TCGdex·PriceCharting 공개 시세 '
+                 '(2026-12-05) · ExchangeRate-API 환율. 정보 도우미이며 판매·알선하지 않습니다.'),
+        'privacy': '개인정보처리방침 · 면책',
+        'stat3': '오리파 취급',
+        't_ko': 'ko',
+    },
+    'en': {
+        'site': 'Japan Pokémon Card Shop Visit Helper',
+        'oshort': 'Cards',
+        'checked': 'Prices 2026-12-05',
+        'crumb': 'Pokémon card shop helper',
+        'shop_sec': 'Card shops',
+        'shop_sub': 'location · hours · stock type',
+        'hours': 'Hours',
+        'daily': 'Open daily',
+        'walk': 'walk',
+        'map': 'Map',
+        'web': 'Website',
+        'app_open': 'Open this city in the app',
+        'price_sec': 'Card prices in the set',
+        'price_sub': 'snapshot 2026-12-05',
+        'card_col': 'Card',
+        'set_col': 'Set',
+        'raw_col': 'Ungraded',
+        'psa_col': 'PSA 10',
+        'price_note': ('A snapshot of TCGdex (TCGplayer market) and PriceCharting (ungraded, PSA 10) published values, '
+                       'refreshed 2026-12-05 09:00 KST. Figures are in USD; the won figure is converted at that day’s '
+                       'rate for reference. Shops and actual sales can differ.'),
+        'tips_sec': ' before you go',
+        'tips_sub': 'oripa · PSA · raw',
+        'faq_sec': 'Frequently asked',
+        'app_cta_b': 'Open only the {city} card shops in the app',
+        'app_cta_p': 'Prices for 28 sets and 3,750+ cards, PSA 10 against raw, movers and a JPY/KRW/USD converter.',
+        'app_cta_a': 'Open {city} shops',
+        'nav_title': 'Other cities & all shops',
+        'all': 'All {n} shops',
+        'foot': ('Sources: Google Maps locations and hours (2026-11-28); shop official pages; TCGdex and PriceCharting '
+                 'published prices (2026-12-05); ExchangeRate-API rates. An information helper — it does not sell or broker.'),
+        'privacy': 'Privacy policy & disclaimer',
+        'stat3': 'Oripa',
+    },
+}
+
+WH_CITY = {
+    'tokyo': {
+        'kicker_ko': '긴자 · 신주쿠 · 시부야 · 도쿄역 · 아키하바라',
+        'kicker_en': 'Ginza · Shinjuku · Shibuya · Tokyo Stn · Akihabara',
+        'lead_ko': ('도쿄에서 위스키를 살 수 있는 리쿼샵 12곳을 역 기준으로 묶었습니다. 긴자·신주쿠·시부야·도쿄역·'
+                    '아키하바라에 흩어져 있어, 숙소나 일정에서 가까운 역부터 도는 편이 효율적입니다. 매장별 영업시간과 '
+                    '역에서 도보 시간, 면세 여부, 대표 취급 병을 함께 정리했고, 아래 시세표는 같은 병을 한국에서 살 때의 '
+                    '국내 최저 매물가와 비교한 참고가입니다.'),
+        'lead_en': ('Twelve Tokyo liquor shops, grouped by station. They sit in Ginza, Shinjuku, Shibuya, Tokyo '
+                    'Station and Akihabara, so start with the station closest to where you stay. Each card carries '
+                    'the hours, the walk from the station, whether the shop is tax-free and the bottles it usually '
+                    'stocks; the price table below compares the same bottles with the lowest Korean listings.'),
+        'tips_ko': [
+            '리카마운틴 긴자777은 위스키 약 1,000종을 들여놓고 10ml 유료 시음까지 합니다. 한 병을 고르기 전에 몇 종을 비교해 보기 좋습니다.',
+            '리카마운틴 신주쿠 가부키초는 월–토 16:00–04:00, 일요일 휴무입니다. 낮에는 닫혀 있으니 오전 일정에 넣지 마세요.',
+            '하세가와 사케텐 그란스타 도쿄는 도쿄역 개찰 안 B1이라 입장권이 필요합니다. 사케 중심이고 위스키는 일부만 둡니다.',
+            '빅카메라 유라쿠초·신주쿠 니시구치와 요도바시 아키바의 주류 코너는 야마자키·하쿠슈를 추첨으로 풉니다. 그날 물량이 있으면 정가로 살 수 있습니다.',
+            'MEGA 돈키호테 시부야와 돈키호테 아키하바라는 24시간이라 심야·새벽에 들르기 좋습니다. 인기 병은 아침에 빠집니다.',
+        ],
+        'tips_en': [
+            'Liquor Mountain Ginza 777 stocks about 1,000 whiskies and pours 10 ml samples for a fee — handy for comparing a few before you buy a bottle.',
+            'Liquor Mountain Kabukicho runs Mon–Sat 16:00–04:00 and is closed on Sundays, so do not put it in a morning plan.',
+            'Hasegawa Saketen Gransta Tokyo is inside the Tokyo Station gates on B1 and needs a platform ticket. It is sake-led, with only a few whiskies.',
+            'The liquor floors at BicCamera Yurakucho and Shinjuku West, and at Yodobashi Akiba, release Yamazaki and Hakushu by lottery. If stock is on the shelf that day, you pay list price.',
+            'MEGA Don Quijote Shibuya and Don Quijote Akihabara are open 24 hours — good late at night. Popular bottles go by morning.',
+        ],
+        'faq_ko': [
+            ('도쿄에서 야마자키·하쿠슈를 정가로 살 수 있나요?',
+             '빅카메라 유라쿠초·신주쿠 니시구치와 요도바시 아키바의 주류 코너가 정가 판매처입니다. 다만 야마자키·하쿠슈는 추첨으로 푸는 경우가 많고, 리카마운틴·시나노야는 시세 병을 다룹니다. 2026-11 실측으로 야마자키 12년은 도쿄 매장에서 23,000엔이었습니다.'),
+            ('면세는 매장에서 바로 빼주나요?',
+             '아닙니다. 2026-11-01 구매분부터 세금 포함 가격으로 결제하고 출국할 때 세관 확인을 거쳐 소비세를 돌려받는 리펀드 방식입니다. 세전 5,000엔 이상 한 번의 구매가 대상이고, 구매일부터 90일 안에 출국해야 합니다.'),
+            ('700ml 위스키를 기내에 들고 탈 수 있나요?',
+             '국제선 기내 액체류는 용기 100ml 이하·1L 지퍼백 1개라 700ml 병은 기내에 들고 탈 수 없습니다. 면세점 밖에서 산 병은 위탁 수하물로 부치고, 2026-11-01부터는 출국 전 세관 확인을 먼저 받아야 합니다.'),
+        ],
+        'faq_en': [
+            ('Can I buy Yamazaki or Hakushu at list price in Tokyo?',
+             'The liquor floors at BicCamera Yurakucho and Shinjuku West, and Yodobashi Akiba, sell at list price — though Yamazaki and Hakushu are often released by lottery there, while Liquor Mountain and Shinanoya carry street-priced bottles. In Nov 2026 Yamazaki 12 measured ¥23,000 in a Tokyo shop.'),
+            ('Is the tax taken off at the till?',
+             'No. Purchases from 1 Nov 2026 are paid tax-included and the consumption tax is refunded after customs confirms the goods at departure. One purchase of ¥5,000 before tax qualifies, and you must leave within 90 days.'),
+            ('Can I take a 700 ml bottle in the cabin?',
+             'Cabin liquids are capped at 100 ml per container in one 1 L bag, so a 700 ml bottle cannot fly with you. Bottles bought outside a duty-free shop go in checked luggage, and from 1 Nov 2026 customs must see them before you check the bag.'),
+        ],
+    },
+    'osaka': {
+        'kicker_ko': '난바 · 심사이바시 · 우메다 · 나가호리바시',
+        'kicker_en': 'Namba · Shinsaibashi · Umeda · Nagahoribashi',
+        'lead_ko': ('오사카 리쿼샵 6곳을 난바·심사이바시·우메다·나가호리바시로 묶었습니다. 도톤보리와 니혼바시 쪽에 몰려 '
+                    '있어 난바에 묵으면 대부분 걸어서 볼 수 있고, 우메다·나가호리바시는 전철로 한두 정거장입니다. '
+                    '2026-11-28 오사카 매장 실측가가 있는 병은 시세표 아래에 함께 적었습니다.'),
+        'lead_en': ('Six Osaka liquor shops, sorted into Namba, Shinsaibashi, Umeda and Nagahoribashi. Most cluster '
+                    'around Dotonbori and Nihonbashi, so a Namba base covers them on foot, with Umeda and '
+                    'Nagahoribashi one or two stops away. Bottles with an Osaka shop measurement from 2026-11-28 '
+                    'are noted under the price table.'),
+        'tips_ko': [
+            '리카마운틴 타타미야마치는 17:00–04:00, 일요일 휴무입니다. 낮에 가면 닫혀 있으니 저녁 일정에 넣으세요.',
+            '빅카메라 난바는 주류 매장이 따로 있고 주류에 3% 할인 쿠폰이 붙습니다. 같은 병을 조금 더 싸게 사는 방법입니다.',
+            '가쿠빈은 오사카 리카마운틴에서 1,672엔 실측(2026-11-28)이었습니다. 하이볼용으로 여러 병 살 때 기준이 됩니다.',
+            '아오는 간사이공항 면세에서 5,640엔에 나온 기록이 있습니다. 시내에서 살지 공항에서 살지 비교해 보세요.',
+            '리카마운틴 소우에몬초는 도톤보리 바로 옆에서 월–토 05:00까지 엽니다. 식사 뒤에 들르기 좋습니다.',
+        ],
+        'tips_en': [
+            'Liquor Mountain Tatamiyamachi runs 17:00–04:00 and is closed on Sundays — an evening stop, not a midday one.',
+            'BicCamera Namba has a separate liquor shop and applies a 3% coupon to alcohol, which is one way to shave a little off the same bottle.',
+            'Kakubin measured ¥1,672 at a Liquor Mountain in Osaka (2026-11-28) — a useful benchmark when buying several bottles for highballs.',
+            'Ao has been recorded at ¥5,640 in Kansai Airport duty-free; compare that with the city price before you decide where to buy.',
+            'Liquor Mountain Suomachi sits right beside Dotonbori and stays open to 05:00 Mon–Sat.',
+        ],
+        'faq_ko': [
+            ('오사카에서 도톤보리 근처 위스키 매장은 어디인가요?',
+             '리카마운틴 소우에몬초(난바역 도보 12분, 월–토 12:00–05:00), 돈키호테 도톤보리(난바역 도보 5분, 24시간), 빅카메라 난바(난바역 도보 3분, 10:00–22:00)가 도톤보리·난바 안에 있습니다.'),
+            ('오사카 매장이 도쿄보다 싼가요?',
+             '같은 병이라도 매장과 시기에 따라 다릅니다. 2026-11 실측으로 야마자키 12년은 오사카 매장에서 19,500엔, 도쿄에서 23,000엔이었습니다. 다만 그때 그 매장의 실측가이고, 재고가 없으면 시세가 더 높아집니다.'),
+            ('면세는 매장에서 바로 빼주나요?',
+             '아닙니다. 2026-11-01 구매분부터 세금 포함 가격으로 결제하고 출국할 때 세관 확인을 거쳐 소비세를 돌려받는 리펀드 방식입니다. 세전 5,000엔 이상 한 번의 구매가 대상이고, 구매일부터 90일 안에 출국해야 합니다.'),
+        ],
+        'faq_en': [
+            ('Which Osaka shops are near Dotonbori?',
+             'Liquor Mountain Suomachi (12 min from Namba, Mon–Sat 12:00–05:00), Don Quijote Dotonbori (5 min, 24 hours) and BicCamera Namba (3 min, 10:00–22:00) are all in the Dotonbori and Namba area.'),
+            ('Is Osaka cheaper than Tokyo?',
+             'It varies by shop and by week. In Nov 2026 Yamazaki 12 measured ¥19,500 in an Osaka shop and ¥23,000 in Tokyo — but that is one sighting at one shop, and the street price climbs when stock runs out.'),
+            ('Is the tax taken off at the till?',
+             'No. Purchases from 1 Nov 2026 are paid tax-included and refunded after customs confirms the goods at departure. One purchase of ¥5,000 before tax qualifies, and you must leave within 90 days.'),
+        ],
+    },
+    'fukuoka': {
+        'kicker_ko': '하카타 · 나카스 · 텐진',
+        'kicker_en': 'Hakata · Nakasu · Tenjin',
+        'lead_ko': ('후쿠오카 리쿼샵 5곳입니다. 하카타(나카스카와바타·하카타역)와 텐진 두 권역으로 나뉘고, 텐진에는 '
+                    '빅카메라·돈키호테·야마야가 도보 5~8분 거리로 모여 있습니다. 공개 데이터에 후쿠오카 매장 실측가가 '
+                    '없어 시세표는 전국 참고가로 표시했습니다.'),
+        'lead_en': ('Five Fukuoka liquor shops, in two areas: Hakata (Nakasu-Kawabata and Hakata Station) and Tenjin, '
+                    'where BicCamera, Don Quijote and Yamaya sit 5–8 minutes apart. No Fukuoka shop measurement is in '
+                    'the published data, so the price table shows the national reference prices.'),
+        'tips_ko': [
+            '스미요시 슈한 하카타역은 하카타역 미야게몬 시장 안, 매일 9:00–21:00입니다. 출국 전 마지막 한 병을 사기 좋습니다.',
+            '야마야 다이묘는 가격표에 면세가를 함께 적어 두는 매장입니다. 계산대에서 다시 계산하지 않아도 됩니다.',
+            '리카마운틴 나카스는 16:00–02:00, 일요일 휴무입니다. 저녁 식사 뒤에 들르는 동선이 맞습니다.',
+            '텐진은 빅카메라 텐진 2호관·돈키호테 텐진·야마야 다이묘가 도보 5~8분 안에 있어 한 번에 비교하기 좋습니다.',
+            '하카타역 미야게몬 시장은 사케·기념품 중심이라 위스키 종류가 많지 않습니다. 후쿠오카 공항 면세점 가격은 이 사이트에서 확인하지 않았습니다.',
+        ],
+        'tips_en': [
+            'Sumiyoshi Shuhan Hakata is inside Hakata Station’s Miyagemon market, open daily 9:00–21:00 — a good last bottle before you fly.',
+            'Yamaya Daimyo prints tax-free prices on the shelf tag, so you do not have to recalculate at the till.',
+            'Liquor Mountain Nakasu runs 16:00–02:00 and is closed on Sundays; it fits after dinner rather than at midday.',
+            'In Tenjin, BIC CAMERA Tenjin 2nd, Don Quijote Tenjin and Yamaya Daimyo are 5–8 minutes apart, so you can compare them in one loop.',
+            'Hakata Station’s Miyagemon market is sake and souvenirs, with only a few whiskies. Fukuoka Airport duty-free prices are not checked on this site.',
+        ],
+        'faq_ko': [
+            ('후쿠오카에서 위스키를 사기 좋은 동선은?',
+             '텐진에 빅카메라 텐진 2호관(매일 10:00–21:00)·돈키호테 텐진(24시간)·야마야 다이묘(매일 10:00–22:00)가 도보 5~8분 안에 있습니다. 하카타에서는 리카마운틴 나카스(월–토 16:00–02:00, 일 휴무)와 스미요시 슈한 하카타역(매일 9:00–21:00)을 쓰면 됩니다.'),
+            ('하카타역에서 출국 전에 위스키를 살 수 있나요?',
+             '스미요시 슈한 하카타역점이 하카타역 미야게몬 시장 안에서 매일 9:00–21:00 엽니다. 다만 사케·기념품 중심이고 위스키는 일부만 둡니다.'),
+            ('면세는 매장에서 바로 빼주나요?',
+             '아닙니다. 2026-11-01 구매분부터 세금 포함 가격으로 결제하고 출국할 때 세관 확인을 거쳐 소비세를 돌려받는 리펀드 방식입니다. 세전 5,000엔 이상 한 번의 구매가 대상이고, 구매일부터 90일 안에 출국해야 합니다.'),
+        ],
+        'faq_en': [
+            ('What is the easiest whisky route in Fukuoka?',
+             'In Tenjin, BIC CAMERA Tenjin 2nd (daily 10:00–21:00), Don Quijote Tenjin (24 hours) and Yamaya Daimyo (daily 10:00–22:00) are 5–8 minutes apart. In Hakata, use Liquor Mountain Nakasu (Mon–Sat 16:00–02:00, closed Sundays) and Sumiyoshi Shuhan Hakata (daily 9:00–21:00).'),
+            ('Can I buy whisky at Hakata Station before my flight?',
+             'Sumiyoshi Shuhan Hakata opens daily 9:00–21:00 inside the station’s Miyagemon market. It is sake and souvenirs first, though, with only a few whiskies.'),
+            ('Is the tax taken off at the till?',
+             'No. Purchases from 1 Nov 2026 are paid tax-included and refunded after customs confirms the goods at departure. One purchase of ¥5,000 before tax qualifies, and you must leave within 90 days.'),
+        ],
+    },
+}
+
+PK_CITY = {
+    'tokyo': {
+        'kicker_ko': '아키하바라 · 이케부쿠로 · 시부야 · 마치다',
+        'kicker_en': 'Akihabara · Ikebukuro · Shibuya · Machida',
+        'lead_ko': ('도쿄 포켓몬 카드숍 12곳을 아키하바라 4곳·마치다 4곳·이케부쿠로 2곳·시부야 2곳으로 묶었습니다. '
+                    '아키하바라는 역 전기거리구에서 도보 1~6분 안에 네 곳이 몰려 있어 한 번에 돌 수 있습니다. '
+                    '매장별 영업시간·도보 시간과 오리파·PSA 감정품·가챠·대전 공간 같은 취급 태그를 함께 정리했습니다.'),
+        'lead_en': ('Twelve Tokyo card shops: four in Akihabara, four in Machida, two in Ikebukuro and two in Shibuya. '
+                    'The Akihabara four sit 1–6 minutes on foot from the station’s electronics district, so you can '
+                    'sweep them in one go. Each card shows hours, walking time and what the shop carries — sealed '
+                    'packs, PSA-graded cards, gacha or play space.'),
+        'tips_ko': [
+            '아키하바라 4곳 중 카드러시 0호점 TC와 카드라보 라디오회관은 역에서 도보 1분입니다. 오픈 시간이 10:00~13:00으로 달라, 늦게 여는 곳을 마지막에 두세요.',
+            '이케부쿠로 LAMB는 도보 1분에 오리파와 PSA 감정품을 함께 둡니다. 같은 역의 카드러시 이케부쿠로(도보 4분)와 이어서 보기 좋습니다.',
+            '시부야는 래키트레카(도보 7분)가 오리파, 풀콤프 시부야 동구점(도보 1분)이 싱글 카드 중심입니다.',
+            '마치다 4곳은 오다큐·JR 마치다역에서 도보 1~5분 안에 붙어 있어 반나절 코스로 돌 수 있습니다.',
+            '미개봉 팩은 매장마다 입고일이 다릅니다. 태그로 후보를 줄이고, 매장 이름을 일본어로 복사해 지도 앱에서 확인하세요.',
+        ],
+        'tips_en': [
+            'Card Rush Akihabara 0 and CardLabo Radio Kaikan are 1 minute from the station. Opening times run from 10:00 to 13:00, so put the late opener last.',
+            'LAMB Ikebukuro is 1 minute away with sealed packs and PSA-graded cards together; Card Rush Ikebukuro (4 minutes) continues the same stop.',
+            'In Shibuya, Lucky Toreca (7 minutes) leans on sealed packs and Fullcomp Shibuya East (1 minute) on single cards.',
+            'The four Machida shops are 1–5 minutes from Odakyu / JR Machida Station, close enough for a half-day loop.',
+            'Restock days differ by shop. Narrow the list with the tags, then copy a shop’s Japanese name into your maps app.',
+        ],
+        'faq_ko': [
+            ('도쿄에서 카드숍을 하루에 몇 곳 돌 수 있나요?',
+             '아키하바라 4곳이 도보 1~6분 안에 있어 반나절이면 충분하고, 이케부쿠로·시부야까지 넣으면 하루가 됩니다. 오픈 시간이 10:00~13:00으로 달라 늦게 여는 매장을 마지막에 두면 기다리지 않습니다.'),
+            ('미등급(Raw)과 PSA 10은 어떻게 다른가요?',
+             '미등급은 감정하지 않은 맨카드, PSA 10은 PSA가 최고 등급으로 감정한 카드입니다. 같은 카드가 PSA 10에서 몇 배에서 수십 배가 되기도 합니다. 이 사이트 시세는 PriceCharting 공개 값이라 실제 낙찰가와 다를 수 있으니 비싼 카드는 원문에서 한 번 더 확인하세요.'),
+            ('오리파(미개봉 팩)는 어디서 살 수 있나요?',
+             '도쿄에서는 하레츠 아키하바라 타워·카드러시 아키하바라 0호점 TC·LAMB 이케부쿠로·래키트레카 시부야·호비스테이션 마치다·풀콤프 마치다·카드숍 ADO가 오리파를 취급합니다.'),
+        ],
+        'faq_en': [
+            ('How many Tokyo shops can I do in a day?',
+             'The four Akihabara shops are 1–6 minutes apart, so half a day covers them; add Ikebukuro and Shibuya and it becomes a full day. Opening times run 10:00–13:00, so save the late opener for last.'),
+            ('What is the difference between ungraded and PSA 10?',
+             'Ungraded is a raw card nobody has graded; PSA 10 is a card PSA graded at the top mark. The same card can fetch several times to tens of times more in PSA 10. The figures here come from PriceCharting and can differ from an actual sale, so check the source page for expensive cards.'),
+            ('Where can I buy sealed packs (oripa) in Tokyo?',
+             'Hareruya Akihabara Tower, Card Rush Akihabara 0, LAMB Ikebukuro, Lucky Toreca Shibuya, Hobby Station Machida, Fullcomp Machida and Card Shop ADO all carry sealed packs.'),
+        ],
+    },
+    'osaka': {
+        'kicker_ko': '니혼바시 · 오타로드',
+        'kicker_en': 'Nipponbashi · Ota-road',
+        'lead_ko': ('오사카 카드숍 4곳입니다. 니혼바시 3곳(류세이노아라시·호비스테이션 본점·카데크스)과 오타로드 magi가 '
+                    '오사카메트로 니혼바시역에서 도보 7~13분 거리에 있어 한 번에 돌 수 있습니다.'),
+        'lead_en': ('Four Osaka card shops: three in Nipponbashi (Arashi, Hobby Station head shop and CardeX) plus '
+                    'magi on Ota-road, all 7–13 minutes on foot from Osaka Metro Nippombashi Station.'),
+        'tips_ko': [
+            '카데크스 오사카 니혼바시점은 PSA 감정품을 두고 12:00–22:00에 엽니다. 등급 카드를 보려면 여기부터 들르세요.',
+            'magi 오사카 오타로드점은 13:00–19:30으로 마감이 이릅니다. 늦게 가면 문을 닫습니다.',
+            '호비스테이션 니혼바시 본점은 도보 10분으로 가장 멉니다. 니혼바시역 동선에서는 마지막에 두세요.',
+            '류세이노아라시 니혼바시점은 평일 12:00–22:00, 주말 10:00–22:00입니다. 주말 아침이 가장 여유롭습니다.',
+        ],
+        'tips_en': [
+            'CardeX Osaka Nipponbashi carries PSA-graded cards and opens 12:00–22:00 — start here for graded stock.',
+            'magi Osaka Ota-road closes at 19:30, the earliest of the four; a late stop will find it shut.',
+            'Hobby Station Nipponbashi head shop is the furthest at 10 minutes on foot — leave it for last on a Nippombashi loop.',
+            'Arashi Nipponbashi runs 12:00–22:00 on weekdays and 10:00–22:00 at weekends; a weekend morning is the quietest.',
+        ],
+        'faq_ko': [
+            ('오사카 카드숍은 니혼바시에 모여 있나요?',
+             '4곳 중 3곳이 니혼바시역 도보 7~13분 거리입니다. 나머지 magi 오사카 오타로드점도 도보 9분이라 걸어서 한 번에 돌 수 있습니다.'),
+            ('오사카에서 PSA 감정품을 볼 수 있는 곳은?',
+             '카데크스 오사카 니혼바시점이 PSA 감정품과 싱글 카드를 함께 두고 매일 12:00–22:00에 엽니다.'),
+            ('미등급(Raw)과 PSA 10은 어떻게 다른가요?',
+             '미등급은 감정하지 않은 맨카드, PSA 10은 PSA가 최고 등급으로 감정한 카드입니다. 이 사이트 시세는 PriceCharting 공개 값이라 실제 낙찰가와 다를 수 있습니다.'),
+        ],
+        'faq_en': [
+            ('Are the Osaka card shops all in Nipponbashi?',
+             'Three of the four are 7–13 minutes on foot from Nippombashi Station; magi on Ota-road is 9 minutes more, so the four walk in one loop.'),
+            ('Where can I see PSA-graded cards in Osaka?',
+             'CardeX Osaka Nipponbashi carries PSA-graded cards alongside singles and opens daily 12:00–22:00.'),
+            ('What is the difference between ungraded and PSA 10?',
+             'Ungraded is a raw card nobody has graded; PSA 10 is the top PSA grade. The figures here come from PriceCharting and can differ from an actual sale.'),
+        ],
+    },
+    'fukuoka': {
+        'kicker_ko': '하카타 · 텐진',
+        'kicker_en': 'Hakata · Tenjin',
+        'lead_ko': ('후쿠오카 카드숍 4곳입니다. 하카타 2곳(트레카블루·도라고운)과 텐진 2곳(트레카도라쿠·magi)으로 '
+                    '나뉩니다. 트레카블루 하카타는 나카스카와바타역 도보 2분으로 가장 가깝고 오리파와 PSA 감정품을 '
+                    '함께 둡니다.'),
+        'lead_en': ('Four Fukuoka card shops: two in Hakata (Toreca Blue and Dragoon) and two in Tenjin (Toreca '
+                    'Doraku and magi). Toreca Blue Hakata is closest at 2 minutes from Nakasu-Kawabata Station and '
+                    'carries sealed packs and PSA-graded cards together.'),
+        'tips_ko': [
+            '트레카블루 하카타는 나카스카와바타역 도보 2분, 매일 10:00–22:00입니다. 오리파와 PSA 감정품을 함께 봅니다.',
+            '도라고운 하카타는 JR 하카타역 도보 5분으로, 가챠와 대전 공간이 있습니다.',
+            'magi 후쿠오카 텐진점은 13:00–19:00으로 여는 시간이 짧습니다. 대전 공간이 있는 매장입니다.',
+            '트레카도라쿠 후쿠오카 텐진점은 평일 13:00–22:00, 일요일 11:00–20:00입니다.',
+        ],
+        'tips_en': [
+            'Toreca Blue Hakata is 2 minutes from Nakasu-Kawabata Station, open daily 10:00–22:00, with sealed packs and PSA-graded cards.',
+            'Dragoon Hakata is 5 minutes from JR Hakata Station and has gacha machines and play space.',
+            'magi Fukuoka Tenjin keeps short hours, 13:00–19:00, and has play space.',
+            'Toreca Doraku Fukuoka Tenjin runs 13:00–22:00 on weekdays and 11:00–20:00 on Sundays.',
+        ],
+        'faq_ko': [
+            ('후쿠오카 카드숍은 어디에 모여 있나요?',
+             '하카타에 2곳(트레카블루·도라고운), 텐진에 2곳(트레카도라쿠·magi)이 있습니다. 하카타 두 곳은 JR 하카타역과 나카스카와바타역 사이에 있습니다.'),
+            ('후쿠오카에서 오리파를 살 수 있나요?',
+             '트레카블루 하카타와 트레카도라쿠 후쿠오카 텐진점이 오리파를 취급합니다.'),
+            ('미등급(Raw)과 PSA 10은 어떻게 다른가요?',
+             '미등급은 감정하지 않은 맨카드, PSA 10은 PSA가 최고 등급으로 감정한 카드입니다. 이 사이트 시세는 PriceCharting 공개 값이라 실제 낙찰가와 다를 수 있습니다.'),
+        ],
+        'faq_en': [
+            ('Where are the Fukuoka card shops?',
+             'Two in Hakata (Toreca Blue and Dragoon) and two in Tenjin (Toreca Doraku and magi). The Hakata pair sits between JR Hakata Station and Nakasu-Kawabata Station.'),
+            ('Can I buy sealed packs in Fukuoka?',
+             'Toreca Blue Hakata and Toreca Doraku Fukuoka Tenjin both carry sealed packs.'),
+            ('What is the difference between ungraded and PSA 10?',
+             'Ungraded is a raw card nobody has graded; PSA 10 is the top PSA grade. The figures here come from PriceCharting and can differ from an actual sale.'),
+        ],
+    },
+}
+
+
+# --------------------------------------------------------------------- CSS --
+CSS = """
+@font-face{font-family:'PretendardQS';src:url('/fonts/pretendard-qs.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
+:root{
+  --bg:%(bg)s;--card:#fff;--ink:%(ink)s;--ink-2:%(ink2)s;--muted:%(muted)s;
+  --line:%(line)s;--line-2:%(line2)s;--brand:%(brand)s;--brand-2:%(brand2)s;--brand-soft:%(soft)s;
+  --radius:18px;--shadow:0 1px 2px rgba(15,23,42,.04),0 8px 22px rgba(15,23,42,.06);
+  --font:'PretendardQS','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.62;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--brand-2);text-decoration:none}
+.shell{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:30px}
+@media(min-width:620px){body{background:%(bgout)s}.shell{box-shadow:0 0 0 1px rgba(15,23,42,.05),0 18px 60px rgba(15,23,42,.10)}}
+.qs-bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(7px + env(safe-area-inset-top)) 10px 8px}
+.qs-row{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none}
+.qs-row::-webkit-scrollbar{display:none;height:0}
+.qs-pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 8px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:-.03em;white-space:nowrap;color:var(--ink-2);background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.qs-pill.is-active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.qs-ico{font-size:13px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+html[lang="en"] .qs-row{gap:3px}
+html[lang="en"] .qs-pill{font-size:11.5px;padding:0 6px;gap:3px;letter-spacing:-.025em}
+.head{padding:14px 16px 10px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:42px;height:42px;border-radius:13px;flex:0 0 auto;display:block;object-fit:contain;background:#fff;box-shadow:0 3px 10px rgba(15,23,42,.10)}
+.brand-text{flex:1 1 auto;min-width:0}
+.brand h1{margin:0;font-size:17px;line-height:1.26;letter-spacing:-.035em;font-weight:800}
+.brand p{margin:2px 0 0;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:-.01em}
+.lang-switch{flex:0 0 auto;display:flex;gap:2px;background:#fff;border:1px solid var(--line);padding:3px;border-radius:999px}
+.lang-btn{font-size:11.5px;font-weight:800;color:var(--muted);padding:5px 9px;border-radius:999px;min-width:36px;text-align:center;line-height:1.1}
+.lang-btn.is-active{background:var(--brand-soft);color:var(--brand-2)}
+.meta-row{display:flex;align-items:center;gap:6px;margin-top:9px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:10.5px;font-weight:700;line-height:1;padding:6px 9px;border-radius:999px}
+.pill.brand{background:var(--brand-soft);border-color:var(--brand-soft);color:var(--brand-2)}
+.verified{font-size:10.5px;color:var(--muted);font-weight:700;margin-left:auto;white-space:nowrap}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:2px 16px 0;font-size:11.5px;color:var(--muted)}
+.crumb a{color:var(--brand-2);font-weight:700}
+.crumb i{font-style:normal;color:#c3c9d2}
+main{padding:12px 14px 0}
+.hero{background:linear-gradient(158deg,%(g1)s 0%%,%(g2)s 55%%,%(g3)s 100%%);border-radius:var(--radius);padding:17px 16px 15px;color:#fff;box-shadow:0 10px 26px %(glow)s}
+.hero-pill{display:inline-flex;align-items:center;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;line-height:1.1}
+.hero h2{margin:10px 0 0;font-size:21px;line-height:1.28;letter-spacing:-.045em;font-weight:800;color:#fff}
+.hero-sub{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.86)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px}
+.stat{background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);border-radius:13px;padding:9px 9px 10px;min-width:0}
+.stat span{display:block;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.80);line-height:1.3}
+.stat strong{display:block;margin-top:3px;font-size:16px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
+.lead{margin:12px 2px 0;font-size:13px;line-height:1.74;color:var(--ink-2)}
+h3.sec{margin:24px 2px 9px;font-size:16.5px;letter-spacing:-.035em;font-weight:800;display:flex;align-items:baseline;gap:7px}
+h3.sec small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+h4.area{margin:14px 2px 0;font-size:11.5px;font-weight:800;color:var(--brand-2);letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+h4.area em{font-style:normal;color:var(--muted);font-weight:700}
+h4.area::after{content:'';flex:1 1 auto;height:1px;background:var(--line)}
+.shop{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:13px 13px 12px;margin-top:9px}
+.s-top{display:flex;align-items:flex-start;gap:8px}
+.s-name{flex:1 1 auto;min-width:0}
+.s-name b{display:block;font-size:14.5px;line-height:1.35;letter-spacing:-.03em;font-weight:800}
+.s-name span{display:block;margin-top:1px;font-size:11px;color:var(--muted);letter-spacing:-.01em}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:10px;font-weight:700;padding:4px 8px;border-radius:999px;border:1px solid var(--line);background:#f8fafb;color:var(--muted)}
+.tag.area{background:var(--brand-soft);border-color:var(--brand-soft);color:var(--brand-2)}
+.tag.ok{background:#eef7ee;border-color:#d6ead6;color:#2f6b35}
+.tag.no{background:#f8f5f2;border-color:#efe7df;color:#9a6a3a}
+dl.kv{margin:9px 0 0;display:grid;gap:5px}
+dl.kv div{display:grid;grid-template-columns:64px 1fr;gap:8px;font-size:12px;line-height:1.6}
+dl.kv dt{color:var(--muted);font-weight:700;font-size:10.5px;padding-top:2px}
+dl.kv dd{margin:0;color:var(--ink-2)}
+.btl{display:flex;flex-wrap:wrap;gap:4px}
+.btl span{font-size:10.5px;font-weight:700;background:#f8fafb;border:1px solid var(--line);border-radius:8px;padding:3px 7px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.s-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;padding:0 13px;border-radius:11px;font-size:12px;font-weight:700;letter-spacing:-.02em;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn svg{width:13px;height:13px;flex:0 0 auto}
+.applink{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:11px;font-weight:700;color:var(--brand-2)}
+.tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
+table.cmp{width:100%%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+table.cmp th,table.cmp td{padding:9px 8px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap}
+table.cmp thead th{font-size:10px;color:var(--muted);font-weight:700;background:#f8fafb}
+table.cmp th:first-child,table.cmp td:first-child{text-align:left;position:sticky;left:0;background:#fff;font-weight:700;color:var(--ink);min-width:132px;box-shadow:1px 0 0 var(--line-2);white-space:normal}
+table.cmp thead th:first-child{background:#f8fafb;z-index:2}
+table.cmp tbody tr:last-child th,table.cmp tbody tr:last-child td{border-bottom:0}
+table.cmp th em,table.cmp td em{display:block;font-style:normal;font-size:9.5px;color:var(--muted);font-weight:600}
+table.cmp td.hi{font-weight:800;color:#b91c1c}
+table.cmp td.lo{font-weight:800;color:#15803d}
+.tbl-note{margin:8px 3px 0;font-size:10.5px;color:var(--muted);line-height:1.65}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow)}
+.box ul{margin:0;padding-left:17px;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.box li{margin-top:8px}
+.box li:first-child{margin-top:0}
+.box li b{color:var(--ink);font-weight:800}
+.faq{display:grid;gap:8px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:12px 13px;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--ink);display:flex;gap:8px;align-items:flex-start}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';margin-left:auto;color:var(--brand);font-size:15px;line-height:1.2}
+.faq details[open] summary::after{content:'–'}
+.faq .a{padding:0 13px 13px;font-size:12px;line-height:1.72;color:var(--ink-2)}
+.cta{margin-top:20px;background:linear-gradient(150deg,%(g2)s,%(g3)s);border-radius:var(--radius);padding:16px;color:#fff;box-shadow:0 10px 26px %(glow)s}
+.cta b{display:block;font-size:15px;letter-spacing:-.03em;line-height:1.4}
+.cta p{margin:4px 0 0;font-size:11.5px;color:rgba(255,255,255,.86);line-height:1.6}
+.cta a{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:11px;height:42px;border-radius:12px;background:#fff;color:var(--brand-2);font-size:13px;font-weight:800}
+.cta a svg{width:15px;height:15px}
+.citynav{margin-top:20px}
+.citynav .row{display:flex;flex-wrap:wrap;gap:7px}
+.citynav a{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.citynav a.is-on{background:var(--brand);border-color:var(--brand);color:#fff}
+.citynav em{font-style:normal;font-size:10.5px;color:var(--muted);font-weight:600}
+.citynav a.is-on em{color:rgba(255,255,255,.85)}
+.foot{margin:22px 4px 0;font-size:10.5px;color:var(--muted);line-height:1.7}
+.foot a{color:var(--brand-2);font-weight:700}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+"""
+
+THEME = {
+    'whisky': {
+        'bg': '#fdfaf4', 'bgout': '#f4ece0', 'ink': '#1c1917', 'ink2': '#44403c',
+        'muted': '#78716c', 'line': '#eae2d6', 'line2': '#f4ede3',
+        'brand': '#b45309', 'brand2': '#92400e', 'soft': '#fdf0dc',
+        'g1': '#c2761c', 'g2': '#9a5210', 'g3': '#6f3a08',
+        'glow': 'rgba(146,64,14,.24)',
+    },
+    'pokemon-cards': {
+        'bg': '#f5f6fb', 'bgout': '#e8eaf3', 'ink': '#0f172a', 'ink2': '#334155',
+        'muted': '#64748b', 'line': '#e3e8f0', 'line2': '#f1f4f9',
+        'brand': '#4338ca', 'brand2': '#3730a3', 'soft': '#eef2ff',
+        'g1': '#4f46e5', 'g2': '#4338ca', 'g3': '#312e81',
+        'glow': 'rgba(49,46,129,.24)',
+    },
+}
+
+SVG_PIN = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+           'stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/>'
+           '<circle cx="12" cy="10" r="2.4"/></svg>')
+SVG_WEB = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+           'stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>')
+SVG_ARROW = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
+             'stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>')
+
+QS = {
+    'ko': [('https://jpsave.com/', '🏠', '홈', 'home'), ('https://jpsave.com/shopping/', '🛒', '쇼핑', 'shopping'),
+           ('https://jpsave.com/Japan-mounjaro-helper/', '💉', '마운자로', 'jmh'),
+           ('https://jpsave.com/whisky/', '🥃', '위스키', 'whisky'),
+           ('https://jpsave.com/pokemon-cards/', '🃏', '포켓몬', 'pokemon-cards')],
+    'en': [('https://jpsave.com/en/', '🏠', 'Home', 'home'), ('https://jpsave.com/shopping/en/', '🛒', 'Shop', 'shopping'),
+           ('https://jpsave.com/Japan-mounjaro-helper/en/', '💉', 'Mounjaro', 'jmh'),
+           ('https://jpsave.com/whisky/en/', '🥃', 'Whisky', 'whisky'),
+           ('https://jpsave.com/pokemon-cards/en/', '🃏', 'Cards', 'pokemon-cards')],
+}
+
+
+def qs_bar(lang: str, tool: str) -> str:
+    pills = []
+    for href, ico, label, key in QS[lang]:
+        on = key == tool
+        cls = 'qs-pill is-active' if on else 'qs-pill'
+        aria = ' aria-current="page"' if on else ''
+        inner = f'<span class="qs-ico" aria-hidden="true">{ico}</span><span>{label}</span>'
+        pills.append(f'<a class="{cls}" href="{href}"{aria}>{inner}</a>' if not on
+                     else f'<span class="{cls}"{aria}>{inner}</span>')
+    aria = 'jpsave.com 사이트 이동' if lang == 'ko' else 'jpsave.com site switcher'
+    return f'<nav class="qs-bar" aria-label="{aria}"><div class="qs-row">{"".join(pills)}</div></nav>'
+
+
+def lang_router(tool: str, slug: str) -> str:
+    target = f'/{tool}/en/{slug}/'
+    return f"""<script>
+(function(){{
+  try{{
+    var ua=(navigator.userAgent||'');
+    if(navigator.webdriver||/(bot|crawler|spider|crawl|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|naver|yeti|gptbot|chatgpt|perplexitybot|claudebot|anthropic|applebot|bytespider|petalbot|semrush|ahrefs|mj12bot)/i.test(ua))return;
+    var p=new URLSearchParams(location.search),q=(p.get('lang')||'').toString().toLowerCase();
+    if(q.indexOf('ko')===0)return;
+    if(q.indexOf('en')!==0){{
+      var m=null;try{{m=localStorage.getItem('jpsave_lang_manual');}}catch(e){{}}
+      if(m==='ko')return;
+      var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+      for(var i=0;i<ls.length;i++){{if(String(ls[i]||'').toLowerCase().indexOf('ko')===0)return;}}
+    }}
+    location.replace('{target}'+(q.indexOf('en')===0?'?lang=en':''));
+  }}catch(e){{}}
+}})();
+</script>"""
+
+
+# ------------------------------------------------------------- page builder -
+STATION_KO = {
+    '銀座駅': '긴자역', '渋谷駅': '시부야역', '新宿駅': '신주쿠역', '東京駅': '도쿄역',
+    '有楽町駅': '유라쿠초역', '秋葉原駅': '아키하바라역', 'なんば駅': '난바역',
+    '心斎橋駅': '심사이바시역', '大阪梅田駅': '오사카 우메다역', '長堀橋駅': '나가호리바시역',
+    '中洲川端駅': '나카스카와바타역', '天神駅': '텐진역', '博多駅': '하카타역',
+}
+
+
+def st_label(s, lang):
+    """Station name for the reader, with the Japanese name kept for maps."""
+    if lang == 'en':
+        return s['stEn']
+    ko = STATION_KO.get(s['st'], s['st'])
+    return f'{ko} ({s["st"]})' if ko != s['st'] else ko
+
+
+def paid_shop_cards_whisky(shops, lang):
+    """Group whisky shops by station and render cards."""
+    t = WH[lang]
+    groups = {}
+    order = []
+    for s in shops:
+        key = st_label(s, lang)
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(s)
+    out = []
+    for key in order:
+        rows = groups[key]
+        unit = '곳' if lang == 'ko' else (' shop' if len(rows) == 1 else ' shops')
+        out.append(f'<h4 class="area">{esc(key)} <em>{len(rows)}{unit}</em></h4>')
+        for s in rows:
+            name = s['en'] if lang == 'en' else s['ko']
+            ja = s['ja']
+            hours = s['hEn'] if lang == 'en' else s['h']
+            hl = s['hlEn'] if lang == 'en' else s['hl']
+            tf = s.get('tf')
+            tf_tag = (f'<span class="tag ok">{esc(t["taxfree"])}</span>' if tf
+                      else f'<span class="tag no">{esc(t["no_taxfree"])}</span>')
+            btl = []
+            for b in s.get('btl', []):
+                bname = b[1] if lang == 'en' else b[0]
+                bprice = b[2]
+                if bprice:
+                    btl.append(f'<span>{esc(bname)} {yen(bprice)}</span>')
+                else:
+                    btl.append(f'<span>{esc(bname)}</span>')
+            maps = ('https://www.google.com/maps/search/?api=1&query=' + quote(s['ja'])
+                    + '&query_place_id=' + quote(s['pid']))
+            walk = (f'{t["walk"]} {s["w"]} min' if lang == 'en' else f'도보 {s["w"]}분')
+            station = st_label(s, lang)
+            out.append(f"""
+    <article class="shop">
+      <div class="s-top"><div class="s-name"><b>{esc(name)}</b><span>{esc(ja)}</span></div></div>
+      <div class="tags"><span class="tag area">{esc(walk)}</span>{tf_tag}</div>
+      <dl class="kv">
+        <div><dt>{esc(t['hours'])}</dt><dd>{esc(hours)}</dd></div>
+        <div><dt>{esc(t['bottles'])}</dt><dd class="btl">{''.join(btl)}</dd></div>
+      </dl>
+      <p class="lead" style="margin:8px 0 0;font-size:11.5px;color:var(--muted)">{esc(hl)}</p>
+      <div class="s-acts">
+        <a class="btn primary" href="{esc(maps)}" target="_blank" rel="noopener">{SVG_PIN}{esc(t['map'])}</a>
+      </div>
+    </article>""")
+    return ''.join(out)
+
+
+def paid_shop_cards_pokemon(shops, lang):
+    t = PK[lang]
+    groups = {}
+    order = []
+    for s in shops:
+        key = s['area']['en'] if lang == 'en' else s['area']['ko']
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(s)
+    out = []
+    for key in order:
+        rows = groups[key]
+        unit = '곳' if lang == 'ko' else (' shop' if len(rows) == 1 else ' shops')
+        out.append(f'<h4 class="area">{esc(key)} <em>{len(rows)}{unit}</em></h4>')
+        for s in rows:
+            name = s['ja'] if lang == 'en' else s['ko']
+            ja = '' if lang == 'en' else s['ja']
+            hrs = ' · '.join(h[1] for h in s['hours'])
+            days = {'all': '매일' if lang == 'ko' else 'Daily', 'weekday': '평일' if lang == 'ko' else 'Weekdays',
+                    'weekend': '주말' if lang == 'ko' else 'Weekends', 'sat': '토' if lang == 'ko' else 'Sat',
+                    'sun': '일' if lang == 'ko' else 'Sun', 'exthu': '목 제외' if lang == 'ko' else 'excl. Thu'}
+            hours = ' · '.join(f'{days.get(h[0], h[0])} {h[1]}' for h in s['hours'])
+            tags = []
+            for k in s['tags']:
+                lbl = {'pokemon': ('포켓몬 카드', 'Pokémon cards'), 'singles': ('싱글', 'Singles'),
+                       'oripa': ('오리파', 'Sealed packs'), 'gacha': ('가챠', 'Gacha'),
+                       'graded': ('PSA 감정품', 'PSA graded'), 'play': ('대전 공간', 'Play space')}[k]
+                cls = 'tag area' if k == 'oripa' else 'tag'
+                tags.append(f'<span class="{cls}">{esc(lbl[0] if lang == "ko" else lbl[1])}</span>')
+            closed = s.get('closed')
+            if closed == 'none':
+                tags.append(f'<span class="tag ok">{esc(t["daily"])}</span>')
+            elif closed:
+                tags.append('<span class="tag no">%s</span>' % esc(
+                    ('%s 휴무' % {'thu': '목요일', 'wed': '수요일', 'tue': '화요일'}.get(closed, closed))
+                    if lang == 'ko' else ('Closed %s' % closed.capitalize())))
+            maps = ('https://www.google.com/maps/search/?api=1&query=' + quote(s['ja'])
+                    + '&query_place_id=' + quote(s['pid']))
+            walk = (f'{t["walk"]} {s["walk"]} min' if lang == 'en' else f'도보 {s["walk"]}분')
+            station = s['st']['en'] if lang == 'en' else s['st']['ko']
+            web = s.get('url') or ''
+            actions = [f'<a class="btn primary" href="{esc(maps)}" target="_blank" rel="noopener">{SVG_PIN}{esc(t["map"])}</a>']
+            if web:
+                actions.append(f'<a class="btn" href="{esc(web)}" target="_blank" rel="noopener nofollow">{SVG_WEB}{esc(t["web"])}</a>')
+            out.append(f"""
+    <article class="shop">
+      <div class="s-top"><div class="s-name"><b>{esc(name)}</b>{f'<span>{esc(ja)}</span>' if ja else ''}</div></div>
+      <div class="tags">{''.join(tags)}</div>
+      <dl class="kv">
+        <div><dt>{'역' if lang == 'ko' else 'Station'}</dt><dd>{esc(station)} · {esc(walk)}</dd></div>
+        <div><dt>{esc(t['hours'])}</dt><dd>{esc(hours)}</dd></div>
+      </dl>
+      <div class="s-acts">{''.join(actions)}</div>
+    </article>""")
+    return ''.join(out)
+
+
+def quote(s: str) -> str:
+    from urllib.parse import quote as q
+    return q(s)
+
+
+def build_whisky_page(slug, lang, shops_all, prices, rate, rate_date):
+    t = WH[lang]
+    city = CITY[slug]
+    c = WH_CITY[slug]
+    shops = [s for s in shops_all if (s['cityEn'].lower() == slug)]
+    n = len(shops)
+    tf = sum(1 for s in shops if s.get('tf'))
+    min_walk = min(s['w'] for s in shops)
+    areas = []
+    for s in shops:
+        k = s['stEn'] if lang == 'en' else s['st']
+        if k not in areas:
+            areas.append(k)
+
+    ko_url = f'{ORIGIN}/whisky/{slug}/'
+    en_url = f'{ORIGIN}/whisky/en/{slug}/'
+    canonical = en_url if lang == 'en' else ko_url
+
+    # ---- representative bottles
+    pick = ['yamazaki12', 'hakushu12', 'hibiki-harmony', 'hibiki-bc', 'ichiro-white', 'kakubin']
+    byid = {p['id']: p for p in prices}
+    rows = []
+    for bid in pick:
+        p = byid.get(bid)
+        if not p:
+            continue
+        street = p['street']
+        street_krw = street / rate['JPY'] * rate['KRW']
+        ratio = p['kr'] / street_krw if street_krw else 0
+        cls = 'hi' if ratio >= 1.5 else ('lo' if ratio < 1.0 else '')
+        nm = p['nEn'] if lang == 'en' else p['n']
+        sub = p['vol'] + ((' · ' + p['abv']) if p.get('abv') else '')
+        rows.append(f'<tr><th scope="row">{esc(nm)}<em>{esc(sub)}</em></th>'
+                    f'<td>{yen(street)}</td><td>{won(p["kr"])}</td>'
+                    f'<td class="{cls}">{(f"{ratio:.1f}×" if lang == "en" else multi(ratio))}</td></tr>')
+
+    # ---- city-specific price sightings from the data notes
+    kw = ('Tokyo', 'Osaka') if lang == 'en' else ('도쿄', '오사카')
+    city_kw = kw[0] if slug == 'tokyo' else (kw[1] if slug == 'osaka' else None)
+    sight = []
+    if city_kw:
+        for p in prices:
+            note = p.get('mEn') if lang == 'en' else p.get('m')
+            if note and city_kw in note:
+                sight.append(f'{p["nEn"] if lang == "en" else p["n"]}: {note}')
+    if sight:
+        sight_html = ('<p class="tbl-note"><b>%s</b> %s</p>' % (
+            esc('이 도시 실측' if lang == 'ko' else 'Seen in this city'), ' / '.join(esc(x) for x in sight)))
+    else:
+        sight_html = ('<p class="tbl-note">%s</p>' % esc(
+            '이 도시 매장 실측가는 공개 데이터에 없어 전국 참고가로 표시했습니다.'
+            if lang == 'ko' else
+            'No shop measurement for this city is in the published data, so the national reference prices are shown.'))
+
+    title = (f'{city["ko"]} 리쿼샵 {n}곳 — 영업시간·도보·면세·위스키 시세' if lang == 'ko'
+             else f'{city["en"]} whisky shops: {n} stores, hours, duty-free')
+    desc = (f'{city["ko"]} 리쿼샵 {n}곳의 영업시간·역 도보·면세 여부와 야마자키·하쿠슈 등 6종의 일본 참고가·한국 시세, 2L·US$400 면세 요약.'
+            if lang == 'ko' else
+            f'{n} {city["en"]} whisky shops with hours, walk time and tax-free status, plus six bottles priced against Korea and the 2 L / US$400 duty-free rules.')
+    h1 = f'{city["ko"]} 위스키 리쿼샵' if lang == 'ko' else f'{city["en"]} whisky shops'
+    h1_sub = (f'{n}곳 · 영업시간·도보·면세' if lang == 'ko' else f'{n} shops · hours · walk · tax-free')
+    hero = (f'{city["ko"]} 리쿼샵 {n}곳, 한 화면에' if lang == 'ko'
+            else f'{n} whisky shops in {city["en"]}, on one screen')
+    stat1_l = '매장' if lang == 'ko' else 'Shops'
+    stat2_l = '면세 O' if lang == 'ko' else 'Tax-free'
+    stat3_l = '최단 도보' if lang == 'ko' else 'Closest'
+    stat3_v = f'{min_walk}분' if lang == 'ko' else f'{min_walk} min'
+    stat2_v = f'{tf}곳' if lang == 'ko' else str(tf)
+
+    shop_html = paid_shop_cards_whisky(shops, lang)
+    faqs = list(c['faq_ko' if lang == 'ko' else 'faq_en'])
+
+    # ---- Sunday-open derived question (data-driven, appended as the 4th)
+    sun_open, sun_closed = [], []
+    for s in shops:
+        h = s['hEn'] if lang == 'en' else s['h']
+        nm = s['en'] if lang == 'en' else s['ko']
+        if ('closed Sun' in h) or ('일 휴무' in h):
+            sun_closed.append(nm)
+        elif ('Daily' in h) or ('매일' in h) or ('24 hours' in h) or ('24시간' in h) or ('Sun ' in h) or ('일 ' in h):
+            sun_open.append(nm)
+    sun_q = ('이 도시에서 일요일에도 여는 리쿼샵은?' if lang == 'ko'
+             else 'Which shops here open on Sundays?')
+    if lang == 'ko':
+        if len(sun_open) == n:
+            sun_a = f'게시된 영업시간 기준으로 이 도시 {n}곳 모두 일요일에도 엽니다.'
+        elif sun_open:
+            sun_a = '일요일에 여는 곳은 ' + ' · '.join(sun_open) + '입니다.'
+        else:
+            sun_a = '일요일 영업이 확인된 곳이 없습니다.'
+        if sun_closed:
+            sun_a += ' ' + ' · '.join(sun_closed) + '는 일요일 휴무입니다.'
+        sun_a += ' 영업시간은 바뀔 수 있으니 방문 전에 매장에 확인하세요.'
+    else:
+        if len(sun_open) == n:
+            sun_a = f'On the published hours, all {n} shops here open on Sundays too.'
+        elif sun_open:
+            sun_a = 'Open on Sundays: ' + ', '.join(sun_open) + '.'
+        else:
+            sun_a = 'No Sunday opening is confirmed here.'
+        if sun_closed:
+            sun_a += ' Closed on Sundays: ' + ', '.join(sun_closed) + '.'
+        sun_a += ' Hours can change, so check with the shop before you go.'
+    faqs.append((sun_q, sun_a))
+
+    ld = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {'@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'jpsave.com', 'item': ORIGIN + '/'},
+                {'@type': 'ListItem', 'position': 2, 'name': t['site'], 'item': ko_url},
+                {'@type': 'ListItem', 'position': 3, 'name': city[lang], 'item': canonical},
+            ]},
+            {'@type': 'WebPage', '@id': canonical + '#page', 'url': canonical, 'name': title,
+             'description': desc, 'inLanguage': lang, 'dateModified': TODAY,
+             'isPartOf': {'@type': 'WebSite', 'name': t['site'], 'url': ORIGIN + '/whisky/'},
+             'publisher': {'@type': 'Organization', 'name': 'jpsave.com', 'url': ORIGIN + '/'},
+             'about': {'@type': 'Thing', 'name': 'Whisky and liquor shops in ' + city['en']}},
+            {'@type': 'ItemList', 'name': (f'{city["ko"]} 위스키 리쿼샵' if lang == 'ko'
+                                           else f'Whisky shops in {city["en"]}'),
+             'numberOfItems': n,
+             'itemListElement': [
+                 {'@type': 'ListItem', 'position': i, 'name': s['en'] if lang == 'en' else s['ko'],
+                  'url': 'https://www.google.com/maps/search/?api=1&query=' + quote(s['ja'])
+                         + '&query_place_id=' + quote(s['pid'])}
+                 for i, s in enumerate(shops, 1)]},
+            {'@type': 'FAQPage', 'inLanguage': lang, 'mainEntity': [
+                {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}
+                for q, a in faqs]},
+        ],
+    }
+
+    faq_html = ''.join(f'<details><summary>{esc(q)}</summary><p class="a">{esc(a)}</p></details>' for q, a in faqs)
+    duty_html = ''.join(f'<li><b>{esc(k)}</b> — {esc(v)}</li>' for k, v in t['duty'])
+    tips_html = ''.join(f'<li>{esc(x)}</li>' for x in c['tips_ko' if lang == 'ko' else 'tips_en'])
+    nav = city_nav('whisky', slug, lang, {s: len([x for x in shops_all if x['cityEn'].lower() == s]) for s in CITY},
+                   len(shops_all))
+    app_href = f'/whisky/en/?city={slug}' if lang == 'en' else f'/whisky/?city={slug}'
+
+    return page_shell(
+        tool='whisky', lang=lang, slug=slug, title=title, desc=desc, canonical=canonical,
+        ko_url=ko_url, en_url=en_url, ld=ld, h1=h1, h1_sub=h1_sub,
+        hero_pill=('정보 도우미 · 알선 아님' if lang == 'ko' else 'Information only · not a broker'), hero_h2=hero, hero_sub=c['kicker_ko' if lang == 'ko' else 'kicker_en'],
+        stats=[(stat1_l, f'{n}곳' if lang == 'ko' else str(n)), (stat2_l, stat2_v), (stat3_l, stat3_v)],
+        lead=c['lead_ko' if lang == 'ko' else 'lead_en'],
+        body=f"""
+  <h3 class="sec">{esc(t['shop_sec'])} <small>{n}{'곳' if lang == 'ko' else ' shops'} · {esc(c['kicker_ko'] if lang == 'ko' else c['kicker_en'])}</small></h3>
+  {shop_html}
+
+  <h3 class="sec">{esc(t['price_sec'])} <small>{esc(t['price_sub'])}</small></h3>
+  <div class="tbl-wrap"><table class="cmp">
+    <thead><tr><th scope="col">{esc(t['bottle_col'])}</th><th scope="col">{esc(t['jp_col'])}</th><th scope="col">{esc(t['kr_col'])}</th><th scope="col">{esc(t['cmp_col'])}</th></tr></thead>
+    <tbody>{''.join(rows)}</tbody>
+  </table></div>
+  <p class="tbl-note">{esc(t['price_note'])}</p>
+  {sight_html}
+
+  <h3 class="sec">{esc(t['duty_sec'])} <small>{esc(t['duty_sub'])}</small></h3>
+  <div class="box"><ul>{duty_html}</ul></div>
+
+  <h3 class="sec">{esc(city['ko'] if lang == 'ko' else city['en'])}{esc(t['tips_sec'])} <small>{esc(t['tips_sub'])}</small></h3>
+  <div class="box"><ul>{tips_html}</ul></div>
+
+  <h3 class="sec">{esc(t['faq_sec'])} <small>FAQ</small></h3>
+  <div class="faq">{faq_html}</div>
+
+  <div class="cta">
+    <b>{esc(t['app_cta_b'].format(city=city[lang]))}</b>
+    <p>{esc(t['app_cta_p'])}</p>
+    <a href="{app_href}">{esc(t['app_cta_a'].format(city=city[lang]))} {SVG_ARROW}</a>
+  </div>
+
+  <nav class="citynav" aria-label="{esc(t['nav_title'])}">
+    <h3 class="sec" style="margin-top:0">{esc(t['nav_title'])}</h3>
+    <div class="row">{nav}</div>
+  </nav>
+
+  <p class="foot">{esc(t['foot'])}<br><a href="/privacy/">{esc(t['privacy'])}</a></p>""",
+    )
+
+
+def build_pokemon_page(slug, lang, shops_all, cards, rate_date):
+    t = PK[lang]
+    city = CITY[slug]
+    c = PK_CITY[slug]
+    shops = [s for s in shops_all if s['city'] == slug]
+    n = len(shops)
+    oripa = sum(1 for s in shops if 'oripa' in s['tags'])
+    min_walk = min(s['walk'] for s in shops)
+    tw = cards['meta']['fx']['rates']
+    krw_per_usd = tw['KRW']
+    snap = cards['meta']['snapshot']
+
+    ko_url = f'{ORIGIN}/pokemon-cards/{slug}/'
+    en_url = f'{ORIGIN}/pokemon-cards/en/{slug}/'
+    canonical = en_url if lang == 'en' else ko_url
+
+    sets = cards['sets']
+    graded = [c for c in cards['cards'] if (c.get('pc') or {}).get('raw')]
+    top = sorted(graded, key=lambda x: -(x['pc'].get('raw') or 0))[:6]
+    rows = []
+    for card in top:
+        pc = card.get('pc') or {}
+        raw = pc.get('raw')
+        psa10 = pc.get('psa10')
+        nm = card['n']
+        setn = (sets.get(card['set']) or {}).get('name', card['set'])
+        sub = '#' + str(card.get('num', ''))
+        raw_cell = (f'{usd(raw)}<em>{won_short(raw * krw_per_usd)}</em>' if raw else '—')
+        psa_cell = (f'{usd(psa10)}<em>{won_short(psa10 * krw_per_usd)}</em>' if psa10 else '—')
+        rows.append(f'<tr><th scope="row">{esc(nm)}<em>{esc(setn)} {esc(sub)}</em></th>'
+                    f'<td>{raw_cell}</td><td>{psa_cell}</td></tr>')
+
+    title = (f'{city["ko"]} 포켓몬 카드숍 {n}곳 — 위치·영업시간·오리파·PSA' if lang == 'ko'
+             else f'{city["en"]} Pokémon card shops: {n} stores, hours, oripa')
+    desc = (f'{city["ko"]} 포켓몬 카드숍 {n}곳의 위치·영업시간·도보 시간과 오리파·PSA 감정품 구분, 대표 카드 미등급·PSA 10 시세, 앱 딥링크.'
+            if lang == 'ko' else
+            f'{n} Pokémon card shops in {city["en"]} with locations, hours and walking times, oripa and PSA grading notes, and top card prices ungraded vs PSA 10.')
+    h1 = f'{city["ko"]} 포켓몬 카드숍' if lang == 'ko' else f'{city["en"]} Pokémon card shops'
+    h1_sub = (f'{n}곳 · 위치·영업시간·취급' if lang == 'ko' else f'{n} shops · location · hours · stock')
+    hero = (f'{city["ko"]} 카드숍 {n}곳, 위치와 시세를 한 화면에' if lang == 'ko'
+            else f'{n} card shops in {city["en"]}, with prices')
+    stat1_l = '매장' if lang == 'ko' else 'Shops'
+    stat2_l = t['stat3']
+    stat3_l = '최단 도보' if lang == 'ko' else 'Closest'
+
+    shop_html = paid_shop_cards_pokemon(shops, lang)
+    faqs = list(c['faq_ko' if lang == 'ko' else 'faq_en'])
+
+    # Sunday-open, derived from the hours data
+    sun_open, sun_closed = [], []
+    for s in shops:
+        nm = s['ja'] if lang == 'en' else s['ko']
+        keys = [h[0] for h in s['hours']]
+        if s.get('closed') in ('sun',) or 'sun' not in keys and 'all' not in keys and 'weekend' not in keys:
+            sun_closed.append(nm)
+        else:
+            sun_open.append(nm)
+    sun_q = ('이 도시에서 일요일에도 여는 카드숍은?' if lang == 'ko' else 'Which card shops here open on Sundays?')
+    if lang == 'ko':
+        if len(sun_open) == n:
+            sun_a = f'게시된 영업시간 기준으로 이 도시 {n}곳 모두 일요일에도 엽니다.'
+        elif sun_open:
+            sun_a = '일요일에도 여는 곳은 ' + ' · '.join(sun_open) + '입니다.'
+        else:
+            sun_a = '일요일 영업이 확인된 곳이 없습니다.'
+        if sun_closed:
+            sun_a += ' ' + ' · '.join(sun_closed) + '는 게시된 영업시간에 일요일이 없습니다.'
+        sun_a += ' 영업시간은 바뀔 수 있으니 방문 전에 매장에 확인하세요.'
+    else:
+        if len(sun_open) == n:
+            sun_a = f'On the published hours, all {n} shops here open on Sundays too.'
+        elif sun_open:
+            sun_a = 'Open on Sundays: ' + ', '.join(sun_open) + '.'
+        else:
+            sun_a = 'No Sunday opening is published here.'
+        if sun_closed:
+            sun_a += ' Sunday is not listed for ' + ', '.join(sun_closed) + '.'
+        sun_a += ' Hours can change, so check with the shop before you go.'
+    faqs.append((sun_q, sun_a))
+
+    ld = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {'@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'jpsave.com', 'item': ORIGIN + '/'},
+                {'@type': 'ListItem', 'position': 2, 'name': t['site'], 'item': ko_url},
+                {'@type': 'ListItem', 'position': 3, 'name': city[lang], 'item': canonical},
+            ]},
+            {'@type': 'WebPage', '@id': canonical + '#page', 'url': canonical, 'name': title,
+             'description': desc, 'inLanguage': lang, 'dateModified': TODAY,
+             'isPartOf': {'@type': 'WebSite', 'name': t['site'], 'url': ORIGIN + '/pokemon-cards/'},
+             'publisher': {'@type': 'Organization', 'name': 'jpsave.com', 'url': ORIGIN + '/'},
+             'about': {'@type': 'Thing', 'name': 'Pokémon card shops in ' + city['en']}},
+            {'@type': 'ItemList', 'name': (f'{city["ko"]} 포켓몬 카드숍' if lang == 'ko'
+                                           else f'Pokémon card shops in {city["en"]}'),
+             'numberOfItems': n,
+             'itemListElement': [
+                 {'@type': 'ListItem', 'position': i, 'name': s['ja'] if lang == 'en' else s['ko'],
+                  'url': 'https://www.google.com/maps/search/?api=1&query=' + quote(s['ja'])
+                         + '&query_place_id=' + quote(s['pid'])}
+                 for i, s in enumerate(shops, 1)]},
+            {'@type': 'FAQPage', 'inLanguage': lang, 'mainEntity': [
+                {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}
+                for q, a in faqs]},
+        ],
+    }
+
+    faq_html = ''.join(f'<details><summary>{esc(q)}</summary><p class="a">{esc(a)}</p></details>' for q, a in faqs)
+    tips_html = ''.join(f'<li>{esc(x)}</li>' for x in c['tips_ko' if lang == 'ko' else 'tips_en'])
+    nav = city_nav('pokemon-cards', slug, lang, {s: len([x for x in shops_all if x['city'] == s]) for s in CITY},
+                   len(shops_all))
+    app_href = f'/pokemon-cards/en/?city={slug}' if lang == 'en' else f'/pokemon-cards/?city={slug}'
+    note = t['price_note'].replace('2026-12-05', snap)
+
+    return page_shell(
+        tool='pokemon-cards', lang=lang, slug=slug, title=title, desc=desc, canonical=canonical,
+        ko_url=ko_url, en_url=en_url, ld=ld, h1=h1, h1_sub=h1_sub,
+        hero_pill=('정보 도우미 · 알선 아님' if lang == 'ko' else 'Information only · not a broker'),
+        hero_h2=hero, hero_sub=c['kicker_ko' if lang == 'ko' else 'kicker_en'],
+        stats=[(stat1_l, f'{n}곳' if lang == 'ko' else str(n)),
+               (stat2_l, f'{oripa}곳' if lang == 'ko' else str(oripa)),
+               (stat3_l, f'{min_walk}분' if lang == 'ko' else f'{min_walk} min')],
+        lead=c['lead_ko' if lang == 'ko' else 'lead_en'],
+        body=f"""
+  <h3 class="sec">{esc(t['shop_sec'])} <small>{n}{'곳' if lang == 'ko' else ' shops'} · {esc(c['kicker_ko'] if lang == 'ko' else c['kicker_en'])}</small></h3>
+  {shop_html}
+
+  <h3 class="sec">{esc(t['price_sec'])} <small>{esc(t['price_sub'].replace('2026-12-05', snap))}</small></h3>
+  <div class="tbl-wrap"><table class="cmp">
+    <thead><tr><th scope="col">{esc(t['card_col'])}</th><th scope="col">{esc(t['raw_col'])}</th><th scope="col">{esc(t['psa_col'])}</th></tr></thead>
+    <tbody>{''.join(rows)}</tbody>
+  </table></div>
+  <p class="tbl-note">{esc(note)} <a href="/pokemon-cards/{'' if lang == 'ko' else 'en/'}?tab=rank">{esc('팩별 랭킹 전체 보기' if lang == 'ko' else 'Full set-by-set ranking')}</a></p>
+
+  <h3 class="sec">{esc(city['ko'] if lang == 'ko' else city['en'])}{esc(t['tips_sec'])} <small>{esc(t['tips_sub'])}</small></h3>
+  <div class="box"><ul>{tips_html}</ul></div>
+
+  <h3 class="sec">{esc(t['faq_sec'])} <small>FAQ</small></h3>
+  <div class="faq">{faq_html}</div>
+
+  <div class="cta">
+    <b>{esc(t['app_cta_b'].format(city=city[lang]))}</b>
+    <p>{esc(t['app_cta_p'])}</p>
+    <a href="{app_href}">{esc(t['app_cta_a'].format(city=city[lang]))} {SVG_ARROW}</a>
+  </div>
+
+  <nav class="citynav" aria-label="{esc(t['nav_title'])}">
+    <h3 class="sec" style="margin-top:0">{esc(t['nav_title'])}</h3>
+    <div class="row">{nav}</div>
+  </nav>
+
+  <p class="foot">{esc(t['foot'])}<br><a href="/privacy/">{esc(t['privacy'])}</a></p>""",
+    )
+
+
+def city_nav(tool, slug, lang, counts, total):
+    t = WH[lang] if tool == 'whisky' else PK[lang]
+    out = []
+    for s, city in CITY.items():
+        href = f'/{tool}/en/{s}/' if lang == 'en' else f'/{tool}/{s}/'
+        cls = ' class="is-on"' if s == slug else ''
+        cnt = f'{counts[s]}곳' if lang == 'ko' else f'{counts[s]}'
+        out.append(f'<a{cls} href="{href}">{esc(city[lang])}<em>{cnt}</em></a>')
+    all_href = f'/{tool}/en/' if lang == 'en' else f'/{tool}/'
+    out.append(f'<a href="{all_href}">{esc(t["all"].format(n=total))}</a>')
+    return ''.join(out)
+
+
+def page_shell(*, tool, lang, slug, title, desc, canonical, ko_url, en_url, ld, h1, h1_sub,
+               hero_pill, hero_h2, hero_sub, stats, lead, body):
+    theme = CSS % THEME[tool]
+    t = WH[lang] if tool == 'whisky' else PK[lang]
+    router = '' if lang == 'en' else lang_router(tool, slug)
+    og_img = f'{ORIGIN}/img/og/{tool}-{"en" if lang == "en" else "ko"}.png'
+    icon = '/pokemon-cards/icon.svg' if tool == 'pokemon-cards' else '/jpsave-logo.png'
+    logo = ('/pokemon-cards/icon.svg' if tool == 'pokemon-cards' else '/img/icon-whisky-3d.webp')
+    switch_ko = 'lang-btn' if lang == 'en' else 'lang-btn is-active'
+    switch_en = 'lang-btn is-active' if lang == 'en' else 'lang-btn'
+    lang_attr = 'lang="en" data-page-lang="en"' if lang == 'en' else 'lang="ko" data-page-lang="ko"'
+    ld_json = json.dumps(ld, ensure_ascii=False)
+    stats_html = ''.join(f'<div class="stat"><span>{esc(k)}</span><strong>{esc(v)}</strong></div>'
+                         for k, v in stats)
+    home = 'jpsave.com'
+    return f"""<!DOCTYPE html>
+<html {lang_attr}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{router}
+<meta name="theme-color" content="{THEME[tool]['brand']}">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{canonical}">
+<link rel="alternate" hreflang="ko" href="{ko_url}">
+<link rel="alternate" hreflang="en" href="{en_url}">
+<link rel="alternate" hreflang="x-default" href="{ko_url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{esc(t['site'])}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:locale" content="{'en_US' if lang == 'en' else 'ko_KR'}">
+<meta property="og:image" content="{og_img}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{og_img}">
+<link rel="icon" href="{icon}">
+<link rel="apple-touch-icon" href="{icon}">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/pretendard-qs.woff2" crossorigin>
+<script type="application/ld+json">{ld_json}</script>
+<style>{theme}</style>
+</head>
+<body>
+<div class="shell">
+{qs_bar(lang, tool)}
+<header class="head">
+  <div class="brand">
+    <img class="logo" src="{logo}" alt="" width="42" height="42" loading="eager" decoding="async">
+    <div class="brand-text">
+      <h1>{esc(h1)}</h1>
+      <p>{esc(h1_sub)}</p>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a class="{switch_ko}" href="{ko_url}" hreflang="ko">한국어</a>
+      <a class="{switch_en}" href="{en_url}" hreflang="en">EN</a>
+    </div>
+  </div>
+  <div class="meta-row">
+    <a class="pill brand" href="{f'/whisky/en/' if lang == 'en' and tool == 'whisky' else ('/pokemon-cards/en/' if lang == 'en' else f'/{tool}/')}">{esc(t['site'])}</a>
+    <span class="verified">{esc(hero_pill)}</span>
+  </div>
+</header>
+<nav class="crumb" aria-label="Breadcrumb">
+  <a href="/">{home}</a><i>›</i>
+  <a href="{('/' + tool + '/en/') if lang == 'en' else ('/' + tool + '/')}">{esc(t['crumb'])}</a><i>›</i>
+  <span>{esc(CITY[slug][lang])}</span>
+</nav>
+<main>
+  <section class="hero">
+    <span class="hero-pill">{esc(hero_pill)}</span>
+    <h2>{esc(hero_h2)}</h2>
+    <p class="hero-sub">{esc(hero_sub)}</p>
+    <div class="hero-stats">{stats_html}</div>
+  </section>
+  <p class="lead">{esc(lead)}</p>
+{body}
+</main>
+</div>
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------------- main
+def main():
+    w_shops, w_prices, w_rate, w_rate_date = load_whisky()
+    p_shops, p_cards = load_pokemon()
+    written = []
+    for slug in CITY:
+        for lang in ('ko', 'en'):
+            if lang == 'ko':
+                path = REPO / 'whisky' / slug / 'index.html'
+            else:
+                path = REPO / 'whisky' / 'en' / slug / 'index.html'
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(build_whisky_page(slug, lang, w_shops, w_prices, w_rate, w_rate_date), 'utf-8')
+            written.append(path)
+    for slug in CITY:
+        for lang in ('ko', 'en'):
+            if lang == 'ko':
+                path = REPO / 'pokemon-cards' / slug / 'index.html'
+            else:
+                path = REPO / 'pokemon-cards' / 'en' / slug / 'index.html'
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(build_pokemon_page(slug, lang, p_shops, p_cards, w_rate_date), 'utf-8')
+            written.append(path)
+    print(f'wrote {len(written)} pages')
+    for p in written:
+        print(f'  {p.relative_to(REPO)}  {p.stat().st_size/1024:.1f} KB')
+
+
+if __name__ == '__main__':
+    main()

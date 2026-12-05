@@ -97,4 +97,112 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://jpsave.com/whisky/tokyo/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/tokyo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/whisky/en/tokyo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/whisky/tokyo/"/>
+  </url>
+  <url>
+    <loc>https://jpsave.com/whisky/en/tokyo/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/tokyo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/whisky/en/tokyo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/whisky/tokyo/"/>
+  </url>
+  <url>
+    <loc>https://jpsave.com/whisky/osaka/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/osaka/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/whisky/en/osaka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/whisky/osaka/"/>
+  </url>
+  <url>
+    <loc>https://jpsave.com/whisky/en/osaka/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/osaka/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/whisky/en/osaka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/whisky/osaka/"/>
+  </url>
+  <url>
+    <loc>https://jpsave.com/whisky/fukuoka/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/fukuoka/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/whisky/en/fukuoka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/whisky/fukuoka/"/>
+  </url>
+  <url>
+    <loc>https://jpsave.com/whisky/en/fukuoka/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/fukuoka/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/whisky/en/fukuoka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/whisky/fukuoka/"/>
+  </url>
+  <url>
+    <loc>https://jpsave.com/pokemon-cards/tokyo/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/tokyo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/pokemon-cards/en/tokyo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/pokemon-cards/tokyo/"/>
+  </url>
+  <url>
+    <loc>https://jpsave.com/pokemon-cards/en/tokyo/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/tokyo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/pokemon-cards/en/tokyo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/pokemon-cards/tokyo/"/>
+  </url>
+  <url>
+    <loc>https://jpsave.com/pokemon-cards/osaka/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/osaka/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/pokemon-cards/en/osaka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/pokemon-cards/osaka/"/>
+  </url>
+  <url>
+    <loc>https://jpsave.com/pokemon-cards/en/osaka/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/osaka/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/pokemon-cards/en/osaka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/pokemon-cards/osaka/"/>
+  </url>
+  <url>
+    <loc>https://jpsave.com/pokemon-cards/fukuoka/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/fukuoka/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/pokemon-cards/en/fukuoka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/pokemon-cards/fukuoka/"/>
+  </url>
+  <url>
+    <loc>https://jpsave.com/pokemon-cards/en/fukuoka/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/fukuoka/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/pokemon-cards/en/fukuoka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/pokemon-cards/fukuoka/"/>
+  </url>
 </urlset>
