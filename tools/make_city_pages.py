@@ -1082,7 +1082,8 @@ def build_whisky_page(slug, lang, shops_all, prices, rate, rate_date):
     return page_shell(
         tool='whisky', lang=lang, slug=slug, title=title, desc=desc, canonical=canonical,
         ko_url=ko_url, en_url=en_url, ld=ld, h1=h1, h1_sub=h1_sub,
-        hero_pill=('정보 도우미 · 알선 아님' if lang == 'ko' else 'Information only · not a broker'), hero_h2=hero, hero_sub=c['kicker_ko' if lang == 'ko' else 'kicker_en'],
+        hero_pill=('정보 도우미 · 알선 아님' if lang == 'ko' else 'Information only · not a broker'),
+        meta_note=t['checked'], hero_h2=hero, hero_sub=c['kicker_ko' if lang == 'ko' else 'kicker_en'],
         stats=[(stat1_l, f'{n}곳' if lang == 'ko' else str(n)), (stat2_l, stat2_v), (stat3_l, stat3_v)],
         lead=c['lead_ko' if lang == 'ko' else 'lead_en'],
         body=f"""
@@ -1160,7 +1161,7 @@ def build_pokemon_page(slug, lang, shops_all, cards, rate_date):
             f'{n} Pokémon card shops in {city["en"]} with locations, hours and walking times, oripa and PSA grading notes, and top card prices ungraded vs PSA 10.')
     h1 = f'{city["ko"]} 포켓몬 카드숍' if lang == 'ko' else f'{city["en"]} Pokémon card shops'
     h1_sub = (f'{n}곳 · 위치·영업시간·취급' if lang == 'ko' else f'{n} shops · location · hours · stock')
-    hero = (f'{city["ko"]} 카드숍 {n}곳, 위치와 시세를 한 화면에' if lang == 'ko'
+    hero = (f'{city["ko"]} 카드숍 {n}곳, 위치와 시세' if lang == 'ko'
             else f'{n} card shops in {city["en"]}, with prices')
     stat1_l = '매장' if lang == 'ko' else 'Shops'
     stat2_l = t['stat3']
@@ -1239,6 +1240,7 @@ def build_pokemon_page(slug, lang, shops_all, cards, rate_date):
         tool='pokemon-cards', lang=lang, slug=slug, title=title, desc=desc, canonical=canonical,
         ko_url=ko_url, en_url=en_url, ld=ld, h1=h1, h1_sub=h1_sub,
         hero_pill=('정보 도우미 · 알선 아님' if lang == 'ko' else 'Information only · not a broker'),
+        meta_note=t['checked'].replace('2026-12-05', snap),
         hero_h2=hero, hero_sub=c['kicker_ko' if lang == 'ko' else 'kicker_en'],
         stats=[(stat1_l, f'{n}곳' if lang == 'ko' else str(n)),
                (stat2_l, f'{oripa}곳' if lang == 'ko' else str(oripa)),
@@ -1290,7 +1292,7 @@ def city_nav(tool, slug, lang, counts, total):
 
 
 def page_shell(*, tool, lang, slug, title, desc, canonical, ko_url, en_url, ld, h1, h1_sub,
-               hero_pill, hero_h2, hero_sub, stats, lead, body):
+               hero_pill, hero_h2, hero_sub, stats, lead, body, meta_note):
     theme = CSS % THEME[tool]
     t = WH[lang] if tool == 'whisky' else PK[lang]
     router = '' if lang == 'en' else lang_router(tool, slug)
@@ -1356,7 +1358,7 @@ def page_shell(*, tool, lang, slug, title, desc, canonical, ko_url, en_url, ld, 
   </div>
   <div class="meta-row">
     <a class="pill brand" href="{f'/whisky/en/' if lang == 'en' and tool == 'whisky' else ('/pokemon-cards/en/' if lang == 'en' else f'/{tool}/')}">{esc(t['site'])}</a>
-    <span class="verified">{esc(hero_pill)}</span>
+    <span class="verified">{esc(meta_note)}</span>
   </div>
 </header>
 <nav class="crumb" aria-label="Breadcrumb">
