@@ -2180,6 +2180,41 @@
     if (fromUser) save(KEY_CUR, c);
   }
 
+
+  /* ---- 도시 딥링크: ?city=tokyo 처럼 들어오면 리쿼샵 탭을 그 도시로 필터해 연다 ----
+     (공유 링크·검색 유입용. 주소의 city 값은 칩을 누를 때도 함께 바뀐다) */
+  var CITY_SLUG = { '도쿄': 'tokyo', '오사카': 'osaka', '후쿠오카': 'fukuoka', '나고야': 'nagoya', '삿포로': 'sapporo' };
+  function cityFromURL() {
+    var raw = null;
+    try { raw = new URLSearchParams(location.search).get('city'); } catch (e) { raw = null; }
+    if (!raw) return null;
+    raw = String(raw).toLowerCase();
+    for (var ko in CITY_SLUG) { if (CITY_SLUG[ko] === raw) return ko; }
+    for (var ko2 in CITY_SLUG) { if (ko2 === raw) return ko2; }
+    return null;
+  }
+  function syncCityURL(c) {
+    try {
+      var u = new URL(location.href);
+      if (!c || c === 'all') u.searchParams.delete('city');
+      else u.searchParams.set('city', CITY_SLUG[c] || c);
+      history.replaceState(null, '', u.toString());
+    } catch (e) { }
+  }
+  function applyCityDeeplink() {
+    var want = cityFromURL();
+    if (!want) return;
+    var chips = document.querySelectorAll('#shopCityChips [data-city]');
+    for (var i = 0; i < chips.length; i++) {
+      if (chips[i].getAttribute('data-city') !== want) continue;
+      city = want;
+      var panel = document.getElementById('panel-shops');
+      if (panel && panel.hidden && typeof showTab === 'function') showTab('shops');
+      renderCityChips(); renderShops();
+      return;
+    }
+  }
+
   /* ------------------------------------------------------------------ events */
   /* ── 언어 이동 ────────────────────────────────────────────────────────
      같은 페이지의 한국어 URL ↔ /en/ URL 로 이동한다. 명시적으로 고른 언어는
@@ -2243,7 +2278,7 @@
   $('itemSearch').addEventListener('input', renderItems);
   $('shopSearch').addEventListener('input', renderShops);
   $('itemReset').onclick = function () { cat = 'all'; sort = 'default'; $('itemSearch').value = ''; renderCatChips(); renderSortChips(); renderItems(); };
-  $('shopReset').onclick = function () { city = 'all'; $('shopSearch').value = ''; renderCityChips(); renderShops(); };
+  $('shopReset').onclick = function () { city = 'all'; $('shopSearch').value = ''; syncCityURL('all'); renderCityChips(); renderShops(); };
 
   $('itemCatChips').addEventListener('click', function (e) {
     var b = e.target.closest('[data-cat]');
@@ -2263,6 +2298,7 @@
     var b = e.target.closest('[data-city]');
     if (!b) return;
     city = b.getAttribute('data-city');
+    syncCityURL(city);
     renderCityChips(); renderShops();
   });
   $('hotelCityChips').addEventListener('click', function (e) {
@@ -2381,6 +2417,7 @@
   applyCur(sc === 'JPY' || sc === 'USD' || sc === 'KRW' ? sc : 'KRW', false);
   fx();
   initialTab();
+  applyCityDeeplink();
 })();
 </script>
 </body>

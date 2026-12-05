@@ -1913,6 +1913,7 @@
         applyLang(state.lang, false);
         refreshFxRate();
         initialTab();
+        applyCityDeeplink();
       })
       .catch(function () {
         $('moverRows').innerHTML = '<div class="card pad small" style="color:#b91c1c">' + esc(t('loadFail')) +
@@ -2587,6 +2588,27 @@
     window.scrollTo(0, 0);
   }
 
+
+  /* ---- 도시 딥링크: ?city=tokyo 처럼 들어오면 카드숍 탭을 그 도시로 필터해 연다 ---- */
+  function applyCityDeeplink() {
+    var raw = null;
+    try { raw = new URLSearchParams(location.search).get('city'); } catch (e) { raw = null; }
+    if (!raw) return;
+    raw = String(raw).toLowerCase();
+    var ok = { all: 1, tokyo: 1, osaka: 1, fukuoka: 1, nagoya: 1 };
+    if (!ok[raw]) return;
+    state.shopCity = raw;
+    if (typeof setTab === 'function') setTab('shops');
+    buildShopChips(); renderShops();
+  }
+  function syncCityURL(c) {
+    try {
+      var u = new URL(location.href);
+      if (!c || c === 'all') u.searchParams.delete('city'); else u.searchParams.set('city', c);
+      history.replaceState(null, '', u.toString());
+    } catch (e) { }
+  }
+
   /* ---- 대문 딥링크: ?tab=rank 처럼 들어오면 그 탭을 바로 연다 ----
      (대문 카드의 세부 바로가기 칩이 이 주소로 연결된다. 모르는 값이면 무시) */
   function initialTab() {
@@ -2632,7 +2654,7 @@
     var shopCp = tgt.closest ? tgt.closest('[data-copyshop]') : null;
     if (shopCp) { copyShopName(shopCp.getAttribute('data-copyshop')); return; }
     var shopCityBtn = tgt.closest ? tgt.closest('[data-shopcity]') : null;
-    if (shopCityBtn) { state.shopCity = shopCityBtn.getAttribute('data-shopcity'); buildShopChips(); renderShops(); return; }
+    if (shopCityBtn) { state.shopCity = shopCityBtn.getAttribute('data-shopcity'); syncCityURL(state.shopCity); buildShopChips(); renderShops(); return; }
     var cardBtn = tgt.closest ? tgt.closest('[data-card]') : null;
     if (cardBtn) { openCard(cardBtn.getAttribute('data-card')); return; }
     var closeBtn = tgt.closest ? tgt.closest('[data-close]') : null;
@@ -2737,7 +2759,7 @@
   $('shopSearch').oninput = function (e) { state.shopQ = e.target.value; renderShops(); };
   $('shopReset').onclick = function () {
     state.shopQ = ''; state.shopCity = 'all'; $('shopSearch').value = '';
-    buildShopChips(); renderShops();
+    syncCityURL('all'); buildShopChips(); renderShops();
   };
   $('fxAmount').oninput = function (e) {
     var raw = e.target.value.replace(/[^0-9.]/g, '');
