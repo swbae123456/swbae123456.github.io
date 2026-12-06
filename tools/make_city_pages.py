@@ -683,7 +683,7 @@ SH = {
         'privacy': '개인정보처리방침 · 면책',
         'stat1': '매장',
         'stat2': '면세 가능',
-        'stat3': '최단 도보',
+        'stat3': '24시간 영업',
     },
     'en': {
         'site': 'Japan Shopping Visit Helper',
@@ -732,7 +732,7 @@ SH = {
         'privacy': 'Privacy policy & disclaimer',
         'stat1': 'Shops',
         'stat2': 'Tax-free',
-        'stat3': 'Closest',
+        'stat3': '24 hours',
     },
 }
 
@@ -1276,6 +1276,7 @@ def build_shopping_page(slug, lang, shops_all, items, hotels, rules, preps, rate
     tf_shops = [s for s in shops if s.get('tf')]
     no_tf = [s for s in shops if not s.get('tf')]
     min_walk = min(s['w'] for s in shops)
+    open24 = sum(1 for s in shops if _close_min(s['h']) >= 24 * 60)
     krw_per_yen = rate['KRW'] / rate['JPY']
 
     ko_url = f'{ORIGIN}/shopping/{slug}/'
@@ -1425,7 +1426,7 @@ def build_shopping_page(slug, lang, shops_all, items, hotels, rules, preps, rate
         hero_h2=hero, hero_sub=c['kicker_ko' if lang == 'ko' else 'kicker_en'],
         stats=[(t['stat1'], f'{n}곳' if lang == 'ko' else str(n)),
                (t['stat2'], f'{ntf}곳' if lang == 'ko' else str(ntf)),
-               (t['stat3'], f'{min_walk}분' if lang == 'ko' else f'{min_walk} min')],
+               (t['stat3'], f'{open24}곳' if lang == 'ko' else str(open24))],
         lead=c['lead_ko' if lang == 'ko' else 'lead_en'],
         body=f"""
   <h3 class="sec">{esc(t['shop_sec'])} <small>{n}{'곳' if lang == 'ko' else ' shops'} · {esc(c['kicker_ko'] if lang == 'ko' else c['kicker_en'])}</small></h3>
