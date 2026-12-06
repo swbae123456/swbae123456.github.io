@@ -267,6 +267,7 @@ WH = {
                  '위스키핫·데일리샷 국내 시세 · 관세청 여행자 휴대품 안내. 정보 도우미이며 판매·알선하지 않습니다.'),
         'privacy': '개인정보처리방침 · 면책',
         'stat3': '면세 가능',
+        'points': '역별 리쿼샵 · 면세 · 6종 한국 시세 비교',
         'lead_price_src': '',
     },
     'en': {
@@ -314,6 +315,7 @@ WH = {
                  'helper — it does not sell or broker.'),
         'privacy': 'Privacy policy & disclaimer',
         'stat3': 'Tax-free',
+        'points': 'By station · duty-free · 6 bottles vs Korea',
         'lead_price_src': '',
     },
 }
@@ -353,6 +355,7 @@ PK = {
                  '(2026-12-05) · ExchangeRate-API 환율. 정보 도우미이며 판매·알선하지 않습니다.'),
         'privacy': '개인정보처리방침 · 면책',
         'stat3': '오리파 취급',
+        'points': '역별 카드숍 · 오리파 · PSA 시세 비교',
         't_ko': 'ko',
     },
     'en': {
@@ -389,6 +392,7 @@ PK = {
                  'published prices (2026-12-05); ExchangeRate-API rates. An information helper — it does not sell or broker.'),
         'privacy': 'Privacy policy & disclaimer',
         'stat3': 'Oripa',
+        'points': 'By station · oripa · PSA prices',
     },
 }
 
@@ -396,14 +400,6 @@ WH_CITY = {
     'tokyo': {
         'kicker_ko': '긴자 · 신주쿠 · 시부야 · 도쿄역 · 아키하바라',
         'kicker_en': 'Ginza · Shinjuku · Shibuya · Tokyo Stn · Akihabara',
-        'lead_ko': ('도쿄에서 위스키를 살 수 있는 리쿼샵 12곳을 역 기준으로 묶었습니다. 긴자·신주쿠·시부야·도쿄역·'
-                    '아키하바라에 흩어져 있어, 숙소나 일정에서 가까운 역부터 도는 편이 효율적입니다. 매장별 영업시간과 '
-                    '역에서 도보 시간, 면세 여부, 대표 취급 병을 함께 정리했고, 아래 시세표는 같은 병을 한국에서 살 때의 '
-                    '국내 최저 매물가와 비교한 참고가입니다.'),
-        'lead_en': ('Twelve Tokyo liquor shops, grouped by station. They sit in Ginza, Shinjuku, Shibuya, Tokyo '
-                    'Station and Akihabara, so start with the station closest to where you stay. Each card carries '
-                    'the hours, the walk from the station, whether the shop is tax-free and the bottles it usually '
-                    'stocks; the price table below compares the same bottles with the lowest Korean listings.'),
         'tips_ko': [
             '리카마운틴 긴자777은 위스키 약 1,000종을 들여놓고 10ml 유료 시음까지 합니다. 한 병을 고르기 전에 몇 종을 비교해 보기 좋습니다.',
             '리카마운틴 신주쿠 가부키초는 월–토 16:00–04:00, 일요일 휴무입니다. 낮에는 닫혀 있으니 오전 일정에 넣지 마세요.',
@@ -438,13 +434,6 @@ WH_CITY = {
     'osaka': {
         'kicker_ko': '난바 · 심사이바시 · 우메다 · 나가호리바시',
         'kicker_en': 'Namba · Shinsaibashi · Umeda · Nagahoribashi',
-        'lead_ko': ('오사카 리쿼샵 6곳을 난바·심사이바시·우메다·나가호리바시로 묶었습니다. 도톤보리와 니혼바시 쪽에 몰려 '
-                    '있어 난바에 묵으면 대부분 걸어서 볼 수 있고, 우메다·나가호리바시는 전철로 한두 정거장입니다. '
-                    '2026-11-28 오사카 매장 실측가가 있는 병은 시세표 아래에 함께 적었습니다.'),
-        'lead_en': ('Six Osaka liquor shops, sorted into Namba, Shinsaibashi, Umeda and Nagahoribashi. Most cluster '
-                    'around Dotonbori and Nihonbashi, so a Namba base covers them on foot, with Umeda and '
-                    'Nagahoribashi one or two stops away. Bottles with an Osaka shop measurement from 2026-11-28 '
-                    'are noted under the price table.'),
         'tips_ko': [
             '리카마운틴 타타미야마치는 17:00–04:00, 일요일 휴무입니다. 낮에 가면 닫혀 있으니 저녁 일정에 넣으세요.',
             '빅카메라 난바는 주류 매장이 따로 있고 주류에 3% 할인 쿠폰이 붙습니다. 같은 병을 조금 더 싸게 사는 방법입니다.',
@@ -479,12 +468,6 @@ WH_CITY = {
     'fukuoka': {
         'kicker_ko': '하카타 · 나카스 · 텐진',
         'kicker_en': 'Hakata · Nakasu · Tenjin',
-        'lead_ko': ('후쿠오카 리쿼샵 5곳입니다. 하카타(나카스카와바타·하카타역)와 텐진 두 권역으로 나뉘고, 텐진에는 '
-                    '빅카메라·돈키호테·야마야가 도보 5~8분 거리로 모여 있습니다. 공개 데이터에 후쿠오카 매장 실측가가 '
-                    '없어 시세표는 전국 참고가로 표시했습니다.'),
-        'lead_en': ('Five Fukuoka liquor shops, in two areas: Hakata (Nakasu-Kawabata and Hakata Station) and Tenjin, '
-                    'where BicCamera, Don Quijote and Yamaya sit 5–8 minutes apart. No Fukuoka shop measurement is in '
-                    'the published data, so the price table shows the national reference prices.'),
         'tips_ko': [
             '스미요시 슈한 하카타역은 하카타역 미야게몬 시장 안, 매일 9:00–21:00입니다. 출국 전 마지막 한 병을 사기 좋습니다.',
             '야마야 다이묘는 가격표에 면세가를 함께 적어 두는 매장입니다. 계산대에서 다시 계산하지 않아도 됩니다.',
@@ -522,13 +505,6 @@ PK_CITY = {
     'tokyo': {
         'kicker_ko': '아키하바라 · 이케부쿠로 · 시부야 · 마치다',
         'kicker_en': 'Akihabara · Ikebukuro · Shibuya · Machida',
-        'lead_ko': ('도쿄 포켓몬 카드숍 12곳을 아키하바라 4곳·마치다 4곳·이케부쿠로 2곳·시부야 2곳으로 묶었습니다. '
-                    '아키하바라는 역 전기거리구에서 도보 1~6분 안에 네 곳이 몰려 있어 한 번에 돌 수 있습니다. '
-                    '매장별 영업시간·도보 시간과 오리파·PSA 감정품·가챠·대전 공간 같은 취급 태그를 함께 정리했습니다.'),
-        'lead_en': ('Twelve Tokyo card shops: four in Akihabara, four in Machida, two in Ikebukuro and two in Shibuya. '
-                    'The Akihabara four sit 1–6 minutes on foot from the station’s electronics district, so you can '
-                    'sweep them in one go. Each card shows hours, walking time and what the shop carries — sealed '
-                    'packs, PSA-graded cards, gacha or play space.'),
         'tips_ko': [
             '아키하바라 4곳 중 카드러시 0호점 TC와 카드라보 라디오회관은 역에서 도보 1분입니다. 오픈 시간이 10:00~13:00으로 달라, 늦게 여는 곳을 마지막에 두세요.',
             '이케부쿠로 LAMB는 도보 1분에 오리파와 PSA 감정품을 함께 둡니다. 같은 역의 카드러시 이케부쿠로(도보 4분)와 이어서 보기 좋습니다.',
@@ -563,10 +539,6 @@ PK_CITY = {
     'osaka': {
         'kicker_ko': '니혼바시 · 오타로드',
         'kicker_en': 'Nipponbashi · Ota-road',
-        'lead_ko': ('오사카 카드숍 4곳입니다. 니혼바시 3곳(류세이노아라시·호비스테이션 본점·카데크스)과 오타로드 magi가 '
-                    '오사카메트로 니혼바시역에서 도보 7~13분 거리에 있어 한 번에 돌 수 있습니다.'),
-        'lead_en': ('Four Osaka card shops: three in Nipponbashi (Arashi, Hobby Station head shop and CardeX) plus '
-                    'magi on Ota-road, all 7–13 minutes on foot from Osaka Metro Nippombashi Station.'),
         'tips_ko': [
             '카데크스 오사카 니혼바시점은 PSA 감정품을 두고 12:00–22:00에 엽니다. 등급 카드를 보려면 여기부터 들르세요.',
             'magi 오사카 오타로드점은 13:00–19:30으로 마감이 이릅니다. 늦게 가면 문을 닫습니다.',
@@ -599,12 +571,6 @@ PK_CITY = {
     'fukuoka': {
         'kicker_ko': '하카타 · 텐진',
         'kicker_en': 'Hakata · Tenjin',
-        'lead_ko': ('후쿠오카 카드숍 4곳입니다. 하카타 2곳(트레카블루·도라고운)과 텐진 2곳(트레카도라쿠·magi)으로 '
-                    '나뉩니다. 트레카블루 하카타는 나카스카와바타역 도보 2분으로 가장 가깝고 오리파와 PSA 감정품을 '
-                    '함께 둡니다.'),
-        'lead_en': ('Four Fukuoka card shops: two in Hakata (Toreca Blue and Dragoon) and two in Tenjin (Toreca '
-                    'Doraku and magi). Toreca Blue Hakata is closest at 2 minutes from Nakasu-Kawabata Station and '
-                    'carries sealed packs and PSA-graded cards together.'),
         'tips_ko': [
             '트레카블루 하카타는 나카스카와바타역 도보 2분, 매일 10:00–22:00입니다. 오리파와 PSA 감정품을 함께 봅니다.',
             '도라고운 하카타는 JR 하카타역 도보 5분으로, 가챠와 대전 공간이 있습니다.',
@@ -684,6 +650,7 @@ SH = {
         'stat1': '매장',
         'stat2': '면세 가능',
         'stat3': '24시간 영업',
+        'points': '역별 매장 · 면세 여부 · 한국 최저가 비교',
     },
     'en': {
         'site': 'Japan Shopping Visit Helper',
@@ -733,6 +700,7 @@ SH = {
         'stat1': 'Shops',
         'stat2': 'Tax-free',
         'stat3': '24 hours',
+        'points': 'By station · tax-free status · vs Korean prices',
     },
 }
 
@@ -740,15 +708,6 @@ SH_CITY = {
     'tokyo': {
         'kicker_ko': '우에노 · 신주쿠 · 긴자 · 시부야 · 하라주쿠 · 아키하바라',
         'kicker_en': 'Ueno · Shinjuku · Ginza · Shibuya · Harajuku · Akihabara',
-        'lead_ko': ('도쿄에서 상비약·과자·다이소를 살 수 있는 드럭스토어·돈키호테·다이소 8곳을 역 기준으로 묶었습니다. '
-                    '우에노·신주쿠·긴자·시부야·하라주쿠·아키하바라에 흩어져 있어, 숙소나 일정에서 가까운 역부터 도는 편이 '
-                    '효율적입니다. 매장별 영업시간과 역에서 도보 시간, 면세 여부, 잘 나가는 품목을 함께 정리했고, 아래 표는 '
-                    '인기템을 한국에서 살 때의 최저가와 비교한 참고가입니다.'),
-        'lead_en': ('Eight Tokyo drugstores, Don Quijote and Daiso shops where you can buy medicine, snacks and ¥110 '
-                    'goods, grouped by station. They sit in Ueno, Shinjuku, Ginza, Shibuya, Harajuku and Akihabara, so '
-                    'start with the station closest to where you stay. Each card carries the hours, the walk from the '
-                    'station, whether the shop is tax-free and what it is known for; the table below compares popular '
-                    'items with the lowest Korean prices.'),
         'tips_ko': [
             '24시간 매장이 3곳입니다 — 마츠키요 신주쿠 히가시구치, MEGA 돈키호테 시부야, 돈키호테 아키하바라. 심야·새벽에 짐을 사기 좋습니다.',
             'OS드럭 우에노는 상비약·파스가 싸지만 면세가 없고 현금만 받습니다(매일 10:00–19:45). 다른 매장의 면세가와 비교해 보세요.',
@@ -767,14 +726,6 @@ SH_CITY = {
     'osaka': {
         'kicker_ko': '난바 · 신사이바시',
         'kicker_en': 'Namba · Shinsaibashi',
-        'lead_ko': ('오사카에서 상비약·과자·다이소를 살 수 있는 매장 6곳이 난바와 신사이바시에 모여 있습니다. '
-                    '난바역·신사이바시역에서 도보 0~6분 거리라 도톤보리 일정과 붙여 돌기 좋습니다. '
-                    '매장별 영업시간·도보 시간·면세 여부·잘 나가는 품목을 함께 정리했고, 아래 표는 인기템을 한국에서 살 때의 '
-                    '최저가와 비교한 참고가입니다.'),
-        'lead_en': ('Six Osaka shops for medicine, snacks and ¥110 goods sit in Namba and Shinsaibashi, 0–6 minutes on '
-                    'foot from Namba and Shinsaibashi stations, so they pair easily with a Dotonbori day. Each card carries '
-                    'the hours, the walk from the station, whether the shop is tax-free and what it is known for; the '
-                    'table below compares popular items with the lowest Korean prices.'),
         'tips_ko': [
             '난바 4곳이 도보 0~5분 안에 붙어 있습니다 — 선드럭 난바(도보 0분), OS드럭 난바(2분), 코쿠민 난바시티(3분), 돈키호테 도톤보리(5분).',
             '코쿠민 난바시티는 아침 7시부터 열고 지하철과 바로 이어집니다. 출국 전 마지막 상비약을 사기 좋습니다.',
@@ -793,13 +744,6 @@ SH_CITY = {
     'fukuoka': {
         'kicker_ko': '텐진 · 하카타',
         'kicker_en': 'Tenjin · Hakata',
-        'lead_ko': ('후쿠오카는 텐진에 3곳, 하카타에 1곳입니다. 텐진 세 곳은 도보 3~10분 안에 있어 한 동선으로 돌 수 있고, '
-                    '하카타는 버스터미널 빌딩 5층 다이소 한 곳입니다. 매장별 영업시간·도보 시간·면세 여부·잘 나가는 품목을 '
-                    '함께 정리했고, 아래 표는 인기템을 한국에서 살 때의 최저가와 비교한 참고가입니다.'),
-        'lead_en': ('Fukuoka has three shops in Tenjin and one in Hakata. The Tenjin three are 3–10 minutes apart, so they '
-                    'make one loop; the Hakata one is Daiso on the fifth floor of the bus terminal. Each card carries the '
-                    'hours, the walk from the station, whether the shop is tax-free and what it is known for; the table '
-                    'below compares popular items with the lowest Korean prices.'),
         'tips_ko': [
             '텐진 3곳(돈키호테 텐진·마츠키요 미나 텐진·선드럭 텐진)이 도보 3~10분 거리라 한 번에 돌 수 있습니다.',
             '돈키호테 텐진은 24시간이라 하카타·텐진 쇼핑의 마무리로 좋습니다.',
@@ -894,17 +838,19 @@ html[lang="en"] .qs-pill{font-size:11.5px;padding:0 6px;gap:3px;letter-spacing:-
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:2px 16px 0;font-size:11.5px;color:var(--muted)}
 .crumb a{color:var(--brand-2);font-weight:700}
 .crumb i{font-style:normal;color:#c3c9d2}
-main{padding:12px 14px 0}
-.hero{background:linear-gradient(158deg,%(g1)s 0%%,%(g2)s 55%%,%(g3)s 100%%);border-radius:var(--radius);padding:17px 16px 15px;color:#fff;box-shadow:0 10px 26px %(glow)s}
+main{padding:10px 14px 0}
+.hero{background:linear-gradient(158deg,%(g1)s 0%%,%(g2)s 55%%,%(g3)s 100%%);border-radius:var(--radius);padding:12px 15px 11px;color:#fff;box-shadow:0 10px 26px %(glow)s}
 .hero-pill{display:inline-flex;align-items:center;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;line-height:1.1}
-.hero h2{margin:10px 0 0;font-size:21px;line-height:1.28;letter-spacing:-.045em;font-weight:800;color:#fff}
-.hero-sub{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.86)}
-.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px}
-.stat{background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);border-radius:13px;padding:9px 9px 10px;min-width:0}
+.hero h2{margin:7px 0 0;font-size:20.5px;line-height:1.26;letter-spacing:-.045em;font-weight:800;color:#fff}
+.hero-sub{margin:4px 0 0;font-size:12px;line-height:1.42;color:rgba(255,255,255,.86)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+.stat{background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:7px 8px 8px;min-width:0}
 .stat span{display:block;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.80);line-height:1.3}
 .stat strong{display:block;margin-top:3px;font-size:16px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
 .lead{margin:12px 2px 0;font-size:13px;line-height:1.74;color:var(--ink-2)}
+.points{margin:8px 2px 0;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;line-height:1.45}
 h3.sec{margin:24px 2px 9px;font-size:16.5px;letter-spacing:-.035em;font-weight:800;display:flex;align-items:baseline;gap:7px}
+h3.sec.first{margin-top:15px}
 h3.sec small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
 h4.area{margin:14px 2px 0;font-size:11.5px;font-weight:800;color:var(--brand-2);letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
 h4.area em{font-style:normal;color:var(--muted);font-weight:700}
@@ -1427,9 +1373,9 @@ def build_shopping_page(slug, lang, shops_all, items, hotels, rules, preps, rate
         stats=[(t['stat1'], f'{n}곳' if lang == 'ko' else str(n)),
                (t['stat2'], f'{ntf}곳' if lang == 'ko' else str(ntf)),
                (t['stat3'], f'{open24}곳' if lang == 'ko' else str(open24))],
-        lead=c['lead_ko' if lang == 'ko' else 'lead_en'],
+        points=t['points'],
         body=f"""
-  <h3 class="sec">{esc(t['shop_sec'])} <small>{n}{'곳' if lang == 'ko' else ' shops'} · {esc(c['kicker_ko'] if lang == 'ko' else c['kicker_en'])}</small></h3>
+  <h3 class="sec first">{esc(t['shop_sec'])} <small>{n}{'곳' if lang == 'ko' else ' shops'}</small></h3>
   {shop_html}
 
   <h3 class="sec">{esc(t['price_sec'])} <small>{esc(t['price_sub'])}</small></h3>
@@ -1620,9 +1566,9 @@ def build_whisky_page(slug, lang, shops_all, prices, rate, rate_date):
         hero_pill=('정보 도우미 · 알선 아님' if lang == 'ko' else 'Information only · not a broker'),
         meta_note=t['checked'], hero_h2=hero, hero_sub=c['kicker_ko' if lang == 'ko' else 'kicker_en'],
         stats=[(stat1_l, f'{n}곳' if lang == 'ko' else str(n)), (stat2_l, stat2_v), (stat3_l, stat3_v)],
-        lead=c['lead_ko' if lang == 'ko' else 'lead_en'],
+        points=t['points'],
         body=f"""
-  <h3 class="sec">{esc(t['shop_sec'])} <small>{n}{'곳' if lang == 'ko' else ' shops'} · {esc(c['kicker_ko'] if lang == 'ko' else c['kicker_en'])}</small></h3>
+  <h3 class="sec first">{esc(t['shop_sec'])} <small>{n}{'곳' if lang == 'ko' else ' shops'}</small></h3>
   {shop_html}
 
   <h3 class="sec">{esc(t['price_sec'])} <small>{esc(t['price_sub'])}</small></h3>
@@ -1780,9 +1726,9 @@ def build_pokemon_page(slug, lang, shops_all, cards, rate_date):
         stats=[(stat1_l, f'{n}곳' if lang == 'ko' else str(n)),
                (stat2_l, f'{oripa}곳' if lang == 'ko' else str(oripa)),
                (stat3_l, f'{min_walk}분' if lang == 'ko' else f'{min_walk} min')],
-        lead=c['lead_ko' if lang == 'ko' else 'lead_en'],
+        points=t['points'],
         body=f"""
-  <h3 class="sec">{esc(t['shop_sec'])} <small>{n}{'곳' if lang == 'ko' else ' shops'} · {esc(c['kicker_ko'] if lang == 'ko' else c['kicker_en'])}</small></h3>
+  <h3 class="sec first">{esc(t['shop_sec'])} <small>{n}{'곳' if lang == 'ko' else ' shops'}</small></h3>
   {shop_html}
 
   <h3 class="sec">{esc(t['price_sec'])} <small>{esc(t['price_sub'].replace('2026-12-05', snap))}</small></h3>
@@ -1827,7 +1773,7 @@ def city_nav(tool, slug, lang, counts, total):
 
 
 def page_shell(*, tool, lang, slug, title, desc, canonical, ko_url, en_url, ld, h1, h1_sub,
-               hero_pill, hero_h2, hero_sub, stats, lead, body, meta_note):
+               hero_pill, hero_h2, hero_sub, stats, points, body, meta_note):
     theme = CSS % THEME[tool]
     t = WH[lang] if tool == 'whisky' else (SH[lang] if tool == 'shopping' else PK[lang])
     router = '' if lang == 'en' else lang_router(tool, slug)
@@ -1910,7 +1856,7 @@ def page_shell(*, tool, lang, slug, title, desc, canonical, ko_url, en_url, ld, 
     <p class="hero-sub">{esc(hero_sub)}</p>
     <div class="hero-stats">{stats_html}</div>
   </section>
-  <p class="lead">{esc(lead)}</p>
+  <p class="points">{esc(points)}</p>
 {body}
 </main>
 </div>
