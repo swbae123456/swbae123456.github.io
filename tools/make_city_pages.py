@@ -850,7 +850,7 @@ def cross_tool(slug, lang, current):
     else:
         head = f'Plan {city["en"]} in one place'
     return (f'<nav class="xtool" aria-label="{esc(title)}">\n'
-            f'  <h3 class="sec">{esc(title)} <small>{esc(head)}</small></h3>\n'
+            f'  <h3 class="sec">{esc(title)} <small>· {esc(head)}</small></h3>\n'
             f'  <div class="xt-grid">{"".join(cards)}</div>\n'
             f'</nav>\n')
 
