@@ -634,6 +634,16 @@
   .chips.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px);mask-image:linear-gradient(to right,transparent 0,#000 26px)}
   .chips.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px);mask-image:linear-gradient(to left,transparent 0,#000 26px)}
   .chips.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
+  /* 도시별 가이드 — 정적 도시 페이지(SEO)로 바로 가는 링크 */
+  .city-guide{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  .cg-k{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+  .cg-row{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
+  .cg-a{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;text-decoration:none;border-radius:999px;background:var(--brand-soft);color:var(--brand-2);font-size:11.5px;font-weight:800;letter-spacing:-.02em}
+  .cg-a em{font-style:normal;font-size:10px;font-weight:700;color:var(--brand);opacity:.8}
+  .cg-a:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  .cg-en{display:none}
+  html[lang="en"] .cg-ko{display:none}
+  html[lang="en"] .cg-en{display:inline-flex}
   /* 다음에 도움되는 도구 — 한 도구를 쓰고 나서 다른 도구로 이어지는 크로스 링크 */
   .cross-tools{margin:18px 0 0}
   .cross-kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
@@ -946,6 +956,10 @@
         </label>
       </div>
       <div class="chips" id="shopCityChips"></div>
+      <nav class="city-guide" aria-label="도시별 가이드" data-en-aria="City guides">
+        <span class="cg-k"><span class="cg-ko">도시별 가이드</span><span class="cg-en">City guides</span></span>
+        <div class="cg-row"><a class="cg-a cg-ko" href="/shopping/tokyo/">도쿄 <em>8곳</em></a><a class="cg-a cg-ko" href="/shopping/osaka/">오사카 <em>6곳</em></a><a class="cg-a cg-ko" href="/shopping/fukuoka/">후쿠오카 <em>4곳</em></a><a class="cg-a cg-en" href="/shopping/en/tokyo/">Tokyo <em>8</em></a><a class="cg-a cg-en" href="/shopping/en/osaka/">Osaka <em>6</em></a><a class="cg-a cg-en" href="/shopping/en/fukuoka/">Fukuoka <em>4</em></a></div>
+      </nav>
       <div class="count-line"><span id="shopCount"></span><button type="button" id="shopReset">초기화</button></div>
       <div class="shop-list" id="shopRows"></div>
     </section>

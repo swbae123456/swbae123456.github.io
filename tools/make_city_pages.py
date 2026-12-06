@@ -23,7 +23,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://jpsave.com'
-TODAY = '2026-12-05'
+TODAY = '2026-12-06'
 
 
 # --------------------------------------------------------------- JS literals
@@ -182,6 +182,7 @@ def multi(n: float) -> str:
 # -------------------------------------------------------------------- data in
 WHISKY_HTML = REPO / 'whisky' / 'index.html'
 POKEMON_HTML = REPO / 'pokemon-cards' / 'index.html'
+SHOPPING_HTML = REPO / 'shopping' / 'index.html'
 CARDS_JSON = REPO / 'pokemon-cards' / 'cards.json'
 
 
@@ -200,6 +201,19 @@ def load_pokemon():
     shops = js_var(src, 'var SHOPS')
     data = json.loads(CARDS_JSON.read_text('utf-8'))
     return shops, data
+
+
+def load_shopping():
+    src = SHOPPING_HTML.read_text('utf-8')
+    shops = js_var(src, 'var SHOPS')
+    items = js_var(src, 'var ITEMS')
+    hotels = js_var(src, 'var HOTELS')
+    rules = js_var(src, 'var RULES')
+    preps = js_var(src, 'var PREPS')
+    rate = js_var(src, 'var rate')
+    m = re.search(r"var RATE_DATE = '([^']+)'", src)
+    rate_date = m.group(1) if m else '2026-11-29'
+    return shops, items, hotels, rules, preps, rate, rate_date
 
 
 # ------------------------------------------------------------------ copy ----
@@ -623,6 +637,224 @@ PK_CITY = {
 }
 
 
+SH = {
+    'ko': {
+        'site': '일본 쇼핑 방문 도우미',
+        'oshort': '쇼핑',
+        'crumb': '쇼핑 방문 도우미',
+        'checked': '가격 확인 2026-11-29',
+        'shop_sec': '드럭스토어 · 돈키호테 · 다이소',
+        'shop_sub': '역 · 영업시간 · 면세',
+        'hours': '영업시간',
+        'cheap': '잘 나가는 것',
+        'map': '지도',
+        'walk': '도보',
+        'tf': '면세 O',
+        'no_tf': '면세 X',
+        'app_open': '앱에서 이 도시 필터로 열기',
+        'price_sec': '한국보다 싼 인기템 상위 10',
+        'price_sub': '일본 참고가 vs 한국 최저가',
+        'item_col': '상품',
+        'jp_col': '일본 참고가',
+        'kr_col': '한국 최저가',
+        'cmp_col': '배수',
+        'price_note': ('일본 참고가는 돈키호테·드럭스토어·다이소 실제 판매가와 공개 최저가에서 본 값이고, '
+                       '한국 최저가는 국내 약국·쿠팡·직구 최저 매물가입니다. 배수는 한국 최저가 ÷ 일본 참고가(원화 환산)입니다. '
+                       '매장 재고와 가격은 매일 바뀌고, 환율에 따라 원화 환산액도 달라집니다.'),
+        'rule_sec': '면세 환급과 반입 규칙',
+        'rule_sub': '2026-11-01부터',
+        'prep_sec': '출국 전 체크리스트',
+        'prep_sub': '짐 싸기',
+        'hotel_sec': '쇼핑 동선에 좋은 숙소',
+        'hotel_sub': '도보 5분 안팎',
+        'aff': '제휴',
+        'hotel_cta': '숙소 보기',
+        'hotel_cta_aff': '제휴 링크로 보기',
+        'hotel_note': ('도보 시간은 2026-11-30 Google 지도 기준입니다. 제휴 링크로 예약해도 결제 금액은 같고 '
+                       '사이트 운영에 일부 수수료가 돌아옵니다.'),
+        'faq_sec': '자주 묻는 질문',
+        'app_cta_b': '앱에서 {city} 매장만 필터로 열기',
+        'app_cta_p': '인기템 20종 가격·절약률, 매장별 영업시간·면세 여부, 5,500엔 면세 계산기와 출국 체크리스트가 한 앱에 있습니다.',
+        'app_cta_a': '{city} 매장 열기',
+        'nav_title': '다른 도시·전체 보기',
+        'all': '전체 {n}곳',
+        'foot': ('출처: 매장 위치·영업시간 Google 지도(2026-11-30) · 돈키호테·마츠모토키요시·선드럭·다이소 공개 판매가 · '
+                 '관세청 여행자 휴대품 안내. 정보 도우미이며 판매·알선하지 않습니다.'),
+        'privacy': '개인정보처리방침 · 면책',
+        'stat1': '매장',
+        'stat2': '면세 가능',
+        'stat3': '최단 도보',
+    },
+    'en': {
+        'site': 'Japan Shopping Visit Helper',
+        'oshort': 'Shop',
+        'crumb': 'Shopping helper',
+        'checked': 'Prices checked 2026-11-29',
+        'shop_sec': 'Drugstores, Don Quijote and Daiso',
+        'shop_sub': 'station · hours · tax-free',
+        'hours': 'Hours',
+        'cheap': 'Known for',
+        'map': 'Map',
+        'walk': 'walk',
+        'tf': 'Tax-free',
+        'no_tf': 'No tax-free',
+        'app_open': 'Open this city in the app',
+        'price_sec': 'Ten items that cost less than in Korea',
+        'price_sub': 'Japan reference vs Korean low',
+        'item_col': 'Item',
+        'jp_col': 'Japan (ref.)',
+        'kr_col': 'Korea (low)',
+        'cmp_col': 'Ratio',
+        'price_note': ('Japan figures are shelf prices seen at Don Quijote, drugstores and Daiso plus published lows; '
+                       'Korean figures are the lowest pharmacy, Coupang and direct-import listings. The ratio is the '
+                       'Korean price divided by the Japanese price converted to won. Shelves and prices move daily, '
+                       'and the won figure shifts with the exchange rate.'),
+        'rule_sec': 'Tax refund and bringing it home',
+        'rule_sub': 'from 2026-11-01',
+        'prep_sec': 'Before you fly',
+        'prep_sub': 'packing',
+        'hotel_sec': 'Stays close to the shopping streets',
+        'hotel_sub': 'about 5 minutes on foot',
+        'aff': 'Affiliate',
+        'hotel_cta': 'See the hotel',
+        'hotel_cta_aff': 'Open via affiliate link',
+        'hotel_note': ('Walking times are from Google Maps (2026-11-30). Booking through an affiliate link costs the '
+                       'same, and a small commission goes to running the site.'),
+        'faq_sec': 'Frequently asked',
+        'app_cta_b': 'Open only the {city} shops in the app',
+        'app_cta_p': 'Twenty items with prices and savings, shop hours and tax-free status, the ¥5,500 tax-free calculator and a departure checklist in one app.',
+        'app_cta_a': 'Open {city} shops',
+        'nav_title': 'Other cities & all shops',
+        'all': 'All {n} shops',
+        'foot': ('Sources: shop locations and hours from Google Maps (2026-11-30); published prices at Don Quijote, '
+                 'Matsumotokiyoshi, Sundrug and Daiso; Korea Customs traveller guidance. An information helper — it '
+                 'does not sell or broker.'),
+        'privacy': 'Privacy policy & disclaimer',
+        'stat1': 'Shops',
+        'stat2': 'Tax-free',
+        'stat3': 'Closest',
+    },
+}
+
+SH_CITY = {
+    'tokyo': {
+        'kicker_ko': '우에노 · 신주쿠 · 긴자 · 시부야 · 하라주쿠 · 아키하바라',
+        'kicker_en': 'Ueno · Shinjuku · Ginza · Shibuya · Harajuku · Akihabara',
+        'lead_ko': ('도쿄에서 상비약·과자·다이소를 살 수 있는 드럭스토어·돈키호테·다이소 8곳을 역 기준으로 묶었습니다. '
+                    '우에노·신주쿠·긴자·시부야·하라주쿠·아키하바라에 흩어져 있어, 숙소나 일정에서 가까운 역부터 도는 편이 '
+                    '효율적입니다. 매장별 영업시간과 역에서 도보 시간, 면세 여부, 잘 나가는 품목을 함께 정리했고, 아래 표는 '
+                    '인기템을 한국에서 살 때의 최저가와 비교한 참고가입니다.'),
+        'lead_en': ('Eight Tokyo drugstores, Don Quijote and Daiso shops where you can buy medicine, snacks and ¥110 '
+                    'goods, grouped by station. They sit in Ueno, Shinjuku, Ginza, Shibuya, Harajuku and Akihabara, so '
+                    'start with the station closest to where you stay. Each card carries the hours, the walk from the '
+                    'station, whether the shop is tax-free and what it is known for; the table below compares popular '
+                    'items with the lowest Korean prices.'),
+        'tips_ko': [
+            '24시간 매장이 3곳입니다 — 마츠키요 신주쿠 히가시구치, MEGA 돈키호테 시부야, 돈키호테 아키하바라. 심야·새벽에 짐을 사기 좋습니다.',
+            'OS드럭 우에노는 상비약·파스가 싸지만 면세가 없고 현금만 받습니다(매일 10:00–19:45). 다른 매장의 면세가와 비교해 보세요.',
+            '코쿠민 아트레 아키하바라는 역 건물 3층이라 비 오는 날 편하고, 다이소 하라주쿠는 역에서 도보 1분입니다.',
+            '마츠키요 신주쿠 히가시구치와 선드럭 신주쿠 니시구치는 쿠폰 5~7%와 면세를 같이 받습니다. 계산 전에 쿠폰을 먼저 보여주세요.',
+            '늦은 시간까지 할인을 보려면 23시까지 하는 마츠키요 긴자 본점이 낫습니다. 다만 관광객이 몰려 면세 줄이 길어 저녁 시간대가 빠릅니다.',
+        ],
+        'tips_en': [
+            'Three shops are open 24 hours — Matsumotokiyoshi Shinjuku East, MEGA Don Quijote Shibuya and Don Quijote Akihabara — handy for a late-night run.',
+            'OS Drug Ueno is the cheapest for medicine and patches, but it has no tax-free counter and takes cash only (daily 10:00–19:45). Compare with a tax-free price elsewhere.',
+            'Kokumin Atré Akihabara is on the third floor of the station building, handy in rain; Daiso Harajuku is 1 minute from the station.',
+            'Matsumotokiyoshi Shinjuku East and Sundrug Shinjuku West both take a 5–7% coupon on top of tax-free. Show the coupon before paying.',
+            'For a late-evening run, Matsumotokiyoshi Ginza is open to 23:00, though the tourist tax-free queue is shorter later in the day.',
+        ],
+    },
+    'osaka': {
+        'kicker_ko': '난바 · 신사이바시',
+        'kicker_en': 'Namba · Shinsaibashi',
+        'lead_ko': ('오사카에서 상비약·과자·다이소를 살 수 있는 매장 6곳이 난바와 신사이바시에 모여 있습니다. '
+                    '난바역·신사이바시역에서 도보 0~6분 거리라 도톤보리 일정과 붙여 돌기 좋습니다. '
+                    '매장별 영업시간·도보 시간·면세 여부·잘 나가는 품목을 함께 정리했고, 아래 표는 인기템을 한국에서 살 때의 '
+                    '최저가와 비교한 참고가입니다.'),
+        'lead_en': ('Six Osaka shops for medicine, snacks and ¥110 goods sit in Namba and Shinsaibashi, 0–6 minutes on '
+                    'foot from Namba and Shinsaibashi stations, so they pair easily with a Dotonbori day. Each card carries '
+                    'the hours, the walk from the station, whether the shop is tax-free and what it is known for; the '
+                    'table below compares popular items with the lowest Korean prices.'),
+        'tips_ko': [
+            '난바 4곳이 도보 0~5분 안에 붙어 있습니다 — 선드럭 난바(도보 0분), OS드럭 난바(2분), 코쿠민 난바시티(3분), 돈키호테 도톤보리(5분).',
+            '코쿠민 난바시티는 아침 7시부터 열고 지하철과 바로 이어집니다. 출국 전 마지막 상비약을 사기 좋습니다.',
+            '선드럭 난바는 난바 1번가 지하가 안이라 비·더위에 강합니다.',
+            'OS드럭 난바는 현금만 받고 면세가 없습니다. 카드로 결제하고 환급까지 받으려면 다른 매장으로 가세요.',
+            '다이소 신사이바시는 3층 규모로 넓고 22시까지 합니다. 110엔 균일 잡화를 한 번에 사기 좋습니다.',
+        ],
+        'tips_en': [
+            'Four Namba shops sit 0–5 minutes apart: Sundrug Namba (0 min), OS Drug Namba (2), Kokumin Namba City (3) and Don Quijote Dotonbori (5).',
+            'Kokumin Namba City opens at 07:00 and connects straight to the subway — good for a last purchase before the airport.',
+            'Sundrug Namba is inside the Namba 1-ban-gai arcade, so rain or heat does not matter.',
+            'OS Drug Namba takes cash only and does no tax-free. For a card payment and a refund, go to another shop.',
+            'Daiso Shinsaibashi spreads over three floors and stays open to 22:00 — one stop for ¥110 travel goods.',
+        ],
+    },
+    'fukuoka': {
+        'kicker_ko': '텐진 · 하카타',
+        'kicker_en': 'Tenjin · Hakata',
+        'lead_ko': ('후쿠오카는 텐진에 3곳, 하카타에 1곳입니다. 텐진 세 곳은 도보 3~10분 안에 있어 한 동선으로 돌 수 있고, '
+                    '하카타는 버스터미널 빌딩 5층 다이소 한 곳입니다. 매장별 영업시간·도보 시간·면세 여부·잘 나가는 품목을 '
+                    '함께 정리했고, 아래 표는 인기템을 한국에서 살 때의 최저가와 비교한 참고가입니다.'),
+        'lead_en': ('Fukuoka has three shops in Tenjin and one in Hakata. The Tenjin three are 3–10 minutes apart, so they '
+                    'make one loop; the Hakata one is Daiso on the fifth floor of the bus terminal. Each card carries the '
+                    'hours, the walk from the station, whether the shop is tax-free and what it is known for; the table '
+                    'below compares popular items with the lowest Korean prices.'),
+        'tips_ko': [
+            '텐진 3곳(돈키호테 텐진·마츠키요 미나 텐진·선드럭 텐진)이 도보 3~10분 거리라 한 번에 돌 수 있습니다.',
+            '돈키호테 텐진은 24시간이라 하카타·텐진 쇼핑의 마무리로 좋습니다.',
+            '마츠키요 미나 텐진은 아침 8시부터, 지하철과 이어진 빌딩 안입니다.',
+            '다이소는 하카타 버스터미널 5층 한 곳입니다. 하카타역 앞이라 기차 타기 전에 들르기 좋습니다.',
+            '텐진 3곳 모두 면세와 쿠폰이 됩니다. 선드럭 텐진은 23시까지 해 저녁 마지막 코스로 쓰기 좋습니다.',
+        ],
+        'tips_en': [
+            'The three Tenjin shops (Don Quijote Tenjin, Matsumotokiyoshi Mina Tenjin and Sundrug Tenjin) are 3–10 minutes apart, so one loop covers them.',
+            'Don Quijote Tenjin is open 24 hours — a good last stop after a Tenjin shopping day.',
+            'Matsumotokiyoshi Mina Tenjin opens at 08:00 in a building linked to the subway.',
+            'Daiso is the single Hakata stop, on the fifth floor of the bus terminal right by Hakata Station — easy before a train.',
+            'All three Tenjin shops do tax-free and take coupons; Sundrug Tenjin runs to 23:00 for a late finish.',
+        ],
+    },
+}
+
+
+# ------------------------------------------------- same-city cross-linking --
+XT_TOOLS = [
+    ('shopping', '🛒', '쇼핑', 'Shop', '매장 · 인기템 가격 · 면세', 'shops, prices, tax-free'),
+    ('jmh', '💉', '마운자로', 'Mounjaro', '클리닉 공개가 · 진찰료', 'clinic prices, fees'),
+    ('whisky', '🥃', '위스키', 'Whisky', '리쿼샵 · 2L·US$400', 'shops, 2 L / US$400'),
+    ('pokemon-cards', '🃏', '포켓몬', 'Cards', '카드숍 · PSA 시세', 'card shops, PSA prices'),
+]
+XT_PATH = {'shopping': '/shopping/{slug}/', 'jmh': '/Japan-mounjaro-helper/{slug}/',
+           'whisky': '/whisky/{slug}/', 'pokemon-cards': '/pokemon-cards/{slug}/'}
+
+
+def cross_tool(slug, lang, current):
+    """Same city, other tools — the link ring between the four city guides."""
+    city = CITY[slug]
+    cards = []
+    for key, ico, ko, en, sub_ko, sub_en in XT_TOOLS:
+        if key == current:
+            continue
+        if lang == 'en':
+            href = ('/Japan-mounjaro-helper/en/' + slug + '/') if key == 'jmh' else ('/' + key + '/en/' + slug + '/')
+        else:
+            href = XT_PATH[key].format(slug=slug)
+        label = (city['en'] + ' ' + en) if lang == 'en' else (city['ko'] + ' ' + ko)
+        sub = sub_en if lang == 'en' else sub_ko
+        cards.append(f'<a class="xt-card" href="{href}"><span class="xt-ico" aria-hidden="true">{ico}</span>'
+                     f'<b>{esc(label)}</b><em>{esc(sub)}</em></a>')
+    title = '같은 도시의 다른 도구' if lang == 'ko' else 'Same city, other tools'
+    if lang == 'ko':
+        head = f'{city["ko"]} 하나로 보기'
+    else:
+        head = f'Plan {city["en"]} in one place'
+    return (f'<nav class="xtool" aria-label="{esc(title)}">\n'
+            f'  <h3 class="sec">{esc(title)} <small>{esc(head)}</small></h3>\n'
+            f'  <div class="xt-grid">{"".join(cards)}</div>\n'
+            f'</nav>\n')
+
+
 # --------------------------------------------------------------------- CSS --
 CSS = """
 @font-face{font-family:'PretendardQS';src:url('/fonts/pretendard-qs.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
@@ -734,6 +966,24 @@ table.cmp td.lo{font-weight:800;color:#15803d}
 .citynav a.is-on em{color:rgba(255,255,255,.85)}
 .foot{margin:22px 4px 0;font-size:10.5px;color:var(--muted);line-height:1.7}
 .foot a{color:var(--brand-2);font-weight:700}
+/* 같은 도시 다른 도구 카드 */
+.xtool{margin-top:20px}
+.xt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xt-card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.xt-card .xt-ico{display:block;font-size:17px;line-height:1.2}
+.xt-card b{display:block;margin-top:3px;font-size:12.5px;letter-spacing:-.02em;color:var(--ink)}
+.xt-card em{display:block;margin-top:2px;font-style:normal;font-size:10.5px;line-height:1.45;color:var(--muted);font-weight:600}
+.xt-card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* 쇼핑 숙소 카드 */
+.htl{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.htl img{display:block;width:100%%;height:auto;aspect-ratio:320/200;object-fit:cover;background:#eef0f6}
+.htl-b{padding:11px 13px 13px}
+.htl-b h4{margin:5px 0 0;font-size:14px;letter-spacing:-.02em;line-height:1.35}
+.htl-b .ja{margin:2px 0 0;font-size:11px;color:var(--muted);font-weight:600;line-height:1.4}
+.htl-b p{margin:6px 0 0;font-size:12px;line-height:1.55;color:var(--ink-2);font-weight:600}
+.htl-b p.meta{margin-top:4px;font-size:10.5px;color:var(--muted);font-weight:700}
+.htl-b a{display:flex;align-items:center;justify-content:center;margin-top:9px;background:#ea580c;color:#fff;border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+.htl-tag{display:inline-block;background:#fff7ed;color:#b45309;border:1px solid #fed7aa;border-radius:999px;font-size:10px;font-weight:800;padding:2px 7px;line-height:1.3}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 """
 
@@ -751,6 +1001,13 @@ THEME = {
         'brand': '#4338ca', 'brand2': '#3730a3', 'soft': '#eef2ff',
         'g1': '#4f46e5', 'g2': '#4338ca', 'g3': '#312e81',
         'glow': 'rgba(49,46,129,.24)',
+    },
+    'shopping': {
+        'bg': '#faf7fd', 'bgout': '#efe9f7', 'ink': '#191a2c', 'ink2': '#3f4259',
+        'muted': '#71748c', 'line': '#e8e3f2', 'line2': '#f3effa',
+        'brand': '#6d28d9', 'brand2': '#5b21b6', 'soft': '#f3ebff',
+        'g1': '#8b5cf6', 'g2': '#6d28d9', 'g3': '#4c1d95',
+        'glow': 'rgba(76,29,149,.24)',
     },
 }
 
@@ -813,7 +1070,8 @@ STATION_KO = {
     '銀座駅': '긴자역', '渋谷駅': '시부야역', '新宿駅': '신주쿠역', '東京駅': '도쿄역',
     '有楽町駅': '유라쿠초역', '秋葉原駅': '아키하바라역', 'なんば駅': '난바역',
     '心斎橋駅': '심사이바시역', '大阪梅田駅': '오사카 우메다역', '長堀橋駅': '나가호리바시역',
-    '中洲川端駅': '나카스카와바타역', '天神駅': '텐진역', '博多駅': '하카타역',
+    '中洲川端駅': '나카스카와바타역', '天神駅': '텐진역', '博多駅': '하카타역', '難波駅': '난바역',
+    '上野駅': '우에노역', '原宿駅': '하라주쿠역',
 }
 
 
@@ -933,6 +1191,282 @@ def paid_shop_cards_pokemon(shops, lang):
       <div class="s-acts">{''.join(actions)}</div>
     </article>""")
     return ''.join(out)
+
+
+def shop_cards_shopping(shops, lang):
+    """Group the shopping shops by station and render cards."""
+    t = SH[lang]
+    groups = {}
+    order = []
+    for s in shops:
+        key = st_label(s, lang)
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(s)
+    out = []
+    for key in order:
+        rows = groups[key]
+        unit = '곳' if lang == 'ko' else (' shop' if len(rows) == 1 else ' shops')
+        out.append(f'<h4 class="area">{esc(key)} <em>{len(rows)}{unit}</em></h4>')
+        for s in rows:
+            name = s['en'] if lang == 'en' else s['ko']
+            ja = '' if lang == 'en' else s['ja']
+            hours = s['hEn'] if lang == 'en' else s['h']
+            hl = s['hlEn'] if lang == 'en' else s['hl']
+            cheap = s['cheapEn'] if lang == 'en' else s['cheap']
+            tf_tag = (f'<span class="tag ok">{esc(t["tf"])}</span>' if s.get('tf')
+                      else f'<span class="tag no">{esc(t["no_tf"])}</span>')
+            walk = (f'{t["walk"]} {s["w"]} min' if lang == 'en' else f'도보 {s["w"]}분')
+            maps = ('https://www.google.com/maps/search/?api=1&query=' + quote(s['ja'])
+                    + '&query_place_id=' + quote(s['pid']))
+            out.append(f"""
+    <article class="shop">
+      <div class="s-top"><div class="s-name"><b>{esc(name)}</b>{f'<span>{esc(ja)}</span>' if ja else ''}</div></div>
+      <div class="tags"><span class="tag area">{esc(walk)}</span>{tf_tag}</div>
+      <dl class="kv">
+        <div><dt>{esc(t['hours'])}</dt><dd>{esc(hours)}</dd></div>
+        <div><dt>{esc(t['cheap'])}</dt><dd>{esc(cheap)}</dd></div>
+      </dl>
+      <p class="lead" style="margin:8px 0 0;font-size:11.5px;color:var(--muted)">{esc(hl)}</p>
+      <div class="s-acts">
+        <a class="btn primary" href="{esc(maps)}" target="_blank" rel="noopener">{SVG_PIN}{esc(t['map'])}</a>
+      </div>
+    </article>""")
+    return ''.join(out)
+
+
+def hotel_cards_shopping(hotels, slug, lang):
+    t = SH[lang]
+    out = []
+    for h in hotels:
+        if h['city'] != CITY[slug]['ko']:
+            continue
+        name = h['en'] if lang == 'en' else h['ko']
+        why = h['whyEn'] if lang == 'en' else h['why']
+        meta = h['metaEn'] if lang == 'en' else h['meta']
+        tag = f'<span class="htl-tag">{esc(t["aff"])}</span>' if h.get('aff') else ''
+        rel = 'sponsored noopener' if h.get('aff') else 'noopener'
+        cta = t['hotel_cta_aff'] if h.get('aff') else t['hotel_cta']
+        out.append(f"""
+    <article class="htl">
+      <img src="/shopping/img/hotel-{esc(h['id'])}.webp" alt="{esc(name)}" width="320" height="200" loading="lazy" decoding="async">
+      <div class="htl-b">{tag}<h4>{esc(name)}</h4><p class="ja">{esc(h['ja'])}</p>
+      <p>{esc(why)}</p><p class="meta">{esc(meta)}</p>
+      <a href="{esc(h['href'])}" target="_blank" rel="{rel}">{esc(cta)}</a></div>
+    </article>""")
+    return ''.join(out)
+
+
+def _close_min(hours):
+    """Closing time in minutes from a shop hours string ('24시간', '매일 10:00–19:45')."""
+    if '24시간' in hours or '24 hours' in hours.lower():
+        return 24 * 60
+    m = re.search(r'[–~-]\s*(\d{1,2}):(\d{2})', hours)
+    return int(m.group(1)) * 60 + int(m.group(2)) if m else -1
+
+
+def build_shopping_page(slug, lang, shops_all, items, hotels, rules, preps, rate, rate_date):
+    t = SH[lang]
+    city = CITY[slug]
+    c = SH_CITY[slug]
+    ko_city = city['ko']
+    shops = [s for s in shops_all if s['city'] == ko_city]
+    n = len(shops)
+    tf_shops = [s for s in shops if s.get('tf')]
+    no_tf = [s for s in shops if not s.get('tf')]
+    min_walk = min(s['w'] for s in shops)
+    krw_per_yen = rate['KRW'] / rate['JPY']
+
+    ko_url = f'{ORIGIN}/shopping/{slug}/'
+    en_url = f'{ORIGIN}/shopping/en/{slug}/'
+    canonical = en_url if lang == 'en' else ko_url
+
+    priced = [it for it in items if it.get('jp') and it.get('kr')]
+    top = sorted(priced, key=lambda x: -(x['kr'] / (x['jp'] * krw_per_yen)))[:10]
+    rows = []
+    for it in top:
+        mult = it['kr'] / (it['jp'] * krw_per_yen)
+        name = it['en'] if lang == 'en' else it['ko']
+        rows.append(f'<tr><th scope="row">{esc(name)}<em>{esc(it["size"])} · {esc(it["ja"])}</em></th>'
+                    f'<td>{yen(it["jp"])}<em>{won(it["jp"] * krw_per_yen)}</em></td>'
+                    f'<td>{won(it["kr"])}</td><td class="hi">{multi(mult)}</td></tr>')
+
+    ntf = len(tf_shops)
+    title = (f'{city["ko"]} 쇼핑 매장 {n}곳 — 드럭스토어·돈키호테·다이소·면세'
+             if lang == 'ko' else
+             f'{city["en"]} drugstores & Daiso: {n} shops, hours, tax-free')
+    desc = (f'{city["ko"]} 드럭스토어·돈키호테·다이소 매장 {n}곳의 위치·영업시간·도보·면세 여부와 인기템 한국 대비 가격, '
+            f'5,500엔 면세 기준, 출국 체크리스트.'
+            if lang == 'ko' else
+            f'{n} drugstore, Don Quijote and Daiso shops in {city["en"]} with hours, walking times and '
+            f'tax-free status, plus popular items priced against Korea and the ¥5,500 tax-free line.')
+    h1 = f'{city["ko"]} 쇼핑 매장' if lang == 'ko' else f'{city["en"]} shopping shops'
+    h1_sub = (f'{n}곳 · 영업시간·면세·가격' if lang == 'ko' else f'{n} shops · hours · tax-free · prices')
+    hero = (f'{city["ko"]}에서 뭐가 어디서 싼가' if lang == 'ko'
+            else f'Where to buy what in {city["en"]}')
+
+    # ---- FAQ, everything derived from the app data
+    faqs = []
+    tf_names = ' · '.join(s['ko'] if lang == 'ko' else s['en'] for s in tf_shops)
+    ntf_names = ' · '.join(s['ko'] if lang == 'ko' else s['en'] for s in no_tf)
+    if lang == 'ko':
+        q1 = f'{city["ko"]}에서 면세가 되는 매장은 어디인가요?'
+        a1 = (f'게시된 면세 여부 기준으로 {n}곳 중 {ntf}곳입니다. ' + tf_names + '.')
+        if no_tf:
+            a1 += f' {ntf_names}는 면세 처리가 되지 않습니다.'
+        a1 += ' 면세는 같은 날 같은 매장에서 세전 5,000엔(세금 포함 5,500엔)을 넘겨야 환급 대상이 됩니다.'
+        faqs.append((q1, a1))
+
+        close = max(_close_min(s['h']) for s in shops)
+        late = [s['ko'] for s in shops if _close_min(s['h']) == close]
+        hh, mm = divmod(close, 60)
+        late_hours = '24시간' if close >= 24 * 60 else f'{hh:02d}:{mm:02d}'
+        faqs.append((f'{city["ko"]}에서 가장 늦게까지 여는 매장은?',
+                     f'가장 늦게까지 하는 곳은 {" · ".join(late)}입니다({late_hours}). '
+                     '나머지 매장은 대부분 19:45~23:00에 닫으니 저녁 일정 뒤에 들를 때 확인하세요.'))
+
+        near = [s for s in shops if s['w'] == min_walk]
+        faqs.append(('역에서 가장 가까운 매장은?',
+                     f'{near[0]["ko"]}({st_label(near[0], "ko")})가 도보 {min_walk}분입니다. '
+                     '같은 역에 여러 곳이 모여 있으면 도보가 짧은 곳부터 도는 편이 좋습니다.'))
+
+        daiso = [s['ko'] for s in shops if 'ダイソー' in s['ja']]
+        faqs.append(('다이소도 있나요?',
+                     (' · '.join(daiso) + ' — 110엔 균일 매장이 이 도시에 있습니다.') if daiso
+                     else '게시된 매장 중 이 도시에 다이소는 없습니다. 다른 도시 가이드에서 확인하세요.'))
+
+        faqs.append(('일본 소비세는 언제, 어떻게 돌려받나요?',
+                     '2026-11-01부터 매장에서 세금을 빼주지 않습니다. 세금 포함 가격으로 결제한 뒤 출국할 때 세관 확인을 거쳐 '
+                     '환급받습니다. 세전 5,000엔 이상을 같은 날 같은 매장에서 사야 하고, 구매일부터 90일 안에 출국해야 합니다.'))
+
+        faqs.append(('상비약을 한국에 가져갈 때 제한이 있나요?',
+                     '의약품은 1인당 수량 제한(보통 6개)이 있습니다. 이브 A정·이브 퀵 등 알릴이소프로필아세틸우레아(아프로날) '
+                     '성분 제품은 2025년 4월부터 국내 반입이 막혀 있으니 성분표를 확인하세요.'))
+    else:
+        q1 = f'Which {city["en"]} shops do tax-free?'
+        a1 = f'{ntf} of the {n} shops, on the tax-free flag shown here: ' + tf_names + '.'
+        if no_tf:
+            a1 += f' {ntf_names} does not.' if len(no_tf) == 1 else f' {ntf_names} do not.'
+        a1 += ' Tax-free needs ¥5,000 before tax (¥5,500 on a tax-included tag) at one shop on one day.'
+        faqs.append((q1, a1))
+
+        close = max(_close_min(s['hEn']) for s in shops)
+        late = [s['en'] for s in shops if _close_min(s['hEn']) == close]
+        hh, mm = divmod(close, 60)
+        late_hours = '24 hours' if close >= 24 * 60 else f'{hh:02d}:{mm:02d}'
+        faqs.append((f'Which shop in {city["en"]} stays open latest?',
+                     f'Open latest: {" · ".join(late)} ({late_hours}). Most others close between 19:45 and '
+                     '23:00, so check before adding one to an evening.'))
+
+        near = [s for s in shops if s['w'] == min_walk]
+        faqs.append(('Which shop is closest to a station?',
+                     f'{near[0]["en"]} ({near[0]["stEn"]}) at {min_walk} min on foot. Where several shops share '
+                     'a station, start with the shortest walk.'))
+
+        daiso = [s['en'] for s in shops if 'ダイソー' in s['ja']]
+        faqs.append(('Is there a Daiso?',
+                     (' · '.join(daiso) + ' — the flat ¥110 shop is in this city.') if daiso
+                     else 'None of the listed shops in this city is a Daiso; see another city guide.'))
+
+        faqs.append(('When and how is Japanese consumption tax refunded?',
+                     'Since 2026-11-01 the shop no longer deducts it. You pay the tax-included price, then claim it back after '
+                     'customs confirms the goods when you leave. One purchase of ¥5,000 before tax at one shop on one day '
+                     'qualifies, and you must depart within 90 days.'))
+
+        faqs.append(('Are there limits on bringing medicine into Korea?',
+                     'Medicine has a per-person quantity limit, usually six. EVE A and EVE Quick contain '
+                     'allylisopropylacetylurea (apronal) and Korea has blocked their import since April 2025 — check the '
+                     'ingredient panel.'))
+
+    ld = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {'@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'jpsave.com', 'item': ORIGIN + '/'},
+                {'@type': 'ListItem', 'position': 2, 'name': t['site'], 'item': ORIGIN + '/shopping/'},
+                {'@type': 'ListItem', 'position': 3, 'name': city[lang], 'item': canonical},
+            ]},
+            {'@type': 'WebPage', '@id': canonical + '#page', 'url': canonical, 'name': title,
+             'description': desc, 'inLanguage': lang, 'dateModified': TODAY,
+             'isPartOf': {'@type': 'WebSite', 'name': t['site'], 'url': ORIGIN + '/shopping/'},
+             'publisher': {'@type': 'Organization', 'name': 'jpsave.com', 'url': ORIGIN + '/'},
+             'about': {'@type': 'Thing', 'name': 'Drugstores, Don Quijote and Daiso shops in ' + city['en']}},
+            {'@type': 'ItemList', 'name': (f'{city["ko"]} 쇼핑 매장' if lang == 'ko'
+                                           else f'Shopping shops in {city["en"]}'),
+             'numberOfItems': n,
+             'itemListElement': [
+                 {'@type': 'ListItem', 'position': i, 'name': s['en'] if lang == 'en' else s['ko'],
+                  'url': 'https://www.google.com/maps/search/?api=1&query=' + quote(s['ja'])
+                         + '&query_place_id=' + quote(s['pid'])}
+                 for i, s in enumerate(shops, 1)]},
+            {'@type': 'FAQPage', 'inLanguage': lang, 'mainEntity': [
+                {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}
+                for q, a in faqs]},
+        ],
+    }
+
+    faq_html = ''.join(f'<details><summary>{esc(q)}</summary><p class="a">{esc(a)}</p></details>' for q, a in faqs)
+    rule_html = ''.join(f'<li><b>{esc(k)}</b> — {esc(v)}</li>' for k, v in rules[lang])
+    prep_html = ''.join(f'<li><b>{esc(k)}</b> — {esc(v)}</li>' for k, v in preps[lang])
+    tips_html = ''.join(f'<li>{esc(x)}</li>' for x in c['tips_ko' if lang == 'ko' else 'tips_en'])
+    shop_html = shop_cards_shopping(shops, lang)
+    hotel_html = hotel_cards_shopping(hotels, slug, lang)
+    nav = city_nav('shopping', slug, lang, {s: len([x for x in shops_all if x['city'] == CITY[s]['ko']]) for s in CITY},
+                   len(shops_all))
+    app_href = f'/shopping/en/?city={slug}' if lang == 'en' else f'/shopping/?city={slug}'
+    note = t['price_note'].replace('2026-11-29', rate_date)
+
+    return page_shell(
+        tool='shopping', lang=lang, slug=slug, title=title, desc=desc, canonical=canonical,
+        ko_url=ko_url, en_url=en_url, ld=ld, h1=h1, h1_sub=h1_sub,
+        hero_pill=('정보 도우미 · 알선 아님' if lang == 'ko' else 'Information only · not a broker'),
+        meta_note=t['checked'].replace('2026-11-29', rate_date),
+        hero_h2=hero, hero_sub=c['kicker_ko' if lang == 'ko' else 'kicker_en'],
+        stats=[(t['stat1'], f'{n}곳' if lang == 'ko' else str(n)),
+               (t['stat2'], f'{ntf}곳' if lang == 'ko' else str(ntf)),
+               (t['stat3'], f'{min_walk}분' if lang == 'ko' else f'{min_walk} min')],
+        lead=c['lead_ko' if lang == 'ko' else 'lead_en'],
+        body=f"""
+  <h3 class="sec">{esc(t['shop_sec'])} <small>{n}{'곳' if lang == 'ko' else ' shops'} · {esc(c['kicker_ko'] if lang == 'ko' else c['kicker_en'])}</small></h3>
+  {shop_html}
+
+  <h3 class="sec">{esc(t['price_sec'])} <small>{esc(t['price_sub'])}</small></h3>
+  <div class="tbl-wrap"><table class="cmp">
+    <thead><tr><th scope="col">{esc(t['item_col'])}</th><th scope="col">{esc(t['jp_col'])}</th><th scope="col">{esc(t['kr_col'])}</th><th scope="col">{esc(t['cmp_col'])}</th></tr></thead>
+    <tbody>{''.join(rows)}</tbody>
+  </table></div>
+  <p class="tbl-note">{esc(note)} <a href="/shopping/{'' if lang == 'ko' else 'en/'}?tab=items">{esc('인기템 20종 전체 보기' if lang == 'ko' else 'All 20 items in the app')}</a></p>
+
+  <h3 class="sec">{esc(city['ko'] if lang == 'ko' else city['en'])}{'에서 살 때 확인할 것' if lang == 'ko' else ': before you go'} <small>{esc(t['shop_sub'])}</small></h3>
+  <div class="box"><ul>{tips_html}</ul></div>
+
+  <h3 class="sec">{esc(t['rule_sec'])} <small>{esc(t['rule_sub'])}</small></h3>
+  <div class="box"><ul>{rule_html}</ul></div>
+
+  <h3 class="sec">{esc(t['prep_sec'])} <small>{esc(t['prep_sub'])}</small></h3>
+  <div class="box"><ul>{prep_html}</ul></div>
+
+  <h3 class="sec">{esc(t['hotel_sec'])} <small>{esc(t['hotel_sub'])}</small></h3>
+  {hotel_html}
+  <p class="tbl-note">{esc(t['hotel_note'])}</p>
+
+  <h3 class="sec">{esc(t['faq_sec'])} <small>FAQ</small></h3>
+  <div class="faq">{faq_html}</div>
+
+  <div class="cta">
+    <b>{esc(t['app_cta_b'].format(city=city[lang]))}</b>
+    <p>{esc(t['app_cta_p'])}</p>
+    <a href="{app_href}">{esc(t['app_cta_a'].format(city=city[lang]))} {SVG_ARROW}</a>
+  </div>
+
+  <nav class="citynav" aria-label="{esc(t['nav_title'])}">
+    <h3 class="sec" style="margin-top:0">{esc(t['nav_title'])}</h3>
+    <div class="row">{nav}</div>
+  </nav>
+
+  <p class="foot">{esc(t['foot'])}<br><a href="/privacy/">{esc(t['privacy'])}</a></p>""",
+    )
 
 
 def quote(s: str) -> str:
@@ -1279,7 +1813,7 @@ def build_pokemon_page(slug, lang, shops_all, cards, rate_date):
 
 
 def city_nav(tool, slug, lang, counts, total):
-    t = WH[lang] if tool == 'whisky' else PK[lang]
+    t = WH[lang] if tool == 'whisky' else (SH[lang] if tool == 'shopping' else PK[lang])
     out = []
     for s, city in CITY.items():
         href = f'/{tool}/en/{s}/' if lang == 'en' else f'/{tool}/{s}/'
@@ -1294,11 +1828,12 @@ def city_nav(tool, slug, lang, counts, total):
 def page_shell(*, tool, lang, slug, title, desc, canonical, ko_url, en_url, ld, h1, h1_sub,
                hero_pill, hero_h2, hero_sub, stats, lead, body, meta_note):
     theme = CSS % THEME[tool]
-    t = WH[lang] if tool == 'whisky' else PK[lang]
+    t = WH[lang] if tool == 'whisky' else (SH[lang] if tool == 'shopping' else PK[lang])
     router = '' if lang == 'en' else lang_router(tool, slug)
     og_img = f'{ORIGIN}/img/og/{tool}-{"en" if lang == "en" else "ko"}.png'
     icon = '/pokemon-cards/icon.svg' if tool == 'pokemon-cards' else '/jpsave-logo.png'
-    logo = ('/pokemon-cards/icon.svg' if tool == 'pokemon-cards' else '/img/icon-whisky-3d.webp')
+    logo = ('/pokemon-cards/icon.svg' if tool == 'pokemon-cards'
+            else ('/img/icon-shopping-3d.webp' if tool == 'shopping' else '/img/icon-whisky-3d.webp'))
     switch_ko = 'lang-btn' if lang == 'en' else 'lang-btn is-active'
     switch_en = 'lang-btn is-active' if lang == 'en' else 'lang-btn'
     lang_attr = 'lang="en" data-page-lang="en"' if lang == 'en' else 'lang="ko" data-page-lang="ko"'
@@ -1306,6 +1841,7 @@ def page_shell(*, tool, lang, slug, title, desc, canonical, ko_url, en_url, ld, 
     stats_html = ''.join(f'<div class="stat"><span>{esc(k)}</span><strong>{esc(v)}</strong></div>'
                          for k, v in stats)
     home = 'jpsave.com'
+    body = body.replace('  <p class="foot">', cross_tool(slug, lang, tool) + '  <p class="foot">', 1)
     return f"""<!DOCTYPE html>
 <html {lang_attr}>
 <head>
@@ -1386,6 +1922,7 @@ def page_shell(*, tool, lang, slug, title, desc, canonical, ko_url, en_url, ld, 
 def main():
     w_shops, w_prices, w_rate, w_rate_date = load_whisky()
     p_shops, p_cards = load_pokemon()
+    s_shops, s_items, s_hotels, s_rules, s_preps, s_rate, s_rate_date = load_shopping()
     written = []
     for slug in CITY:
         for lang in ('ko', 'en'):
@@ -1404,6 +1941,16 @@ def main():
                 path = REPO / 'pokemon-cards' / 'en' / slug / 'index.html'
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(build_pokemon_page(slug, lang, p_shops, p_cards, w_rate_date), 'utf-8')
+            written.append(path)
+    for slug in CITY:
+        for lang in ('ko', 'en'):
+            if lang == 'ko':
+                path = REPO / 'shopping' / slug / 'index.html'
+            else:
+                path = REPO / 'shopping' / 'en' / slug / 'index.html'
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(build_shopping_page(slug, lang, s_shops, s_items, s_hotels, s_rules,
+                                                s_preps, s_rate, s_rate_date), 'utf-8')
             written.append(path)
     print(f'wrote {len(written)} pages')
     for p in written:
