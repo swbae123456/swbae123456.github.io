@@ -221,16 +221,16 @@
   .page-bg::after{
     content:"";position:absolute;inset:0;
     background:
-      url("pikachu-bg.png") no-repeat right -96px top 92px/340px auto,
-      url("pikachu-bg.png") no-repeat left -110px bottom 6px/280px auto;
+      url("pikachu-bg.webp") no-repeat right -96px top 92px/340px auto,
+      url("pikachu-bg.webp") no-repeat left -110px bottom 6px/280px auto;
     opacity:.18;
   }
   /* wide screens: keep the art beside the 480px column instead of the far window edge */
   @media (min-width:560px){
     .page-bg::after{
       background:
-        url("pikachu-bg.png") no-repeat right calc(50% - 336px) top 92px/340px auto,
-        url("pikachu-bg.png") no-repeat left calc(50% - 350px) bottom 6px/280px auto;
+        url("pikachu-bg.webp") no-repeat right calc(50% - 336px) top 92px/340px auto,
+        url("pikachu-bg.webp") no-repeat left calc(50% - 350px) bottom 6px/280px auto;
     }
   }
   @media (min-width:560px){
@@ -1725,7 +1725,7 @@
     state.view = v === 'list' ? 'list' : 'grid';
     save('pcr_view', state.view);
     syncView();
-    renderMovers(); renderRank();
+    renderTab(state.tab);
   }
   var IMG_PH = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 90" width="64" height="90"><rect width="64" height="90" rx="9" fill="none"/><circle cx="32" cy="45" r="15.5" fill="none" stroke="#c7d2fe" stroke-width="2.6"/><path d="M16.5 45h31" stroke="#c7d2fe" stroke-width="2.6"/><circle cx="32" cy="45" r="4.4" fill="#c7d2fe"/></svg>');
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
@@ -1880,8 +1880,10 @@
     if (DATA) {
       $('pillCards').innerHTML = t('pillCards') + ' <b>' + nf(DATA.meta.cardCount) + '</b>';
       buildEraChips(); buildSetSelect(); buildSortSelects();
-      renderMovers(); renderRank(); renderPsa(); renderFx(); renderBag(); renderHot();
+      /* 지연 렌더: 첫 화면(카드숍)은 위에서 이미 그렸고, 나머지 탭은 그 탭을 열 때 그린다.
+         언어·통화가 바뀌면 지금 열려 있는 탭만 다시 그린다(다른 탭은 열 때 새 언어로 그려진다). */
     }
+    renderTab(state.tab === 'shops' ? null : state.tab);
     if (fromUser) {
       save('pcr_lang', lang);
       try {
@@ -1910,15 +1912,34 @@
     });
     applyLang(state.lang, false);
     $('moverRows').innerHTML = '<div class="card pad small muted">' + esc(t('loading')) + '</div>';
+    bootData();
+  }
 
+  /* 첫 화면(카드숍)이 먼저 페인트되도록 카드 데이터는 idle 로 미적재한다.
+     Slow 4G 에서 1.3MB cards.json 이 첫 화면 자산(폰트·배경)과 대역폭을 다투지 않게 한다.
+     ?tab=·#hash 로 카드 탭을 바로 여는 딥링크는 데이터가 먼저 필요하므로 즉시 받는다. */
+  function bootData() {
+    var want = null;
+    try { want = new URLSearchParams(location.search).get('tab'); } catch (e) { want = null; }
+    if (!want) {
+      var h = String(location.hash || '').replace(/^#(?:tab[-=])?/, '');
+      if (h && /^[a-z]+$/.test(h)) want = h;
+    }
+    if (want && want !== 'shops' && document.getElementById('panel-' + String(want).toLowerCase())) { loadCards(); return; }
+    if (window.requestIdleCallback) requestIdleCallback(function () { loadCards(); }, { timeout: 1200 });
+    else setTimeout(loadCards, 60);
+  }
+
+  function loadCards() {
     fetch('cards.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
         DATA = d;
         /* 카드 이미지 경로(./img/…·img/…)를 루트 절대 경로로 — /pokemon-cards/en/ 같은
-           하위 경로에서도 이미지가 깨지지 않게 한다(tcgdex 절대 URL은 그대로). */
+           하위 경로에서도 이미지가 깨지지 않게 한다(tcgdex 절대 URL은 그대로).
+           고해상(imgh)은 데이터에 없으므로 img 에서 파생한다. */
         (d.cards || []).forEach(function (c) {
-          c.img = imgAbs(c.img); c.imgh = imgAbs(c.imgh);
+          c.img = imgAbs(c.img); c.imgh = imgAbs(c.imgh || highOf(c.img));
           cardsById[c.id] = c; (bySet[c.set] = bySet[c.set] || []).push(c);
         });
         Object.keys(d.sets).forEach(function (k) { setsById[k] = d.sets[k]; });
@@ -1943,7 +1964,7 @@
       .then(function (j) {
         if (j && j.result === 'success' && j.rates && j.rates.KRW && j.rates.JPY) {
           RATES.KRW = j.rates.KRW; RATES.JPY = j.rates.JPY; FX_TS = j.time_last_update_utc || ''; FX_LIVE = true;
-          renderFx(); renderMovers(); renderRank(); renderPsa(); renderBag(); renderHot();
+          renderTab(state.tab);
         }
       })
       .catch(function () { });
@@ -2500,9 +2521,14 @@
   }
 
   /* ---------------------------------------------------------------- zoom */
+  /* 고해상 이미지 경로 — cards.json 은 imgh 를 싣지 않는다(payload 경량화).
+     tcgdex 는 .../low.webp → .../high.webp, 로컬 카드 이미지는 .../x.webp → .../x-hd.webp. */
   function highOf(url) {
     if (!url) return '';
-    return String(url).replace(/\/low\.(webp|png)(\?.*)?$/, '/high.$1');
+    var s = String(url);
+    if (/\/low\.(webp|png|jpg)(\?.*)?$/.test(s)) return s.replace(/\/low\.(webp|png|jpg)(\?.*)?$/, '/high.$1');
+    if (/^(https?:)?\/\//.test(s)) return s;
+    return s.replace(/\.(webp|png|jpg)(\?.*)?$/, '-hd.$1');
   }
   function openZoom(high, low) {
     var im = $('zoomImg');
@@ -2596,12 +2622,20 @@
       if (b) { b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); }
     });
     syncMidTabs(tab);
-    if (tab === 'rank') { buildSetSelect(); renderHot(); renderRank(); }
-    if (tab === 'psa') renderPsa();
-    if (tab === 'fx') renderFx();
-    if (tab === 'bag') renderBag();
-    if (tab === 'shops') { buildShopChips(); renderShops(); }
+    renderTab(tab);
     window.scrollTo(0, 0);
+  }
+
+  /* 탭 하나만 그린다 — 부트·언어/통화 변경·탭 열기가 모두 이 함수를 쓴다.
+     (기존에는 부트마다 6개 섹션을 전부 그렸는데, 첫 화면은 카드숍 탭이라 그 비용이 그대로 낭비였다.) */
+  function renderTab(tab) {
+    if (!tab) return;
+    if (tab === 'movers') { if (!DATA) return; renderMovers(); }
+    else if (tab === 'rank') { if (!DATA) return; buildSetSelect(); renderHot(); renderRank(); }
+    else if (tab === 'psa') { if (!DATA) return; renderPsa(); }
+    else if (tab === 'fx') renderFx();
+    else if (tab === 'bag') { if (DATA || !state.bag.length) renderBag(); }
+    else if (tab === 'shops') { buildShopChips(); renderShops(); }
   }
 
 
@@ -2685,7 +2719,7 @@
     if (curBtn) {
       state.cur = curBtn.getAttribute('data-cur'); save('pcr_cur', state.cur);
       Array.prototype.forEach.call(document.querySelectorAll('.cur-btn'), function (b) { b.classList.toggle('is-active', b === curBtn); });
-      renderMovers(); renderRank(); renderPsa(); renderFx(); renderBag(); renderHot(); return;
+      renderTab(state.tab); return;
     }
     var fxBtn = tgt.closest ? tgt.closest('[data-fx]') : null;
     if (fxBtn) { state.fxAmount = Number(fxBtn.getAttribute('data-fx')); $('fxAmount').value = nf(state.fxAmount); renderFx(); return; }

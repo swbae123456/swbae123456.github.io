@@ -175,7 +175,12 @@ PAGES = [
             ],
         },
         'faq': 'qa',
+        # 지연 렌더(2026-12-07) 이후: 탭을 차례로 열어 각 패널을 채운 뒤 카드숍 탭으로 돌아와 야 사진을 뜼는다.
+        # 그래야 EN 정적 HTML 에도 급등락·랭킹·PSA·환율·보관함 마크업이 그대로 남는다(기존과 동일한 SSR 양).
         'ready': "document.querySelectorAll('#rankRows > *').length > 3",
+        'build_query': '?tab=rank',
+        'pre': ['.mid-tab[data-tab="rank"]', '.mid-tab[data-tab="movers"]', '.mid-tab[data-tab="psa"]',
+                '.mid-tab[data-tab="fx"]', '.mid-tab[data-tab="bag"]', '.mid-tab[data-tab="shops"]'],
     },
 ]
 
@@ -437,9 +442,12 @@ def main():
                 errs = []
                 page.on('console', lambda m, e=errs: e.append(m.text) if m.type == 'error' else None)
                 page.on('pageerror', lambda ex, e=errs: e.append('pageerror: ' + str(ex)))
-                url = f'http://127.0.0.1:{port}/{cfg["base"] + "/" if cfg["base"] else ""}{cfg["slug"]}/'
+                url = f'http://127.0.0.1:{port}/{cfg["base"] + "/" if cfg["base"] else ""}{cfg["slug"]}/' + cfg.get('build_query', '')
                 page.goto(url, wait_until='load', timeout=45000)
                 page.wait_for_function(cfg['ready'], timeout=20000)
+                for sel in cfg.get('pre', []):
+                    page.click(sel)
+                    page.wait_for_timeout(500)
                 page.wait_for_timeout(600)
                 faq = page.evaluate(FAQ_JS, cfg['faq']) if cfg['faq'] else []
                 en_url = ORIGIN + '/' + (cfg['base'] + '/' if cfg['base'] else '') + cfg['slug'] + '/'
