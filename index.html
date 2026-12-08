@@ -288,6 +288,29 @@
     --pill-shadow: rgba(220, 38, 38, .55);
   }
 
+  /* 도시별 가이드 인덱스로 가는 한 줄 카드 */
+  .guides {
+    display: flex; align-items: center; gap: 11px;
+    margin-top: 16px; padding: 13px 15px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; box-shadow: var(--shadow);
+    text-decoration: none; color: inherit;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .guides:active { transform: scale(.99); }
+  .guides:hover { border-color: var(--indigo-line); }
+  .guides-ico {
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 11px;
+    display: grid; place-items: center; font-size: 19px; line-height: 1;
+    background: var(--indigo-soft); border: 1px solid var(--indigo-line);
+  }
+  .guides-tx { flex: 1 1 auto; min-width: 0; display: block; }
+  .guides-tx b { display: block; font-size: 14.5px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); line-height: 1.3; }
+  .guides-tx span { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+  .guides-arw { flex: 0 0 auto; font-size: 15px; font-weight: 800; color: var(--indigo); }
+  .guides:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+
   footer {
     margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
     font-size: 11.5px; line-height: 1.7; color: var(--muted);
@@ -450,6 +473,14 @@
 
   </div>
 
+  <a class="guides" href="/guides/" id="guidesLink">
+    <span class="guides-ico" aria-hidden="true">🗂️</span>
+    <span class="guides-tx">
+      <b data-i18n="guideT">도시별 가이드 24페이지</b>
+      <span data-i18n="guideS">도쿄·오사카·후쿠오카를 도구별·도시별로 한눈에</span>
+    </span>
+    <span class="guides-arw" aria-hidden="true">→</span>
+  </a>
 
   <footer>
     <p data-i18n="foot1">네 사이트 모두 판매·중개·의료 알선을 하지 않는 정보 사이트입니다. 시세와 공개가는 조회 시점 기준이며 실제 거래가와 다를 수 있습니다.</p>
@@ -500,6 +531,8 @@
       pcChip1: '카드 시세',
       pcChip2: '카드샵 23곳',
       pcChip3: 'PSA 10',
+      guideT: '도시별 가이드 24페이지',
+      guideS: '도쿄·오사카·후쿠오카를 도구별·도시별로 한눈에',
       open: '바로 열기',
       foot1: '네 사이트 모두 판매·중개·의료 알선을 하지 않는 정보 사이트입니다. 시세와 공개가는 조회 시점 기준이며 실제 거래가와 다를 수 있습니다.',
       foot2: '투약 결정은 반드시 의료진과 상담하세요. 카드·위스키 가격은 참고용이며 투자 권유가 아닙니다.',
@@ -543,6 +576,8 @@
       pcChip1: 'Card prices',
       pcChip2: '23 card shops',
       pcChip3: 'PSA 10',
+      guideT: 'All 24 city guides',
+      guideS: 'Tokyo, Osaka and Fukuoka, by tool and by city',
       open: 'Open',
       foot1: 'All four sites are informational only — no sales, brokerage or medical referrals. Prices are as published when checked and may differ from what you are charged.',
       foot2: 'Talk to a doctor before any decision about medication. Card and whisky prices are for reference only and are not investment advice.',
@@ -609,6 +644,9 @@
       var gp = card.querySelector('.go-path');
       if (gp) gp.textContent = 'jpsave.com' + base + sfx;
     });
+    /* 도시별 가이드 인덱스도 같은 언어 주소로 */
+    var gl = $('guidesLink');
+    if (gl) gl.setAttribute('href', '/guides/' + sfx);
     $('langKo').classList.toggle('is-active', l === 'ko');
     $('langEn').classList.toggle('is-active', l === 'en');
     $('langKo').setAttribute('aria-pressed', l === 'ko' ? 'true' : 'false');
@@ -642,7 +680,7 @@
     location.href = langPath(l) + (qs ? (qs.charAt(0) === '?' ? qs : '?' + qs) : '') + (location.hash || '');
   }
   /* 영어 화면에서 사이트 안 상호 링크(홈·네 도구)는 /en/ 짝으로 보낸다 */
-  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1 };
+  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1, '/guides/': 1 };
   function localizeSiteLinks() {
     if ((document.documentElement.getAttribute('data-page-lang') || 'ko') !== 'en') return;
     var as = document.querySelectorAll('a[href]'), host = location.hostname;

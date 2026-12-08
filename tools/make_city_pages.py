@@ -23,7 +23,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://jpsave.com'
-TODAY = '2026-12-06'
+TODAY = '2026-12-08'
 
 
 # --------------------------------------------------------------- JS literals
@@ -793,9 +793,13 @@ def cross_tool(slug, lang, current):
         head = f'{city["ko"]} 하나로 보기'
     else:
         head = f'Plan {city["en"]} in one place'
+    more = ('가이드 전체 보기 · 24페이지' if lang == 'ko' else 'All city guides · 24 pages')
+    all_href = '/guides/en/' if lang == 'en' else '/guides/'
+    more_aria = '가이드 전체 보기' if lang == 'ko' else 'All city guides'
     return (f'<nav class="xtool" aria-label="{esc(title)}">\n'
             f'  <h3 class="sec">{esc(title)} <small>· {esc(head)}</small></h3>\n'
             f'  <div class="xt-grid">{"".join(cards)}</div>\n'
+            f'  <a class="xt-all" href="{all_href}" aria-label="{esc(more_aria)}">{esc(more)} →</a>\n'
             f'</nav>\n')
 
 
@@ -920,6 +924,8 @@ table.cmp td.lo{font-weight:800;color:#15803d}
 .xt-card b{display:block;margin-top:3px;font-size:12.5px;letter-spacing:-.02em;color:var(--ink)}
 .xt-card em{display:block;margin-top:2px;font-style:normal;font-size:10.5px;line-height:1.45;color:var(--muted);font-weight:600}
 .xt-card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.xt-all{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;padding:9px 12px;border-radius:12px;border:1px dashed var(--line);background:#fff;font-size:11.5px;font-weight:800;color:var(--brand-2);letter-spacing:-.02em}
+.xt-all:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 /* 쇼핑 숙소 카드 */
 .htl{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
 .htl img{display:block;width:100%%;height:auto;aspect-ratio:320/200;object-fit:cover;background:#eef0f6}

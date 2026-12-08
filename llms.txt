@@ -46,14 +46,23 @@
 
 - URL: https://jpsave.com/pokemon-cards/ · English: https://jpsave.com/pokemon-cards/en/
 - 23 card shops in Tokyo, Osaka and Fukuoka with location, directions and copy-ready Japanese shop names.
-- Set-by-set and era price views over 28 sets and 3,754 cards (snapshot 2026-12-02, refreshed daily), PSA 10 graded versus raw card prices, and a movers list of recent gains and drops.
+- Set-by-set and era price views over 28 sets and 3,759 cards (snapshot 2026-12-08, refreshed daily), PSA 10 graded versus raw card prices, and a movers list of recent gains and drops.
 - A personal collection box saved on the device, and a JPY/KRW/USD converter.
 - City guide pages, each listing only that city's shops with location, hours, walking time and what they carry (sealed packs, singles, PSA-graded cards, gacha, play space), the top card prices ungraded vs PSA 10, and 4 city FAQs:
   Tokyo `https://jpsave.com/pokemon-cards/tokyo/` (EN `https://jpsave.com/pokemon-cards/en/tokyo/`), Osaka `/pokemon-cards/osaka/` (EN `/pokemon-cards/en/osaka/`), Fukuoka `/pokemon-cards/fukuoka/` (EN `/pokemon-cards/en/fukuoka/`).
 
+## All city guides (one index page)
+
+- Korean: https://jpsave.com/guides/ · English: https://jpsave.com/guides/en/
+- One page listing every city guide the four tools publish: 12 guides (Tokyo, Osaka and Fukuoka × shopping, mounjaro, whisky, Pokémon cards) in Korean and the same 12 in English, 24 pages in all.
+- Grouped by tool first (a card per city with the figures that guide actually contains: shop or clinic count, tax-free shops, shortest walk from a station, stations covered, lowest published 2.5 mg and 5 mg price, Korean-language consultation count, PSA-graded and sealed-pack shop counts) and then by city (the four tools for that city on one screen).
+- Every card links straight to that city's guide; each tool section also links to its full app. Shops and clinics listed across the guides: 61 shops (shopping 18, whisky 23, Pokémon cards 20) and 9 clinics.
+- Structured data: `BreadcrumbList`, `WebPage` and `ItemList` of the 12 Korean guides; `hreflang` pairs the Korean and English index; its own 1200×630 OG image.
+- The home page, all four tool apps and every city guide link to this index (city guides via a “가이드 전체 보기 · 24페이지” button under the same-city cross cards).
+
 ## Pages and technical notes
 
-- Home: https://jpsave.com/ (Korean) · https://jpsave.com/en/ (English) — lists the four tools in this order: shopping, mounjaro, whisky, Pokémon cards
+- Home: https://jpsave.com/ (Korean) · https://jpsave.com/en/ (English) — lists the four tools in this order: shopping, mounjaro, whisky, Pokémon cards, and links to the all-guides index
 - Privacy policy and disclaimer: https://jpsave.com/privacy/ — no personal data collected, no cookies, anonymous GoatCounter traffic counts, affiliate disclosure (Coupang Partners; eSIM, Skyliner and hotels via 3ha.in), and medical/investment/customs disclaimers.
 - Sitemap: https://jpsave.com/sitemap.xml
 - Static HTML pages, no runtime build and no CDN required; each tool has its own page and the four are cross-linked by a quick switcher at the top. The `/en/` pages are pre-rendered English copies generated from the Korean source with `tools/build_en_pages.py`, so they serve English text to crawlers before any JavaScript runs.

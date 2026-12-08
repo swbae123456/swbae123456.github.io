@@ -1079,7 +1079,7 @@
       <p id="footSources"></p>
       <p id="footHours"></p>
       <p id="footDisclaimer"></p>
-      <p><a href="/">jpsave.com</a> · <a href="/Japan-mounjaro-helper/" id="footJmh">일본 마운자로 방문 도우미</a> · <a href="/pokemon-cards/" id="footPk">포켓몬 카드샵 방문 도우미</a> · <a href="/whisky/" id="footWh">일본 위스키 방문 도우미</a></p>
+      <p><a href="/">jpsave.com</a> · <a href="/Japan-mounjaro-helper/" id="footJmh">일본 마운자로 방문 도우미</a> · <a href="/pokemon-cards/" id="footPk">포켓몬 카드샵 방문 도우미</a> · <a href="/whisky/" id="footWh">일본 위스키 방문 도우미</a> · <a href="/guides/" data-en-tx="All 24 city guides">도시별 가이드</a></p>
       <p><a href="/privacy/" id="footPolicy">개인정보처리방침 · 면책</a></p>
     </footer>
   </main>
@@ -2247,7 +2247,7 @@
     location.href = langPath(l) + (qs ? (qs.charAt(0) === '?' ? qs : '?' + qs) : '') + (location.hash || '');
   }
   /* 영어 화면에서 사이트 안 상호 링크(홈·네 도구)는 /en/ 짝으로 보낸다 */
-  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1 };
+  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1, '/guides/': 1 };
   function localizeSiteLinks() {
     if ((document.documentElement.getAttribute('data-page-lang') || 'ko') !== 'en') return;
     var as = document.querySelectorAll('a[href]'), host = location.hostname;
