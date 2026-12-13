@@ -319,6 +319,57 @@
   .guides-arw { flex: 0 0 auto; font-size: 15px; font-weight: 800; color: var(--indigo); }
   .guides:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
 
+  /* ---- 사이트 소개: 무엇을 하는 사이트인지·출처·갱신 기준·이용 안내 ---- */
+  .about {
+    margin-top: 22px; padding: 19px 17px 17px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .about-kicker {
+    margin: 0; font-size: 10px; font-weight: 800; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--brand); line-height: 1.2;
+  }
+  .about h2 {
+    margin: 7px 0 0; font-size: 18.5px; font-weight: 800; letter-spacing: -.03em;
+    line-height: 1.32; color: var(--ink); word-break: keep-all;
+    -webkit-text-wrap: balance; text-wrap: balance;
+  }
+  .about-p {
+    margin: 10px 0 0; font-size: 13.5px; line-height: 1.72; color: var(--ink-2);
+    word-break: keep-all;
+  }
+  .about-grid { display: grid; gap: 9px; margin-top: 15px; }
+  .about-card {
+    background: var(--line-soft); border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px 13px 11px;
+  }
+  .about-card h3 {
+    margin: 0; display: flex; align-items: flex-start; gap: 6px;
+    font-size: 12.5px; font-weight: 800; letter-spacing: -.02em;
+    line-height: 1.4; color: var(--ink); word-break: keep-all;
+  }
+  .about-card h3 .em { font-size: 12.5px; line-height: 1.4; flex: 0 0 auto; }
+  .about-card ul { margin: 8px 0 0; padding: 0; list-style: none; }
+  .about-card li {
+    position: relative; padding-left: 12px;
+    font-size: 12.5px; line-height: 1.62; color: var(--ink-2);
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  .about-card li + li { margin-top: 5px; }
+  .about-card li::before {
+    content: ""; position: absolute; left: 2px; top: 8px;
+    width: 4px; height: 4px; border-radius: 50%; background: var(--muted); opacity: .65;
+  }
+  .about-note {
+    margin: 13px 0 0; padding-top: 12px; border-top: 1px solid var(--line-soft);
+    font-size: 11.8px; line-height: 1.7; color: var(--muted); word-break: keep-all;
+  }
+  .about-note a {
+    color: var(--ink-2); font-weight: 700; text-decoration: none;
+    border-bottom: 1px solid var(--line); padding-bottom: 1px;
+  }
+  .about-note a:hover { color: var(--brand); border-color: var(--brand); }
+
   footer {
     margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
     font-size: 11.5px; line-height: 1.7; color: var(--muted);
@@ -361,6 +412,8 @@
     .app.mounjaro { --dot: #2dd4bf; --accent-line: rgba(45, 212, 191, .5); }
     .app.whisky   { --dot: #fbbf24; --accent-line: rgba(251, 191, 36, .5); }
     .app.pokemon  { --dot: #f87171; --accent-line: rgba(248, 113, 113, .5); }
+    .about-card { background: rgba(255, 255, 255, .05); }
+    .about-note a { color: #cbd5e1; border-color: rgba(255, 255, 255, .22); }
     .app .ico {
       box-shadow: 0 10px 22px -8px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .16);
     }
@@ -491,6 +544,40 @@
     <span class="guides-arw" aria-hidden="true">→</span>
   </a>
 
+  <section class="about" aria-labelledby="aboutTitle">
+    <p class="about-kicker" data-i18n="aboutKicker">ABOUT JPSAVE</p>
+    <h2 id="aboutTitle" data-i18n="aboutTitle">What does jpsave.com do?</h2>
+    <p class="about-p" data-i18n="aboutP1">A free set of information tools for checking prices before you travel or shop in Japan: published prices for 11 mounjaro clinics, Pokémon card market prices with 23 card shops, whisky prices and duty-free math, and prices for popular Don Quijote and drugstore items.</p>
+    <p class="about-p" data-i18n="aboutP2">All four tools work the same way. Type a card, whisky or item name, or pick a city, and published prices, shop locations and opening hours appear as cards. The 24 city guides for Tokyo, Osaka and Fukuoka are built from the same data.</p>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3><span class="em" aria-hidden="true">📚</span><span data-i18n="aboutSrcT">Where the prices and shop details come from</span></h3>
+        <ul>
+          <li data-i18n="aboutSrc1">Pokémon cards: market prices published by the TCGdex API and PriceCharting; exchange rates from a public rates API</li>
+          <li data-i18n="aboutSrc2">Mounjaro: treatment prices and doses each clinic publishes on its official site</li>
+          <li data-i18n="aboutSrc3">Whisky and shopping: prices and opening hours from each shop’s official information; duty-free limits from published rules</li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <h3><span class="em" aria-hidden="true">🔄</span><span data-i18n="aboutUpdT">How often it is updated</span></h3>
+        <ul>
+          <li data-i18n="aboutUpd1">Card prices are refreshed every day at 09:00 KST</li>
+          <li data-i18n="aboutUpd2">Clinic published prices are checked against official pages once a week (Monday)</li>
+          <li data-i18n="aboutUpd3">Shop prices and opening hours are updated when a change appears in the official information</li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <h3><span class="em" aria-hidden="true">📄</span><span data-i18n="aboutUseT">What using it costs</span></h3>
+        <ul>
+          <li data-i18n="aboutUse1">No account, sign-in or install — it is free</li>
+          <li data-i18n="aboutUse2">Informational only: no sales, brokerage or medical referrals</li>
+          <li data-i18n="aboutUse3">No personal data is stored on a server (your card collection stays on your device)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="about-note"><span data-i18n="aboutNote">This site is free and runs on ads and a few affiliate links. Prices are as published when checked and may differ from what you are charged; talk to a doctor before any decision about medication. Details are in the</span> <a href="/privacy/"><span data-i18n="aboutNoteLink">privacy &amp; disclaimer</span></a><span data-i18n="aboutNoteEnd"> page.</span></p>
+  </section>
+
   <footer>
     <p data-i18n="foot1">All four sites are informational only — no sales, brokerage or medical referrals. Prices are as published when checked and may differ from what you are charged.</p>
     <p data-i18n="foot2">Talk to a doctor before any decision about medication. Card and whisky prices are for reference only and are not investment advice.</p>
@@ -542,6 +629,25 @@
       pcChip3: 'PSA 10',
       guideT: '도시별 가이드 24페이지',
       guideS: '도쿄·오사카·후쿠오카를 도구별·도시별로 한눈에',
+      aboutKicker: 'ABOUT JPSAVE',
+      aboutTitle: 'jpsave.com, 어떤 사이트인가요?',
+      aboutP1: '일본 여행·쇼핑 전에 값을 미리 확인하려고 만든 무료 정보 도구입니다. 마운자로 클리닉 11곳의 공개가 비교, 포켓몬 카드 시세와 카드샵 23곳, 위스키 시세와 면세 계산, 돈키호테·드럭스토어 인기템 가격을 한곳에서 봅니다.',
+      aboutP2: '네 도구 모두 같은 방식입니다. 검색창에 카드·위스키·아이템 이름을 넣거나 도시를 고르면 공개된 가격과 매장 위치·영업시간이 카드로 나옵니다. 도쿄·오사카·후쿠오카 도시별 가이드 24페이지도 같은 데이터로 묶었습니다.',
+      aboutSrcT: '가격·매장 정보의 출처',
+      aboutSrc1: '포켓몬 카드: TCGdex API와 PriceCharting이 공개한 시장가, 환율은 공개 환율 API 값',
+      aboutSrc2: '마운자로: 각 클리닉이 공식 홈페이지에 올린 진료비·용량',
+      aboutSrc3: '위스키·쇼핑: 각 매장 공식 안내의 가격·영업시간, 면세 한도는 공개된 제도 기준',
+      aboutUpdT: '갱신 기준',
+      aboutUpd1: '카드 시세는 매일 09:00(KST)에 새로 받아 반영',
+      aboutUpd2: '클리닉 공개가는 주 1회(월요일) 공식 페이지와 대조',
+      aboutUpd3: '매장 가격·영업시간은 공식 안내가 바뀐 것을 확인하면 그때 반영',
+      aboutUseT: '이용 안내',
+      aboutUse1: '회원가입·로그인·설치 없이 무료로 이용',
+      aboutUse2: '판매·중개·의료 알선을 하지 않는 정보 사이트',
+      aboutUse3: '서버에 개인정보를 저장하지 않음(카드 보관함은 기기 안에만)',
+      aboutNote: '광고와 일부 제휴 링크로 운영되는 무료 사이트입니다. 시세·공개가는 확인한 시점 기준이라 실제 가격과 다를 수 있고, 투약 결정은 의료진과 상담하세요. 자세한 내용은',
+      aboutNoteLink: '개인정보처리방침·면책',
+      aboutNoteEnd: ' 페이지에 있습니다.',
       open: '바로 열기',
       foot1: '네 사이트 모두 판매·중개·의료 알선을 하지 않는 정보 사이트입니다. 시세와 공개가는 조회 시점 기준이며 실제 거래가와 다를 수 있습니다.',
       foot2: '투약 결정은 반드시 의료진과 상담하세요. 카드·위스키 가격은 참고용이며 투자 권유가 아닙니다.',
@@ -587,6 +693,25 @@
       pcChip3: 'PSA 10',
       guideT: 'All 24 city guides',
       guideS: 'Tokyo, Osaka and Fukuoka, by tool and by city',
+      aboutKicker: 'ABOUT JPSAVE',
+      aboutTitle: 'What does jpsave.com do?',
+      aboutP1: 'A free set of information tools for checking prices before you travel or shop in Japan: published prices for 11 mounjaro clinics, Pokémon card market prices with 23 card shops, whisky prices and duty-free math, and prices for popular Don Quijote and drugstore items.',
+      aboutP2: 'All four tools work the same way. Type a card, whisky or item name, or pick a city, and published prices, shop locations and opening hours appear as cards. The 24 city guides for Tokyo, Osaka and Fukuoka are built from the same data.',
+      aboutSrcT: 'Where the prices and shop details come from',
+      aboutSrc1: 'Pokémon cards: market prices published by the TCGdex API and PriceCharting; exchange rates from a public rates API',
+      aboutSrc2: 'Mounjaro: treatment prices and doses each clinic publishes on its official site',
+      aboutSrc3: 'Whisky and shopping: prices and opening hours from each shop\u2019s official information; duty-free limits from published rules',
+      aboutUpdT: 'How often it is updated',
+      aboutUpd1: 'Card prices are refreshed every day at 09:00 KST',
+      aboutUpd2: 'Clinic published prices are checked against official pages once a week (Monday)',
+      aboutUpd3: 'Shop prices and opening hours are updated when a change appears in the official information',
+      aboutUseT: 'Using the site',
+      aboutUse1: 'No account, sign-in or install \u2014 it is free',
+      aboutUse2: 'Informational only: no sales, brokerage or medical referrals',
+      aboutUse3: 'No personal data is stored on a server (your card collection stays on your device)',
+      aboutNote: 'This site is free and runs on ads and a few affiliate links. Prices are as published when checked and may differ from what you are charged; talk to a doctor before any decision about medication. Details are in the',
+      aboutNoteLink: 'privacy & disclaimer',
+      aboutNoteEnd: ' page.',
       open: 'Open',
       foot1: 'All four sites are informational only — no sales, brokerage or medical referrals. Prices are as published when checked and may differ from what you are charged.',
       foot2: 'Talk to a doctor before any decision about medication. Card and whisky prices are for reference only and are not investment advice.',
