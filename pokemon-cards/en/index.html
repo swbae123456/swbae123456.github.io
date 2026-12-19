@@ -890,7 +890,17 @@
   .promo-link:active{background:var(--brand-2)}
   .promo-note{margin-top:11px}
   .promo-empty{padding:22px 14px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7;background:var(--card);border:1px dashed var(--line);border-radius:16px}
-  .promo-load{padding:18px 14px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+  .promo-media{display:grid;gap:6px;margin:8px 0 2px;align-items:stretch}
+  .promo-media.n1{grid-template-columns:minmax(0,1fr)}
+  .promo-media.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .promo-media.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .promo-media.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .promo-shot{display:flex;align-items:center;justify-content:center;width:100%;padding:0;border:1px solid var(--tile-line);border-radius:12px;background:var(--tile);overflow:hidden;cursor:zoom-in;box-shadow:0 1px 2px rgba(15,23,42,.05);-webkit-tap-highlight-color:transparent}
+  .promo-shot img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
+  .promo-media.n1 .promo-shot{padding:6px}
+  .promo-media.n1 .promo-shot img{width:auto;max-width:100%;max-height:340px;margin:0 auto}
+  .promo-shot:active{opacity:.86}
+  .promo-shot:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
   @media (prefers-color-scheme: dark){
     .pb.pk{background:rgba(245,158,11,.18);color:#fcd34d;border-color:rgba(251,191,36,.38)}
     .pb.op{background:rgba(239,68,68,.2);color:#fca5a5;border-color:rgba(248,113,113,.4)}
@@ -899,6 +909,7 @@
     .pst.upcoming{background:rgba(99,102,241,.2);color:#c7d2fe;border-color:rgba(129,140,248,.4)}
     .pst.ending_soon{background:rgba(244,63,94,.2);color:#fda4af;border-color:rgba(251,113,133,.4)}
     .promo{background:var(--card);border-color:var(--line)}
+    .promo-shot{background:#1b2434;border-color:rgba(255,255,255,.1);box-shadow:none}
     .promo-card{color:#c7d2fe}
     .promo-link{background:#4f46e5;color:#fff}
     .promo-series button.is-active{background:#334155;color:var(--brand-2)}
@@ -2625,6 +2636,27 @@
   function promoLang(field, it) {
     return state.lang === 'en' ? (it[field + '_en'] || it[field + '_ko'] || '') : (it[field + '_ko'] || it[field + '_en'] || '');
   }
+  /* 프로모 카드/특전 사진 — ko 페이지는 './img/promo/…' 그대로, en(/pokemon-cards/en/)은 '/pokemon-cards/' 를 붙인다. */
+  function promoSrc(p) {
+    if (!p) return '';
+    var s = String(p);
+    if (/^(https?:)?\/\//.test(s) || s.charAt(0) === '/') return s;
+    s = s.replace(/^\.\//, '');
+    return (document.documentElement.getAttribute('data-page-lang') === 'en' ? '/pokemon-cards/' : '') + s;
+  }
+  function promoHd(p) {
+    return p ? promoSrc(String(p).replace(/\.(webp|png|jpg)$/i, '-hd.$1')) : '';
+  }
+  function promoShots(it) {
+    var list = (it.images && it.images.length ? it.images : (it.img ? [it.img] : [])).slice(0, 4);
+    if (!list.length) return '';
+    var alt = promoLang('card_name', it) || promoLang('title', it);
+    return '<div class="promo-media n' + list.length + '">' + list.map(function (p) {
+      var lo = promoSrc(p), hi = promoHd(p);
+      return '<button class="promo-shot" type="button" data-zoom data-zoom-high="' + esc(hi) + '" data-zoom-low="' + esc(lo) + '" aria-label="' + esc(t('zoomOpen')) + '">' +
+        '<img src="' + esc(lo) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"></button>';
+    }).join('') + '</div>';
+  }
   function syncPromoSeries() {
     var seg = $('promoSeriesSeg'); if (!seg) return;
     Array.prototype.forEach.call(seg.querySelectorAll('[data-pseries]'), function (b) {
@@ -2690,6 +2722,7 @@
         '<span class="pst ' + esc(it.status) + '">' + esc(st) + '</span>' +
         '<span class="promo-period">' + esc(it.period || '') + '</span></div>' +
         '<h3 class="promo-title">' + esc(promoLang('title', it)) + '</h3>' +
+        promoShots(it) +
         (card ? '<p class="promo-card">' + no + esc(card) + '</p>' : '') +
         (how ? '<p class="promo-how">' + esc(how) + '</p>' : '') +
         '<div class="promo-meta"><span><b>' + esc(t('promoRegion')) + '</b> ' + esc(region) + '</span>' +

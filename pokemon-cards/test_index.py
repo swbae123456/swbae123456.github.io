@@ -153,6 +153,59 @@ if PROMOS_PATH.exists():
         today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).date().isoformat()
         check('no ended items', all(not it.get('end') or it['end'] >= today for it in items))
 
+        print('== 8. promo images (img/images) ==')
+        IMG_DIR = HTML_PATH.with_name('img') / 'promo'
+        img_re = re.compile(r'^\./img/promo/[a-z0-9-]+_\d+\.webp$')
+        check('every item has img key', all('img' in it for it in items))
+        with_img = [it for it in items if it.get('img')]
+        check('some items carry a promo image', len(with_img) >= max(1, len(items) // 2),
+              '%d/%d items' % (len(with_img), len(items)))
+        check('img is local ./img/promo/*.webp or null',
+              all(it.get('img') is None or img_re.match(str(it['img'])) for it in items))
+        check('images is optional local list',
+              all(isinstance(it.get('images'), list) and all(img_re.match(str(p)) for p in it['images'])
+                  for it in items if 'images' in it))
+        check('img == images[0] when images present',
+              all(it['img'] == it['images'][0] for it in items if it.get('images')))
+        check('no external image urls in items',
+              all(not re.match(r'^(https?:)?//', str(p)) for it in items
+                  for p in ([it['img']] if it.get('img') else []) + list(it.get('images') or [])))
+        missing = []
+        for it in items:
+            for p in ([it['img']] if it.get('img') else []) + list(it.get('images') or []):
+                f = HTML_PATH.parent / p[2:]
+                hd = f.with_name(f.stem + '-hd.webp')
+                if not f.exists() or f.stat().st_size < 200:
+                    missing.append(p)
+                if not hd.exists() or hd.stat().st_size < 200:
+                    missing.append(hd.name)
+        check('all referenced promo files exist', not missing, ', '.join(missing[:5]))
+        check('promo img dir populated', IMG_DIR.is_dir() and len(list(IMG_DIR.glob('*.webp'))) > 0,
+              'files=%d' % (len(list(IMG_DIR.glob('*.webp'))) if IMG_DIR.is_dir() else 0))
+        # 2026-12-19 확인: 이 이벤트는 공식 페이지에 카드 일러스트가 아직 없어 img=null 허용
+        zoro = [it for it in items if it['id'] == 'op-jump-wt100-zoro']
+        if zoro:
+            check('op-jump-wt100-zoro has no image yet', zoro[0].get('img') is None)
+
+        print('== 9. promo image UI ==')
+        ui = {
+            'promoSrc helper (ko)': 'function promoSrc(' in js,
+            'promoShots helper (ko)': 'function promoShots(' in js,
+            'renderPromo renders shots': 'promoShots(it) +' in js,
+            'promo shot opens zoom lightbox': 'data-zoom data-zoom-high="' in js and "tgt.closest('[data-zoom]')" in js,
+            'promo images lazy-loaded': 'loading="lazy" decoding="async"></button>' in js,
+            'promo media css (ko)': '.promo-media{' in html and '.promo-shot{' in html and '.promo-shot img{' in html,
+            'promo img not distorted': 'object-fit:contain' in html and 'max-height:340px' in html,
+            'promo media dark mode': '.promo-shot{background:#1b2434' in html,
+            'promo shots mobile grid (n1..n4)': all(('.promo-media.n%d{' % i) in html for i in (1, 2, 3, 4)),
+            'en promoSrc/promoShots helpers': 'function promoSrc(' in en_js and 'function promoShots(' in en_js,
+            'en renderPromo renders shots': 'promoShots(it) +' in en_js,
+            'en promo media css': '.promo-media{' in en_html and '.promo-shot{' in en_html and '.promo-shot{background:#1b2434' in en_html,
+            'en img path prefix /pokemon-cards/': "'/pokemon-cards/' : ''" in en_js,
+        }
+        for name, cond in ui.items():
+            check(name, cond)
+
 print()
 if fails:
     print('FAILED: %d' % len(fails))

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T17:20:37+09:00",
+ "updatedAt": "2026-12-19T18:48:40+09:00",
  "items": [
   {
    "id": "pkm-familymart-pokopia",
@@ -21,7 +21,13 @@
    "url": "https://www.family.co.jp/campaign/spot/2612_famipay-stamp_posa_pocoapokemon_cp.html",
    "source": "family.co.jp",
    "start": "2026-12-01",
-   "end": "2026-12-28"
+   "end": "2026-12-28",
+   "img": "./img/promo/pkm-familymart-pokopia_1.webp",
+   "images": [
+    "./img/promo/pkm-familymart-pokopia_1.webp",
+    "./img/promo/pkm-familymart-pokopia_2.webp",
+    "./img/promo/pkm-familymart-pokopia_3.webp"
+   ]
   },
   {
    "id": "pkm-30th-promo-pack",
@@ -43,7 +49,14 @@
    "url": "https://www.30th.pokemon-card.com/event/30thgym",
    "source": "pokemon-card.com (30th special site)",
    "start": "2026-09-16",
-   "end": "2027-01-31"
+   "end": "2027-01-31",
+   "img": "./img/promo/pkm-30th-promo-pack_1.webp",
+   "images": [
+    "./img/promo/pkm-30th-promo-pack_1.webp",
+    "./img/promo/pkm-30th-promo-pack_2.webp",
+    "./img/promo/pkm-30th-promo-pack_3.webp",
+    "./img/promo/pkm-30th-promo-pack_4.webp"
+   ]
   },
   {
    "id": "pkm-pokecen-holiday-friend",
@@ -65,7 +78,14 @@
    "url": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-sapporo/events/202611/000681.html",
    "source": "pokemon.co.jp",
    "start": "2026-12-05",
-   "end": "2027-01-31"
+   "end": "2027-01-31",
+   "img": "./img/promo/pkm-pokecen-holiday-friend_1.webp",
+   "images": [
+    "./img/promo/pkm-pokecen-holiday-friend_1.webp",
+    "./img/promo/pkm-pokecen-holiday-friend_2.webp",
+    "./img/promo/pkm-pokecen-holiday-friend_3.webp",
+    "./img/promo/pkm-pokecen-holiday-friend_4.webp"
+   ]
   },
   {
    "id": "pkm-gym-entry-2026h2",
@@ -87,7 +107,12 @@
    "url": "https://www.pokemon-card.com/info/005614.html",
    "source": "pokemon-card.com",
    "start": "2026-09-01",
-   "end": "2027-02-28"
+   "end": "2027-02-28",
+   "img": "./img/promo/pkm-gym-entry-2026h2_1.webp",
+   "images": [
+    "./img/promo/pkm-gym-entry-2026h2_1.webp",
+    "./img/promo/pkm-gym-entry-2026h2_2.webp"
+   ]
   },
   {
    "id": "pkm-deck-as-is",
@@ -109,7 +134,12 @@
    "url": "https://www.pokemon-card.com/info/005604.html",
    "source": "pokemon-card.com",
    "start": "2026-09-02",
-   "end": null
+   "end": null,
+   "img": "./img/promo/pkm-deck-as-is_1.webp",
+   "images": [
+    "./img/promo/pkm-deck-as-is_1.webp",
+    "./img/promo/pkm-deck-as-is_2.webp"
+   ]
   },
   {
    "id": "pkm-promo-pack-6",
@@ -131,7 +161,14 @@
    "url": "https://www.pokemon-card.com/info/005705.html",
    "source": "pokemon-card.com",
    "start": "2026-11-01",
-   "end": null
+   "end": null,
+   "img": "./img/promo/pkm-promo-pack-6_1.webp",
+   "images": [
+    "./img/promo/pkm-promo-pack-6_1.webp",
+    "./img/promo/pkm-promo-pack-6_2.webp",
+    "./img/promo/pkm-promo-pack-6_3.webp",
+    "./img/promo/pkm-promo-pack-6_4.webp"
+   ]
   },
   {
    "id": "pkm-card-store-2027",
@@ -153,7 +190,8 @@
    "url": "https://www.pokemon-card.com/info/004753.html",
    "source": "pokemon-card.com",
    "start": "2027-01-29",
-   "end": "2027-02-14"
+   "end": "2027-02-14",
+   "img": "./img/promo/pkm-card-store-2027_1.webp"
   },
   {
    "id": "pkm-tenmondai-nagasaki",
@@ -175,7 +213,8 @@
    "url": "https://event.nagasaki-np.co.jp/observatory-pokemon/",
    "source": "event.nagasaki-np.co.jp",
    "start": "2026-12-25",
-   "end": "2027-02-28"
+   "end": "2027-02-28",
+   "img": "./img/promo/pkm-tenmondai-nagasaki_1.webp"
   },
   {
    "id": "op-op18-kids",
@@ -197,7 +236,14 @@
    "url": "https://www.onepiece-cardgame.com/events/release-event-op18-junior.html",
    "source": "onepiece-cardgame.com",
    "start": "2026-12-19",
-   "end": "2026-12-20"
+   "end": "2026-12-20",
+   "img": "./img/promo/op-op18-kids_1.webp",
+   "images": [
+    "./img/promo/op-op18-kids_1.webp",
+    "./img/promo/op-op18-kids_2.webp",
+    "./img/promo/op-op18-kids_3.webp",
+    "./img/promo/op-op18-kids_4.webp"
+   ]
   },
   {
    "id": "op-8pack-dec",
@@ -219,7 +265,12 @@
    "url": "https://www.onepiece-cardgame.com/events/8packs-battle-202612.html",
    "source": "onepiece-cardgame.com",
    "start": "2026-12-01",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "img": "./img/promo/op-8pack-dec_1.webp",
+   "images": [
+    "./img/promo/op-8pack-dec_1.webp",
+    "./img/promo/op-8pack-dec_2.webp"
+   ]
   },
   {
    "id": "op-flagship-dec",
@@ -241,7 +292,14 @@
    "url": "https://www.onepiece-cardgame.com/events/flagship-battle-202610.html",
    "source": "onepiece-cardgame.com",
    "start": "2026-12-01",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "img": "./img/promo/op-flagship-dec_1.webp",
+   "images": [
+    "./img/promo/op-flagship-dec_1.webp",
+    "./img/promo/op-flagship-dec_2.webp",
+    "./img/promo/op-flagship-dec_3.webp",
+    "./img/promo/op-flagship-dec_4.webp"
+   ]
   },
   {
    "id": "op-meetup-dec",
@@ -263,7 +321,14 @@
    "url": "https://www.onepiece-cardgame.com/events/meetup-202612.html",
    "source": "onepiece-cardgame.com",
    "start": "2026-12-01",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "img": "./img/promo/op-meetup-dec_1.webp",
+   "images": [
+    "./img/promo/op-meetup-dec_1.webp",
+    "./img/promo/op-meetup-dec_2.webp",
+    "./img/promo/op-meetup-dec_3.webp",
+    "./img/promo/op-meetup-dec_4.webp"
+   ]
   },
   {
    "id": "op-standard-dec",
@@ -285,7 +350,14 @@
    "url": "https://www.onepiece-cardgame.com/events/standardbattle-202612.html",
    "source": "onepiece-cardgame.com",
    "start": "2026-12-01",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "img": "./img/promo/op-standard-dec_1.webp",
+   "images": [
+    "./img/promo/op-standard-dec_1.webp",
+    "./img/promo/op-standard-dec_2.webp",
+    "./img/promo/op-standard-dec_3.webp",
+    "./img/promo/op-standard-dec_4.webp"
+   ]
   },
   {
    "id": "op-jump-wt100-luffy",
@@ -307,7 +379,12 @@
    "url": "https://www.onepiece-cardgame.com/news/01_617.html",
    "source": "onepiece-cardgame.com",
    "start": "2026-12-07",
-   "end": "2027-01-08"
+   "end": "2027-01-08",
+   "img": "./img/promo/op-jump-wt100-luffy_1.webp",
+   "images": [
+    "./img/promo/op-jump-wt100-luffy_1.webp",
+    "./img/promo/op-jump-wt100-luffy_2.webp"
+   ]
   },
   {
    "id": "op-extra-grand",
@@ -329,7 +406,14 @@
    "url": "https://www.onepiece-cardgame.com/events/extra-grand-battle-202610.html",
    "source": "onepiece-cardgame.com",
    "start": "2026-12-01",
-   "end": "2027-01-31"
+   "end": "2027-01-31",
+   "img": "./img/promo/op-extra-grand_1.webp",
+   "images": [
+    "./img/promo/op-extra-grand_1.webp",
+    "./img/promo/op-extra-grand_2.webp",
+    "./img/promo/op-extra-grand_3.webp",
+    "./img/promo/op-extra-grand_4.webp"
+   ]
   },
   {
    "id": "op-st37-kids",
@@ -351,7 +435,14 @@
    "url": "https://www.onepiece-cardgame.com/events/release-event-st37-junior.html",
    "source": "onepiece-cardgame.com",
    "start": "2026-12-26",
-   "end": "2026-12-30"
+   "end": "2026-12-30",
+   "img": "./img/promo/op-st37-kids_1.webp",
+   "images": [
+    "./img/promo/op-st37-kids_1.webp",
+    "./img/promo/op-st37-kids_2.webp",
+    "./img/promo/op-st37-kids_3.webp",
+    "./img/promo/op-st37-kids_4.webp"
+   ]
   },
   {
    "id": "op-cs-finalside",
@@ -373,7 +464,14 @@
    "url": "https://www.onepiece-cardgame.com/events/season2-final-flagship.html",
    "source": "onepiece-cardgame.com",
    "start": "2027-01-23",
-   "end": "2027-01-24"
+   "end": "2027-01-24",
+   "img": "./img/promo/op-cs-finalside_1.webp",
+   "images": [
+    "./img/promo/op-cs-finalside_1.webp",
+    "./img/promo/op-cs-finalside_2.webp",
+    "./img/promo/op-cs-finalside_3.webp",
+    "./img/promo/op-cs-finalside_4.webp"
+   ]
   },
   {
    "id": "op-jump-wt100-zoro",
@@ -395,7 +493,8 @@
    "url": "https://one-piece.com/news/83779/index.html",
    "source": "one-piece.com",
    "start": "2027-01-05",
-   "end": "2027-01-29"
+   "end": "2027-01-29",
+   "img": null
   },
   {
    "id": "op-8pack-jan",
@@ -417,7 +516,13 @@
    "url": "https://www.onepiece-cardgame.com/events/8packs-battle-202701.html",
    "source": "onepiece-cardgame.com",
    "start": "2027-01-01",
-   "end": "2027-01-31"
+   "end": "2027-01-31",
+   "img": "./img/promo/op-8pack-jan_1.webp",
+   "images": [
+    "./img/promo/op-8pack-jan_1.webp",
+    "./img/promo/op-8pack-jan_2.webp",
+    "./img/promo/op-8pack-jan_3.webp"
+   ]
   },
   {
    "id": "op-flagship-jan",
@@ -439,7 +544,14 @@
    "url": "https://www.onepiece-cardgame.com/events/flagship-battle-202701.html",
    "source": "onepiece-cardgame.com",
    "start": "2027-01-01",
-   "end": "2027-01-31"
+   "end": "2027-01-31",
+   "img": "./img/promo/op-flagship-jan_1.webp",
+   "images": [
+    "./img/promo/op-flagship-jan_1.webp",
+    "./img/promo/op-flagship-jan_2.webp",
+    "./img/promo/op-flagship-jan_3.webp",
+    "./img/promo/op-flagship-jan_4.webp"
+   ]
   },
   {
    "id": "op-meetup-jan",
@@ -461,7 +573,14 @@
    "url": "https://www.onepiece-cardgame.com/events/meetup-202701.html",
    "source": "onepiece-cardgame.com",
    "start": "2027-01-01",
-   "end": "2027-01-31"
+   "end": "2027-01-31",
+   "img": "./img/promo/op-meetup-jan_1.webp",
+   "images": [
+    "./img/promo/op-meetup-jan_1.webp",
+    "./img/promo/op-meetup-jan_2.webp",
+    "./img/promo/op-meetup-jan_3.webp",
+    "./img/promo/op-meetup-jan_4.webp"
+   ]
   },
   {
    "id": "op-standard-jan",
@@ -483,7 +602,14 @@
    "url": "https://www.onepiece-cardgame.com/events/standardbattle-202701.html",
    "source": "onepiece-cardgame.com",
    "start": "2027-01-01",
-   "end": "2027-01-31"
+   "end": "2027-01-31",
+   "img": "./img/promo/op-standard-jan_1.webp",
+   "images": [
+    "./img/promo/op-standard-jan_1.webp",
+    "./img/promo/op-standard-jan_2.webp",
+    "./img/promo/op-standard-jan_3.webp",
+    "./img/promo/op-standard-jan_4.webp"
+   ]
   },
   {
    "id": "op-eb06-release",
@@ -505,7 +631,14 @@
    "url": "https://www.onepiece-cardgame.com/events/release-event-eb06.html",
    "source": "onepiece-cardgame.com",
    "start": "2027-01-30",
-   "end": "2027-02-14"
+   "end": "2027-02-14",
+   "img": "./img/promo/op-eb06-release_1.webp",
+   "images": [
+    "./img/promo/op-eb06-release_1.webp",
+    "./img/promo/op-eb06-release_2.webp",
+    "./img/promo/op-eb06-release_3.webp",
+    "./img/promo/op-eb06-release_4.webp"
+   ]
   },
   {
    "id": "op-extra-3on3",
@@ -527,7 +660,14 @@
    "url": "https://www.onepiece-cardgame.com/events/Extra3on3_2027.html",
    "source": "onepiece-cardgame.com",
    "start": "2027-01-16",
-   "end": "2027-02-23"
+   "end": "2027-02-23",
+   "img": "./img/promo/op-extra-3on3_1.webp",
+   "images": [
+    "./img/promo/op-extra-3on3_1.webp",
+    "./img/promo/op-extra-3on3_2.webp",
+    "./img/promo/op-extra-3on3_3.webp",
+    "./img/promo/op-extra-3on3_4.webp"
+   ]
   },
   {
    "id": "op-friendtag-2027",
@@ -549,7 +689,13 @@
    "url": "https://www.onepiece-cardgame.com/events/friendtag-2027.html",
    "source": "onepiece-cardgame.com",
    "start": "2027-01-31",
-   "end": "2027-02-28"
+   "end": "2027-02-28",
+   "img": "./img/promo/op-friendtag-2027_1.webp",
+   "images": [
+    "./img/promo/op-friendtag-2027_1.webp",
+    "./img/promo/op-friendtag-2027_2.webp",
+    "./img/promo/op-friendtag-2027_3.webp"
+   ]
   },
   {
    "id": "op-bcgfest-2027",
@@ -571,7 +717,8 @@
    "url": "https://www.onepiece-cardgame.com/events/bcgfest26-27.html",
    "source": "onepiece-cardgame.com",
    "start": "2027-03-06",
-   "end": "2027-03-07"
+   "end": "2027-03-07",
+   "img": "./img/promo/op-bcgfest-2027_1.webp"
   }
  ]
 }
