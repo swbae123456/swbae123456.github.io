@@ -1559,6 +1559,7 @@
       psaSortMult: '배수 높은순', psaSortPsa: 'PSA 10 가격순', psaSortGap: '차액 큰순',
       promoTitle: '일본 카드 프로모 이벤트', promoSub: '포켓몬 · 원피스 · 매일 갱신',
       promoSeriesAll: '전체', promoSeriesPk: '포켓몬', promoSeriesOp: '원피스',
+      promoSeriesAria: '카드 종류', promoChipsAria: '획득 경로',
       promoCatAll: '전체', promoCatMuseum: '전시/박물관', promoCatBook: '책/잡지', promoCatStore: '매장/스토어', promoCatCollab: '콜라보',
       promoStActive: '진행중', promoStUpcoming: '예정', promoStEnding: '마감임박',
       promoCount: function (n) { return n + '개'; },
@@ -1665,6 +1666,7 @@
       psaSortMult: 'Multiplier', psaSortPsa: 'PSA 10 price', psaSortGap: 'Gap',
       promoTitle: 'Japan promo card events', promoSub: 'Pokémon · One Piece · updated daily',
       promoSeriesAll: 'All', promoSeriesPk: 'Pokémon', promoSeriesOp: 'One Piece',
+      promoSeriesAria: 'Card game', promoChipsAria: 'How to get',
       promoCatAll: 'All', promoCatMuseum: 'Museums & exhibits', promoCatBook: 'Books & magazines', promoCatStore: 'Stores & gyms', promoCatCollab: 'Collabs',
       promoStActive: 'Active', promoStUpcoming: 'Upcoming', promoStEnding: 'Ending soon',
       promoCount: function (n) { return n + (n === 1 ? ' event' : ' events'); },
@@ -2659,6 +2661,8 @@
     $('promoTitle').textContent = t('promoTitle');
     $('promoSub').textContent = t('promoSub');
     $('promoTip').textContent = t('promoTip');
+    $('promoSeriesSeg').setAttribute('aria-label', t('promoSeriesAria'));
+    $('promoChips').setAttribute('aria-label', t('promoChipsAria'));
     var rows = $('promoRows'), count = $('promoCount'), upd = $('promoUpdated');
     if (!PROMOS) {
       count.textContent = ''; upd.textContent = '';
