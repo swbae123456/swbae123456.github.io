@@ -2681,7 +2681,7 @@
     rows.innerHTML = items.map(function (it) {
       var isOp = it.series === 'onepiece';
       var badge = isOp ? '<span class="pb op">OP</span>' : '<span class="pb pk">PKM</span>';
-      var no = it.card_no ? '<span class="no">' + esc(it.card_no) + '</span>' : '';
+      var no = it.card_no ? '<span class="no">' + esc(it.card_no) + '</span> ' : '';
       var cat = t(CAT[it.category] || 'promoCatStore');
       var st = t(ST[it.status] || 'promoStActive');
       var card = promoLang('card_name', it), how = promoLang('how', it);
