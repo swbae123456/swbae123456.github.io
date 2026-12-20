@@ -387,7 +387,7 @@ FAQ_JS = r"""
   const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
   const out = [];
   if (kind === 'qa') {
-    document.querySelectorAll('details').forEach((d) => {
+    document.querySelectorAll('details.qa-item').forEach((d) => {
       const q = d.querySelector('.qa-qe'), a = d.querySelector('.qa-be');
       if (q && a) out.push({ q: clean(q.textContent), a: clean(a.textContent) });
     });
