@@ -767,9 +767,14 @@
   html[lang="en"] .qa-qe{display:inline}
   html[lang="en"] .qa-be{display:block}
   /* ✈️ 공항 면세 — 사진 카드 그리드 */
-  .df-term{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:9px 0 0;font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
-  .df-term .df-tp{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;color:#4c3f9e;background:#f1f0fe;border:1px solid #e2e0fa;border-radius:999px;padding:2px 7px;line-height:1.3;white-space:nowrap}
-  .df-term .df-tn{font-size:10.5px;font-weight:700;color:var(--muted);margin-left:auto;white-space:nowrap}
+  .df-term{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 0;font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
+  .df-apts{display:flex;flex:1 1 100%;gap:7px;min-width:0}
+  .df-ap{flex:1 1 0;min-width:0;min-height:38px;display:inline-flex;align-items:center;justify-content:center;padding:7px 8px;border:1px solid #e2e0fa;border-radius:999px;background:#f1f0fe;color:#4c3f9e;font-family:var(--font);font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .15s,color .15s,border-color .15s}
+  .df-ap:active{transform:scale(.98)}
+  .df-ap.is-active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(67,56,202,.22)}
+  .df-ap:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .df-term .df-tn{align-self:flex-end;font-size:10.5px;font-weight:700;color:var(--muted);margin-left:auto;white-space:nowrap}
+  .df-empty{grid-column:1 / -1;margin:0;padding:22px 8px;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
   .df-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
   .df-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(25,26,44,.04),0 6px 16px rgba(67,56,202,.06)}
   .df-photo{position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;margin:0;border:0;border-bottom:1px solid var(--line-2);background:#fff;cursor:zoom-in;line-height:0;-webkit-appearance:none;appearance:none}
@@ -971,8 +976,11 @@
       <div class="section-title" style="margin-top:4px"><h2 id="dfTitle">공항 면세</h2><span id="dfSub"></span></div>
       <div class="chips" id="dfCatChips" role="group" aria-label="면세 카테고리"></div>
       <div class="df-term" id="dfTerm">
-        <span class="df-tp" id="dfTerm1">✈️ 나리타 T1·T2·T3</span>
-        <span class="df-tp" id="dfTerm2">✈️ 하네다 T3·T2</span>
+        <div class="df-apts" id="dfApGroup" role="group" aria-label="공항 선택">
+          <button type="button" class="df-ap is-active" id="dfApAll" data-dfairport="all" aria-pressed="true">전체 공항</button>
+          <button type="button" class="df-ap" id="dfApNarita" data-dfairport="narita" aria-pressed="false">✈️ 나리타</button>
+          <button type="button" class="df-ap" id="dfApHaneda" data-dfairport="haneda" aria-pressed="false">✈️ 하네다</button>
+        </div>
         <span class="df-tn" id="dfTermN">모두 출국심사 후 수령</span>
       </div>
       <div class="df-grid" id="dfGrid"></div>
@@ -1309,8 +1317,9 @@
       footHours: '영업시간은 2026-11-29 Google 지도 기준(다음 7일)입니다. 임시 휴업·단축 영업이 있을 수 있어 출발 전 한 번 더 확인하세요. 면세 표시는 공식·현지 안내로 확인된 매장만 O로 적었습니다.',
       footDisclaimer: '판매·중개를 하지 않는 정보 사이트입니다. 가격·영업시간·재고는 조회 시점 기준이며 실제와 다를 수 있습니다. 의약품은 한국 반입 규정(성분·수량)을 확인하고, 만 19세 이상만 구매할 수 있는 품목이 있습니다.',
       tabDutyfree: '공항 면세', midDutyfree: '✈️ 공항 면세',
-      dfTitle: '공항 면세', dfSub: '나리타·하네다 · {n}종',
-      dfTerm1: '✈️ 나리타 T1·T2·T3', dfTerm2: '✈️ 하네다 T3·T2', dfTermN: '모두 출국심사 후 수령',
+      dfTitle: '공항 면세', dfSub: '나리타·하네다 · {n}종', dfSubNarita: '✈️ 나리타 · {n}종', dfSubHaneda: '✈️ 하네다 · {n}종',
+      dfApAria: '공항 선택', dfApAll: '전체 공항', dfApNarita: '✈️ 나리타', dfApHaneda: '✈️ 하네다', dfTermN: '모두 출국심사 후 수령',
+      dfEmpty: '조건에 맞는 상품이 없습니다.',
       dfPriceUnit: '면세', dfAirportPrice: '공항 현장가',
       dfBookT: '공식 사전예약 5곳', dfBookN: '모두 출국심사 후 수령 · 입국 수령 불가',
       dfBookFoot: '예약은 출발 1개월~24시간 전에 열리고, 항공편명이 정해져야 예약할 수 있습니다. 터미널·항공사별로 취급 상품이 다릅니다.',
@@ -1412,8 +1421,9 @@
       footHours: 'Hours are from Google Maps as of 2026-11-29 (next 7 days); temporary closures happen, so check once more before you go. Tax-free is marked only where official or local sources confirm it.',
       footDisclaimer: 'An information site — we do not sell or broker. Prices, hours and stock are as checked and may differ. Check Korea import rules (ingredients, quantity) for medicines, and some items are 19+.',
       tabDutyfree: 'Duty-Free', midDutyfree: '✈️ Airport Duty-Free',
-      dfTitle: 'Airport duty-free', dfSub: 'Narita·Haneda · {n} items',
-      dfTerm1: '✈️ Narita T1·T2·T3', dfTerm2: '✈️ Haneda T3·T2', dfTermN: 'Pick up after departure checks',
+      dfTitle: 'Airport duty-free', dfSub: 'Narita·Haneda · {n} items', dfSubNarita: '✈️ Narita · {n} items', dfSubHaneda: '✈️ Haneda · {n} items',
+      dfApAria: 'Filter by airport', dfApAll: 'All airports', dfApNarita: '✈️ Narita', dfApHaneda: '✈️ Haneda', dfTermN: 'Pick up after departure checks',
+      dfEmpty: 'No items match these filters.',
       dfPriceUnit: 'tax-free', dfAirportPrice: 'Airport price',
       dfBookT: '5 official pre-order sites', dfBookN: 'Pick up after departure checks · no arrival pickup',
       dfBookFoot: 'Bookings open 1 month to 24 hours before departure; a flight number is required. Each terminal and airline carries a different range.',
@@ -1866,6 +1876,7 @@
   var RATE_DATE = '2026-11-29';
   var cat = 'all';
   var dfCat = 'all';
+  var dfAirport = 'all';
   var sort = 'default';
   var city = 'all';
   var hotelCity = 'all';
@@ -2045,11 +2056,31 @@
       return '<button type="button" class="chip' + (dfCat === c.id ? ' is-active' : '') + '" data-dfcat="' + c.id + '" aria-pressed="' + (dfCat === c.id ? 'true' : 'false') + '">' + esc(lang === 'ko' ? c.ko : c.en) + '</button>';
     }).join('');
   }
+  /* 공항 필터 — 배지 b에 해당 공항 배지가 하나라도 있으면 표시(카테고리 필터와 AND).
+     narita_haneda = 두 공항 공통 취급, narita_t2/t3·haneda_t3 = 그 터미널 전용, noairport = 공항 미취급. */
+  var DF_AP_BADGES = { narita: ['narita_haneda', 'narita_t2', 'narita_t3'], haneda: ['narita_haneda', 'haneda_t3'] };
+  function dfMatchesAirport(it) {
+    if (dfAirport === 'all') return true;
+    var want = DF_AP_BADGES[dfAirport] || [];
+    var has = it.b || [];
+    for (var i = 0; i < has.length; i++) { if (want.indexOf(has[i]) !== -1) return true; }
+    return false;
+  }
+  function renderDfAirports() {
+    var btns = document.querySelectorAll('#dfApGroup [data-dfairport]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-dfairport') === dfAirport;
+      btns[i].classList.toggle('is-active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var g = $('dfApGroup');
+    if (g) g.setAttribute('aria-label', t('dfApAria'));
+  }
   function renderDutyFree() {
-    var rows = DUTYFREE.filter(function (it) { return dfCat === 'all' || it.cat === dfCat; });
+    var rows = DUTYFREE.filter(function (it) { return (dfCat === 'all' || it.cat === dfCat) && dfMatchesAirport(it); });
     var grid = $('dfGrid');
     if (!grid) return;
-    grid.innerHTML = rows.map(function (it, i) {
+    grid.innerHTML = !rows.length ? '<p class="df-empty">' + esc(t('dfEmpty')) + '</p>' : rows.map(function (it, i) {
       var nm = lang === 'ko' ? it.ko : it.en;
       var price;
       if (it.yen !== null && it.yen !== undefined) {
@@ -2083,7 +2114,8 @@
       im.addEventListener('load', function () { mark(im.naturalWidth > 0); });
       im.addEventListener('error', function () { mark(false); });
     });
-    $('dfSub').textContent = t('dfSub', rows.length);
+    var subKey = dfAirport === 'narita' ? 'dfSubNarita' : (dfAirport === 'haneda' ? 'dfSubHaneda' : 'dfSub');
+    $('dfSub').textContent = t(subKey, rows.length);
     $('dfBookLinks').innerHTML = DF_SITES.map(function (s) {
       return '<a class="df-book-a" href="' + esc(s.url[lang] || s.url.ko) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(s.name) + '</b><small>' + esc(s.sub[lang] || s.sub.ko) + '</small></span><span aria-hidden="true">&#8250;</span></a>';
     }).join('');
@@ -2405,7 +2437,7 @@
     lang = l;
     document.documentElement.lang = l;
     var d = T[l];
-    var ids = ['brandTitle', 'brandSub', 'dfTitle', 'dfTerm1', 'dfTerm2', 'dfTermN', 'dfBookT', 'dfBookN', 'dfBookFoot', 'dfAllowT', 'dfAllow1', 'dfAllow1s', 'dfAllow2', 'dfAllow2s', 'dfAllow3', 'dfAllow3s', 'dfWarn', 'dfFoot', 'calcTitle', 'calcNote',
+    var ids = ['brandTitle', 'brandSub', 'dfTitle', 'dfApAll', 'dfApNarita', 'dfApHaneda', 'dfTermN', 'dfBookT', 'dfBookN', 'dfBookFoot', 'dfAllowT', 'dfAllow1', 'dfAllow1s', 'dfAllow2', 'dfAllow2s', 'dfAllow3', 'dfAllow3s', 'dfWarn', 'dfFoot', 'calcTitle', 'calcNote',
       'tipsTitle', 'tipsSub', 'bagTitle', 'bagSub', 'careTitle', 'careSub', 'prepTitle', 'prepSub',
       'refundTitle', 'refundSub', 'crossKicker', 'crossTitle', 'footSources', 'footHours', 'footDisclaimer',
       'footJmh', 'footPk', 'footWh', 'footPolicy', 'itemFoot',
@@ -2468,6 +2500,7 @@
     renderSortChips();
     renderItems();
     renderDfChips();
+    renderDfAirports();
     renderDutyFree();
     renderCityChips();
     renderHotelCityChips();
@@ -2603,6 +2636,14 @@
     if (!b) return;
     dfCat = b.getAttribute('data-dfcat');
     renderDfChips(); renderDutyFree();
+  });
+  $('dfApGroup').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-dfairport]');
+    if (!b) return;
+    var v = b.getAttribute('data-dfairport');
+    if (!v || v === dfAirport) return;
+    dfAirport = v;
+    renderDfAirports(); renderDutyFree();
   });
   $('dfGrid').addEventListener('click', function (e) {
     var z = e.target.closest('[data-zoom]');
