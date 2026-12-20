@@ -1825,7 +1825,7 @@
           '<div class="prow jp jp-street"><span class="l">' + esc(t('jpStreet')) + '</span><span class="v">' + moneyJPY(yen) + '</span></div>' +
           '<div class="prow kr"><span class="l">' + esc(t('krPrice')) + '</span><span class="v">' + moneyKRW(p.kr) + '</span></div>' +
         '</div>' +
-        '<div class="judge ' + cls + '"><span>' + esc(t('vsKr')) + '</span><span>' + esc(word) + ' <b>' + fmt(pct) + '%</b>' + (diff > 0 ? ' · <b>' + moneyKRW(diff) + ' SAVE</b>' : '') + '</span></div>' +
+        '<div class="judge ' + cls + '"><span>' + esc(t('vsKr')) + '</span><span>' + (diff > 0 ? '<b>' + fmt(pct) + '% SAVE</b> · <b>' + moneyKRW(diff) + '</b> ' + esc(word) : esc(word) + ' <b>' + fmt(pct) + '%</b>') + '</span></div>' +
         '<p class="pcard-note">' + esc(convMoney(lang === 'ko' ? p.m : p.mEn)) + '</p>' +
         (p.where ? '<p class="pcard-where"><span class="lb">' + esc(t('whereL')) + '</span> <span>' + esc(lang === 'ko' ? p.where : p.whereEn) + '</span></p>' : '') +
         '<button type="button" class="add-calc" data-add="' + idx + '">' + esc(t('addCalc')) + '</button>' +

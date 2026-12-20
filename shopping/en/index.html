@@ -411,7 +411,7 @@
   .irow .v{font-family:var(--num);font-variant-numeric:tabular-nums;font-weight:800;text-align:right;letter-spacing:-.01em}
   .irow .v em{font-style:normal;font-family:var(--font);font-weight:700;font-size:11px;color:var(--muted);margin-left:4px}
   .irow.jp .v{color:var(--brand-2);font-size:15px}
-  .irow.kr .v{color:var(--ink);font-size:16px}
+  .irow.kr .v{color:var(--ink);font-size:15.5px}.irow.jp-ref .v{font-size:14px;font-weight:700;color:var(--muted)}.irow.jp-tf{background:rgba(201,162,77,.13);border-radius:8px;padding:5px 9px;margin:2px -9px}.irow.jp-tf .l{color:var(--ink);font-weight:800;font-size:13.5px}.irow.jp-tf .v{font-size:18px;font-weight:900;color:#111111}
   .judge{
     margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:10px;
     border-radius:11px;padding:8px 11px;font-size:13px;font-weight:800;line-height:1.4;
@@ -1984,11 +1984,11 @@
           '</div>' +
         '</div>' +
         '<div class="irows">' +
-          '<div class="irow jp"><span class="l">' + esc(t('jpRef')) + '</span><span class="v">' + moneyYen(it.jp) + '<em>' + esc(sizeLabel(it)) + '</em></span></div>' +
-          '<div class="irow jp"><span class="l">' + esc(t('taxFree')) + '</span><span class="v">' + moneyYen(tf) + '</span></div>' +
+          '<div class="irow jp jp-ref"><span class="l">' + esc(t('jpRef')) + '</span><span class="v">' + moneyYen(it.jp) + '<em>' + esc(sizeLabel(it)) + '</em></span></div>' +
+          '<div class="irow jp jp-tf"><span class="l">' + esc(t('taxFree')) + '</span><span class="v">' + moneyYen(tf) + '</span></div>' +
           '<div class="irow kr"><span class="l">' + esc(t('krLow')) + '</span><span class="v">' + moneyKRW(it.kr) + '</span></div>' +
         '</div>' +
-        '<div class="judge ' + cls + '"><span>' + esc(t('vsKr')) + '</span><span>' + esc(word) + ' <b>' + fmt(pct) + '%</b>' + (diff > 0 ? ' · <b>' + moneyKRW(diff) + ' SAVE</b>' : '') + '<small>' + (lang === 'ko' ? '면세 기준' : 'tax-free') + '</small></span></div>' +
+        '<div class="judge ' + cls + '"><span>' + esc(t('vsKr')) + '</span><span>' + (diff > 0 ? '<b>' + fmt(pct) + '% SAVE</b> · <b>' + moneyKRW(diff) + '</b> ' + esc(word) : esc(word) + ' <b>' + fmt(pct) + '%</b>') + '<small>' + (lang === 'ko' ? '면세 기준' : 'tax-free') + '</small></span></div>' +
         '<div class="iwhere"><span class="lb">' + esc(t('whereL')) + '</span><ol>' + whereRows + '</ol></div>' +
         '<p class="inote">' + esc(convMoney(lang === 'ko' ? it.note : (it.noteEn || it.note))) + '</p>' +
         '<button type="button" class="add-calc" data-add="' + esc(it.id) + '">' + esc(t('addCalc')) + '</button>' +
