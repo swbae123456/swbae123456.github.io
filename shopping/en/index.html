@@ -314,9 +314,9 @@
   .note.warm .ic{color:var(--brand)}
 
   /* filters */
-  .filters{display:flex;flex-direction:column;gap:10px;margin:12px 0 0}
+  .filters{display:flex;gap:8px;align-items:center;margin:12px 0 0}
   .search{
-    display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+    display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;background:#fff;border:1px solid var(--line);
     border-radius:var(--radius-sm);padding:0 12px;height:46px;box-shadow:0 1px 2px rgba(25,26,44,.03);
   }
   .search svg{color:var(--muted);flex:0 0 auto}
@@ -333,27 +333,17 @@
     padding:8px 13px;border-radius:999px;cursor:pointer;line-height:1.25;
   }
   .chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
-  .sortbar{
-    display:flex;align-items:center;gap:6px;margin:11px 0 0;
-    overflow-x:auto;overflow-y:hidden;padding:1px 0 2px;
-    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+  .sel{
+    flex:0 0 auto;max-width:132px;height:46px;
+    appearance:none;-webkit-appearance:none;-moz-appearance:none;
+    border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 29px 0 12px;
+    background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2371748c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;
+    font-family:var(--font);font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:-.02em;
+    box-shadow:0 1px 2px rgba(25,26,44,.03);cursor:pointer;
+    text-overflow:ellipsis;white-space:nowrap;
   }
-  .sortbar::-webkit-scrollbar{display:none;height:0}
-  .sort-chip{
-    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-    border:1px solid var(--line);background:#fff;color:var(--ink-2);
-    font-family:var(--font);font-size:12.5px;font-weight:800;letter-spacing:-.03em;
-    padding:7px 11px;border-radius:999px;cursor:pointer;line-height:1.2;white-space:nowrap;
-    box-shadow:0 1px 2px rgba(25,26,44,.04);
-    transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
-  }
-  .sort-chip:active{transform:scale(.98)}
-  .sort-chip:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-  .sort-chip.is-active{
-    background:var(--brand);border-color:var(--brand);color:#fff;
-    box-shadow:0 1px 2px rgba(67,56,202,.2),0 4px 12px rgba(67,56,202,.24);
-  }
-  html[lang="en"] .sort-chip{font-size:11.5px;padding:7px 8px;letter-spacing:-.03em}
+  .sel:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  html[lang="en"] .sel{font-size:12px;padding:0 26px 0 10px;background-position:right 9px center}
   .count-line{display:flex;align-items:center;justify-content:space-between;margin:12px 0 11px;font-size:13px;color:var(--muted);font-weight:700}
   .count-line button{
     border:0;background:transparent;color:var(--brand);font-family:var(--font);
@@ -887,19 +877,19 @@
   <nav class="qs-bar" aria-label="jpsave.com 사이트 이동">
     <div class="qs-row">
       <a class="qs-pill" href="https://jpsave.com/en/" data-qs-href="https://jpsave.com/">
-        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fb923c" d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H4.5A1.5 1.5 0 0 1 3 20v-9.5z"/><path fill="#fed7aa" d="M10 15.5h4v6h-4z"/></svg></span><span class="qs-lbl" id="qsLblHome">Home</span>
+        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fb923c" d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H4.5A1.5 1.5 0 0 1 3 20v-9.5z"></path><path fill="#fed7aa" d="M10 15.5h4v6h-4z"></path></svg></span><span class="qs-lbl" id="qsLblHome">Home</span>
       </a>
       <span class="qs-pill is-active" aria-current="page">
-        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#60a5fa" d="M5 8h14l-1.2 12.2A1.5 1.5 0 0 1 16.3 21.5H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="qs-lbl" id="qsLblShopping">Shop</span>
+        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#60a5fa" d="M5 8h14l-1.2 12.2A1.5 1.5 0 0 1 16.3 21.5H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"></path><path fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></span><span class="qs-lbl" id="qsLblShopping">Shop</span>
       </span>
       <a class="qs-pill" href="https://jpsave.com/Japan-mounjaro-helper/en/" data-qs-href="https://jpsave.com/Japan-mounjaro-helper/">
-        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#34d399" d="m14.5 4.5 5 5-8.5 8.5-5-5 8.5-8.5z"/><path fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" d="m17 2 5 5M6 18l-3 3m6.5-11.5 3 3"/></svg></span><span class="qs-lbl" id="qsLblJmh">Mounjaro</span>
+        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#34d399" d="m14.5 4.5 5 5-8.5 8.5-5-5 8.5-8.5z"></path><path fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" d="m17 2 5 5M6 18l-3 3m6.5-11.5 3 3"></path></svg></span><span class="qs-lbl" id="qsLblJmh">Mounjaro</span>
       </a>
       <a class="qs-pill" href="https://jpsave.com/whisky/en/" data-qs-href="https://jpsave.com/whisky/">
-        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#f59e0b" d="M6 10h12l-1 6a4 4 0 0 1-4 3.5h-2A4 4 0 0 1 7 16l-1-6z"/><path fill="none" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" d="M5.5 5h13l-1.5 11a4 4 0 0 1-4 3.5h-2a4 4 0 0 1-4-3.5L5.5 5zM12 19.5V22m-3.5 0h7"/><path fill="#fde68a" d="M9 7.4h4.2l-.3 2.1H9.3z"/></svg></span><span class="qs-lbl" id="qsLblWhisky">Whisky</span>
+        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#f59e0b" d="M6 10h12l-1 6a4 4 0 0 1-4 3.5h-2A4 4 0 0 1 7 16l-1-6z"></path><path fill="none" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" d="M5.5 5h13l-1.5 11a4 4 0 0 1-4 3.5h-2a4 4 0 0 1-4-3.5L5.5 5zM12 19.5V22m-3.5 0h7"></path><path fill="#fde68a" d="M9 7.4h4.2l-.3 2.1H9.3z"></path></svg></span><span class="qs-lbl" id="qsLblWhisky">Whisky</span>
       </a>
       <a class="qs-pill" href="https://jpsave.com/pokemon-cards/en/" data-qs-href="https://jpsave.com/pokemon-cards/">
-        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/><path d="M2.5 12a9.5 9.5 0 0 1 19 0z" fill="#ef4444" stroke="#1e293b" stroke-width="1.5"/><path d="M2.5 12h19" stroke="#1e293b" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><circle cx="12" cy="12" r="1.2" fill="#cbd5e1"/></svg></span><span class="qs-lbl" id="qsLblPk">Cards</span>
+        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"></circle><path d="M2.5 12a9.5 9.5 0 0 1 19 0z" fill="#ef4444" stroke="#1e293b" stroke-width="1.5"></path><path d="M2.5 12h19" stroke="#1e293b" stroke-width="2"></path><circle cx="12" cy="12" r="3" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"></circle><circle cx="12" cy="12" r="1.2" fill="#cbd5e1"></circle></svg></span><span class="qs-lbl" id="qsLblPk">Cards</span>
       </a>
     </div>
   </nav>
@@ -952,9 +942,9 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
           <input type="search" id="itemSearch" placeholder="Search item or brand (e.g. Cabagin, 休足時間)" autocomplete="off" enterkeyhint="search">
         </label>
+        <select class="sel" id="itemSortSelect" aria-label="Sort by"><option value="default">Default</option><option value="save">Best savings</option><option value="low">Price: low</option><option value="high">Price: high</option></select>
       </div>
       <div class="chips can-r" id="itemCatChips"><button type="button" class="chip is-active" data-cat="all">All</button><button type="button" class="chip" data-cat="med">Medicine</button><button type="button" class="chip" data-cat="beauty">Beauty</button><button type="button" class="chip" data-cat="food">Snacks</button><button type="button" class="chip" data-cat="daiso">Daiso ¥110</button></div>
-      <div class="sortbar" id="itemSortBar" role="group" aria-label="정렬"><button type="button" class="sort-chip is-active" data-sort="default" aria-pressed="true">Default</button><button type="button" class="sort-chip" data-sort="save" aria-pressed="false">Best savings</button><button type="button" class="sort-chip" data-sort="low" aria-pressed="false">Price: low</button><button type="button" class="sort-chip" data-sort="high" aria-pressed="false">Price: high</button></div>
       <div class="count-line"><span id="itemCount">20 items</span><button type="button" id="itemReset">Reset</button></div>
       <div class="aff-bar" id="affSlimCta">
         <div class="ab-row">
@@ -1256,7 +1246,7 @@
       eveLi1: '일본 매장에서 팔고 있어도, 한국에 들어올 때 세관에서 막힙니다.',
       eveLi2: '이 사이트 랭킹에는 반입이 가능한 의약품만 담았습니다.',
       eveAlt: '반입 가능한 의약품만 보기',
-      sortDefault: '기본순', sortSave: '절약률순', sortLow: '가격 낮은순', sortHigh: '가격 높은순',
+      sortDefault: '기본순', sortSave: '절약률순', sortLow: '가격 낮은순', sortHigh: '가격 높은순', sortAria: '정렬',
       jpRef: '일본 참고가', taxFree: '면세 시', krLow: '한국 최저가',
       vsKr: '한국 대비', saveWord: '절약', lossWord: '비쌈', sameWord: '비슷',
       whereL: '어디서 사면 싼가',
@@ -1360,7 +1350,7 @@
       eveLi1: 'They are still sold in Japan, but customs will stop them when you enter Korea.',
       eveLi2: 'This ranking lists only medicines that can be brought back.',
       eveAlt: 'Show importable medicines only',
-      sortDefault: 'Default', sortSave: 'Best savings', sortLow: 'Price: low', sortHigh: 'Price: high',
+      sortDefault: 'Default', sortSave: 'Best savings', sortLow: 'Price: low', sortHigh: 'Price: high', sortAria: 'Sort by',
       jpRef: 'Japan ref. price', taxFree: 'Tax-free', krLow: 'Korea lowest',
       vsKr: 'vs Korea', saveWord: 'cheaper', lossWord: 'dearer', sameWord: 'about same',
       whereL: 'Where it is cheapest',
@@ -1875,6 +1865,7 @@
   /* ------------------------------------------------------------------ state */
   var KEY_LANG = 'jpsave_shopping_lang';
   var KEY_CUR = 'jpsave_shopping_cur';
+  var KEY_SORT = 'jpsave_shopping_sort';
   var lang = 'ko';
   var cur = 'KRW';
   var rate = { KRW: 1335.09, JPY: 159.52 }; /* per 1 USD, refreshed below */
@@ -1883,6 +1874,12 @@
   var dfCat = 'all';
   var dfAirport = 'all';
   var sort = 'default';
+  (function () { /* KO↔EN 페이지 이동 뒤에도 고른 정렬을 유지(같은 탭 안에서만) */
+    try {
+      var ss = sessionStorage.getItem(KEY_SORT);
+      for (var i = 0; i < SORTS.length; i++) if (SORTS[i].id === ss) { sort = ss; break; }
+    } catch (e) { }
+  })();
   var city = 'all';
   var hotelCity = 'all';
   var cart = [];
@@ -2043,11 +2040,14 @@
     for (var i = 0; i < SORTS.length; i++) if (SORTS[i].id === sort) return t(SORTS[i].key);
     return t('sortDefault');
   }
-  function renderSortChips() {
-    $('itemSortBar').innerHTML = SORTS.map(function (s) {
-      var on = sort === s.id;
-      return '<button type="button" class="sort-chip' + (on ? ' is-active' : '') + '" data-sort="' + s.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t(s.key)) + '</button>';
+  function renderSortSelect() {
+    var sel = $('itemSortSelect');
+    if (!sel) return;
+    sel.innerHTML = SORTS.map(function (s) {
+      return '<option value="' + s.id + '">' + esc(t(s.key)) + '</option>';
     }).join('');
+    sel.value = sort;
+    sel.setAttribute('aria-label', t('sortAria'));
   }
   function renderCatChips() {
     $('itemCatChips').innerHTML = CATS.map(function (c) {
@@ -2502,7 +2502,7 @@
     $('langKo').classList.toggle('is-active', l === 'ko');
     $('langEn').classList.toggle('is-active', l === 'en');
     renderCatChips();
-    renderSortChips();
+    renderSortSelect();
     renderItems();
     renderDfChips();
     renderDfAirports();
@@ -2633,7 +2633,7 @@
   })();
   $('itemSearch').addEventListener('input', renderItems);
   $('shopSearch').addEventListener('input', renderShops);
-  $('itemReset').onclick = function () { cat = 'all'; sort = 'default'; $('itemSearch').value = ''; renderCatChips(); renderSortChips(); renderItems(); };
+  $('itemReset').onclick = function () { cat = 'all'; sort = 'default'; try { sessionStorage.setItem(KEY_SORT, sort); } catch (e) { } $('itemSearch').value = ''; renderCatChips(); renderSortSelect(); renderItems(); };
   $('shopReset').onclick = function () { city = 'all'; $('shopSearch').value = ''; syncCityURL('all'); renderCityChips(); renderShops(); };
 
   $('dfCatChips').addEventListener('click', function (e) {
@@ -2660,13 +2660,10 @@
     cat = b.getAttribute('data-cat');
     renderCatChips(); renderItems();
   });
-  $('itemSortBar').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-sort]');
-    if (!b) return;
-    var s = b.getAttribute('data-sort');
-    if (!s || s === sort) return;
-    sort = s;
-    renderSortChips(); renderItems();
+  $('itemSortSelect').addEventListener('change', function () {
+    sort = this.value || 'default';
+    try { sessionStorage.setItem(KEY_SORT, sort); } catch (e) { }
+    renderItems();
   });
   $('shopCityChips').addEventListener('click', function (e) {
     var b = e.target.closest('[data-city]');
@@ -2796,5 +2793,5 @@
 </script>
 
 
-<ins class="adsbygoogle adsbygoogle-noablate" data-ad-hi="true" data-adsbygoogle-status="done" style="display: none !important;" data-ad-status="unfilled"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 0px; width: 0px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:undefinedpx;height:undefinedpx;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-2489401647123304&amp;output=html&amp;adk=1812271804&amp;adf=3025194257&amp;abgtt=6&amp;lmt=1797740583&amp;plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32%2C24%3A32%2C25%3A32%2C30%3A1048576%2C32%3A32%2C41%3A32%2C42%3A32%2C43%3A32%2C44%3A32&amp;format=0x0&amp;url=http%3A%2F%2F127.0.0.1%3A42185%2Fshopping%2Fen%2F&amp;pra=5&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;uach=WyJMaW51eCIsIiIsIng4NiIsIiIsIjE1OS4wLjgxNTQuNiIsbnVsbCwwLG51bGwsIjY0IixbWyJIZWFkbGVzc0Nocm9tZSIsIjE1OS4wLjgxNTQuNiJdLFsiTm90L0EpQnJhbmQiLCI4LjAuMC4wIl0sWyJDaHJvbWl1bSIsIjE1OS4wLjgxNTQuNiJdXSwwXQ..&amp;dt=1797740584180&amp;bpp=3&amp;bdt=325&amp;idt=64&amp;shv=r20261217&amp;mjsv=m202612100101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;cookie_enabled=1&amp;eoidce=1&amp;nras=1&amp;correlator=8213316080924&amp;frm=20&amp;pv=2&amp;u_tz=540&amp;u_his=2&amp;u_h=844&amp;u_w=390&amp;u_ah=844&amp;u_aw=390&amp;u_cd=24&amp;u_sd=2&amp;dmc=4&amp;adx=-12245933&amp;ady=-12245933&amp;biw=390&amp;bih=844&amp;scr_x=0&amp;scr_y=0&amp;eid=95413099%2C95413381%2C95414177%2C95414189%2C95412078&amp;oid=2&amp;pvsid=5824052070145525&amp;tmod=792270666&amp;uas=0&amp;nvt=1&amp;fsapi=1&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C390%2C0%2C390%2C844%2C390%2C844&amp;vis=1&amp;rsz=%7C%7Cs%7C&amp;abl=NS&amp;fu=32768&amp;bc=31&amp;bz=1&amp;ifi=1&amp;uci=a!1&amp;fsb=1&amp;dtd=95" data-google-container-id="a!1" tabindex="0" title="Advertisement" aria-label="Advertisement" data-load-complete="true"></iframe></div></ins><iframe src="https://ep2.adtrafficquality.google/sodar/sodar2/257/runner.html" width="0" height="0" style="display: none;"></iframe><iframe src="https://www.google.com/recaptcha/api2/aframe" width="0" height="0" style="display: none;"></iframe></body>
+<ins class="adsbygoogle adsbygoogle-noablate" data-ad-hi="true" data-adsbygoogle-status="done" style="display: none !important;"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 0px; width: 0px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:undefinedpx;height:undefinedpx;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-2489401647123304&amp;output=html&amp;adk=1812271804&amp;adf=3025194257&amp;abgtt=6&amp;lmt=1797748232&amp;plat=1%3A16777216%2C3%3A65536%2C4%3A65536%2C9%3A32%2C16%3A8388608%2C17%3A32%2C24%3A32%2C25%3A32%2C30%3A1048576%2C32%3A32%2C41%3A32%2C42%3A32%2C43%3A32%2C44%3A32&amp;format=0x0&amp;url=http%3A%2F%2F127.0.0.1%3A47529%2Fshopping%2Fen%2F&amp;pra=5&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;uach=WyJMaW51eCIsIiIsIng4NiIsIiIsIjE1OS4wLjgxNTQuNiIsbnVsbCwwLG51bGwsIjY0IixbWyJIZWFkbGVzc0Nocm9tZSIsIjE1OS4wLjgxNTQuNiJdLFsiTm90L0EpQnJhbmQiLCI4LjAuMC4wIl0sWyJDaHJvbWl1bSIsIjE1OS4wLjgxNTQuNiJdXSwwXQ..&amp;dt=1797748233213&amp;bpp=3&amp;bdt=464&amp;idt=62&amp;shv=r20261217&amp;mjsv=m202612100101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;cookie_enabled=1&amp;eoidce=1&amp;nras=1&amp;correlator=711883092032&amp;frm=20&amp;pv=2&amp;u_tz=540&amp;u_his=2&amp;u_h=844&amp;u_w=390&amp;u_ah=844&amp;u_aw=390&amp;u_cd=24&amp;u_sd=2&amp;dmc=4&amp;adx=-12245933&amp;ady=-12245933&amp;biw=390&amp;bih=844&amp;scr_x=0&amp;scr_y=0&amp;eid=95413099%2C95413381%2C95414175%2C95414187&amp;oid=2&amp;pvsid=1281353033722974&amp;tmod=308264465&amp;uas=0&amp;nvt=1&amp;fsapi=1&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C390%2C0%2C390%2C844%2C390%2C844&amp;vis=1&amp;rsz=%7C%7Cs%7C&amp;abl=NS&amp;fu=32768&amp;bc=31&amp;bz=1&amp;ifi=1&amp;uci=a!1&amp;fsb=1&amp;dtd=96" data-google-container-id="a!1" tabindex="0" title="Advertisement" aria-label="Advertisement" data-load-complete="true"></iframe></div></ins><iframe src="https://ep2.adtrafficquality.google/sodar/sodar2/257/runner.html" width="0" height="0" style="display: none;"></iframe><iframe src="https://www.google.com/recaptcha/api2/aframe" width="0" height="0" style="display: none;"></iframe></body>
 </html>

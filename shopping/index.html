@@ -312,9 +312,9 @@
   .note.warm .ic{color:var(--brand)}
 
   /* filters */
-  .filters{display:flex;flex-direction:column;gap:10px;margin:12px 0 0}
+  .filters{display:flex;gap:8px;align-items:center;margin:12px 0 0}
   .search{
-    display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+    display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;background:#fff;border:1px solid var(--line);
     border-radius:var(--radius-sm);padding:0 12px;height:46px;box-shadow:0 1px 2px rgba(25,26,44,.03);
   }
   .search svg{color:var(--muted);flex:0 0 auto}
@@ -331,27 +331,17 @@
     padding:8px 13px;border-radius:999px;cursor:pointer;line-height:1.25;
   }
   .chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
-  .sortbar{
-    display:flex;align-items:center;gap:6px;margin:11px 0 0;
-    overflow-x:auto;overflow-y:hidden;padding:1px 0 2px;
-    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+  .sel{
+    flex:0 0 auto;max-width:132px;height:46px;
+    appearance:none;-webkit-appearance:none;-moz-appearance:none;
+    border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 29px 0 12px;
+    background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2371748c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;
+    font-family:var(--font);font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:-.02em;
+    box-shadow:0 1px 2px rgba(25,26,44,.03);cursor:pointer;
+    text-overflow:ellipsis;white-space:nowrap;
   }
-  .sortbar::-webkit-scrollbar{display:none;height:0}
-  .sort-chip{
-    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-    border:1px solid var(--line);background:#fff;color:var(--ink-2);
-    font-family:var(--font);font-size:12.5px;font-weight:800;letter-spacing:-.03em;
-    padding:7px 11px;border-radius:999px;cursor:pointer;line-height:1.2;white-space:nowrap;
-    box-shadow:0 1px 2px rgba(25,26,44,.04);
-    transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
-  }
-  .sort-chip:active{transform:scale(.98)}
-  .sort-chip:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-  .sort-chip.is-active{
-    background:var(--brand);border-color:var(--brand);color:#fff;
-    box-shadow:0 1px 2px rgba(67,56,202,.2),0 4px 12px rgba(67,56,202,.24);
-  }
-  html[lang="en"] .sort-chip{font-size:11.5px;padding:7px 8px;letter-spacing:-.03em}
+  .sel:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  html[lang="en"] .sel{font-size:12px;padding:0 26px 0 10px;background-position:right 9px center}
   .count-line{display:flex;align-items:center;justify-content:space-between;margin:12px 0 11px;font-size:13px;color:var(--muted);font-weight:700}
   .count-line button{
     border:0;background:transparent;color:var(--brand);font-family:var(--font);
@@ -949,9 +939,9 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
           <input type="search" id="itemSearch" placeholder="아이템·브랜드 검색 (예: 카베진, 休足時間)" autocomplete="off" enterkeyhint="search">
         </label>
+        <select class="sel" id="itemSortSelect" aria-label="정렬"></select>
       </div>
       <div class="chips" id="itemCatChips"></div>
-      <div class="sortbar" id="itemSortBar" role="group" aria-label="정렬"></div>
       <div class="count-line"><span id="itemCount"></span><button type="button" id="itemReset">초기화</button></div>
       <div class="aff-bar" id="affSlimCta">
         <div class="ab-row">
@@ -1254,7 +1244,7 @@
       eveLi1: '일본 매장에서 팔고 있어도, 한국에 들어올 때 세관에서 막힙니다.',
       eveLi2: '이 사이트 랭킹에는 반입이 가능한 의약품만 담았습니다.',
       eveAlt: '반입 가능한 의약품만 보기',
-      sortDefault: '기본순', sortSave: '절약률순', sortLow: '가격 낮은순', sortHigh: '가격 높은순',
+      sortDefault: '기본순', sortSave: '절약률순', sortLow: '가격 낮은순', sortHigh: '가격 높은순', sortAria: '정렬',
       jpRef: '일본 참고가', taxFree: '면세 시', krLow: '한국 최저가',
       vsKr: '한국 대비', saveWord: '절약', lossWord: '비쌈', sameWord: '비슷',
       whereL: '어디서 사면 싼가',
@@ -1358,7 +1348,7 @@
       eveLi1: 'They are still sold in Japan, but customs will stop them when you enter Korea.',
       eveLi2: 'This ranking lists only medicines that can be brought back.',
       eveAlt: 'Show importable medicines only',
-      sortDefault: 'Default', sortSave: 'Best savings', sortLow: 'Price: low', sortHigh: 'Price: high',
+      sortDefault: 'Default', sortSave: 'Best savings', sortLow: 'Price: low', sortHigh: 'Price: high', sortAria: 'Sort by',
       jpRef: 'Japan ref. price', taxFree: 'Tax-free', krLow: 'Korea lowest',
       vsKr: 'vs Korea', saveWord: 'cheaper', lossWord: 'dearer', sameWord: 'about same',
       whereL: 'Where it is cheapest',
@@ -1873,6 +1863,7 @@
   /* ------------------------------------------------------------------ state */
   var KEY_LANG = 'jpsave_shopping_lang';
   var KEY_CUR = 'jpsave_shopping_cur';
+  var KEY_SORT = 'jpsave_shopping_sort';
   var lang = 'ko';
   var cur = 'KRW';
   var rate = { KRW: 1335.09, JPY: 159.52 }; /* per 1 USD, refreshed below */
@@ -1881,6 +1872,12 @@
   var dfCat = 'all';
   var dfAirport = 'all';
   var sort = 'default';
+  (function () { /* KO↔EN 페이지 이동 뒤에도 고른 정렬을 유지(같은 탭 안에서만) */
+    try {
+      var ss = sessionStorage.getItem(KEY_SORT);
+      for (var i = 0; i < SORTS.length; i++) if (SORTS[i].id === ss) { sort = ss; break; }
+    } catch (e) { }
+  })();
   var city = 'all';
   var hotelCity = 'all';
   var cart = [];
@@ -2041,11 +2038,14 @@
     for (var i = 0; i < SORTS.length; i++) if (SORTS[i].id === sort) return t(SORTS[i].key);
     return t('sortDefault');
   }
-  function renderSortChips() {
-    $('itemSortBar').innerHTML = SORTS.map(function (s) {
-      var on = sort === s.id;
-      return '<button type="button" class="sort-chip' + (on ? ' is-active' : '') + '" data-sort="' + s.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t(s.key)) + '</button>';
+  function renderSortSelect() {
+    var sel = $('itemSortSelect');
+    if (!sel) return;
+    sel.innerHTML = SORTS.map(function (s) {
+      return '<option value="' + s.id + '">' + esc(t(s.key)) + '</option>';
     }).join('');
+    sel.value = sort;
+    sel.setAttribute('aria-label', t('sortAria'));
   }
   function renderCatChips() {
     $('itemCatChips').innerHTML = CATS.map(function (c) {
@@ -2500,7 +2500,7 @@
     $('langKo').classList.toggle('is-active', l === 'ko');
     $('langEn').classList.toggle('is-active', l === 'en');
     renderCatChips();
-    renderSortChips();
+    renderSortSelect();
     renderItems();
     renderDfChips();
     renderDfAirports();
@@ -2631,7 +2631,7 @@
   })();
   $('itemSearch').addEventListener('input', renderItems);
   $('shopSearch').addEventListener('input', renderShops);
-  $('itemReset').onclick = function () { cat = 'all'; sort = 'default'; $('itemSearch').value = ''; renderCatChips(); renderSortChips(); renderItems(); };
+  $('itemReset').onclick = function () { cat = 'all'; sort = 'default'; try { sessionStorage.setItem(KEY_SORT, sort); } catch (e) { } $('itemSearch').value = ''; renderCatChips(); renderSortSelect(); renderItems(); };
   $('shopReset').onclick = function () { city = 'all'; $('shopSearch').value = ''; syncCityURL('all'); renderCityChips(); renderShops(); };
 
   $('dfCatChips').addEventListener('click', function (e) {
@@ -2658,13 +2658,10 @@
     cat = b.getAttribute('data-cat');
     renderCatChips(); renderItems();
   });
-  $('itemSortBar').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-sort]');
-    if (!b) return;
-    var s = b.getAttribute('data-sort');
-    if (!s || s === sort) return;
-    sort = s;
-    renderSortChips(); renderItems();
+  $('itemSortSelect').addEventListener('change', function () {
+    sort = this.value || 'default';
+    try { sessionStorage.setItem(KEY_SORT, sort); } catch (e) { }
+    renderItems();
   });
   $('shopCityChips').addEventListener('click', function (e) {
     var b = e.target.closest('[data-city]');
