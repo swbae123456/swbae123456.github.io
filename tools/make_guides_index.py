@@ -216,7 +216,7 @@ a{color:inherit;text-decoration:none}
 }
 .brand-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 9px}
 .brand-top .brand-home{display:inline-flex;align-items:center;gap:7px;min-width:0;text-decoration:none;color:#111111}
-.brand-top .brand-stamp{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e11d48;color:#ffffff;font-size:13px;font-weight:900;line-height:1;letter-spacing:0;flex:0 0 auto}
+.brand-top .brand-logo{width:28px;height:28px;border-radius:50%;object-fit:contain;display:block;flex:0 0 auto}.brand-stamp{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e11d48;color:#ffffff;font-size:13px;font-weight:900;line-height:1;letter-spacing:0;flex:0 0 auto}
 .brand-top .brand-word{font-size:17px;font-weight:900;letter-spacing:-.04em;color:#111111;line-height:1;white-space:nowrap}
 .brand-top .brand-home:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:6px}
 .qs-row{
@@ -372,7 +372,7 @@ def qs_bar(lang: str) -> str:
               f'<a class="{ko_cls}" href="https://jpsave.com/guides/" hreflang="ko">한국어</a>'
               f'<a class="{en_cls}" href="https://jpsave.com/guides/en/" hreflang="en">EN</a></div>')
     brand_top = (f'<div class="brand-top"><a class="brand-home" href="{home}" aria-label="JP-SAVE {aria_home}">'
-                 '<span class="brand-stamp" aria-hidden="true">¥</span><span class="brand-word">JP-SAVE</span></a>'
+                 '<img class="brand-logo" src="/jpsave-logo.png" alt="JP-SAVE" width="28" height="28"><span class="brand-word">JP-SAVE</span></a>'
                  f'{switch}</div>')
     return (f'<nav class="qs-bar" aria-label="{aria}">{brand_top}'
             f'<div class="qs-row">{"".join(pills)}</div></nav>')
