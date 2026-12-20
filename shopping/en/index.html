@@ -1988,7 +1988,7 @@
           '<div class="irow jp"><span class="l">' + esc(t('taxFree')) + '</span><span class="v">' + moneyYen(tf) + '</span></div>' +
           '<div class="irow kr"><span class="l">' + esc(t('krLow')) + '</span><span class="v">' + moneyKRW(it.kr) + '</span></div>' +
         '</div>' +
-        '<div class="judge ' + cls + '"><span>' + esc(t('vsKr')) + '</span><span>' + esc(word) + ' <b>' + fmt(pct) + '%</b><small>' + (lang === 'ko' ? '면세 기준' : 'tax-free') + '</small></span></div>' +
+        '<div class="judge ' + cls + '"><span>' + esc(t('vsKr')) + '</span><span>' + esc(word) + ' <b>' + fmt(pct) + '%</b>' + (diff > 0 ? ' · <b>' + moneyKRW(diff) + ' SAVE</b>' : '') + '<small>' + (lang === 'ko' ? '면세 기준' : 'tax-free') + '</small></span></div>' +
         '<div class="iwhere"><span class="lb">' + esc(t('whereL')) + '</span><ol>' + whereRows + '</ol></div>' +
         '<p class="inote">' + esc(convMoney(lang === 'ko' ? it.note : (it.noteEn || it.note))) + '</p>' +
         '<button type="button" class="add-calc" data-add="' + esc(it.id) + '">' + esc(t('addCalc')) + '</button>' +
