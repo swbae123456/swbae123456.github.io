@@ -70,21 +70,22 @@ PAGES = [
         'ko': 'shopping/index.html',
         'base': 'shopping',
         'slug': 'en',
-        'title': 'Japan Shopping Helper — Prices, Shops, Tax-Free',
+        'title': 'Japan Shopping Helper — Prices, Shops, Airport Duty-Free',
         'desc': ('20 drugstore and Don Quijote items with Japan vs Korean prices, the cheapest shop for '
-                 'each, 18 shops with hours, and the ¥5,500 tax-free calculator.'),
-        'og_title': 'Japan Shopping Visit Helper — 20 items, shop rankings, tax-free calculator',
+                 'each, 18 shops with hours, 29 Narita and Haneda airport duty-free items, and the ¥5,500 tax-free calculator.'),
+        'og_title': 'Japan Shopping Visit Helper — 20 items, airport duty-free, tax-free calculator',
         'og_desc': ('Japan prices vs Korean prices for 20 drugstore and Don Quijote items, the cheapest '
-                    'shop for each, 18 shops with hours, and the ¥5,500 tax-free calculator.'),
-        'tw_title': 'Japan Shopping Visit Helper — 20 items, shop rankings, tax-free math',
-        'tw_desc': '20 items with Japan and Korean prices · 18 drugstore and Don Quijote shops · ¥5,500 tax-free calculator.',
+                    'shop for each, 18 shops with hours, 29 Narita/Haneda airport duty-free items, and the ¥5,500 tax-free calculator.'),
+        'tw_title': 'Japan Shopping Visit Helper — 20 items, airport duty-free, tax-free math',
+        'tw_desc': '20 items with Japan and Korean prices · 29 Narita and Haneda airport duty-free items · 18 shops · ¥5,500 tax-free calculator.',
         'site_name': 'Japan Shopping Visit Helper',
         'app_type': 'WebApplication',
         'app_name': 'Japan Shopping Visit Helper',
         'app_alt': '일본 쇼핑 방문 도우미',
         'app_desc': ('Opening hours and tax-free status for 18 drugstores and Don Quijote shops in Tokyo, '
                      'Osaka and Fukuoka, Japan and Korean prices for 20 popular shopping items, the cheapest '
-                     'shop for each item, and the ¥5,500 tax-free / coupon calculation on one screen.'),
+                     'shop for each item, 29 Narita and Haneda airport duty-free products across snacks, '
+                     'liquor, beauty and tech, and the ¥5,500 tax-free / coupon calculation on one screen.'),
         'og_image': '/img/og/shopping-en.png',
         'og_image_alt': 'Japan Shopping Visit Helper — where to buy in Japan',
         'breadcrumb': [
@@ -95,6 +96,7 @@ PAGES = [
             'name': 'Japan shopping helper — comparison topics',
             'items': [
                 ('20 popular items, Japan vs Korean prices', '?tab=items'),
+                ('Narita and Haneda airport duty-free — 29 items', '?tab=duty-free'),
                 ('¥5,500 tax-free line and coupon calculator', '?tab=calc'),
                 ('18 drugstore and Don Quijote shops with hours', '?tab=shops'),
                 ('Where to stay on a shopping trip', '?tab=hotels'),
