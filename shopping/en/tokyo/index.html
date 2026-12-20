@@ -45,14 +45,16 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15p
 a{color:var(--brand-2);text-decoration:none}
 .shell{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:30px}
 @media(min-width:620px){body{background:#efe9f7}.shell{box-shadow:0 0 0 1px rgba(15,23,42,.05),0 18px 60px rgba(15,23,42,.10)}}
-.qs-bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(7px + env(safe-area-inset-top)) 10px 8px}
-.qs-row{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none}
-.qs-row::-webkit-scrollbar{display:none;height:0}
-.qs-pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 8px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:-.03em;white-space:nowrap;color:var(--ink-2);background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.05)}
-.qs-pill.is-active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
-.qs-ico{font-size:13px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
-html[lang="en"] .qs-row{gap:3px}
-html[lang="en"] .qs-pill{font-size:11.5px;padding:0 6px;gap:3px;letter-spacing:-.025em}
+.qs-bar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #e2e8f0;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+.qs-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:start}
+.qs-pill{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:0;border:0;background:none;text-decoration:none;font-family:inherit;font-size:11px;font-weight:600;line-height:13px;letter-spacing:-.02em;color:#64748b;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .15s}
+.qs-ico{width:44px;height:44px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:#f1f5f9;border:1px solid rgba(15,23,42,.07);box-shadow:0 1px 2px rgba(15,23,42,.05);transition:transform .12s,background .15s,border-color .15s,box-shadow .15s}
+.qs-ico svg{width:22px;height:22px;display:block}
+.qs-lbl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qs-pill:active .qs-ico{transform:scale(.94)}
+.qs-pill:focus-visible{outline:2px solid #4f46e5;outline-offset:2px;border-radius:6px}
+.qs-pill.is-active{color:#4338ca;font-weight:800}
+.qs-pill.is-active .qs-ico{background:#eef2ff;border:1.5px solid #4f46e5;box-shadow:0 4px 12px rgba(79,70,229,.22)}
 .head{padding:14px 16px 10px}
 .brand{display:flex;align-items:center;gap:11px}
 .logo{width:42px;height:42px;border-radius:13px;flex:0 0 auto;display:block;object-fit:contain;background:#fff;box-shadow:0 3px 10px rgba(15,23,42,.10)}
@@ -169,7 +171,7 @@ table.cmp td.lo{font-weight:800;color:#15803d}
 </head>
 <body>
 <div class="shell">
-<nav class="qs-bar" aria-label="jpsave.com site switcher"><div class="qs-row"><a class="qs-pill" href="https://jpsave.com/en/"><span class="qs-ico" aria-hidden="true">🏠</span><span>Home</span></a><span class="qs-pill is-active" aria-current="page"><span class="qs-ico" aria-hidden="true">🛒</span><span>Shop</span></span><a class="qs-pill" href="https://jpsave.com/Japan-mounjaro-helper/en/"><span class="qs-ico" aria-hidden="true">💉</span><span>Mounjaro</span></a><a class="qs-pill" href="https://jpsave.com/whisky/en/"><span class="qs-ico" aria-hidden="true">🥃</span><span>Whisky</span></a><a class="qs-pill" href="https://jpsave.com/pokemon-cards/en/"><span class="qs-ico" aria-hidden="true">🃏</span><span>Cards</span></a></div></nav>
+<nav class="qs-bar" aria-label="jpsave.com site switcher"><div class="qs-row"><a class="qs-pill" href="https://jpsave.com/en/"><span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fb923c" d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H4.5A1.5 1.5 0 0 1 3 20v-9.5z"/><path fill="#fed7aa" d="M10 15.5h4v6h-4z"/></svg></span><span class="qs-lbl">Home</span></a><span class="qs-pill is-active" aria-current="page"><span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#60a5fa" d="M5 8h14l-1.2 12.2A1.5 1.5 0 0 1 16.3 21.5H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="qs-lbl">Shop</span></span><a class="qs-pill" href="https://jpsave.com/Japan-mounjaro-helper/en/"><span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#34d399" d="m14.5 4.5 5 5-8.5 8.5-5-5 8.5-8.5z"/><path fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" d="m17 2 5 5M6 18l-3 3m6.5-11.5 3 3"/></svg></span><span class="qs-lbl">Mounjaro</span></a><a class="qs-pill" href="https://jpsave.com/whisky/en/"><span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#f59e0b" d="M6 10h12l-1 6a4 4 0 0 1-4 3.5h-2A4 4 0 0 1 7 16l-1-6z"/><path fill="none" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" d="M5.5 5h13l-1.5 11a4 4 0 0 1-4 3.5h-2a4 4 0 0 1-4-3.5L5.5 5zM12 19.5V22m-3.5 0h7"/><path fill="#fde68a" d="M9 7.4h4.2l-.3 2.1H9.3z"/></svg></span><span class="qs-lbl">Whisky</span></a><a class="qs-pill" href="https://jpsave.com/pokemon-cards/en/"><span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/><path d="M2.5 12a9.5 9.5 0 0 1 19 0z" fill="#ef4444" stroke="#1e293b" stroke-width="1.5"/><path d="M2.5 12h19" stroke="#1e293b" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><circle cx="12" cy="12" r="1.2" fill="#cbd5e1"/></svg></span><span class="qs-lbl">Cards</span></a></div></nav>
 <header class="head">
   <div class="brand">
     <img class="logo" src="/img/icon-shopping-3d.webp" alt="" width="42" height="42" loading="eager" decoding="async">
