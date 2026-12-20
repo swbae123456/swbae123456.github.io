@@ -49,7 +49,7 @@ PAGES = [
         'site_name': 'jpsave.com',
         'app_type': 'WebSite',
         'app_name': 'jpsave.com — Japan travel & shopping helpers',
-        'app_alt': '일본 여행·쇼핑 방문 도우미',
+        'app_alt': '일본 여행·쇼핑 절약 도우미',
         'app_desc': ('A free information site that collects the prices, shop locations, tax-free rules and '
                      'import notes needed for shopping, mounjaro, whisky and Pokémon cards in Japan.'),
         'og_image': '/img/og/home-en.png',
@@ -81,7 +81,7 @@ PAGES = [
         'site_name': 'Japan Shopping Visit Helper',
         'app_type': 'WebApplication',
         'app_name': 'Japan Shopping Visit Helper',
-        'app_alt': '일본 쇼핑 방문 도우미',
+        'app_alt': '일본 쇼핑 절약 도우미',
         'app_desc': ('Opening hours and tax-free status for 18 drugstores and Don Quijote shops in Tokyo, '
                      'Osaka and Fukuoka, Japan and Korean prices for 20 popular shopping items, the cheapest '
                      'shop for each item, 29 Narita and Haneda airport duty-free products across snacks, '
@@ -120,7 +120,7 @@ PAGES = [
         'site_name': 'Japan Whisky Shop Visit Helper',
         'app_type': 'WebApplication',
         'app_name': 'Japan Whisky Shop Visit Helper',
-        'app_alt': '일본 위스키 방문 도우미',
+        'app_alt': '일본 위스키 절약 도우미',
         'app_desc': ('Opening hours and walk time from the station for 23 whisky and liquor shops in Tokyo, '
                      'Osaka and Fukuoka, Japan and Korean prices for 18 Japanese whiskies, and the 2 L / '
                      'US$400 duty-free allowance with an excess-tax calculator.'),
@@ -157,7 +157,7 @@ PAGES = [
         'site_name': 'Japan Pokémon Card Shop Visit Helper',
         'app_type': 'WebApplication',
         'app_name': 'Japan Pokémon Card Shop Visit Helper',
-        'app_alt': '포켓몬 카드샵 방문 도우미',
+        'app_alt': '포켓몬 카드샵 절약 도우미',
         'app_desc': ('Locations, hours and original-pack stock for 23 Pokémon card shops in Tokyo, Osaka, '
                      'Fukuoka and Nagoya, set-by-set prices for 3,750+ cards, PSA 10 against raw prices and '
                      'a JPY/KRW/USD converter.'),
