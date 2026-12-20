@@ -216,18 +216,10 @@
   .shell{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:calc(114px + env(safe-area-inset-bottom))}
   .num{font-family:var(--num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 
-  /* header */
-  .app-header{padding:16px 16px 0}
-  .brand{display:flex;align-items:center;gap:11px}
-  .logo{
-    width:44px;height:44px;border-radius:13px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(150deg,#111111 0%,#111111 100%);
-    box-shadow:0 4px 14px rgba(17,17,17,.28);
-  }
-  .logo svg{display:block}
-  .brand-text{min-width:0;flex:1 1 auto}
-  .brand-text h1{margin:0;font-size:17px;line-height:1.28;letter-spacing:-.032em;font-weight:800}
-  .brand-text p{margin:2px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted);font-weight:600;letter-spacing:-.005em}
+  /* header — A안: 아이콘 박스 없이 볼드 타이틀 + 통화 토글 한 줄 */
+  .app-header{padding:9px 16px 0}
+  .head-row h1{margin:0;min-width:0;font-size:18px;line-height:1.25;letter-spacing:-.03em;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[lang="en"] .head-row h1{font-size:16px;letter-spacing:-.032em}
   .lang-switch{flex:0 0 auto;display:flex;gap:2px;background:#f4f4f5;border:1px solid var(--line);padding:3px;border-radius:999px}
   .lang-btn{
     border:0;background:transparent;font-family:var(--font);font-size:11.5px;font-weight:800;color:var(--muted);
@@ -275,7 +267,7 @@
     box-shadow:0 4px 12px rgba(0,0,0,.14);
   }
 
-  .head-row{display:flex;flex-wrap:nowrap;align-items:center;gap:7px;margin-top:13px}
+  .head-row{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;margin-top:0}
   .pill{
     display:inline-flex;align-items:center;gap:4px;min-width:0;
     font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;
@@ -294,6 +286,7 @@
   /* 좁은 화면(≤374px): 영문 기준일 라벨을 빼서 한 줄 유지 */
   @media (max-width:374px){
     .head-row{gap:6px}
+    html[lang="en"] .head-row h1{font-size:15px}
     .pill{padding:5px 8px}
     html[lang="en"] .pill{font-size:11px;padding:5px 7px}
     .cur-btn{min-width:28px;padding:4px 7px;font-size:11.5px}
@@ -730,7 +723,6 @@
   html[lang="en"] .qa-be{display:block}
   /* ==== A안 브랜드 통합 오버라이드 ==== */
 
-  .logo{background:#111111;border-color:#111111;box-shadow:0 3px 10px rgba(17,17,17,.14)}
   .lang-switch{flex:0 0 auto;display:flex;gap:2px;background:#f4f4f6;border:1px solid #ececef;padding:3px;border-radius:999px}
   .lang-btn{border:0;background:transparent;font-family:var(--font);font-size:11px;font-weight:800;color:#71717a;padding:5px 10px;border-radius:999px;cursor:pointer;line-height:1.1;min-width:34px;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
   .lang-btn.is-active{background:#111111;color:#ffffff;box-shadow:none}
@@ -834,20 +826,8 @@
   </div>
 </nav>
   <header class="app-header">
-    <div class="brand">
-      <div class="logo" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9.5 4.5h9l-1.1 4.2h-6.8z" opacity=".95"></path>
-          <path d="M11.6 8.7h4.8l3.9 8.6h-12.6z"></path>
-          <path d="M7.7 17.3h12.6c.9 0 1.6.7 1.6 1.6v3.6c0 2.8-2.3 5.1-5.1 5.1h-5.6c-2.8 0-5.1-2.3-5.1-5.1v-3.6c0-.9.7-1.6 1.6-1.6z"></path>
-          <path d="M10 22.4h8" opacity=".8"></path>
-        </svg>
-      </div>
-      <div class="brand-text">
-        <h1 id="brandTitle">Japan Whisky Shop Helper</h1>
-      </div>
-    </div>
     <div class="head-row">
+      <h1 id="brandTitle">Japan Whisky Shop Helper</h1>
       <div class="cur-switch" role="group" aria-label="통화">
         <button class="cur-btn is-active" data-cur="KRW" type="button" id="curKrw">₩</button>
         <button class="cur-btn" data-cur="USD" type="button">$</button>

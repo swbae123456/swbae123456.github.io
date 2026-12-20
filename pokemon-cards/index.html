@@ -239,26 +239,16 @@
     .shell{box-shadow:0 0 0 1px rgba(17,17,17,.05),0 18px 60px rgba(17,17,17,.12)}
   }
 
-  /* ---------- header ---------- */
+  /* ---------- header — A안: 아이콘 박스 없이 볼드 타이틀 + 통화 토글 한 줄 ---------- */
   .app-header{
     position:sticky;top:calc(var(--qs-h) + env(safe-area-inset-top));z-index:30;
     background:rgba(255,255,255,.97);
     backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);
     border-bottom:1px solid var(--line);
-    padding:12px 15px 9px;
+    padding:8px 15px 8px;
   }
-  .brand{display:flex;align-items:center;gap:10px}
-  .logo{
-    width:38px;height:38px;border-radius:12px;flex:0 0 auto;
-    background:linear-gradient(150deg,#fafafa 0%,#f4f4f5 100%);
-    border:1px solid #e4e4e7;
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 2px 7px rgba(17,17,17,.10);
-  }
-  .logo svg{display:block;width:28px;height:28px}
-  .brand-text{flex:1 1 auto;min-width:0}
-  .brand h1{font-size:16.5px;line-height:1.22;margin:0;letter-spacing:-.035em;font-weight:800}
-  .brand p{margin:1px 0 0;font-size:11px;color:var(--muted);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .head-row h1{margin:0;min-width:0;font-size:18px;line-height:1.25;letter-spacing:-.03em;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[lang="en"] .head-row h1{font-size:16px;letter-spacing:-.032em}
   .lang-switch{flex:0 0 auto;display:flex;gap:2px;background:#f4f4f6;border:1px solid var(--line);padding:3px;border-radius:999px}
   .lang-btn{border:0;background:transparent;font-family:var(--font);font-size:11px;font-weight:800;color:var(--muted);padding:5px 8px;border-radius:999px;cursor:pointer;line-height:1.1;min-width:34px}
   .lang-btn.is-active{background:#fff;color:var(--brand-2);box-shadow:0 1px 4px rgba(17,17,17,.14)}
@@ -304,7 +294,7 @@
     box-shadow:0 4px 12px rgba(0,0,0,.14);
   }
 
-  .head-row{display:flex;align-items:center;gap:6px;margin-top:9px;flex-wrap:wrap;row-gap:6px}
+  .head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:0;flex-wrap:nowrap}
   .pill{font-size:10.5px;font-weight:700;color:var(--muted);background:#f4f4f5;border:1px solid var(--line);border-radius:999px;padding:4px 8px;white-space:nowrap}
   .pill b{color:var(--ink-2);font-weight:800}
   .pill-link{display:inline-flex;align-items:center;gap:4px;color:var(--brand-2);background:var(--brand-soft);border-color:#e4e4e7;text-decoration:none}
@@ -313,6 +303,7 @@
   .cur-switch{margin-left:auto;display:flex;gap:2px;background:#f4f4f6;border:1px solid var(--line);padding:2px;border-radius:999px}
   .cur-btn{border:0;background:transparent;font-family:var(--font);font-size:10.5px;font-weight:800;color:var(--muted);padding:4px 8px;border-radius:999px;cursor:pointer}
   .cur-btn.is-active{background:var(--brand);color:#fff}
+  @media (max-width:374px){html[lang="en"] .head-row h1{font-size:15px}}
 
   /* ---------- figures ---------- */
   .hero .stat b,.row .px,.row .px small,.badge,.psa-row .mult b,.cmp,.calc .res b,.calc input,
@@ -934,7 +925,6 @@
   html[lang="en"] .qa-be{display:block}
   /* ==== A안 브랜드 통합 오버라이드 ==== */
 
-  .logo{background:#111111;border-color:#111111;box-shadow:0 3px 10px rgba(17,17,17,.14)}
   .lang-switch{flex:0 0 auto;display:flex;gap:2px;background:#f4f4f6;border:1px solid #ececef;padding:3px;border-radius:999px}
   .lang-btn{border:0;background:transparent;font-family:var(--font);font-size:11px;font-weight:800;color:#71717a;padding:5px 10px;border-radius:999px;cursor:pointer;line-height:1.1;min-width:34px;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
   .lang-btn.is-active{background:#111111;color:#ffffff;box-shadow:none}
@@ -1115,21 +1105,8 @@
   </div>
 </nav>
   <header class="app-header">
-    <div class="brand">
-      <div class="logo" aria-hidden="true">
-        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-          <circle cx="32" cy="32" r="29" fill="#ffffff"/>
-          <path d="M3 32a29 29 0 0 1 58 0z" fill="#ee1515"/>
-          <circle cx="32" cy="32" r="27" fill="none" stroke="#14181f" stroke-width="4"/>
-          <path d="M5 32h54" stroke="#14181f" stroke-width="4"/>
-          <circle cx="32" cy="32" r="8.6" fill="#ffffff" stroke="#14181f" stroke-width="4"/>
-        </svg>
-      </div>
-      <div class="brand-text">
-        <h1 id="brandTitle">포켓몬 카드샵 방문 도우미</h1>
-      </div>
-    </div>
     <div class="head-row">
+      <h1 id="brandTitle">포켓몬 카드샵 방문 도우미</h1>
       <div class="cur-switch" role="group" aria-label="통화">
         <button class="cur-btn is-active" data-cur="KRW" type="button">원</button>
         <button class="cur-btn" data-cur="USD" type="button">$</button>
