@@ -181,8 +181,8 @@ PAGES = [
         # 그래야 EN 정적 HTML 에도 급등락·랭킹·PSA·환율·보관함 마크업이 그대로 남는다(기존과 동일한 SSR 양).
         'ready': "document.querySelectorAll('#rankRows > *').length > 3",
         'build_query': '?tab=rank',
-        'pre': ['.mid-tab[data-tab="rank"]', '.mid-tab[data-tab="movers"]', '.mid-tab[data-tab="psa"]',
-                '.mid-tab[data-tab="fx"]', '.mid-tab[data-tab="bag"]', '.mid-tab[data-tab="shops"]'],
+        'pre': ['.tab[data-tab="rank"]', '.tab[data-tab="movers"]', '.tab[data-tab="psa"]',
+                '.tab[data-tab="promo"]', '.tab[data-tab="bag"]', '.tab[data-tab="shops"]'],
     },
 ]
 

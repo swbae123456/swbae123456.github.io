@@ -215,7 +215,7 @@
     word-break:keep-all;overflow-wrap:break-word;
   }
   [hidden]{display:none!important}
-  .shell{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  .shell{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:calc(114px + env(safe-area-inset-bottom))}
   .num{font-family:var(--num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 
   /* header */
@@ -676,21 +676,21 @@
     background:rgba(255,255,255,.94);
     -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
     border-top:1px solid rgba(15,23,42,.08);
-    padding:0 4px calc(10px + env(safe-area-inset-bottom));
+    padding:0 4px calc(12px + env(safe-area-inset-bottom));
     font-family:'PretendardNav','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
   .tab{
     position:relative;min-width:0;border:0;background:transparent;cursor:pointer;
-    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;
-    padding:10px 2px 3px;border-radius:12px;
-    font-family:inherit;font-size:10.5px;font-weight:500;line-height:1.2;
-    color:#94a3b8;letter-spacing:-.025em;white-space:nowrap;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;
+    padding:11px 2px 4px;border-radius:12px;
+    font-family:inherit;font-size:11.5px;font-weight:500;line-height:1.2;
+    color:#94a3b8;letter-spacing:-.03em;white-space:nowrap;
     -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
     transition:color .18s ease;
   }
-  html[lang="en"] .tab{font-size:10px}
-  .tab svg{width:21px;height:21px;display:block;flex:0 0 auto;transition:transform .18s ease,filter .18s ease}
+  html[lang="en"] .tab{font-size:11px;letter-spacing:-.025em}
+  .tab svg{width:24px;height:24px;display:block;flex:0 0 auto;transition:transform .18s ease,filter .18s ease}
   .tab:active svg{transform:scale(.92)}
   .tab:focus-visible{outline:2px solid #4f46e5;outline-offset:-2px}
   .tab.is-active{color:#4f46e5;font-weight:700}
@@ -701,45 +701,12 @@
     box-shadow:0 2px 8px rgba(79,70,229,.32);
   }
   @media (max-width:374px){
-    .tab{font-size:10px;letter-spacing:-.035em}
-    html[lang="en"] .tab{font-size:9.5px}
+    .tabbar{padding-left:2px;padding-right:2px}
+    .tab{font-size:11px;letter-spacing:-.04em;padding-left:0;padding-right:0}
+    html[lang="en"] .tab{font-size:10px;letter-spacing:-.03em}
   }
 
-  /* mid tabs — 헤더 아래 큰 알약 탭(하단 탭과 양방향 동기화) */
-  .mid-tabs{
-    position:relative;display:flex;gap:8px;
-    padding:4px 16px 0;margin-top:2px;
-    overflow-x:auto;overflow-y:hidden;
-    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
-  }
-  .mid-tabs::-webkit-scrollbar{display:none}
-  .mid-tabs.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30px);mask-image:linear-gradient(to right,transparent 0,#000 30px)}
-  .mid-tabs.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 30px);mask-image:linear-gradient(to left,transparent 0,#000 30px)}
-  .mid-tabs.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%)}
-  .mid-tab{
-    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-    height:40px;padding:0 13px;border-radius:999px;
-    background:#fff;border:1px solid var(--line);color:var(--ink-2);
-    font-family:var(--font);font-size:14.5px;font-weight:700;letter-spacing:-.02em;
-    line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
-  }
-  .mid-tab:active{transform:scale(.985)}
-  .mid-tab.is-active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:800}
-  .mid-scroll{position:relative}
-  .mid-scroll .mid-hint{
-    position:absolute;right:2px;top:50%;margin-top:-11px;width:22px;height:22px;z-index:3;
-    display:flex;align-items:center;justify-content:center;border-radius:999px;
-    background:#111827;color:#fff;font-size:12.5px;font-weight:900;line-height:1;padding-right:1px;
-    opacity:0;transform:translateX(-6px);transition:opacity .18s ease,transform .18s ease;pointer-events:none;
-    box-shadow:0 2px 8px rgba(15,23,42,.28);
-  }
-  .mid-scroll.can-r .mid-hint{opacity:.9;transform:none}
-  @media (max-width:430px){
-    .mid-tabs{gap:6px;padding:4px 12px 0}
-    .mid-tab{padding:0 12px}
-  }
-
-  .toast-wrap{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none;z-index:60}
+  .toast-wrap{position:fixed;left:0;right:0;bottom:calc(94px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none;z-index:60}
   .toast{
     background:rgba(28,25,23,.92);color:#fff;font-size:13px;font-weight:700;padding:9px 15px;border-radius:999px;
     box-shadow:0 6px 20px rgba(0,0,0,.22);
@@ -882,16 +849,6 @@
       </div>
     </div>
   </header>
-
-  <div class="mid-scroll" id="midScroll">
-    <nav class="mid-tabs" id="midTabs" role="tablist" aria-label="Main menu">
-      <button class="mid-tab is-active" type="button" role="tab" data-tab="shops" aria-selected="true" aria-controls="panel-shops"><span id="midShopsL">Shops</span></button>
-      <button class="mid-tab" type="button" role="tab" data-tab="prices" aria-selected="false" aria-controls="panel-prices"><span id="midPricesL">Prices</span></button>
-      <button class="mid-tab" type="button" role="tab" data-tab="tax" aria-selected="false" aria-controls="panel-tax"><span id="midTaxL">Tax calc</span></button>
-      <button class="mid-tab" type="button" role="tab" data-tab="prep" aria-selected="false" aria-controls="panel-prep"><span id="midPrepL">Prep</span></button>
-    </nav>
-    <span class="mid-hint" aria-hidden="true">›</span>
-  </div>
 
   <main>
     <!-- ============ SHOPS ============ -->
@@ -1247,7 +1204,6 @@
       tabPrices: '시세비교',
       tabTax: '세금계산',
       tabPrep: '여행준비',
-      midShops: '리쿼샵', midPrices: '시세비교', midTax: '세금계산', midPrep: '여행준비',
       footJmh: '일본 마운자로 방문 도우미',
       footPk: '포켓몬 카드샵 방문 도우미',
       footPolicy: '개인정보처리방침 · 면책'
@@ -1365,7 +1321,6 @@
       tabPrices: 'Prices',
       tabTax: 'Tax',
       tabPrep: 'Prep',
-      midShops: 'Shops', midPrices: 'Prices', midTax: 'Tax calc', midPrep: 'Prep',
       footJmh: 'Japan Mounjaro visit helper',
       footPk: 'Pokémon card shop helper',
       footPolicy: 'Privacy & disclaimer'
@@ -2038,31 +1993,6 @@
   }
 
   /* ------------------------------------------------------------------ tabs */
-  function updateMidFade() {
-    var wrap = $('midTabs');
-    if (!wrap || !wrap.classList) return;
-    var max = wrap.scrollWidth - wrap.clientWidth;
-    var canL = max > 1 && wrap.scrollLeft > 1;
-    var canR = max > 1 && wrap.scrollLeft < max - 1;
-    wrap.classList.toggle('can-l', canL);
-    wrap.classList.toggle('can-r', canR);
-    var sc = wrap.closest ? wrap.closest('.mid-scroll') : null;
-    if (sc) {
-      sc.classList.toggle('can-l', canL);
-      sc.classList.toggle('can-r', canR);
-    }
-  }
-
-  (function bindMidFade() {
-    var wrap = $('midTabs');
-    if (!wrap) return;
-    wrap.addEventListener('scroll', updateMidFade, { passive: true });
-    window.addEventListener('resize', updateMidFade);
-    window.addEventListener('load', updateMidFade);
-    setTimeout(updateMidFade, 80);
-    setTimeout(updateMidFade, 600);
-  })();
-
   /* 필터 칩 줄: 넘칠 때만 가장자리 페이드 (지시 없이 글자가 잘려 보이던 문제) */
   (function chipCue() {
     function mark(el) {
@@ -2083,26 +2013,6 @@
     document.addEventListener('click', function () { setTimeout(all, 60); }, true);
   })();
 
-  function syncMidTabs(name) {
-    var wrap = $('midTabs');
-    if (!wrap || !wrap.querySelectorAll) return;
-    var tabs = wrap.querySelectorAll('.mid-tab');
-    if (!tabs || !tabs.length) return;
-    var act = null;
-    for (var i = 0; i < tabs.length; i++) {
-      var on = tabs[i].getAttribute('data-tab') === name;
-      tabs[i].classList.toggle('is-active', on);
-      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
-      if (on) act = tabs[i];
-    }
-    if (!act) return;
-    var left = act.offsetLeft - (wrap.clientWidth - act.offsetWidth) / 2;
-    var max = wrap.scrollWidth - wrap.clientWidth;
-    left = Math.max(0, Math.min(left, max > 0 ? max : 0));
-    if (wrap.scrollTo) { try { wrap.scrollTo({ left: left, behavior: 'smooth' }); return; } catch (e) { } }
-    wrap.scrollLeft = left;
-  }
-
   function showTab(name) {
     ['shops', 'prices', 'tax', 'prep'].forEach(function (n) {
       var panel = $('panel-' + n), btn = $('tab-' + n);
@@ -2113,7 +2023,6 @@
         btn.setAttribute('aria-selected', on ? 'true' : 'false');
       }
     });
-    syncMidTabs(name);
     window.scrollTo(0, 0);
   }
 
@@ -2181,12 +2090,6 @@
     $('tabPricesL').textContent = d.tabPrices;
     $('tabTaxL').textContent = d.tabTax;
     $('tabPrepL').textContent = d.tabPrep;
-    /* 중간 큰 탭 4개 */
-    $('midShopsL').textContent = d.midShops;
-    $('midPricesL').textContent = d.midPrices;
-    $('midTaxL').textContent = d.midTax;
-    $('midPrepL').textContent = d.midPrep;
-    $('midTabs').setAttribute('aria-label', d.tabbarAria);
     renderPillDate();
     $('pillShops').innerHTML = esc(t('pillShops')) + ' <b>' + SHOPS.length + '</b>';
     $('shopSearch').placeholder = t('shopSearch');
@@ -2309,12 +2212,6 @@
   $('tab-tax').onclick = function () { showTab('tax'); };
   $('tab-prep').onclick = function () { showTab('prep'); };
   /* 리쿼샵 탭 제휴 직행 버튼 3개 — 카드로 이동하지 않고 제휴 페이지로 바로 간다(슬림 배너 클릭 핸들러 없음) */
-  (function bindMidTabs() {
-    var tabs = document.querySelectorAll('#midTabs .mid-tab');
-    for (var i = 0; i < tabs.length; i++) {
-      tabs[i].onclick = function () { showTab(this.getAttribute('data-tab')); };
-    }
-  })();
 
   $('shopSearch').addEventListener('input', renderShops);
   $('priceSearch').addEventListener('input', renderPrices);

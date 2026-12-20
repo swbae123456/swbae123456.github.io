@@ -219,7 +219,7 @@
     word-break:keep-all;overflow-wrap:break-word;
   }
   [hidden]{display:none!important}
-  .shell{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  .shell{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:calc(114px + env(safe-area-inset-bottom))}
   .num{font-family:var(--num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 
   /* header */
@@ -691,21 +691,21 @@
     background:rgba(255,255,255,.94);
     -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
     border-top:1px solid rgba(15,23,42,.08);
-    padding:0 4px calc(10px + env(safe-area-inset-bottom));
+    padding:0 4px calc(12px + env(safe-area-inset-bottom));
     font-family:'PretendardNav','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
   .tab{
     position:relative;min-width:0;border:0;background:transparent;cursor:pointer;
-    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;
-    padding:10px 2px 3px;border-radius:12px;
-    font-family:inherit;font-size:10.5px;font-weight:500;line-height:1.2;
-    color:#94a3b8;letter-spacing:-.025em;white-space:nowrap;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;
+    padding:11px 2px 4px;border-radius:12px;
+    font-family:inherit;font-size:11.5px;font-weight:500;line-height:1.2;
+    color:#94a3b8;letter-spacing:-.03em;white-space:nowrap;
     -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
     transition:color .18s ease;
   }
-  html[lang="en"] .tab{font-size:10px}
-  .tab svg{width:21px;height:21px;display:block;flex:0 0 auto;transition:transform .18s ease,filter .18s ease}
+  html[lang="en"] .tab{font-size:11px;letter-spacing:-.025em}
+  .tab svg{width:24px;height:24px;display:block;flex:0 0 auto;transition:transform .18s ease,filter .18s ease}
   .tab:active svg{transform:scale(.92)}
   .tab:focus-visible{outline:2px solid #4f46e5;outline-offset:-2px}
   .tab.is-active{color:#4f46e5;font-weight:700}
@@ -716,45 +716,12 @@
     box-shadow:0 2px 8px rgba(79,70,229,.32);
   }
   @media (max-width:374px){
-    .tab{font-size:10px;letter-spacing:-.035em}
-    html[lang="en"] .tab{font-size:9.5px}
+    .tabbar{padding-left:2px;padding-right:2px}
+    .tab{font-size:11px;letter-spacing:-.04em;padding-left:0;padding-right:0}
+    html[lang="en"] .tab{font-size:10px;letter-spacing:-.03em}
   }
 
-  /* mid tabs — 헤더 아래 큰 알약 탭(하단 탭과 양방향 동기화) */
-  .mid-tabs{
-    position:relative;display:flex;gap:8px;
-    padding:4px 16px 0;margin-top:2px;
-    overflow-x:auto;overflow-y:hidden;
-    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
-  }
-  .mid-tabs::-webkit-scrollbar{display:none}
-  .mid-tabs.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30px);mask-image:linear-gradient(to right,transparent 0,#000 30px)}
-  .mid-tabs.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 30px);mask-image:linear-gradient(to left,transparent 0,#000 30px)}
-  .mid-tabs.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%)}
-  .mid-tab{
-    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-    height:40px;padding:0 13px;border-radius:999px;
-    background:#fff;border:1px solid var(--line);color:var(--ink-2);
-    font-family:var(--font);font-size:14.5px;font-weight:700;letter-spacing:-.02em;
-    line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
-  }
-  .mid-tab:active{transform:scale(.985)}
-  .mid-tab.is-active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:800}
-  .mid-scroll{position:relative}
-  .mid-scroll .mid-hint{
-    position:absolute;right:2px;top:50%;margin-top:-11px;width:22px;height:22px;z-index:3;
-    display:flex;align-items:center;justify-content:center;border-radius:999px;
-    background:#111827;color:#fff;font-size:12.5px;font-weight:900;line-height:1;padding-right:1px;
-    opacity:0;transform:translateX(-6px);transition:opacity .18s ease,transform .18s ease;pointer-events:none;
-    box-shadow:0 2px 8px rgba(15,23,42,.28);
-  }
-  .mid-scroll.can-r .mid-hint{opacity:.9;transform:none}
-  @media (max-width:430px){
-    .mid-tabs{gap:6px;padding:4px 12px 0}
-    .mid-tab{padding:0 12px}
-  }
-
-  .toast-wrap{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none;z-index:60}
+  .toast-wrap{position:fixed;left:0;right:0;bottom:calc(94px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none;z-index:60}
   .toast{
     background:rgba(25,26,44,.92);color:#fff;font-size:13px;font-weight:700;padding:9px 15px;border-radius:999px;
     box-shadow:0 6px 20px rgba(0,0,0,.22);
@@ -940,18 +907,6 @@
       </div>
     </div>
   </header>
-
-  <div class="mid-scroll" id="midScroll">
-    <nav class="mid-tabs" id="midTabs" role="tablist" aria-label="주요 메뉴">
-      <button class="mid-tab is-active" type="button" role="tab" data-tab="items" aria-selected="true" aria-controls="panel-items"><span id="midItemsL">인기템 랭킹</span></button>
-      <button class="mid-tab" type="button" role="tab" data-tab="duty-free" aria-selected="false" aria-controls="panel-duty-free"><span id="midDutyfreeL">✈️ 공항 면세</span></button>
-      <button class="mid-tab" type="button" role="tab" data-tab="calc" aria-selected="false" aria-controls="panel-calc"><span id="midCalcL">면세·쿠폰</span></button>
-      <button class="mid-tab" type="button" role="tab" data-tab="shops" aria-selected="false" aria-controls="panel-shops"><span id="midShopsL">핵심 매장</span></button>
-      <button class="mid-tab" type="button" role="tab" data-tab="hotels" aria-selected="false" aria-controls="panel-hotels"><span id="midHotelsL">쇼핑 숙소</span></button>
-      <button class="mid-tab" type="button" role="tab" data-tab="tips" aria-selected="false" aria-controls="panel-tips"><span id="midTipsL">쇼핑 팁</span></button>
-    </nav>
-    <span class="mid-hint" aria-hidden="true">&#8250;</span>
-  </div>
 
   <main>
     <!-- ============ ITEMS ============ -->
@@ -1331,7 +1286,7 @@
       footSources: '출처: 각 제조사 공식 가격(고와·에스에스·히사미쓰·라이온·료각산·다이닛폰스미토모·로트·가오·넷슬레·부르봉·오리히로·로이즈·이치란·다이소), ものログ 실구매 영수증 집계(2025-11~2026-10), 価格.com·요도바시·그린빈스 온라인가, 국내 약국가(발키리)·쿠팡 최저가, Google 지도(2026-11-29).',
       footHours: '영업시간은 2026-11-29 Google 지도 기준(다음 7일)입니다. 임시 휴업·단축 영업이 있을 수 있어 출발 전 한 번 더 확인하세요. 면세 표시는 공식·현지 안내로 확인된 매장만 O로 적었습니다.',
       footDisclaimer: '판매·중개를 하지 않는 정보 사이트입니다. 가격·영업시간·재고는 조회 시점 기준이며 실제와 다를 수 있습니다. 의약품은 한국 반입 규정(성분·수량)을 확인하고, 만 19세 이상만 구매할 수 있는 품목이 있습니다.',
-      tabDutyfree: '공항 면세', midDutyfree: '✈️ 공항 면세',
+      tabDutyfree: '공항 면세',
       dfTitle: '공항 면세', dfSub: '나리타·하네다 · {n}종', dfSubNarita: '✈️ 나리타 · {n}종', dfSubHaneda: '✈️ 하네다 · {n}종',
       dfApAria: '공항 선택', dfApAll: '전체 공항', dfApNarita: '✈️ 나리타', dfApHaneda: '✈️ 하네다', dfTermN: '모두 출국심사 후 수령',
       dfEmpty: '조건에 맞는 상품이 없습니다.',
@@ -1350,7 +1305,6 @@
       dfb_limit: '면세점 한정', dfb_qty: '수량 한정', dfb_no5: '5% 할인 제외',
       dfb_noairport: '공항 미취급', dfb_city: '시내 구매',
       tabItems: '인기템 랭킹', tabCalc: '면세·쿠폰', tabShops: '핵심 매장', tabHotels: '쇼핑 숙소', tabTips: '쇼핑 팁',
-      midHotels: '쇼핑 숙소',
       footJmh: '일본 마운자로 방문 도우미', footPk: '포켓몬 카드샵 방문 도우미', footWh: '일본 위스키 방문 도우미',
       footPolicy: '개인정보처리방침 · 면책'
     },
@@ -1435,7 +1389,7 @@
       footSources: 'Sources: maker list prices (Kowa, SS, Hisamitsu, Lion, Ryukakusan, Dainihon Sumitomo, Rohto, Kao, Nestlé, Bourbon, Orihiro, Royce, Ichiran, Daiso), ものログ receipt averages (Nov 2025–Oct 2026), kakaku.com / Yodobashi / GreenBeans online prices, Korean pharmacy and Coupang lows, Google Maps (2026-11-29).',
       footHours: 'Hours are from Google Maps as of 2026-11-29 (next 7 days); temporary closures happen, so check once more before you go. Tax-free is marked only where official or local sources confirm it.',
       footDisclaimer: 'An information site — we do not sell or broker. Prices, hours and stock are as checked and may differ. Check Korea import rules (ingredients, quantity) for medicines, and some items are 19+.',
-      tabDutyfree: 'Duty-Free', midDutyfree: '✈️ Airport Duty-Free',
+      tabDutyfree: 'Duty-Free',
       dfTitle: 'Airport duty-free', dfSub: 'Narita·Haneda · {n} items', dfSubNarita: '✈️ Narita · {n} items', dfSubHaneda: '✈️ Haneda · {n} items',
       dfApAria: 'Filter by airport', dfApAll: 'All airports', dfApNarita: '✈️ Narita', dfApHaneda: '✈️ Haneda', dfTermN: 'Pick up after departure checks',
       dfEmpty: 'No items match these filters.',
@@ -1454,7 +1408,6 @@
       dfb_limit: 'Airport only', dfb_qty: 'Limited stock', dfb_no5: 'No 5% off',
       dfb_noairport: 'Not at airports', dfb_city: 'City stores',
       tabItems: 'Rankings', tabCalc: 'Tax-Free', tabShops: 'Shops', tabHotels: 'Hotels', tabTips: 'Tips',
-      midHotels: 'Hotels',
       footJmh: 'Japan Mounjaro visit helper', footPk: 'Pokémon card shop helper', footWh: 'Japan whisky shop helper',
       footPolicy: 'Privacy & disclaimer'
     }
@@ -2343,21 +2296,6 @@
   }
 
   /* ------------------------------------------------------------------ tabs */
-  function updateMidFade() {
-    var wrap = $('midTabs');
-    if (!wrap || !wrap.classList) return;
-    var max = wrap.scrollWidth - wrap.clientWidth;
-    var canL = max > 1 && wrap.scrollLeft > 1;
-    var canR = max > 1 && wrap.scrollLeft < max - 1;
-    wrap.classList.toggle('can-l', canL);
-    wrap.classList.toggle('can-r', canR);
-    var sc = wrap.closest ? wrap.closest('.mid-scroll') : null;
-    if (sc) {
-      sc.classList.toggle('can-l', canL);
-      sc.classList.toggle('can-r', canR);
-    }
-  }
-
   /* 필터 칩 줄: 넘칠 때만 가장자리 페이드 (지시 없이 글자가 잘려 보이던 문제) */
   (function chipCue() {
     function mark(el) {
@@ -2378,34 +2316,6 @@
     document.addEventListener('click', function () { setTimeout(all, 60); }, true);
   })();
 
-  function syncMidTabs(name) {
-    var wrap = $('midTabs');
-    if (!wrap || !wrap.querySelectorAll) return;
-    var tabs = wrap.querySelectorAll('.mid-tab');
-    if (!tabs || !tabs.length) return;
-    var act = null;
-    for (var i = 0; i < tabs.length; i++) {
-      var on = tabs[i].getAttribute('data-tab') === name;
-      tabs[i].classList.toggle('is-active', on);
-      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
-      if (on) act = tabs[i];
-    }
-    if (!act) return;
-    var left = act.offsetLeft - (wrap.clientWidth - act.offsetWidth) / 2;
-    var max = wrap.scrollWidth - wrap.clientWidth;
-    left = Math.max(0, Math.min(left, max > 0 ? max : 0));
-    if (wrap.scrollTo) {
-      try {
-        wrap.scrollTo({ left: left, behavior: 'smooth' });
-        setTimeout(updateMidFade, 120);
-        setTimeout(updateMidFade, 380);
-        return;
-      } catch (e) { }
-    }
-    wrap.scrollLeft = left;
-    setTimeout(updateMidFade, 60);
-  }
-
   function showTab(name) {
     ['items', 'duty-free', 'calc', 'shops', 'hotels', 'tips'].forEach(function (n) {
       var panel = $('panel-' + n), btn = $('tab-' + n);
@@ -2416,7 +2326,6 @@
         btn.setAttribute('aria-selected', on ? 'true' : 'false');
       }
     });
-    syncMidTabs(name);
     window.scrollTo(0, 0);
   }
 
@@ -2482,16 +2391,7 @@
     $('tabShopsL').textContent = d.tabShops;
     $('tabHotelsL').textContent = d.tabHotels;
     $('tabTipsL').textContent = d.tabTips;
-    /* 중간 큰 탭 5개 — 하단과 같은 라벨 */
-    $('midItemsL').textContent = d.tabItems;
-    $('midDutyfreeL').textContent = d.midDutyfree;
-    $('midCalcL').textContent = d.tabCalc;
-    $('midShopsL').textContent = d.tabShops;
-    $('midHotelsL').textContent = d.midHotels;
-    $('midTipsL').textContent = d.tabTips;
-    setTimeout(updateMidFade, 0);
     $('tabbarNav').setAttribute('aria-label', d.tabbarAria);
-    $('midTabs').setAttribute('aria-label', d.tabbarAria);
     syncQs(l);
     localizeSiteLinks();
     $('pillDate').innerHTML = '<span id="pillDateL">' + esc(t('pillDate')) + '</span> <b>' + RATE_DATE + '</b>';
@@ -2639,18 +2539,6 @@
   $('tab-shops').onclick = function () { showTab('shops'); };
   $('tab-hotels').onclick = function () { showTab('hotels'); };
   $('tab-tips').onclick = function () { showTab('tips'); };
-  (function bindMidTabs() {
-    var tabs = document.querySelectorAll('#midTabs .mid-tab');
-    for (var i = 0; i < tabs.length; i++) {
-      tabs[i].onclick = function () { showTab(this.getAttribute('data-tab')); };
-    }
-  })();
-  (function bindMidFade() {
-    var wrap = $('midTabs');
-    if (wrap) wrap.addEventListener('scroll', updateMidFade, { passive: true });
-    window.addEventListener('resize', updateMidFade);
-    setTimeout(updateMidFade, 80);
-  })();
   $('itemSearch').addEventListener('input', renderItems);
   $('shopSearch').addEventListener('input', renderShops);
   $('itemReset').onclick = function () { cat = 'all'; sort = 'default'; try { sessionStorage.setItem(KEY_SORT, sort); } catch (e) { } $('itemSearch').value = ''; renderCatChips(); renderSortSelect(); renderItems(); };

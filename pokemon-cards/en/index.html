@@ -212,7 +212,7 @@
     -webkit-font-smoothing:antialiased;
   }
   [hidden]{display:none!important}
-  .shell{max-width:480px;margin:0 auto;min-height:100vh;position:relative;z-index:1;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .shell{max-width:480px;margin:0 auto;min-height:100vh;position:relative;z-index:1;padding-bottom:calc(108px + env(safe-area-inset-bottom))}
   /* page backdrop: warm pastel gradient + soft colour washes + a very fine CSS dot grid
      (pure CSS, no image files) */
   .page-bg{
@@ -615,21 +615,21 @@
     background:rgba(255,255,255,.94);
     -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
     border-top:1px solid rgba(15,23,42,.08);
-    padding:0 4px calc(10px + env(safe-area-inset-bottom)); box-shadow:0 -6px 22px rgba(15,23,42,.05);
+    padding:0 4px calc(12px + env(safe-area-inset-bottom)); box-shadow:0 -6px 22px rgba(15,23,42,.05);
     font-family:'PretendardNav','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
   .tab{
     position:relative;min-width:0;border:0;background:transparent;cursor:pointer;
-    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;
-    padding:10px 2px 3px;border-radius:12px;
-    font-family:inherit;font-size:10.5px;font-weight:500;line-height:1.2;
-    color:#94a3b8;letter-spacing:-.025em;white-space:nowrap;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;
+    padding:11px 2px 4px;border-radius:12px;
+    font-family:inherit;font-size:11.5px;font-weight:500;line-height:1.2;
+    color:#94a3b8;letter-spacing:-.03em;white-space:nowrap;
     -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
     transition:color .18s ease;
   }
-  html[lang="en"] .tab{font-size:10px}
-  .tab svg{width:21px;height:21px;display:block;flex:0 0 auto;transition:transform .18s ease,filter .18s ease}
+  html[lang="en"] .tab{font-size:11px;letter-spacing:-.025em}
+  .tab svg{width:24px;height:24px;display:block;flex:0 0 auto;transition:transform .18s ease,filter .18s ease}
   .tab:active svg{transform:scale(.92)}
   .tab:focus-visible{outline:2px solid #4f46e5;outline-offset:-2px}
   .tab.is-active{color:#4f46e5;font-weight:700}
@@ -640,44 +640,10 @@
     box-shadow:0 2px 8px rgba(79,70,229,.32);
   }
   @media (max-width:374px){
-    .tab{font-size:10px;letter-spacing:-.035em}
-    html[lang="en"] .tab{font-size:9.5px}
+    .tabbar{padding-left:2px;padding-right:2px}
+    .tab{font-size:11px;letter-spacing:-.04em;padding-left:0;padding-right:0}
+    html[lang="en"] .tab{font-size:10px;letter-spacing:-.03em}
   }
-
-  /* mid tabs — 헤더 아래 큰 알약 탭(하단 탭과 양방향 동기화) */
-  .mid-tabs{
-    position:relative;display:flex;gap:8px;
-    padding:4px 14px 0;margin-top:2px;
-    overflow-x:auto;overflow-y:hidden;
-    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
-  }
-  .mid-tabs::-webkit-scrollbar{display:none}
-  .mid-tabs.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30px);mask-image:linear-gradient(to right,transparent 0,#000 30px)}
-  .mid-tabs.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 30px);mask-image:linear-gradient(to left,transparent 0,#000 30px)}
-  .mid-tabs.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%)}
-  .mid-tab{
-    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-    height:40px;padding:0 13px;border-radius:999px;
-    background:#fff;border:1px solid var(--line);color:var(--ink-2);
-    font-family:var(--font);font-size:14.5px;font-weight:700;letter-spacing:-.02em;
-    line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
-  }
-  .mid-tab:active{transform:scale(.985)}
-  .mid-tab.is-active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:800}
-  .mid-scroll{position:relative}
-  .mid-scroll .mid-hint{
-    position:absolute;right:2px;top:50%;margin-top:-11px;width:22px;height:22px;z-index:3;
-    display:flex;align-items:center;justify-content:center;border-radius:999px;
-    background:#111827;color:#fff;font-size:12.5px;font-weight:900;line-height:1;padding-right:1px;
-    opacity:0;transform:translateX(-6px);transition:opacity .18s ease,transform .18s ease;pointer-events:none;
-    box-shadow:0 2px 8px rgba(15,23,42,.28);
-  }
-  .mid-scroll.can-r .mid-hint{opacity:.9;transform:none}
-  @media (max-width:430px){
-    .mid-tabs{gap:6px;padding:4px 12px 0}
-    .mid-tab{padding:0 12px}
-  }
-  .mid-tab:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
   /* shops */
   .shop-rows{display:flex;flex-direction:column;gap:8px}
@@ -753,7 +719,7 @@
   .mimg-hint{position:absolute;right:4px;bottom:4px;width:20px;height:20px;border-radius:7px;background:rgba(15,23,42,.66);color:#fff;display:flex;align-items:center;justify-content:center}
 
   /* toast */
-  .toast-wrap{position:fixed;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom));z-index:70;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+  .toast-wrap{position:fixed;left:0;right:0;bottom:calc(104px + env(safe-area-inset-bottom));z-index:70;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
   .toast{background:rgba(15,23,42,.94);color:#fff;font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.24);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;max-width:88vw;text-align:center}
   .toast.in{opacity:1;transform:none}
 
@@ -992,8 +958,6 @@
     .pill-link{background:var(--brand-soft);border-color:rgba(129,140,248,.4);color:#c7d2fe}
     .cur-switch{background:rgba(255,255,255,.06)}
     .cur-btn.is-active{background:#4f46e5;color:#fff}
-    .mid-tab{background:#1a2233;border-color:var(--line);color:var(--ink-2)}
-    .mid-tab.is-active{background:#f1f5f9;border-color:#f1f5f9;color:#0b0f19}
     .tabbar{background:rgba(11,15,25,.94);border-top-color:rgba(255,255,255,.10);box-shadow:0 -8px 24px rgba(0,0,0,.45)}
     .tab{color:#64748b}
     .tab.is-active{color:#fff}
@@ -1266,18 +1230,6 @@
       </div>
     </div>
   </header>
-
-  <div class="mid-scroll can-r" id="midScroll">
-    <nav class="mid-tabs can-r" id="midTabs" role="tablist" aria-label="Main menu">
-      <button class="mid-tab is-active" type="button" role="tab" data-tab="shops" aria-selected="true" aria-controls="panel-shops"><span data-mid="midShops">Shops</span></button>
-      <button class="mid-tab" type="button" role="tab" data-tab="movers" aria-selected="false" aria-controls="panel-movers"><span data-mid="midMovers">Movers</span></button>
-      <button class="mid-tab" type="button" role="tab" data-tab="rank" aria-selected="false" aria-controls="panel-rank"><span data-mid="midRank">Rankings</span></button>
-      <button class="mid-tab" type="button" role="tab" data-tab="psa" aria-selected="false" aria-controls="panel-psa"><span data-mid="midPsa">PSA</span></button>
-<button class="mid-tab" type="button" role="tab" data-tab="promo" aria-selected="false" aria-controls="panel-promo"><span data-mid="midPromo">Promos</span></button>
-      <button class="mid-tab" type="button" role="tab" data-tab="bag" aria-selected="false" aria-controls="panel-bag"><span data-mid="midBag">Vault</span></button>
-    </nav>
-    <span class="mid-hint" aria-hidden="true">›</span>
-  </div>
 
   <main>
     <section class="panel" id="panel-movers" role="tabpanel" aria-labelledby="tab-movers" hidden="">
@@ -1581,7 +1533,6 @@
       statTracked: '변동 추적 카드', statCards: '수집 카드', statSets: '팩',
       segUp: '급등 TOP 10', segDown: '급락 TOP 10',
       tabMovers: '급등락', tabRank: '랭킹', tabPsa: 'PSA', tabPromo: '프로모', tabBag: '보관함', tabShops: '카드숍',
-      midShops: '카드숍', midMovers: '급등락', midRank: '랭킹', midPsa: 'PSA', midPromo: '프로모', midBag: '보관함',
       tabbarAria: '주요 메뉴',
       rankTitle: '팩별 가격 랭킹', rankSub: '연도·팩·이름으로 찾기',
       hotTitle: '🔥 최근 핫한 카드 · 신상', hotHint: '좌우로 넘기기 →',
@@ -1688,7 +1639,6 @@
       statTracked: 'cards with change', statCards: 'cards', statSets: 'sets',
       segUp: 'Top 10 gainers', segDown: 'Top 10 losers',
       tabMovers: 'Movers', tabRank: 'Ranking', tabPsa: 'PSA', tabPromo: 'Promos', tabBag: 'Portfolio', tabShops: 'Card shops',
-      midShops: 'Shops', midMovers: 'Movers', midRank: 'Rankings', midPsa: 'PSA', midPromo: 'Promos', midBag: 'Vault',
       tabbarAria: 'Main menu',
       rankTitle: 'Price ranking by set', rankSub: 'Filter by year, set, name',
       hotTitle: '🔥 Hot cards · new releases', hotHint: 'Swipe →',
@@ -1962,8 +1912,6 @@
     $('crossTitle').textContent = t('crossTitle');
     Array.prototype.forEach.call(document.querySelectorAll('#promoSeriesSeg [data-t]'), function (sp) { sp.textContent = t(sp.getAttribute('data-t')); });
     Array.prototype.forEach.call(document.querySelectorAll('.tab span[data-t]'), function (s) { s.textContent = t(s.getAttribute('data-t')); });
-    Array.prototype.forEach.call(document.querySelectorAll('.mid-tab span[data-mid]'), function (s) { s.textContent = t(s.getAttribute('data-mid')); });
-    $('midTabs').setAttribute('aria-label', t('tabbarAria'));
     $('shopTitle').textContent = t('shopTitle');
     $('shopSub').textContent = t('shopSub')(SHOPS.length);
     Array.prototype.forEach.call(document.querySelectorAll('#affSlimCta [data-t], #affCard [data-t], #affCoupang [data-t]'), function (s) {
@@ -2619,30 +2567,6 @@
   }
 
   /* ---------------------------------------------------------------- tabs */
-  function updateMidFade() {
-    var wrap = $('midTabs');
-    if (!wrap || !wrap.classList) return;
-    var max = wrap.scrollWidth - wrap.clientWidth;
-    var canL = max > 1 && wrap.scrollLeft > 1;
-    var canR = max > 1 && wrap.scrollLeft < max - 1;
-    wrap.classList.toggle('can-l', canL);
-    wrap.classList.toggle('can-r', canR);
-    var sc = wrap.closest ? wrap.closest('.mid-scroll') : null;
-    if (sc) {
-      sc.classList.toggle('can-l', canL);
-      sc.classList.toggle('can-r', canR);
-    }
-  }
-
-  (function bindMidFade() {
-    var wrap = $('midTabs');
-    if (!wrap) return;
-    wrap.addEventListener('scroll', updateMidFade, { passive: true });
-    window.addEventListener('resize', updateMidFade);
-    window.addEventListener('load', updateMidFade);
-    setTimeout(updateMidFade, 80);
-    setTimeout(updateMidFade, 600);
-  })();
 
   /* 필터 칩 줄: 넘칠 때만 가장자리 페이드 (지시 없이 글자가 잘려 보이던 문제) */
   (function chipCue() {
@@ -2769,26 +2693,6 @@
     }).join('');
   }
 
-  function syncMidTabs(tab) {
-    var wrap = $('midTabs');
-    if (!wrap || !wrap.querySelectorAll) return;
-    var tabs = wrap.querySelectorAll('.mid-tab');
-    if (!tabs || !tabs.length) return;
-    var act = null;
-    for (var i = 0; i < tabs.length; i++) {
-      var on = tabs[i].getAttribute('data-tab') === tab;
-      tabs[i].classList.toggle('is-active', on);
-      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
-      if (on) act = tabs[i];
-    }
-    if (!act) return;
-    var left = act.offsetLeft - (wrap.clientWidth - act.offsetWidth) / 2;
-    var max = wrap.scrollWidth - wrap.clientWidth;
-    left = Math.max(0, Math.min(left, max > 0 ? max : 0));
-    if (wrap.scrollTo) { try { wrap.scrollTo({ left: left, behavior: 'smooth' }); return; } catch (e) { } }
-    wrap.scrollLeft = left;
-  }
-
   function setTab(tab) {
     state.tab = tab;
     ['movers', 'rank', 'psa', 'promo', 'bag', 'shops'].forEach(function (k) {
@@ -2798,7 +2702,6 @@
       p.hidden = !on;
       if (b) { b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); }
     });
-    syncMidTabs(tab);
     renderTab(tab);
     window.scrollTo(0, 0);
   }
@@ -2890,7 +2793,7 @@
     if (addBtn) { var id = addBtn.getAttribute('data-add'); closeCard(); addToBag(id); return; }
     var viewBtn = tgt.closest ? tgt.closest('[data-view]') : null;
     if (viewBtn) { setView(viewBtn.getAttribute('data-view')); return; }
-    var tabBtn = tgt.closest ? tgt.closest('.tab, .mid-tab') : null;
+    var tabBtn = tgt.closest ? tgt.closest('.tab') : null;
     if (tabBtn) { setTab(tabBtn.getAttribute('data-tab')); return; }
     var curBtn = tgt.closest ? tgt.closest('.cur-btn') : null;
     if (curBtn) {
