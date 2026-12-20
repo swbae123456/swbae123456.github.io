@@ -1981,8 +1981,8 @@
         '</div>' +
         '<div class="irows">' +
           '<div class="irow jp jp-ref"><span class="l">' + esc(t('jpRef')) + '</span><span class="v">' + moneyYen(it.jp) + '<em>' + esc(sizeLabel(it)) + '</em></span></div>' +
-          '<div class="irow jp jp-tf"><span class="l">' + esc(t('taxFree')) + '</span><span class="v">' + moneyYen(tf) + '</span></div>' +
           '<div class="irow kr"><span class="l">' + esc(t('krLow')) + '</span><span class="v">' + moneyKRW(it.kr) + '</span></div>' +
+          '<div class="irow jp jp-tf"><span class="l">' + esc(t('taxFree')) + '</span><span class="v">' + moneyYen(tf) + '</span></div>' +
         '</div>' +
         '<div class="judge ' + cls + '"><span>' + esc(t('vsKr')) + '</span><span>' + (diff > 0 ? '<b>' + fmt(pct) + '% SAVE</b> · <b>' + moneyKRW(diff) + '</b> ' + esc(word) : esc(word) + ' <b>' + fmt(pct) + '%</b>') + '<small>' + (lang === 'ko' ? '면세 기준' : 'tax-free') + '</small></span></div>' +
         '<div class="iwhere"><span class="lb">' + esc(t('whereL')) + '</span><ol>' + whereRows + '</ol></div>' +
