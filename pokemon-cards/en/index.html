@@ -165,10 +165,16 @@
 <link rel="apple-touch-icon" href="/pokemon-cards/icon-512.png">
 <link rel="manifest" href="/pokemon-cards/manifest.webmanifest">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/pretendard-qs.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/pretendard-nav.woff2" crossorigin>
 <style>
   @font-face{
     font-family:'PretendardQS';
     src:url('/fonts/pretendard-qs.woff2') format('woff2');
+    font-weight:45 920;font-style:normal;font-display:swap;
+  }
+  @font-face{
+    font-family:'PretendardNav';
+    src:url('/fonts/pretendard-nav.woff2') format('woff2');
     font-weight:45 920;font-style:normal;font-display:swap;
   }
   :root{
@@ -602,20 +608,41 @@
   .refbox .links{margin-top:0}
 
   /* tabbar */
+  /* 하단 탭바 — 2안: 듀오톤 채움 아이콘 + 상단 그라데이션 포인트 바 + Pretendard */
   .tabbar{
-    position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:40;
-    background:rgba(255,255,255,.98);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
-    border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);gap:1px;
-    padding:6px 5px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(15,23,42,.05);
+    position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;z-index:40;
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+    background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+    border-top:1px solid rgba(15,23,42,.08);
+    padding:0 4px calc(10px + env(safe-area-inset-bottom)); box-shadow:0 -6px 22px rgba(15,23,42,.05);
+    font-family:'PretendardNav','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
   }
   .tab{
-    border:0;background:transparent;padding:6px 1px 5px;border-radius:13px;display:flex;flex-direction:column;
-    align-items:center;gap:2px;font-size:9px;font-weight:800;color:#94a3b8;cursor:pointer;
-    font-family:var(--font);letter-spacing:-.03em;transition:background .16s,color .16s;
+    position:relative;min-width:0;border:0;background:transparent;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;
+    padding:10px 2px 3px;border-radius:12px;
+    font-family:inherit;font-size:10.5px;font-weight:500;line-height:1.2;
+    color:#94a3b8;letter-spacing:-.025em;white-space:nowrap;
+    -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+    transition:color .18s ease;
   }
-  .tab svg{width:20px;height:20px}
-  .tab.is-active{background:var(--brand-soft);color:var(--brand-2)}
-  .tab:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+  html[lang="en"] .tab{font-size:10px}
+  .tab svg{width:21px;height:21px;display:block;flex:0 0 auto;transition:transform .18s ease,filter .18s ease}
+  .tab:active svg{transform:scale(.92)}
+  .tab:focus-visible{outline:2px solid #4f46e5;outline-offset:-2px}
+  .tab.is-active{color:#4f46e5;font-weight:700}
+  .tab.is-active svg{filter:drop-shadow(0 2px 6px rgba(79,70,229,.28))}
+  .tab.is-active::before{
+    content:'';position:absolute;top:0;left:22%;right:22%;height:2.5px;
+    background:linear-gradient(90deg,#4f46e5,#7c3aed);border-radius:0 0 3px 3px;
+    box-shadow:0 2px 8px rgba(79,70,229,.32);
+  }
+  @media (max-width:374px){
+    .tab{font-size:10px;letter-spacing:-.035em}
+    html[lang="en"] .tab{font-size:9.5px}
+  }
 
   /* mid tabs — 헤더 아래 큰 알약 탭(하단 탭과 양방향 동기화) */
   .mid-tabs{
@@ -967,8 +994,12 @@
     .cur-btn.is-active{background:#4f46e5;color:#fff}
     .mid-tab{background:#1a2233;border-color:var(--line);color:var(--ink-2)}
     .mid-tab.is-active{background:#f1f5f9;border-color:#f1f5f9;color:#0b0f19}
-    .tabbar{background:rgba(11,15,25,.96);border-top-color:var(--line);box-shadow:0 -6px 22px rgba(0,0,0,.55)}
-    .tab.is-active{background:rgba(99,102,241,.22);color:#c7d2fe}
+    .tabbar{background:rgba(11,15,25,.94);border-top-color:rgba(255,255,255,.10);box-shadow:0 -8px 24px rgba(0,0,0,.45)}
+    .tab{color:#64748b}
+    .tab.is-active{color:#fff}
+    .tab.is-active svg{color:#818cf8;filter:drop-shadow(0 2px 9px rgba(129,140,248,.5))}
+    .tab.is-active::before{background:linear-gradient(90deg,#818cf8,#c084fc);box-shadow:0 2px 10px rgba(129,140,248,.5)}
+    .tab:focus-visible{outline-color:#818cf8}
     /* surfaces */
     .card{background:var(--card);border-color:var(--line)}
     .row{background:var(--card);border-color:var(--line);box-shadow:0 1px 2px rgba(0,0,0,.5)}
@@ -1493,27 +1524,27 @@
 
   <nav class="tabbar" role="tablist" aria-label="주요 메뉴">
     <button class="tab is-active" role="tab" id="tab-shops" data-tab="shops" aria-selected="true" aria-controls="panel-shops" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 12 4l8 5.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="M9.5 21v-6h5v6"></path></svg>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 10.5h15V19a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-8.5Z" fill="currentColor" opacity=".24"/><path d="M4.5 10.5h15V19a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-8.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3.5 6.5 5 3.8h14l1.5 2.7v2a2.5 2.5 0 0 1-4.8.9 2.5 2.5 0 0 1-3.7 0 2.5 2.5 0 0 1-3.7 0 2.5 2.5 0 0 1-4.8-.9v-2Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
       <span data-t="tabShops">Card shops</span>
     </button>
     <button class="tab" role="tab" id="tab-movers" data-tab="movers" aria-selected="false" aria-controls="panel-movers" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"></path><path d="M3 21h18"></path></svg>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.2 19.2l5.5-7.6 3.5 3 5.7-6.4H20v11.2H4.2Z" fill="currentColor" opacity=".22"/><path d="M4 19.4h16.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5.2 16.4 9.7 11.6l3.5 3 5.7-6.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.1 8.2h3.9v3.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span data-t="tabMovers">Movers</span>
     </button>
     <button class="tab" role="tab" id="tab-rank" data-tab="rank" aria-selected="false" aria-controls="panel-rank" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"></path><rect x="4" y="12" width="4.2" height="6" rx="1.2"></rect><rect x="9.9" y="8" width="4.2" height="10" rx="1.2"></rect><rect x="15.8" y="4" width="4.2" height="14" rx="1.2"></rect></svg>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.2 4.2h9.6v5.3a4.8 4.8 0 0 1-9.6 0V4.2Z" fill="currentColor" opacity=".24"/><path d="M7.2 4.2h9.6v5.3a4.8 4.8 0 0 1-9.6 0V4.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.2 6.4H5a.9.9 0 0 0-.9.9v.5a3.6 3.6 0 0 0 3.3 3.6M16.8 6.4H19a.9.9 0 0 1 .9.9v.5a3.6 3.6 0 0 1-3.3 3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 14.4v3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.4 20.7v-1.1a1.4 1.4 0 0 1 1.4-1.4h4.4a1.4 1.4 0 0 1 1.4 1.4v1.1H8.4Z" fill="currentColor"/></svg>
       <span data-t="tabRank">Ranking</span>
     </button>
     <button class="tab" role="tab" id="tab-psa" data-tab="psa" aria-selected="false" aria-controls="panel-psa" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.1 19 6.2v5.3c0 4.4-2.8 7.8-7 9.4-4.2-1.6-7-5-7-9.4V6.2L12 3.1Z" fill="currentColor" opacity=".24"/><path d="M12 3.1 19 6.2v5.3c0 4.4-2.8 7.8-7 9.4-4.2-1.6-7-5-7-9.4V6.2L12 3.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.7 11.8 2.35 2.4 4.25-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span data-t="tabPsa">PSA</span>
     </button>
     <button class="tab" role="tab" id="tab-promo" data-tab="promo" aria-selected="false" aria-controls="panel-promo" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18v3H3z"/><path d="M12 12v8"/><path d="M12 9c-1.5-3-5-3.5-5-1.5S9.5 9 12 9zm0 0c1.5-3 5-3.5 5-1.5S14.5 9 12 9z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10.2" width="16" height="10" rx="2.2" fill="currentColor" opacity=".24"/><rect x="4" y="10.2" width="16" height="10" rx="2.2" stroke="currentColor" stroke-width="1.7"/><rect x="2.7" y="6.2" width="18.6" height="4.4" rx="1.6" fill="currentColor"/><path d="M12 10.2v10" stroke="currentColor" stroke-width="1.9"/><path d="M12 6.2C11.2 3.7 8.6 3.1 7.9 4.4c-.6 1.2 1.5 1.8 4.1 1.8Zm0 0c.8-2.5 3.4-3.1 4.1-1.8.6 1.2-1.5 1.8-4.1 1.8Z" fill="currentColor"/></svg>
       <span data-t="tabPromo">Promos</span>
     </button>
     <button class="tab" role="tab" id="tab-bag" data-tab="bag" aria-selected="false" aria-controls="panel-bag" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5.6" y="3.4" width="12.8" height="17.2" rx="2.8" fill="currentColor" opacity=".24"/><rect x="5.6" y="3.4" width="12.8" height="17.2" rx="2.8" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10.1" r="2.8" fill="currentColor"/><path d="M8.9 16.3h6.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <span data-t="tabBag">Portfolio</span>
     </button>
   </nav>
