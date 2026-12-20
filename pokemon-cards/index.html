@@ -754,7 +754,7 @@
   .aff-bar .ab-btn:focus-visible{outline:2px solid #111111;outline-offset:1px}
   .ab-ic{font-size:12px;line-height:1;flex:0 0 auto}
   .ab-em{font-size:12px;line-height:1;flex:0 0 auto}
-  .aff-bar .ab-lb{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .aff-bar .ab-tag{font-style:normal;font-size:9.5px;font-weight:800;color:#e11d48;background:#fff1f2;padding:1px 4px;border-radius:4px;margin-left:1px;line-height:1.2;flex:0 0 auto}.ab-lb{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .aff-bar .ab-note{margin:5px 0 0;text-align:center;font-size:9.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--muted)}
 
   /* 필터 칩 줄이 화면보다 길 때만 보이는 가장자리 페이드 */
@@ -2774,6 +2774,29 @@
   window.PCR = { state: state, T: T, get data() { return DATA; } };
   boot();
 })();
+</script>
+
+<script>
+document.addEventListener('click', function (e) {
+  if (!window.goatcounter || typeof window.goatcounter.count !== 'function') return;
+  var ab = e.target.closest && e.target.closest('a.ab-btn');
+  if (ab) {
+    var href = ab.getAttribute('href') || '';
+    var id = href.indexOf('973283') !== -1 ? 'esim' : (href.indexOf('973265') !== -1 ? 'skyliner' : 'hotel');
+    window.goatcounter.count({ path: 'click-aff-' + id, title: 'Affiliate ' + id, event: true });
+    return;
+  }
+  var cp = e.target.closest && e.target.closest('a.cp-link');
+  if (cp) {
+    window.goatcounter.count({ path: 'click-aff-coupang', title: 'Affiliate Coupang', event: true });
+    return;
+  }
+  var qs = e.target.closest && e.target.closest('a.qs-item, a.app-open');
+  if (qs) {
+    var qh = (qs.getAttribute('href') || '').replace(/^https?:\/\/jpsave\.com/, '');
+    window.goatcounter.count({ path: 'click-nav-' + (qh.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'home'), title: 'Nav ' + qh, event: true });
+  }
+});
 </script>
 </body>
 </html>

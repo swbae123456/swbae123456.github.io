@@ -700,22 +700,22 @@
       qsHome: 'Home', qsShopping: 'Shop', qsJmh: 'Mounjaro', qsWhisky: 'Whisky', qsPk: 'Cards',
       mjTitle: 'Japan Mounjaro visit helper',
       mjKicker: 'Japan Mounjaro Helper · Korean / English',
-      mj1: 'Published prices for 11 clinics in one table',
+      mj1: 'Compare lowest prices at 11 Tokyo & Osaka clinics',
       mj2: 'Japanese sentences for your booking notes',
       mj3: 'Carry-on packing checklist before you fly',
       pcTitle: 'Pokémon card shop visit helper',
       pcKicker: 'Pokémon Card Shop Helper · Korean / English',
-      pc1: '23 well-known card shops, maps & directions',
+      pc1: '23 top card shops · Google Maps directions',
       pc2: 'Set-by-set prices, PSA 10 vs raw cards',
       pc3: 'Your card collection, saved on device',
       whTitle: 'Japan whisky shop visit helper',
       whKicker: 'Japan Whisky Shop Helper · Korean / English',
-      wh1: '23 liquor shops in Tokyo, Osaka, Fukuoka — hours & walk time',
+      wh1: '23 liquor shops · locations & street prices',
       wh2: 'Yamazaki, Hakushu and 16 more: Japan vs Korea prices',
       wh3: 'Duty-free cap (2L · US$400) and excess-tax calculator',
       shTitle: 'Japan shopping visit helper',
       shKicker: 'Japan Shopping Helper · Korean / English',
-      sh1: '20 drugstore, Don Quijote and Daiso picks with prices',
+      sh1: '20 popular items · 29 airport duty-free picks',
       sh2: 'Cheapest shop ranking 1 · 2 · 3 on every item',
       sh3: '¥5,500 duty-free gauge and coupon calculator',
       shChip1: '20 items',
@@ -875,5 +875,28 @@
 
 <script data-goatcounter="https://swbae12345.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
+
+<script>
+document.addEventListener('click', function (e) {
+  if (!window.goatcounter || typeof window.goatcounter.count !== 'function') return;
+  var ab = e.target.closest && e.target.closest('a.ab-btn');
+  if (ab) {
+    var href = ab.getAttribute('href') || '';
+    var id = href.indexOf('973283') !== -1 ? 'esim' : (href.indexOf('973265') !== -1 ? 'skyliner' : 'hotel');
+    window.goatcounter.count({ path: 'click-aff-' + id, title: 'Affiliate ' + id, event: true });
+    return;
+  }
+  var cp = e.target.closest && e.target.closest('a.cp-link');
+  if (cp) {
+    window.goatcounter.count({ path: 'click-aff-coupang', title: 'Affiliate Coupang', event: true });
+    return;
+  }
+  var qs = e.target.closest && e.target.closest('a.qs-item, a.app-open');
+  if (qs) {
+    var qh = (qs.getAttribute('href') || '').replace(/^https?:\/\/jpsave\.com/, '');
+    window.goatcounter.count({ path: 'click-nav-' + (qh.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'home'), title: 'Nav ' + qh, event: true });
+  }
+});
+</script>
 </body>
 </html>
