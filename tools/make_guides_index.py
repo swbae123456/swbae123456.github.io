@@ -327,6 +327,8 @@ h3.sec small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.
 /* footer */
 .foot{margin:28px 2px 0;font-size:10.5px;line-height:1.7;color:var(--muted)}
 .foot a{color:var(--ink-2);font-weight:800;border-bottom:1px solid var(--line)}
+/* 카드 2px 샴페인 골드 테두리 (#c9a24d) */
+.g{border:2px solid #c9a24d;box-shadow:0 2px 12px rgba(201,162,77,.16)}
 /* dark */
 
 """

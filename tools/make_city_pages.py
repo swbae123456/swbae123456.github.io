@@ -968,6 +968,8 @@ table.cmp td.lo{font-weight:800;color:#15803d}
 .htl-b a{display:flex;align-items:center;justify-content:center;margin-top:9px;background:#111111;color:#fff;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:800;letter-spacing:-.02em}
 .htl-tag{display:inline-block;background:#f4f4f5;color:#3f3f46;border:1px solid #e4e4e7;border-radius:999px;font-size:10px;font-weight:800;padding:2px 7px;line-height:1.3}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* 카드 2px 샴페인 골드 테두리 (#c9a24d) */
+.shop,.htl{border:2px solid #c9a24d;box-shadow:0 2px 12px rgba(201,162,77,.16)}
 """
 
 THEME = {
