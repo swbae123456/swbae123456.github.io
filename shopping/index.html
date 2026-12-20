@@ -890,7 +890,6 @@
       </div>
       <div class="brand-text">
         <h1 id="brandTitle">일본 쇼핑 방문 도우미</h1>
-        <p id="brandSub">드럭스토어·돈키·다이소 20템 · 면세 계산</p>
       </div>
       <div class="lang-switch" role="group" aria-label="언어">
         <button class="lang-btn is-active" id="langKo" type="button">KO</button>
@@ -898,8 +897,6 @@
       </div>
     </div>
     <div class="head-row">
-      <span class="pill" id="pillDate"><span id="pillDateL">기준</span> <b>2026-11-29</b></span>
-      <span class="pill" id="pillCount" title="아이템 20종 · 매장 18곳"><span id="pillCountTxt"><b>20</b>템 · <b>18</b>곳</span></span>
       <div class="cur-switch" role="group" aria-label="통화">
         <button class="cur-btn is-active" data-cur="KRW" type="button" id="curKrw">원</button>
         <button class="cur-btn" data-cur="USD" type="button">$</button>
@@ -1207,10 +1204,8 @@
   var T = {
     ko: {
       brandTitle: '일본 쇼핑 방문 도우미',
-      brandSub: '드럭스토어·돈키·다이소 20템 · 면세',
       qsHome: '홈', qsJmh: '마운자로', qsPk: '포켓몬', qsWhisky: '위스키', qsShopping: '쇼핑',
-      pillDate: '기준', pillItems: '아이템', pillShops: '매장',
-      pillCount: '{i}템 · {s}곳', pillCountTitle: '아이템 {i}종 · 매장 {s}곳', tabbarAria: '주요 메뉴',
+      tabbarAria: '주요 메뉴',
       itemSearch: '아이템·브랜드 검색 (예: 카베진, 休足時間)',
       all: '전체', reset: '초기화',
       countItems: '{n}종', countItemsFound: '검색 결과 {n}종',
@@ -1310,10 +1305,8 @@
     },
     en: {
       brandTitle: 'Japan Shopping Visit Helper',
-      brandSub: '20 drugstore & Donki picks · duty-free',
       qsHome: 'Home', qsJmh: 'Mounjaro', qsPk: 'Cards', qsWhisky: 'Whisky', qsShopping: 'Shop',
-      pillDate: 'Data', pillItems: 'Items', pillShops: 'Shops',
-      pillCount: '{i} items · {s} shops', pillCountTitle: 'Items {i} · Shops {s}', tabbarAria: 'Main menu',
+      tabbarAria: 'Main menu',
       itemSearch: 'Search item or brand (e.g. Cabagin, 休足時間)',
       all: 'All', reset: 'Reset',
       countItems: '{n} items', countItemsFound: '{n} found',
@@ -2371,7 +2364,7 @@
     lang = l;
     document.documentElement.lang = l;
     var d = T[l];
-    var ids = ['brandTitle', 'brandSub', 'dfTitle', 'dfApAll', 'dfApNarita', 'dfApHaneda', 'dfTermN', 'dfBookT', 'dfBookN', 'dfBookFoot', 'dfAllowT', 'dfAllow1', 'dfAllow1s', 'dfAllow2', 'dfAllow2s', 'dfAllow3', 'dfAllow3s', 'dfWarn', 'dfFoot', 'calcTitle', 'calcNote',
+    var ids = ['brandTitle', 'dfTitle', 'dfApAll', 'dfApNarita', 'dfApHaneda', 'dfTermN', 'dfBookT', 'dfBookN', 'dfBookFoot', 'dfAllowT', 'dfAllow1', 'dfAllow1s', 'dfAllow2', 'dfAllow2s', 'dfAllow3', 'dfAllow3s', 'dfWarn', 'dfFoot', 'calcTitle', 'calcNote',
       'tipsTitle', 'tipsSub', 'bagTitle', 'bagSub', 'careTitle', 'careSub', 'prepTitle', 'prepSub',
       'refundTitle', 'refundSub', 'crossKicker', 'crossTitle', 'footSources', 'footHours', 'footDisclaimer',
       'footJmh', 'footPk', 'footWh', 'footPolicy', 'itemFoot',
@@ -2394,12 +2387,6 @@
     $('tabbarNav').setAttribute('aria-label', d.tabbarAria);
     syncQs(l);
     localizeSiteLinks();
-    $('pillDate').innerHTML = '<span id="pillDateL">' + esc(t('pillDate')) + '</span> <b>' + RATE_DATE + '</b>';
-    $('pillCountTxt').innerHTML = esc(t('pillCount'))
-      .replace('{i}', '<b>' + ITEMS.length + '</b>')
-      .replace('{s}', '<b>' + SHOPS.length + '</b>');
-    $('pillCount').setAttribute('title', t('pillCountTitle')
-      .replace('{i}', ITEMS.length).replace('{s}', SHOPS.length));
     $('curKrw').textContent = l === 'en' ? '₩' : '원';
     $('itemSearch').placeholder = t('itemSearch');
     $('shopSearch').placeholder = t('shopSearch');
@@ -2675,13 +2662,6 @@
         if (d && d.rates && d.rates.KRW && d.rates.JPY) {
           rate.KRW = d.rates.KRW;
           rate.JPY = d.rates.JPY;
-          if (d.time_last_update_utc) {
-            var dt = new Date(d.time_last_update_utc);
-            if (!isNaN(dt.getTime())) {
-              var fxDate = dt.toISOString().slice(0, 10);
-              $('pillDate').setAttribute('title', (lang === 'ko' ? '환율 기준 ' : 'FX rate ') + fxDate);
-            }
-          }
           renderItems();
           renderShops();
           renderCart();

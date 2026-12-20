@@ -832,7 +832,6 @@
       </div>
       <div class="brand-text">
         <h1 id="brandTitle">Japan Whisky Shop Helper</h1>
-        <p id="brandSub">23 shops · 18 whiskies · duty-free calc</p>
       </div>
       <div class="lang-switch" role="group" aria-label="언어">
         <button class="lang-btn" id="langKo" type="button">KO</button>
@@ -840,8 +839,6 @@
       </div>
     </div>
     <div class="head-row">
-      <span class="pill" id="pillDate"><span id="pillDateL">Data</span> <b>2026-12-08</b></span>
-      <span class="pill" id="pillShops">Shops <b>23</b></span>
       <div class="cur-switch" role="group" aria-label="통화">
         <button class="cur-btn is-active" data-cur="KRW" type="button" id="curKrw">₩</button>
         <button class="cur-btn" data-cur="USD" type="button">$</button>
@@ -1093,11 +1090,8 @@
   var T = {
     ko: {
       brandTitle: '일본 위스키 방문 도우미',
-      brandSub: '리쿼샵 23곳 · 위스키 18종 · 면세 계산',
       pillHome: 'jpsave.com 홈',
       qsHome: '홈', qsJmh: '마운자로', qsPk: '포켓몬', qsWhisky: '위스키', qsShopping: '쇼핑',
-      pillDate: '기준',
-      pillShops: '매장',
       tabbarAria: '주요 메뉴',
       footHours: '영업시간은 2026-11-28 Google 지도 기준(다음 7일)입니다. 임시 휴업·단축 영업이 있을 수 있어 출발 전 한 번 더 확인하세요. 면세는 공식·현지 안내로 확인된 매장만 표시했고, 2026-11-01부터는 결제 후 출국 때 돌려받는 리펀드(환급) 방식입니다.',
       shopSearch: '매장 이름·지역 검색 (예: 긴자, 新宿)',
@@ -1210,11 +1204,8 @@
     },
     en: {
       brandTitle: 'Japan Whisky Shop Helper',
-      brandSub: '23 shops · 18 whiskies · duty-free math',
       pillHome: 'jpsave.com home',
       qsHome: 'Home', qsJmh: 'Mounjaro', qsPk: 'Cards', qsWhisky: 'Whisky', qsShopping: 'Shop',
-      pillDate: 'Data',
-      pillShops: 'Shops',
       tabbarAria: 'Main menu',
       footHours: 'Hours are from Google Maps as of 2026-11-28 (next 7 days); temporary closures happen, so check once more before you go. Tax-free is shown only where official or local sources confirm it — and since 2026-11-01 Japan refunds the tax after you clear customs, rather than at the register.',
       shopSearch: 'Search shop or area (e.g. Ginza, 新宿)',
@@ -1891,9 +1882,6 @@
   function updateCounts() {
     var jp = PRICES.filter(function (p) { return p.cat === 'jp'; }).length;
     var ko = lang === 'ko';
-    $('brandSub').textContent = ko
-      ? ('리쿼샵 ' + SHOPS.length + '곳 · 위스키 ' + jp + '종 · 면세 계산')
-      : (SHOPS.length + ' shops · ' + jp + ' whiskies · duty-free calc');
     document.title = ko
       ? ('일본 위스키 방문 도우미 — 리쿼샵 ' + SHOPS.length + '곳·일본 위스키 ' + jp + '종 가격·면세 계산')
       : ('Japan Whisky: ' + SHOPS.length + ' shops, ' + jp + ' bottles, duty-free');
@@ -2068,15 +2056,11 @@
     $('priceSub').textContent = '1$ = ₩' + fmt(rate.KRW) + ' · 100¥ = ₩' + fmt(rate.KRW / rate.JPY * 100);
   }
 
-  function renderPillDate() {
-    $('pillDate').innerHTML = '<span id="pillDateL">' + esc(t('pillDate')) + '</span> <b>' + RATE_DATE + '</b>';
-  }
-
   function applyLang(l, fromUser) {
     lang = l;
     document.documentElement.lang = l;
     var d = T[l];
-    var ids = ['brandTitle', 'brandSub', 'affBarEsim', 'affBarTrain', 'affBarHotel', 'affBarNote', 'tabShopsL', 'tabPricesL', 'tabTaxL', 'tabPrepL', 'priceTitle', 'priceFoot', 'taxTitle', 'taxNote',
+    var ids = ['brandTitle', 'affBarEsim', 'affBarTrain', 'affBarHotel', 'affBarNote', 'tabShopsL', 'tabPricesL', 'tabTaxL', 'tabPrepL', 'priceTitle', 'priceFoot', 'taxTitle', 'taxNote',
       'lbPrice', 'lbVol', 'lbQty', 'addBtn', 'tipTitle', 'prepTitle', 'affTitle', 'affNotice', 'affEsimName', 'affEsimSub',
       'affSkylinerName', 'affSkylinerSub', 'affHotelName', 'affHotelSub', 'affFoot', 'ruleTitle', 'crossKicker', 'crossTitle',
       'cpTitle', 'cpNotice', 'cpGlassName', 'cpGlassSub', 'cpFoot', 'affCtaDeal', 'cpCtaCoupang',
@@ -2090,8 +2074,6 @@
     $('tabPricesL').textContent = d.tabPrices;
     $('tabTaxL').textContent = d.tabTax;
     $('tabPrepL').textContent = d.tabPrep;
-    renderPillDate();
-    $('pillShops').innerHTML = esc(t('pillShops')) + ' <b>' + SHOPS.length + '</b>';
     $('shopSearch').placeholder = t('shopSearch');
     $('priceSearch').placeholder = t('priceSearch');
     $('shopReset').textContent = t('reset');
@@ -2346,7 +2328,6 @@
             var dt = new Date(d.time_last_update_utc);
             if (!isNaN(dt.getTime())) {
               RATE_DATE = dt.toISOString().slice(0, 10);
-              renderPillDate();
             }
           }
           renderRateSub();

@@ -1218,7 +1218,6 @@
       </div>
       <div class="brand-text">
         <h1 id="brandTitle">포켓몬 카드샵 방문 도우미</h1>
-        <p id="brandSub">일본 카드숍 23곳 · 팩별 시세 · PSA 10</p>
       </div>
       <div class="lang-switch" role="group" aria-label="언어">
         <button class="lang-btn is-active" id="langKo" type="button">KO</button>
@@ -1226,8 +1225,6 @@
       </div>
     </div>
     <div class="head-row">
-      <span class="pill" id="pillDate">기준 <b>2026-11-28</b></span>
-      <span class="pill" id="pillCards">카드 <b>—</b></span>
       <div class="cur-switch" role="group" aria-label="통화">
         <button class="cur-btn is-active" data-cur="KRW" type="button">원</button>
         <button class="cur-btn" data-cur="USD" type="button">$</button>
@@ -1526,12 +1523,10 @@
   var T = {
     ko: {
       brandTitle: '포켓몬 카드샵 방문 도우미',
-      brandSub: '일본 카드숍 23곳 · 팩별 시세 · PSA 10',
       pillHome: 'jpsave.com 홈',
       qsHome: '홈', qsJmh: '마운자로', qsPk: '포켓몬', qsWhisky: '위스키', qsShopping: '쇼핑',
       crossKicker: '다음에 도움이 되는 도구 · jpsave.com',
       crossTitle: '일본 여행 다른 도우미 3곳',
-      pillDate: '기준', pillCards: '카드',
       heroK: "Today's Movers",
       heroBig: '오늘의 급등 · 급락',
       heroSub: 'PriceCharting이 직전 업데이트 대비 공개한 미등급(Raw) 가격 차이로 계산했습니다.',
@@ -1598,7 +1593,7 @@
       up: '급등', down: '급락',
       unitUsd: '달러', unitJpy: '엔', unitKrw: '원',
       fxQuick: '빠른 금액', fxCardTo: '카드 시세 빠른 변환',
-      shopTitle: '일본 포켓몬 카드숍', shopSub: function (n) { return n + '곳 · 2026-11-28 확인'; },
+      shopTitle: '일본 포켓몬 카드숍', shopSub: function (n) { return n + '곳'; },
       affTitle: '일본 카드샵 투어 준비 (제휴)',
       affNotice: '제휴 링크 포함 · 예약·구매 시 추가 비용 없이 사이트 운영에 도움이 됩니다',
       affEsimName: '유심사 일본 eSIM',
@@ -1632,12 +1627,10 @@
     },
     en: {
       brandTitle: 'Japan Pokémon Card Shop Helper',
-      brandSub: '23 card shops · set prices · PSA 10',
       pillHome: 'jpsave.com',
       qsHome: 'Home', qsJmh: 'Mounjaro', qsPk: 'Cards', qsWhisky: 'Whisky', qsShopping: 'Shop',
       crossKicker: 'MORE JPSAVE TOOLS',
       crossTitle: 'Other Japan travel helpers',
-      pillDate: 'As of', pillCards: 'Cards',
       heroK: "Today's Movers",
       heroBig: "Today's biggest movers",
       heroSub: "Percent moves computed from PriceCharting's published change since its last update (ungraded).",
@@ -1704,7 +1697,7 @@
       up: 'up', down: 'down',
       unitUsd: 'USD', unitJpy: 'JPY', unitKrw: 'KRW',
       fxQuick: 'Quick amounts', fxCardTo: 'Convert card prices',
-      shopTitle: 'Pokémon card shops in Japan', shopSub: function (n) { return n + ' shops · verified 28 Nov 2026'; },
+      shopTitle: 'Pokémon card shops in Japan', shopSub: function (n) { return n + ' shops'; },
       affTitle: 'Japan card-shop tour prep (affiliate)',
       affNotice: 'Affiliate links · supports this free guide at no extra cost',
       affEsimName: 'Japan eSIM (Usimsa)',
@@ -1865,7 +1858,6 @@
       ? '포켓몬 카드샵 방문 도우미 — 일본 카드숍 23곳·팩별 시세·PSA 10 비교·프로모 이벤트'
       : 'Japan Pokémon Card Shops — prices, PSA 10, promos';
     $('brandTitle').textContent = t('brandTitle');
-    $('brandSub').textContent = t('brandSub');
     syncQs(lang);
     localizeSiteLinks();
     /* 통화 버튼의 원 표시 — 영어 화면에서는 ₩ 기호로 */
@@ -1873,7 +1865,6 @@
     if (krwBtn) krwBtn.textContent = lang === 'en' ? '₩' : '원';
     $('langKo').classList.toggle('is-active', lang === 'ko');
     $('langEn').classList.toggle('is-active', lang === 'en');
-    $('pillDate').innerHTML = t('pillDate') + ' <b>' + esc(metaDate('snapshot')) + '</b>';
     $('heroK').textContent = t('heroK');
     $('heroBig').textContent = t('heroBig');
     $('heroSub').textContent = t('heroSub');
@@ -1928,7 +1919,6 @@
     buildShopChips(); renderShops();
 
     if (DATA) {
-      $('pillCards').innerHTML = t('pillCards') + ' <b>' + nf(DATA.meta.cardCount) + '</b>';
       buildEraChips(); buildSetSelect(); buildSortSelects();
       /* 지연 렌더: 첫 화면(카드숍)은 위에서 이미 그렸고, 나머지 탭은 그 탭을 열 때 그린다.
          언어·통화가 바뀌면 지금 열려 있는 탭만 다시 그린다(다른 탭은 열 때 새 언어로 그려진다). */
