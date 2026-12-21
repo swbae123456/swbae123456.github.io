@@ -794,6 +794,42 @@
   .cpn-go:active{transform:scale(.98)}
   .cpn-go:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
   .cpn-foot{margin:9px 0 0;font-size:11px;line-height:1.55;color:var(--muted)}
+  /* ==== 3안: 상단 작은 SAVE 영수증 버튼 + 하단 플로팅 요약 바 ==== */
+  .head-row2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+  .rc-top{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;
+    padding:6px 11px;border-radius:999px;border:1px solid #c9a24d;background:#fef9ec;color:#92400e;
+    font-family:'PretendardQS','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+    font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;cursor:pointer;
+    -webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 2px rgba(201,162,77,.18);
+  }
+  .rc-top:active{transform:scale(.97);background:#fdf3dc}
+  .rc-top:focus-visible{outline:2px solid #c9a24d;outline-offset:2px}
+  html[lang="en"] .rc-top{letter-spacing:-.01em}
+  .rc-bar{
+    position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    width:calc(100% - 24px);max-width:456px;z-index:39;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:7px 7px 7px 15px;border-radius:16px;border:1.5px solid #c9a24d;
+    background:#111111;color:#ffffff;cursor:pointer;text-align:left;
+    font-family:'PretendardQS','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+    -webkit-appearance:none;appearance:none;
+    box-shadow:0 10px 24px rgba(0,0,0,.26);-webkit-tap-highlight-color:transparent;
+  }
+  .rc-bar[hidden]{display:none}
+  .rc-bar:active{transform:translateX(-50%) scale(.99)}
+  .rc-bar:focus-visible{outline:2px solid #c9a24d;outline-offset:2px}
+  .rc-bar-tx{display:flex;align-items:baseline;gap:6px;min-width:0;overflow:hidden;white-space:nowrap}
+  .rc-bar-n{flex:0 0 auto;font-size:12px;font-weight:700;color:#e4e4e7;letter-spacing:-.02em}
+  .rc-bar-dot{flex:0 0 auto;font-size:12px;font-weight:700;color:#71717a}
+  .rc-bar-save{font-family:var(--num);font-size:15.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:#f2cf7a;overflow:hidden;text-overflow:ellipsis}
+  .rc-bar-btn{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    padding:8px 12px;border-radius:11px;background:#c9a24d;color:#1b1403;
+    font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;
+  }
+  html.rc-bar-on .shell{padding-bottom:calc(184px + env(safe-area-inset-bottom))}
+  html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2489401647123304" crossorigin="anonymous"></script>
 </head>
@@ -882,6 +918,9 @@
   <header class="app-header">
     <div class="head-row">
       <h1 id="brandTitle">일본 위스키 절약 도우미</h1>
+    </div>
+    <div class="head-row2">
+      <button class="rc-top" id="rcTopBtn" type="button">🧾 SAVE 영수증</button>
       <div class="cur-switch" role="group" aria-label="통화">
         <button class="cur-btn is-active" data-cur="KRW" type="button" id="curKrw">원</button>
         <button class="cur-btn" data-cur="USD" type="button">$</button>
@@ -1118,6 +1157,11 @@
       <span id="tabPrepL">여행준비</span>
     </button>
   </nav>
+
+  <button class="rc-bar" id="rcBar" type="button" hidden>
+    <span class="rc-bar-tx"><span class="rc-bar-n" id="rcBarN">0개</span><span class="rc-bar-dot" aria-hidden="true">·</span><span class="rc-bar-save" id="rcBarSave">₩0 SAVE</span></span>
+    <span class="rc-bar-btn" id="rcBarBtn">🧾 영수증</span>
+  </button>
 </div>
 
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
@@ -1280,6 +1324,8 @@
       footPk: '포켓몬 카드샵 절약 도우미',
       footPolicy: '개인정보처리방침 · 면책',
       shareReceipt: '🧾 SAVE 영수증 공유',
+      rcTopBtn: '🧾 SAVE 영수증',
+      rcBarBtn: '🧾 영수증',
       rcTitle: '내 예상 SAVE 영수증',
       rcClose: '닫기',
       rcSavePng: '⬇ 이미지 저장 (PNG)',
@@ -1429,6 +1475,8 @@
       footPk: 'Pokémon card shop helper',
       footPolicy: 'Privacy & disclaimer',
       shareReceipt: '🧾 Share SAVE Receipt',
+      rcTopBtn: '🧾 SAVE Receipt',
+      rcBarBtn: '🧾 Receipt',
       rcTitle: 'My estimated SAVE receipt',
       rcClose: 'Close',
       rcSavePng: '⬇ Save image (PNG)',
@@ -1782,6 +1830,7 @@
   var cat = 'jp';
   var sort = 'default';
   var bottles = [{ price: 17600, vol: 700, qty: 1, cur: 'JPY' }];
+  var currentTab = 'shops';
   var inputCur = 'JPY';
 
   function $(id) { return document.getElementById(id); }
@@ -2035,6 +2084,7 @@
   function bottleUSD(b) { return usdFrom(b.price, b.cur || inputCur); }
 
   function calc() {
+    updateRcBar();
     if (!bottles.length) { $('crowRows').innerHTML = ''; return; }
     $('crowRows').innerHTML = bottles.map(function (b, i) {
       var krw = bottleKRW(b);
@@ -2163,6 +2213,7 @@
   })();
 
   function showTab(name) {
+    currentTab = name;
     ['shops', 'prices', 'tax', 'prep'].forEach(function (n) {
       var panel = $('panel-' + n), btn = $('tab-' + n);
       var on = n === name;
@@ -2173,6 +2224,7 @@
       }
     });
     window.scrollTo(0, 0);
+    updateRcBar();
   }
 
   /* ---- 대문 딥링크: ?tab=items 처럼 들어오면 그 탭을 바로 연다 ----
@@ -2251,7 +2303,7 @@
     renderRateSub();
     $('bzoom').setAttribute('aria-label', t('zoomAria'));
     $('bzoomClose').setAttribute('aria-label', t('zoomClose'));
-    var rcIds = { shareReceiptBtn: 'shareReceipt', rcTitle: 'rcTitle', rcSave: 'rcSavePng', rcCopy: 'rcCopy', rcShare: 'rcShare' };
+    var rcIds = { shareReceiptBtn: 'shareReceipt', rcTopBtn: 'rcTopBtn', rcTitle: 'rcTitle', rcSave: 'rcSavePng', rcCopy: 'rcCopy', rcShare: 'rcShare' };
     Object.keys(rcIds).forEach(function (id) { var el = $(id); if (el && d[rcIds[id]]) el.textContent = d[rcIds[id]]; });
     $('rcClose').setAttribute('aria-label', d.rcClose);
     $('bzoomHint').textContent = t('zoomHint');
@@ -2536,6 +2588,24 @@
     return { kr: kr, jp: jp, save: save, pct: kr > 0 ? Math.round(save / kr * 100) : 0, has: has };
   }
   function rcWon(n) { return '₩' + fmt(Math.round(n)); }
+  /* 3안: 상단 버튼은 어느 탭에서나, 하단 요약 바는 품목이 담기고 세금계산 탭이 아닐 때만 */
+  function updateRcBar() {
+    var bar = $('rcBar');
+    if (!bar) return;
+    var d = rcItems();
+    var n = 0;
+    if (!d.isSample) d.items.forEach(function (it) { n += it.qty; });
+    var show = n > 0 && currentTab !== 'tax';
+    bar.hidden = !show;
+    document.documentElement.classList.toggle('rc-bar-on', show);
+    if (!show) return;
+    var s = rcStats(d);
+    $('rcBarN').textContent = lang === 'ko' ? n + '개' : n + (n === 1 ? ' item' : ' items');
+    $('rcBarSave').textContent = !s.has
+      ? '— SAVE'
+      : (s.save >= 0 ? rcWon(s.save) + ' SAVE' : '−' + rcWon(-s.save) + (lang === 'ko' ? ' 비쌈' : ' dearer'));
+    $('rcBarBtn').textContent = t('rcBarBtn');
+  }
   function rcToday() {
     var d = new Date();
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
@@ -2803,6 +2873,10 @@
   (function bindReceipt() {
     var b = $('shareReceiptBtn');
     if (b) b.addEventListener('click', rcOpen);
+    var tb = $('rcTopBtn');
+    if (tb) tb.addEventListener('click', rcOpen);
+    var bar = $('rcBar');
+    if (bar) bar.addEventListener('click', rcOpen);
     var m = $('rcModal');
     if (!m) return;
     m.addEventListener('click', function (e) { if (!e.target.closest('.rc-sheet')) rcClose(); });
