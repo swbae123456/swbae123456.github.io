@@ -457,6 +457,11 @@
     border-radius:11px;padding:10px;font-family:var(--font);font-size:12.5px;font-weight:800;cursor:pointer;line-height:1.2;
   }
   .add-calc:active{transform:scale(.995)}
+  .add-calc:focus-visible{outline:2px solid #c9a24d;outline-offset:2px}
+  /* 공항 면세 카드 '+ 담기' — 인기템 .add-calc와 같은 톤, 카드 하단에 정렬 */
+  .df-body > .df-desc{margin-bottom:4px}
+  .df-add{margin-top:auto;padding:8px 6px;border-radius:10px;font-size:12px;letter-spacing:-.02em}
+  html[lang="en"] .df-add{font-size:11.5px;letter-spacing:-.01em}
 
   /* 제휴 카드 · 1탭 직행 바 (포켓몬·위스키 페이지와 같은 결) */
   /* 제휴 1탭 직행 바 — A안: 화이트 + 헤어라인 보더 + 로즈 도트 */
@@ -1353,7 +1358,7 @@
       jpRef: '일본 참고가', taxFree: '면세 시', krLow: '한국 최저가',
       vsKr: '한국 대비', saveWord: '절약', lossWord: '비쌈', sameWord: '비슷',
       whereL: '어디서 사면 싼가',
-      addCalc: '+ 면세 계산기에 담기', addedCalc: '{n} — 계산기에 담았어요',
+      addCalc: '+ 면세 계산기에 담기', addedCalc: '{n} — 계산기에 담았어요', dfAdd: '+ 담기',
       thumbAlt: '{n} 상품 사진', zoomAria: '상품 사진 크게 보기',
       zoomHint: '사진을 탭하면 크게 볼 수 있어요 · 매장에서 보여주세요', zoomClose: '닫기',
       itemFoot: '일본 참고가는 2026년 10~11월 드럭스토어·양판점 실판매가와 온라인 최저가, 한국 최저가는 같은 기간 국내 약국·쿠팡·직구몰 최저가입니다. 면세(소비세 10% 환급) 기준으로 비교했고, 매장별 재고·가격은 그날 달라질 수 있습니다. 일본 참고가와 한국 최저가 모두 상단 기준일 환율로 선택한 통화에 맞춰 환산하며, 면세 기준(세전 ¥5,000)처럼 법령상 정해진 금액만 원래 통화로 둡니다.',
@@ -1491,7 +1496,7 @@
       jpRef: 'Japan ref. price', taxFree: 'Tax-free', krLow: 'Korea lowest',
       vsKr: 'vs Korea', saveWord: 'cheaper', lossWord: 'dearer', sameWord: 'about same',
       whereL: 'Where it is cheapest',
-      addCalc: '+ Add to duty-free calculator', addedCalc: '{n} — added to the calculator',
+      addCalc: '+ Add to duty-free calculator', addedCalc: '{n} — added to the calculator', dfAdd: '+ Add',
       thumbAlt: '{n} product photo', zoomAria: 'Product photo, enlarged',
       zoomHint: 'Tap the photo to enlarge it · Show it at the shop', zoomClose: 'Close',
       itemFoot: 'Japan reference prices are shop and online prices seen in Oct–Nov 2026; Korean figures are the lowest domestic pharmacy, Coupang or import-shop listings in the same period. Both are converted into the currency you pick at the rate shown at the top; only fixed statutory figures (the ¥5,000 before-tax threshold) stay in yen. Savings compare the tax-free (10% refunded) Japan price. Stock and shelf prices change daily.',
@@ -2263,8 +2268,9 @@
     if (!grid) return;
     grid.innerHTML = !rows.length ? '<p class="df-empty">' + esc(t('dfEmpty')) + '</p>' : rows.map(function (it, i) {
       var nm = lang === 'ko' ? it.ko : it.en;
+      var priced = it.yen !== null && it.yen !== undefined;
       var price;
-      if (it.yen !== null && it.yen !== undefined) {
+      if (priced) {
         price = '<span class="df-price">¥' + fmt(it.yen) + (it.suf || '') + '<small>' + esc(t('dfPriceUnit')) + '</small></span>';
         if (cur !== 'JPY') price += '<span class="df-krw">≈ ' + esc(moneyKRW(krwFromYen(it.yen))) + '</span>';
       } else {
@@ -2284,6 +2290,7 @@
           price +
           '<div class="df-bd">' + badges + '</div>' +
           '<p class="df-desc">' + esc(lang === 'ko' ? it.d : it.dEn) + '</p>' +
+          (priced ? '<button type="button" class="add-calc df-add" data-dfadd="' + esc(it.id) + '" aria-label="' + esc(t('dfAdd') + ' · ' + nm) + '">' + esc(t('dfAdd')) + '</button>' : '') +
         '</div>' +
       '</article>';
     }).join('');
@@ -2846,6 +2853,14 @@
     renderDfAirports(); renderDutyFree();
   });
   $('dfGrid').addEventListener('click', function (e) {
+    var add = e.target.closest('[data-dfadd]');
+    if (add) {
+      var id = add.getAttribute('data-dfadd'), df = null;
+      for (var k = 0; k < DUTYFREE.length; k++) if (DUTYFREE[k].id === id) df = DUTYFREE[k];
+      if (!df || !addDfToCart(df)) { toast(t('quickNoPrice')); return; }
+      toast(t('addedCalc', lang === 'ko' ? df.ko : df.en));
+      return;
+    }
     var z = e.target.closest('[data-zoom]');
     if (z) openZoom(z.getAttribute('data-zoom'), z.getAttribute('data-cap'), z.getAttribute('data-sub'));
   });
