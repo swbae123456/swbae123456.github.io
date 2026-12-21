@@ -1784,10 +1784,12 @@
     return amount / rate.KRW;
   }
 
+  var toastTimer = null;
   function toast(msg) {
     var w = $('toastWrap');
     w.innerHTML = '<div class="toast">' + esc(msg) + '</div>';
-    setTimeout(function () { w.innerHTML = ''; }, 1800);
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { w.innerHTML = ''; toastTimer = null; }, 1800);
   }
 
   /* ------------------------------------------------------------------ money display by currency toggle */
