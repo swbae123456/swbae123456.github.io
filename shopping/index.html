@@ -845,6 +845,32 @@
   .irank.r3,.prank.r3{background:linear-gradient(155deg,#f4d4b3 0%,#d0955a 62%,#b3753a 100%);color:#43230a;border-color:#af7940}
 
   /* ==== 카드 2px 샴페인 골드 테두리 (#c9a24d) ==== */
+  /* ==== 🧾 SAVE 영수증 공유 (미리보기 모달 + 영수증 PNG) ==== */
+  .rc-open{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;padding:0 14px;margin-top:12px;border-radius:12px;border:0;cursor:pointer;background:#111111;color:#ffffff;font-family:var(--font);font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.2;box-shadow:0 4px 14px rgba(17,17,17,.16);-webkit-tap-highlight-color:transparent}
+  .rc-open:active{transform:scale(.99)}
+  .rc-open:focus-visible{outline:2px solid #c9a24d;outline-offset:2px}
+  .rc-modal{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:14px 12px calc(14px + env(safe-area-inset-bottom));background:rgba(12,12,14,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .rc-modal[hidden]{display:none}
+  .rc-sheet{width:100%;max-width:420px;max-height:calc(100dvh - 28px);overflow:auto;background:#ffffff;border:2px solid #c9a24d;border-radius:18px;box-shadow:0 22px 60px rgba(0,0,0,.32);padding:13px 13px 14px}
+  .rc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 9px}
+  .rc-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.3;color:#111111}
+  .rc-x{flex:0 0 auto;width:34px;height:34px;border-radius:999px;border:0;background:#f4f4f5;color:#3f3f46;font-size:14px;font-weight:800;cursor:pointer;line-height:1}
+  .rc-note{margin:0 2px 9px;padding:8px 10px;border-radius:10px;background:#fbf6ea;border:1px solid #efe0bd;font-size:11.5px;font-weight:700;line-height:1.5;color:#6b5320;letter-spacing:-.01em}
+  .rc-note[hidden]{display:none}
+  .rc-imgwrap{border-radius:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);line-height:0}
+  .rc-imgwrap img{display:block;width:100%;height:auto}
+  .rc-actions{display:grid;gap:8px;margin-top:11px}
+  .rc-act{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:#ffffff;color:#111111;font-family:var(--font);font-size:14px;font-weight:800;letter-spacing:-.02em;cursor:pointer;line-height:1.2}
+  .rc-act.primary{background:#111111;border-color:#111111;color:#ffffff;box-shadow:0 4px 14px rgba(17,17,17,.16)}
+  .rc-act:active{transform:scale(.99)}
+  .rc-act:focus-visible{outline:2px solid #c9a24d;outline-offset:2px}
+  .rc-act[hidden]{display:none}
+  .rc-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .rc-row.is-solo{grid-template-columns:1fr}
+  html.rc-on .toast-wrap{z-index:120}
+  @media (max-width:359px){.rc-act{font-size:13px;padding:0 6px}}
+  @media (prefers-reduced-motion:no-preference){.rc-sheet{animation:rcIn .16s ease-out}}
+  @keyframes rcIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .icard,.df-card,.shop,.htl{border:2px solid #c9a24d;box-shadow:0 2px 12px rgba(201,162,77,.16)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2489401647123304" crossorigin="anonymous"></script>
@@ -1024,6 +1050,7 @@
           <button class="addbtn" id="manualAdd" type="button" style="flex:0 0 96px;margin-top:0">+ 담기</button>
         </div>
         <div class="res" id="calcRes"></div>
+        <button class="rc-open" id="shareReceiptBtn" type="button">🧾 SAVE 영수증 공유</button>
       </div>
 
       <div class="cpn" id="cpnCard">
@@ -1218,6 +1245,24 @@
   </figure>
   <p class="bzoom-hint" id="bzoomHint"></p>
 </div>
+
+<div class="rc-modal" id="rcModal" hidden role="dialog" aria-modal="true" aria-labelledby="rcTitle">
+  <div class="rc-sheet">
+    <div class="rc-head">
+      <h2 id="rcTitle">내 예상 SAVE 영수증</h2>
+      <button class="rc-x" id="rcClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="rc-note" id="rcNote" hidden></p>
+    <div class="rc-imgwrap"><img id="rcImg" alt=""></div>
+    <div class="rc-actions">
+      <button class="rc-act primary" id="rcSave" type="button">⬇ 이미지 저장 (PNG)</button>
+      <div class="rc-row is-solo" id="rcRow">
+        <button class="rc-act" id="rcCopy" type="button">🔗 결과·링크 복사</button>
+        <button class="rc-act" id="rcShare" type="button" hidden>📤 공유하기</button>
+      </div>
+    </div>
+  </div>
+</div>
 <script data-goatcounter="https://swbae12345.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 <script>
@@ -1325,7 +1370,33 @@
       dfb_noairport: '공항 미취급', dfb_city: '시내 구매',
       tabItems: '인기템 랭킹', tabCalc: '면세·쿠폰', tabShops: '최저가 매장', tabHotels: '쇼핑 숙소', tabTips: '쇼핑 팁',
       footJmh: '일본 마운자로 절약 도우미', footPk: '포켓몬 카드샵 절약 도우미', footWh: '일본 위스키 절약 도우미',
-      footPolicy: '개인정보처리방침 · 면책'
+      footPolicy: '개인정보처리방침 · 면책',
+      shareReceipt: '🧾 SAVE 영수증 공유',
+      rcTitle: '내 예상 SAVE 영수증',
+      rcClose: '닫기',
+      rcSavePng: '⬇ 이미지 저장 (PNG)',
+      rcCopy: '🔗 결과·링크 복사',
+      rcShare: '📤 공유하기',
+      rcShareTitle: 'JP-SAVE SAVE 영수증',
+      rcDocTitle: '일본 쇼핑 예상 SAVE 영수증',
+      rcSample: '인기 3종 미리보기',
+      rcKr: '한국 시세',
+      rcJp: '일본 실구매가',
+      rcTotal: '총 예상 SAVE',
+      rcAvg: '평균 절약률',
+      rcKrSum: '한국 시세 합계',
+      rcJpSum: '일본 실구매가 합계',
+      rcComparable: '비교 품목 기준',
+      rcSavedShort: '{n} 절약',
+      rcLossAmtShort: '{n} 더 비쌈',
+      rcLossShort: '{n}% 비쌈',
+      rcSameShort: '비슷',
+      rcManual: '직접 입력',
+      rcJpFoot: '일본 실구매가는 면세(소비세 환급) 기준입니다.',
+      rcNoteShop: '장바구니에 담은 품목이 없어 대표 인기 3종으로 미리보기했어요. 품목을 담으면 내 목록으로 영수증이 만들어져요.',
+      rcFooter: 'jpsave.com · 일본 여행 절약 도우미',
+      rcSavedToast: '영수증 이미지를 저장했어요',
+      rcCopiedToast: '공유 문구와 링크를 복사했어요',
     },
     en: {
       brandTitle: 'Japan Shopping Visit Helper',
@@ -1426,7 +1497,33 @@
       dfb_noairport: 'Not at airports', dfb_city: 'City stores',
       tabItems: 'Rankings', tabCalc: 'Tax-Free', tabShops: 'Shops', tabHotels: 'Hotels', tabTips: 'Tips',
       footJmh: 'Japan Mounjaro visit helper', footPk: 'Pokémon card shop helper', footWh: 'Japan whisky shop helper',
-      footPolicy: 'Privacy & disclaimer'
+      footPolicy: 'Privacy & disclaimer',
+      shareReceipt: '🧾 Share SAVE Receipt',
+      rcTitle: 'My estimated SAVE receipt',
+      rcClose: 'Close',
+      rcSavePng: '⬇ Save image (PNG)',
+      rcCopy: '🔗 Copy result & link',
+      rcShare: '📤 Share',
+      rcShareTitle: 'JP-SAVE receipt',
+      rcDocTitle: 'Japan Shopping SAVE Receipt',
+      rcSample: 'TOP 3 PREVIEW',
+      rcKr: 'Korea price',
+      rcJp: 'Japan price',
+      rcTotal: 'TOTAL ESTIMATED SAVE',
+      rcAvg: 'AVG SAVING RATE',
+      rcKrSum: 'Korea total',
+      rcJpSum: 'Japan total',
+      rcComparable: 'comparable items',
+      rcSavedShort: '{n} saved',
+      rcLossAmtShort: '{n} dearer',
+      rcLossShort: '{n}% dearer',
+      rcSameShort: 'similar',
+      rcManual: 'Manual entry',
+      rcJpFoot: 'Japan prices are tax-free (after the consumption-tax refund).',
+      rcNoteShop: 'Your cart is empty, so this preview uses the top 3 popular items. Add items to build a receipt from your own list.',
+      rcFooter: 'jpsave.com · Japan travel savings helper',
+      rcSavedToast: 'Receipt image saved',
+      rcCopiedToast: 'Result and link copied',
     }
   };
 
@@ -2430,6 +2527,9 @@
     }
     $('bzoomHint').textContent = t('zoomHint');
     $('bzoomClose').setAttribute('aria-label', t('zoomClose'));
+    var rcIds = { shareReceiptBtn: 'shareReceipt', rcTitle: 'rcTitle', rcSave: 'rcSavePng', rcCopy: 'rcCopy', rcShare: 'rcShare' };
+    Object.keys(rcIds).forEach(function (id) { var el = $(id); if (el && d[rcIds[id]]) el.textContent = d[rcIds[id]]; });
+    $('rcClose').setAttribute('aria-label', d.rcClose);
     $('langKo').classList.toggle('is-active', l === 'ko');
     $('langEn').classList.toggle('is-active', l === 'en');
     renderCatChips();
@@ -2677,6 +2777,329 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' || e.key === 'Esc') closeZoom();
   });
+
+  /* ------------------------------------------------------------------ 🧾 SAVE 영수증 공유 */
+  var SHARE_PAGE = 'shopping';
+  var RC_GOLD = '#c9a24d', RC_GOLD_D = '#8a6a22', RC_GOLD_BG = '#fbf6ea', RC_INK = '#111111',
+      RC_MUTED = '#71717a', RC_LINE = '#e3d2a4', RC_SAVE = '#be123c', RC_SAVE_BG = '#fef2f2';
+  var RC_FONT = "'PretendardQS','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,'Segoe UI',Roboto,sans-serif";
+  var rcLogo = null, rcLogoState = 0, rcPngUrl = '', rcData = null;
+  (function loadRcLogo() {
+    var im = new Image();
+    im.onload = function () {
+      rcLogo = im; rcLogoState = im.naturalWidth > 0 ? 1 : -1;
+      if (!$('rcModal').hidden) { try { rcRender(rcData || rcItems()); } catch (e) { } }
+    };
+    im.onerror = function () { rcLogoState = -1; };
+    im.src = '/jpsave-logo.png';
+    if (im.complete && im.naturalWidth > 0) { rcLogo = im; rcLogoState = 1; }
+  })();
+
+  /* 영수증에 담을 품목 — 선택이 있으면 그 목록, 없으면 대표 인기 3종 미리보기 */
+  function rcItems() {
+    var out = [];
+    if (cart.length) {
+      cart.forEach(function (c) {
+        var it = null;
+        for (var k = 0; k < ITEMS.length; k++) if (ITEMS[k].id === c.id) it = ITEMS[k];
+        if (it) out.push({ nm: lang === 'ko' ? it.ko : it.en, qty: c.qty, kr: it.kr, jp: krwFromYen(taxFreeYen(it.jp)), hasKr: true });
+        else out.push({ nm: t('rcManual'), qty: c.qty, kr: 0, jp: krwFromYen(c.yen), hasKr: false });
+      });
+      return { isSample: false, items: out };
+    }
+    ITEMS.slice(0, 3).forEach(function (it) {
+      out.push({ nm: lang === 'ko' ? it.ko : it.en, qty: 1, kr: it.kr, jp: krwFromYen(taxFreeYen(it.jp)), hasKr: true });
+    });
+    return { isSample: true, items: out };
+  }
+
+  function rcStats(d) {
+    var kr = 0, jp = 0, has = false;
+    d.items.forEach(function (it) {
+      if (!it.hasKr) return;
+      has = true; kr += it.kr * it.qty; jp += it.jp * it.qty;
+    });
+    var save = kr - jp;
+    return { kr: kr, jp: jp, save: save, pct: kr > 0 ? Math.round(save / kr * 100) : 0, has: has };
+  }
+  function rcWon(n) { return '₩' + fmt(Math.round(n)); }
+  function rcToday() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function rcCount(kind) {
+    if (!window.goatcounter || typeof window.goatcounter.count !== 'function') return;
+    var p = 'click-share-receipt-' + SHARE_PAGE + (kind ? '-' + kind : '');
+    window.goatcounter.count({ path: p, title: 'Share receipt' + (kind ? ' ' + kind : ''), event: true });
+  }
+  function rcShareText() {
+    var s = rcStats(rcItems());
+    var url = 'https://jpsave.com/' + SHARE_PAGE + '/' + (lang === 'en' ? 'en/' : '');
+    var head = lang === 'en' ? '🇯🇵 My Japan trip estimated SAVE: ' : '🇯🇵 내 일본여행 예상 SAVE: ';
+    if (!s.has) return head.replace(': ', ' ') + '👉 ' + url;
+    var pctTxt;
+    if (s.save >= 0) pctTxt = lang === 'en' ? '(' + fmt(Math.abs(s.pct)) + '% off)' : '(' + fmt(Math.abs(s.pct)) + '% 절약)';
+    else pctTxt = lang === 'en' ? '(' + fmt(Math.abs(s.pct)) + '% dearer)' : '(' + fmt(Math.abs(s.pct)) + '% 비쌈)';
+    return head + '₩' + fmt(Math.round(s.save)) + ' ' + pctTxt + ' 👉 ' + url;
+  }
+
+  function rcRR(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function rcFit(c, txt, maxW, size, weight) {
+    var s = size;
+    c.font = weight + ' ' + s + 'px ' + RC_FONT;
+    while (s > 10 && c.measureText(txt).width > maxW) { s -= 2; c.font = weight + ' ' + s + 'px ' + RC_FONT; }
+    return s;
+  }
+  function rcPill(c, txt, right, top, fontPx, weight, fg, bg, border) {
+    c.font = weight + ' ' + fontPx + 'px ' + RC_FONT;
+    var tw = c.measureText(txt).width, pw = tw + 34, ph = fontPx + 22;
+    rcRR(c, right - pw, top, pw, ph, ph / 2);
+    c.fillStyle = bg; c.fill();
+    if (border) { c.strokeStyle = border; c.lineWidth = 2; c.stroke(); }
+    c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(txt, right - pw / 2, top + ph / 2 + 1);
+    c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+    return pw;
+  }
+  function rcDrawLogo(c, x, y, size) {
+    if (rcLogoState === 1 && rcLogo) { c.drawImage(rcLogo, x, y, size, size); return; }
+    var cx = x + size / 2, cy = y + size / 2, r = size * 0.47;
+    c.save();
+    c.strokeStyle = '#e0453a'; c.lineWidth = Math.max(4, size * 0.055);
+    c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = '#e0453a'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '900 ' + Math.round(size * 0.3) + 'px ' + RC_FONT; c.fillText('JP', cx, cy - size * 0.15);
+    c.fillText('SAVE', cx, cy + size * 0.12);
+    c.font = '900 ' + Math.round(size * 0.22) + 'px ' + RC_FONT; c.fillText('¥↓', cx, cy + size * 0.31);
+    c.restore();
+    c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  }
+
+  function rcCanvas(d) {
+    var W = 1080, PX = 64, TOP = 54, HEAD_H = 190, SEP_H = 26, ITEM_H = 176, NOTE_H = 46, BOX_H = 300, FOOT_H = 104;
+    var items = d.items, n = items.length;
+    var H = TOP + HEAD_H + SEP_H + n * ITEM_H + NOTE_H + BOX_H + FOOT_H;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var ctx = c.getContext('2d');
+    /* JP-SAVE 화이트 배경 + 샴페인 골드 이중 테두리 */
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    rcRR(ctx, 22, 22, W - 44, H - 44, 40); ctx.strokeStyle = RC_GOLD; ctx.lineWidth = 6; ctx.stroke();
+    rcRR(ctx, 40, 40, W - 80, H - 80, 28); ctx.strokeStyle = '#ecdfbd'; ctx.lineWidth = 2; ctx.stroke();
+
+    /* header */
+    var x0 = PX + 6;
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
+    ctx.font = '800 22px ' + RC_FONT; ctx.fillStyle = RC_GOLD_D;
+    ctx.fillText('JP-SAVE RECEIPT', x0, TOP + 26);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    rcFit(ctx, t('rcDocTitle'), W - PX * 2 - 160, 48, 900);
+    ctx.fillStyle = RC_INK; ctx.fillText(t('rcDocTitle'), x0, TOP + 84);
+    ctx.font = '700 22px ' + RC_FONT; ctx.fillStyle = RC_MUTED;
+    var rate100 = fmt(rate.KRW / rate.JPY * 100);
+    ctx.fillText((lang === 'en' ? 'As of ' : '') + rcToday() + (lang === 'en' ? ' · 100¥ = ₩' : ' 기준 · 100¥ = ₩') + rate100, x0, TOP + 124);
+    if (d.isSample) {
+      var stxt = t('rcSample');
+      ctx.font = '800 20px ' + RC_FONT;
+      var sw = ctx.measureText(stxt).width + 30;
+      rcRR(ctx, x0, TOP + 140, sw, 38, 19); ctx.fillStyle = RC_GOLD_BG; ctx.fill(); ctx.strokeStyle = '#e2cd98'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#7a5f1f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(stxt, x0 + sw / 2, TOP + 160); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    }
+    rcDrawLogo(ctx, W - PX - 140, TOP + 6, 140);
+
+    /* 점선 구분 */
+    var sepY = TOP + HEAD_H + 4;
+    ctx.save(); ctx.setLineDash([9, 9]); ctx.strokeStyle = RC_LINE; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(PX, sepY); ctx.lineTo(W - PX, sepY); ctx.stroke(); ctx.restore();
+
+    /* 품목 줄: 한국 시세 → 일본 실구매가 → % SAVE */
+    var y = TOP + HEAD_H + SEP_H;
+    items.forEach(function (it, i) {
+      var unit = it.hasKr ? it.kr - it.jp : 0;
+      var diff = unit * it.qty;
+      var pct = it.hasKr && it.kr > 0 ? Math.round(unit / it.kr * 100) : 0;
+      ctx.beginPath(); ctx.arc(PX + 26, y + 40, 24, 0, Math.PI * 2);
+      ctx.fillStyle = RC_GOLD_BG; ctx.fill(); ctx.strokeStyle = RC_GOLD; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = RC_GOLD_D; ctx.font = '800 24px ' + RC_FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(i + 1), PX + 26, y + 41);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      /* 이름 */
+      rcFit(ctx, it.nm, W - PX * 2 - 64 - 76, 34, 800);
+      ctx.fillStyle = RC_INK; ctx.fillText(it.nm, PX + 64, y + 52);
+      /* 수량 */
+      ctx.font = '800 26px ' + RC_FONT; ctx.fillStyle = RC_MUTED; ctx.textAlign = 'right';
+      ctx.fillText('×' + it.qty, W - PX, y + 51); ctx.textAlign = 'left';
+      /* 라벨 */
+      ctx.font = '700 22px ' + RC_FONT;
+      ctx.fillStyle = RC_MUTED; ctx.fillText(t('rcKr'), PX + 4, y + 106);
+      ctx.fillStyle = RC_GOLD_D; ctx.fillText(t('rcJp'), PX + 346, y + 106);
+      /* 값 */
+      ctx.font = '800 32px ' + RC_FONT; ctx.fillStyle = '#52525b';
+      ctx.fillText(it.hasKr ? rcWon(it.kr) : '—', PX + 4, y + 152);
+      ctx.font = '800 32px ' + RC_FONT; ctx.fillStyle = RC_GOLD;
+      ctx.fillText('→', PX + 300, y + 151);
+      rcFit(ctx, rcWon(it.jp), 340, 36, 900);
+      ctx.fillStyle = RC_INK; ctx.fillText(rcWon(it.jp), PX + 346, y + 152);
+      /* % SAVE 배지 + 절약·손해 금액 */
+      if (it.hasKr) {
+        var btxt, bg, fg, bd;
+        if (diff < 0) {
+          btxt = pct === 0 ? t('rcSameShort') : t('rcLossShort', Math.abs(pct));
+          bg = '#f4f4f5'; fg = RC_MUTED; bd = '#e4e4e7';
+        } else {
+          btxt = fmt(pct) + '% SAVE'; bg = RC_SAVE_BG; fg = RC_SAVE; bd = '#f5c9d0';
+        }
+        rcPill(ctx, btxt, W - PX, y + 78, 28, 900, fg, bg, bd);
+        ctx.font = '700 22px ' + RC_FONT; ctx.fillStyle = RC_MUTED; ctx.textAlign = 'right';
+        ctx.fillText((diff >= 0 ? t('rcSavedShort', rcWon(Math.abs(diff))) : t('rcLossAmtShort', rcWon(Math.abs(diff)))), W - PX, y + 152);
+        ctx.textAlign = 'left';
+      }
+      if (i < n - 1) {
+        ctx.save(); ctx.setLineDash([6, 8]); ctx.strokeStyle = '#ececee'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(PX, y + ITEM_H - 6); ctx.lineTo(W - PX, y + ITEM_H - 6); ctx.stroke(); ctx.restore();
+      }
+      y += ITEM_H;
+    });
+
+    /* 기준 각주 */
+    ctx.font = '700 21px ' + RC_FONT; ctx.fillStyle = '#9b978c';
+    ctx.fillText(t('rcJpFoot'), PX + 4, y + 26);
+
+    /* 합계 박스: 총 예상 SAVE + 평균 절약률 */
+    var s = rcStats(d);
+    var by = y + NOTE_H;
+    rcRR(ctx, PX - 6, by, W - (PX - 6) * 2, BOX_H, 28);
+    ctx.fillStyle = RC_GOLD_BG; ctx.fill(); ctx.strokeStyle = RC_GOLD; ctx.lineWidth = 4; ctx.stroke();
+    var skipped = false;
+    items.forEach(function (it) { if (!it.hasKr) skipped = true; });
+    var sumLine = s.has
+      ? (t('rcKrSum') + ' ' + rcWon(s.kr) + '   →   ' + t('rcJpSum') + ' ' + rcWon(s.jp) + (skipped ? ' · ' + t('rcComparable') : ''))
+      : (t('rcJpSum') + ' ' + rcWon(s.jp));
+    rcFit(ctx, sumLine, W - PX * 2 - 50, 24, 700);
+    ctx.fillStyle = RC_MUTED; ctx.fillText(sumLine, PX + 28, by + 56);
+
+    ctx.font = '800 26px ' + RC_FONT; ctx.fillStyle = RC_GOLD_D;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '1px';
+    ctx.fillText(t('rcTotal'), PX + 28, by + 110);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+    var amtTxt = s.has ? rcWon(s.save) : '—';
+    rcFit(ctx, amtTxt, W - PX * 2 - 300, 94, 900);
+    ctx.fillStyle = RC_INK; ctx.fillText(amtTxt, PX + 28, by + 214);
+
+    var pctTxt = s.has ? (s.pct > 0 ? Math.round(s.pct) + '%' : (s.pct < 0 ? '−' + Math.abs(s.pct) + '%' : '0%')) : '—';
+    rcFit(ctx, pctTxt, 250, 96, 900);
+    ctx.textAlign = 'right'; ctx.fillStyle = s.pct >= 0 ? RC_SAVE : RC_MUTED;
+    ctx.fillText(pctTxt, W - PX - 20, by + 214);
+    ctx.font = '800 22px ' + RC_FONT; ctx.fillStyle = RC_MUTED;
+    ctx.fillText(t('rcAvg'), W - PX - 20, by + 256);
+    ctx.textAlign = 'left';
+
+    /* 맨 아래 브랜드 */
+    var ftxt = t('rcFooter');
+    ctx.font = '800 27px ' + RC_FONT;
+    var brand = 'jpsave.com', rest = ftxt.slice(brand.length);
+    var bw = ctx.measureText(brand).width, rw = ctx.measureText(rest).width;
+    var fx0 = Math.round((W - (bw + rw)) / 2), fy = H - 76;
+    ctx.fillStyle = RC_GOLD_D; ctx.fillText(brand, fx0, fy);
+    ctx.fillStyle = RC_INK; ctx.fillText(rest, fx0 + bw, fy);
+    return c;
+  }
+
+  function rcRender(d) {
+    rcData = d;
+    var c = rcCanvas(d);
+    rcPngUrl = c.toDataURL('image/png');
+    var im = $('rcImg');
+    if (im) { im.src = rcPngUrl; im.alt = t('rcDocTitle'); }
+  }
+
+  function rcOpen() {
+    var m = $('rcModal');
+    if (!m) return;
+    rcCount('');
+    var d = rcItems();
+    var note = $('rcNote');
+    note.hidden = !d.isSample;
+    note.textContent = d.isSample ? t(SHARE_PAGE === 'shopping' ? 'rcNoteShop' : 'rcNoteWhisky') : '';
+    rcRender(d);
+    m.hidden = false;
+    document.documentElement.classList.add('rc-on');
+    document.body.style.overflow = 'hidden';
+  }
+  function rcClose() {
+    var m = $('rcModal');
+    if (!m || m.hidden) return;
+    m.hidden = true;
+    document.documentElement.classList.remove('rc-on');
+    document.body.style.overflow = '';
+  }
+  function rcDataURLtoBlob(u) {
+    var bin = atob(u.split(',')[1]), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: 'image/png' });
+  }
+  function rcFallbackCopy(txt) {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) { }
+    document.body.removeChild(ta);
+  }
+  function rcSavePng() {
+    if (!rcPngUrl) return;
+    rcCount('save');
+    var a = document.createElement('a');
+    a.href = rcPngUrl; a.download = 'jpsave-receipt.png';
+    a.style.display = 'none';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast(t('rcSavedToast'));
+  }
+  function rcCopy() {
+    rcCount('copy');
+    var txt = rcShareText();
+    var done = function () { toast(t('rcCopiedToast')); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { rcFallbackCopy(txt); done(); });
+    } else { rcFallbackCopy(txt); done(); }
+  }
+  function rcNativeShare() {
+    if (!navigator.share) return;
+    rcCount('share');
+    var data = { title: t('rcShareTitle'), text: rcShareText() };
+    if (rcPngUrl && navigator.canShare) {
+      try {
+        var f = new File([rcDataURLtoBlob(rcPngUrl)], 'jpsave-receipt.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [f] })) data.files = [f];
+      } catch (e) { }
+    }
+    try { navigator.share(data).catch(function () { }); } catch (e) { }
+  }
+
+  (function bindReceipt() {
+    var b = $('shareReceiptBtn');
+    if (b) b.addEventListener('click', rcOpen);
+    var m = $('rcModal');
+    if (!m) return;
+    m.addEventListener('click', function (e) { if (!e.target.closest('.rc-sheet')) rcClose(); });
+    $('rcClose').addEventListener('click', rcClose);
+    $('rcSave').addEventListener('click', rcSavePng);
+    $('rcCopy').addEventListener('click', rcCopy);
+    $('rcShare').addEventListener('click', rcNativeShare);
+    if (navigator.share) { $('rcShare').hidden = false; $('rcRow').classList.remove('is-solo'); }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Esc') rcClose(); });
+  })();
 
   /* ------------------------------------------------------------------ boot */
   function fx() {
