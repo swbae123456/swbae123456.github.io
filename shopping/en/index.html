@@ -561,6 +561,18 @@
   .cpn-go:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
   .cpn-foot{margin:9px 0 0;font-size:11px;line-height:1.55;color:var(--muted)}
 
+  /* 계산기 빠른 품목 선택 + 직접 입력(품목명·가격) */
+  .qpick{display:flex;gap:8px;margin-top:11px}
+  .qpick select{flex:1 1 auto;min-width:0;height:44px;border:1px solid var(--line);border-radius:11px;padding:0 30px 0 11px;font-family:var(--font);font-size:13px;font-weight:700;color:var(--ink);background-color:#fff;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#71717a 50%),linear-gradient(135deg,#71717a 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;text-overflow:ellipsis}
+  .qpick .addbtn{flex:0 0 84px;width:auto;height:44px;margin-top:0;padding:0 10px;border-style:solid;border-color:var(--brand);background:var(--brand);color:#fff}
+  .manual-box{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .manual-box input{width:100%;min-width:0;height:44px;border:1px solid var(--line);border-radius:11px;padding:0 11px;font-family:var(--font);font-size:14px;font-weight:700;background:#fff;color:var(--ink)}
+  .manual-box input#manualPrice{font-family:var(--num);font-size:15px;font-variant-numeric:tabular-nums}
+  .manual-row{display:flex;gap:8px}
+  .manual-row #manualPrice{flex:1 1 auto}
+  .manual-row .addbtn{flex:0 0 96px;width:auto;margin-top:0}
+  .qpick select:focus,.manual-box input:focus{outline:2px solid var(--brand);outline-offset:1px}
+
   /* shops */
   .shop-list{display:flex;flex-direction:column;gap:10px}
   .shop{
@@ -1022,12 +1034,20 @@
           <button class="coupon" type="button" data-coupon="7">7%<small>Tourist coupon</small></button>
         </div>
 
-        <div class="rows" id="cartRows"></div>
-        <div style="display:flex;gap:8px;margin-top:10px">
-          <input id="manualPrice" type="text" inputmode="numeric" placeholder="Amount in yen" aria-label="직접 입력 가격(엔)" style="flex:1 1 auto;min-width:0;height:44px;border:1px solid var(--line);border-radius:11px;padding:0 11px;font-family:var(--num);font-size:15px;font-weight:700">
-          <button class="addbtn" id="manualAdd" type="button" style="flex:0 0 96px;margin-top:0">+ Add</button>
+        <div class="qpick" id="qpickRow">
+          <select id="quickPick" aria-label="Pick an item from popular or airport duty-free"><option value="">Add straight from popular or airport duty-free</option><optgroup label="Top 20 popular items"><option value="i:roihi">Roihi-Tsuboko 156 patches · ¥906</option><option value="i:cabegin">Cabagin Kowa α Plus 300 tablets · ¥2,325</option><option value="i:salonpas">Salonpas Ae 140 patches · ¥1,738</option><option value="i:kitkat">KitKat Mini Deep Matcha 10 pcs · ¥298</option><option value="i:perfectwhip">Senka Perfect Whip 120g · ¥489</option><option value="i:bioreuv">Biore UV Aqua Rich Watery Essence 70g · ¥915</option><option value="i:melano">Melano CC Premium Essence 20ml · ¥1,538</option><option value="i:kyusoku">Kyusoku Jikan cooling sheets 18 · ¥896</option><option value="i:ryukakusan">Ryukakusan Direct Stick Mint 16 · ¥675</option><option value="i:arinamin">Arinamin EX Plus 60 tablets · ¥2,070</option><option value="i:gokujyun">Hada Labo Gokujyun Lotion 170ml · ¥902</option><option value="i:nivea">Nivea Creme 169g blue tin · ¥594</option><option value="i:ichiran">Ichiran Hakata thin noodles, 5 servings · ¥2,300</option><option value="i:royce">Royce' Nama Chocolate Ore 20 pcs · ¥1,215</option><option value="i:orihiro">Orihiro Purunto Konjac Jelly 12 pcs · ¥228</option><option value="i:alfort">Bourbon Alfort mini chocolate 12 · ¥148</option><option value="i:daiso-hanger">Daiso folding hanger with pinch · ¥110</option><option value="i:daiso-pouch">Daiso roll-up sorting pouch · ¥110</option><option value="i:daiso-dust">Daiso dust mini rack · ¥110</option><option value="i:daiso-box">Daiso stackable storage box (white) · ¥110</option></optgroup><optgroup label="29 airport duty-free items"><option value="d:shiroi24">Shiroi Koibito White 24 · ¥2,120</option><option value="d:shiroi36">Shiroi Koibito 36-pc tin · ¥3,520</option><option value="d:tokyobanana" disabled="">Tokyo Banana, 8 pcs · shop price</option><option value="d:yokumoku">Yoku Moku Cigare 20 · ¥1,850</option><option value="d:jagapokkuru">Jaga Pokkuru, 10 bags · ¥1,122</option><option value="d:letao">LeTAO Ténor 16 · ¥2,100</option><option value="d:toraya">Toraya mini yokan, 7 pcs · ¥2,300</option><option value="d:hakushu">Hakushu Japanese Forest Bitter Sweet · ¥19,000</option><option value="d:hibiki">Hibiki Japanese Harmony Master's Select · ¥17,000</option><option value="d:chita">Suntory Chita 700ml · ¥5,700</option><option value="d:toki">Suntory Toki 1L · ¥6,200</option><option value="d:ao">Suntory Ao 700ml · ¥5,640</option><option value="d:yoichi">Nikka Yoichi Grande · ¥14,520</option><option value="d:miyagikyo">Nikka Miyagikyo Grande · ¥14,520</option><option value="d:taketsuru">Nikka Taketsuru Grande · ¥14,520</option><option value="d:dassai">Dassai 23 Junmai Daiginjo · ¥6,700</option><option value="d:sk2essence">SK-II Facial Treatment Essence 330mL · ¥34,100</option><option value="d:sk2serum">SK-II Facial Treatment Serum 60ml · ¥32,600</option><option value="d:sk2genoptics">SK-II GenOptics Infinite Aura 50ml · ¥28,600</option><option value="d:decorte">DECORTÉ Liposome Purple Ribbon Set · ¥16,000</option><option value="d:lancome">Lancôme Génifique Targeting Shot 20ml · ¥13,500</option><option value="d:guerlain">Guerlain L'Heure Bleue Eau de Parfum 100ml · ¥20,600</option><option value="d:even-g2">Even Realities G2 smart glasses · ¥99,800</option><option value="d:rayban-meta">Ray-Ban Meta (Gen 3) · ¥78,980</option><option value="d:sony-xm5" disabled="">Sony WH-1000XM5 headphones · shop price</option><option value="d:bose-ultra" disabled="">Bose QuietComfort Ultra headphones · shop price</option><option value="d:panasonic-na0j" disabled="">Panasonic EH-NA0J hair dryer · shop price</option><option value="d:instax-evo" disabled="">Fujifilm instax mini Evo · shop price</option><option value="d:anker-charger" disabled="">Anker Prime charger · shop price</option></optgroup></select>
+          <button class="addbtn" id="quickAdd" type="button">+ Add</button>
         </div>
-        <div class="res" id="calcRes"><p class="k">Duty-free &amp; coupon</p><p class="v">—</p><p class="res-note">Nothing in the calculator yet. Add an item from the ranking tab or type an amount.</p></div>
+
+        <div class="rows" id="cartRows"></div>
+        <div class="manual-box">
+          <input id="manualName" type="text" maxlength="40" autocomplete="off" placeholder="Item name (optional, e.g. KitKat)" aria-label="Item name (optional)">
+          <div class="manual-row">
+            <input id="manualPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="Amount in yen" aria-label="직접 입력 가격(엔)">
+            <button class="addbtn" id="manualAdd" type="button">+ Add</button>
+          </div>
+        </div>
+        <div class="res" id="calcRes"><p class="k">Duty-free &amp; coupon</p><p class="v">—</p><p class="res-note">Nothing in the calculator yet. Add an item from the quick pick above or type an amount.</p></div>
         <button class="rc-open" id="shareReceiptBtn" type="button">🧾 Share SAVE Receipt</button>
       </div>
 
@@ -1037,9 +1057,9 @@
           <h2 id="cpnTitle">Official discount coupons</h2>
           <span class="cpn-free" id="cpnBadge">Free</span>
         </div>
-        <p class="cpn-sub" id="cpnSub">Free official coupons · show the barcode before you pay</p>
-        <ul class="cpn-list" id="cpnList"><li class="cpn-row"><span class="cpn-txt"><b>Don Quijote official discount coupon</b><span class="cpn-term">Tax-free 10% + 5% over ¥11,000 / 7% over ¥33,000 incl. tax (one use)</span></span><a class="cpn-go" href="https://japanportal.donki-global.com/coupon/?ptcd=0000000204" target="_blank" rel="noopener noreferrer">Open coupon →</a></li><li class="cpn-row"><span class="cpn-txt"><b>Matsumoto Kiyoshi official coupon</b><span class="cpn-term">3% over ¥10,000 / 5% over ¥30,000 / 7% over ¥50,000 (stacks with tax-free, to 31 Mar 2027)</span></span><a class="cpn-go" href="https://en.matsumotokiyoshi.net/coupon" target="_blank" rel="noopener noreferrer">Open coupon →</a></li></ul>
-        <p class="cpn-foot" id="cpnFoot">Open the page, tap the price-tier banner to bring up the barcode, then show it to the cashier (Don Quijote: go through STEP 1–4). Screenshots and printouts are not accepted, and some products and shops are excluded. Official pages, not affiliate links.</p>
+        <p class="cpn-sub" id="cpnSub">6 free official coupons · show the barcode before you pay</p>
+        <ul class="cpn-list" id="cpnList"><li class="cpn-row"><span class="cpn-txt"><b>Don Quijote official discount coupon</b><span class="cpn-term">10% tax refund + 5% over ¥11,000 / 7% over ¥33,000 incl. tax (one use · alcohol excluded)</span></span><a class="cpn-go" href="https://japanportal.donki-global.com/coupon/?ptcd=0000000204" target="_blank" rel="noopener noreferrer">Open coupon →</a></li><li class="cpn-row"><span class="cpn-txt"><b>Matsumoto Kiyoshi &amp; Cocokara Fine official coupon</b><span class="cpn-term">3% over ¥10,000 / 5% over ¥30,000 / 7% over ¥50,000 (stacks with 10% tax-free · to 31 Mar 2027)</span></span><a class="cpn-go" href="https://en.matsumotokiyoshi.net/coupon" target="_blank" rel="noopener noreferrer">Open coupon →</a></li><li class="cpn-row"><span class="cpn-txt"><b>Sugi Pharmacy official discount coupon</b><span class="cpn-term">4% ¥10,000–29,999 / 6% ¥30,000–49,999 / 8% ¥50,000+ (tax-free checkout only · to 28 Feb 2027)</span></span><a class="cpn-go" href="https://www.sugi-net.jp/en/coupon/" target="_blank" rel="noopener noreferrer">Open coupon →</a></li><li class="cpn-row"><span class="cpn-txt"><b>Bic Camera official discount coupon</b><span class="cpn-term">7% cameras &amp; appliances / 5% daily goods, cosmetics, medicine / 3% whisky &amp; sake + 10% tax refund (¥5,000+ · to 30 Apr 2027)</span></span><a class="cpn-go" href="https://livejapan.com/public/operation/coupon/biccamera/en.html" target="_blank" rel="noopener noreferrer">Open coupon →</a></li><li class="cpn-row"><span class="cpn-txt"><b>Sundrug official discount coupon</b><span class="cpn-term">3% over ¥10,000 / 5% over ¥30,000 / 7% over ¥50,000 pre-tax (tax-free checkout only · no end date listed)</span></span><a class="cpn-go" href="https://livejapan.com/public/operation/coupon/sundrug/en.html" target="_blank" rel="noopener noreferrer">Open coupon →</a></li><li class="cpn-row"><span class="cpn-txt"><b>Tsuruha Drug official discount coupon</b><span class="cpn-term">3% over ¥10,000 / 5% over ¥30,000 / 7% over ¥50,000 incl. tax (tax-free customers only · no end date listed)</span></span><a class="cpn-go" href="https://livejapan.com/public/operation/coupon/tsuruhadrug/en.html" target="_blank" rel="noopener noreferrer">Open coupon →</a></li></ul>
+        <p class="cpn-foot" id="cpnFoot">Open the page, bring up the price-tier banner or barcode, and show it to the cashier before paying (Don Quijote: go through STEP 1–4). Screenshot rules differ by shop, so the live page is safest; some products and shops are excluded. Shop-official pages or official partner pages (LIVE JAPAN) — not affiliate or commission links.</p>
       </div>
 
       <div class="section-title"><h2 id="refundTitle">How the refund is worked out</h2><span id="refundSub">2026-11-01</span></div>
@@ -1277,11 +1297,20 @@
       gaugeNoteDone: '세전 {pre} — 면세 기준(세전 ¥5,000)을 넘었습니다. 같은 날 같은 매장에서 한 번에 결제해야 합니다.',
       couponNone: '쿠폰 없음', couponDrug: '드럭스토어 기본', couponTour: '카카오·관광 쿠폰',
       cpnTitle: '공식 할인 쿠폰', cpnBadge: '무료',
-      cpnSub: '공식 무료 쿠폰 · 계산대 결제 전 바코드 제시',
+      cpnSub: '공식 무료 쿠폰 6종 · 계산대 결제 전 바코드 제시',
       cpnGo: '쿠폰 열기 →',
-      cpnFoot: '쿠폰 화면에서 금액대 배너를 눌러 바코드를 띄운 뒤 직원에게 보여주세요(돈키는 STEP 1~4 진행). 영어로 열리면 화면 위쪽 한국어를 누르면 됩니다. 스크린샷·인쇄본은 인정되지 않고, 일부 상품·매장은 할인에서 빠집니다. 공식 페이지 링크이며 제휴·수수료가 없습니다.',
-      cartEmpty: '계산기에 담긴 아이템이 없습니다. 인기템 탭에서 담거나 금액을 직접 넣어 보세요.',
+      cpnFoot: '쿠폰 화면에서 금액대 배너·바코드를 띄운 뒤 결제 전에 직원에게 보여주세요(돈키는 STEP 1~4 진행). 스크린샷·인쇄본은 매장마다 달라 직접 연 화면이 안전하고, 일부 상품·매장은 할인에서 빠집니다. 매장 공식 페이지 또는 공식 제휴 페이지(LIVE JAPAN) 링크이며 제휴·수수료 링크가 아닙니다.',
+      cartEmpty: '계산기에 담긴 아이템이 없습니다. 위에서 인기템·공항 면세 품목을 바로 담거나, 금액을 직접 넣어 보세요.',
+      quickPickPh: '인기템·공항 면세에서 바로 고르기',
+      quickPickAria: '인기템·공항 면세에서 품목 고르기',
+      quickGroupItems: '인기템 {n}종', quickGroupDf: '공항 면세 {n}종',
+      quickDfShopPrice: '현장가',
+      quickNoPrice: '공항 현장가 품목입니다. 금액을 직접 입력해 담아 주세요',
+      manualNamePh: '품목명 (선택, 예: 킷캣)', manualNameAria: '품목명 (선택)',
       manualPh: '직접 입력 (엔)', manualAdd: '+ 담기', remove: '삭제',
+      resDfOnly: '공항 면세 품목 (이미 면세)', resDfLine: '공항 면세 (이미 면세)',
+      gaugeNoteDfOnly: '공항 면세 품목은 이미 면세 가격이라 세전 5,000엔 기준과 따로 계산합니다.',
+      dfInclNote: '공항 면세 가격은 이미 면세라 면세 기준·환급 계산에 넣지 않았습니다.',
       resFree: '면세 기준을 넘었습니다', resNotYet: '아직 면세 기준 전',
       resPaid: '쿠폰 적용 결제액', resRefund: '예상 환급액', resNet: '실제 부담',
       resLeft: '면세까지 남은 금액', resPre: '세전 합계', resItems: '담은 아이템',
@@ -1404,11 +1433,20 @@
       gaugeNoteDone: '{pre} before tax — over the ¥5,000 before-tax line. It must be one purchase at one shop on one day.',
       couponNone: 'No coupon', couponDrug: 'Drugstore basic', couponTour: 'Tourist coupon',
       cpnTitle: 'Official discount coupons', cpnBadge: 'Free',
-      cpnSub: 'Free official coupons · show the barcode before you pay',
+      cpnSub: '6 free official coupons · show the barcode before you pay',
       cpnGo: 'Open coupon →',
-      cpnFoot: 'Open the page, tap the price-tier banner to bring up the barcode, then show it to the cashier (Don Quijote: go through STEP 1–4). Screenshots and printouts are not accepted, and some products and shops are excluded. Official pages, not affiliate links.',
-      cartEmpty: 'Nothing in the calculator yet. Add an item from the ranking tab or type an amount.',
+      cpnFoot: 'Open the page, bring up the price-tier banner or barcode, and show it to the cashier before paying (Don Quijote: go through STEP 1–4). Screenshot rules differ by shop, so the live page is safest; some products and shops are excluded. Shop-official pages or official partner pages (LIVE JAPAN) — not affiliate or commission links.',
+      cartEmpty: 'Nothing in the calculator yet. Add an item from the quick pick above or type an amount.',
+      quickPickPh: 'Add straight from popular or airport duty-free',
+      quickPickAria: 'Pick an item from popular or airport duty-free',
+      quickGroupItems: 'Top {n} popular items', quickGroupDf: '{n} airport duty-free items',
+      quickDfShopPrice: 'shop price',
+      quickNoPrice: 'Airport shop price — type the amount below to add it',
+      manualNamePh: 'Item name (optional, e.g. KitKat)', manualNameAria: 'Item name (optional)',
       manualPh: 'Amount in yen', manualAdd: '+ Add', remove: 'Remove',
+      resDfOnly: 'Airport duty-free items (already tax-free)', resDfLine: 'Airport duty-free (already tax-free)',
+      gaugeNoteDfOnly: 'Airport duty-free items are already tax-free, so they are counted apart from the ¥5,000 before-tax line.',
+      dfInclNote: 'Airport duty-free prices are already tax-free, so they are left out of the ¥5,000 threshold and refund maths.',
       resFree: 'Over the duty-free threshold', resNotYet: 'Below the threshold yet',
       resPaid: 'After coupon', resRefund: 'Est. refund', resNet: 'Net cost',
       resLeft: 'Still needed for duty-free', resPre: 'Before tax', resItems: 'Items',
@@ -2199,23 +2237,64 @@
     cart.forEach(function (c) { s += c.yen * c.qty; });
     return s;
   }
-  /* 공식 할인 쿠폰 — 제휴 링크 아님.
+  /* 공항 면세 품목(yen이 이미 면세 가격)은 세전 5,000엔 기준·환급 계산에서 따로 뗀다. */
+  function cartSplit() {
+    var incl = 0, df = 0;
+    cart.forEach(function (c) { if (c.kind === 'df') df += c.yen * c.qty; else incl += c.yen * c.qty; });
+    return { incl: incl, df: df };
+  }
+  function cartItemName(c) {
+    var it = null;
+    for (var k = 0; k < ITEMS.length; k++) if (ITEMS[k].id === c.id) it = ITEMS[k];
+    if (it) return lang === 'ko' ? it.ko : it.en;
+    if (c.kind === 'df') {
+      for (var j = 0; j < DUTYFREE.length; j++) if (DUTYFREE[j].id === c.id) return lang === 'ko' ? DUTYFREE[j].ko : DUTYFREE[j].en;
+    }
+    return (c.name && String(c.name).trim()) || t('rcManual');
+  }
+  /* 공식 할인 쿠폰 — 제휴(수수료) 링크 아님. 2026-12-21 실제 접속 검증.
      돈키는 cp001_xx.html 직접 열면 쿠폰이 발급되지 않고(2026-11-30 확인),
      자사 배포용 ptcd가 붙은 쿠폰 진입 페이지를 거쳐야 바코드가 뜬다.
-     금액 기준은 쿠폰에 적힌 엔화 그대로 둔다. */
+     금액 기준은 쿠폰에 적힌 그대로 둔다.
+     - 돈키호테: 공식 포털(japanportal.donki-global.com) · 5% ¥11,000↑(세금 포함) / 7% ¥33,000↑ · 1회 한정 · 주류 제외 · 만료일 미표기
+     - 마츠모토키요시(+코코카라파인): 공식 사이트 · 3/5/7% (1·3·5만엔) · 면세와 중복 · 2027-03-31까지 · 스크린샷 불가
+     - 스기약국: 공식 사이트(sugi-net.jp/kr·/en) · 4/6/8% (1·3·5만엔) · 2027-02-28까지 · 'Use coupon' 모달에 바코드 3종
+     - 빅카메라: LIVE JAPAN 공식 제휴 페이지 · 7/5/3% (3%는 위스키·일본주 등 주류, 닷사이·핫가이산 제외) · 2027-04-30까지 · 5,000엔↑
+     - 선드럭: LIVE JAPAN 공식 제휴 페이지 · 세전 3/5/7% (1·3·5만엔) · 유효기간 미표기 · 2026-09-02 갱신
+     - 츠루하 드럭: LIVE JAPAN 공식 제휴 페이지 · 세금 포함 3/5/7% (1·3·5만엔) · 유효기간 미표기 · 2026-09-02 갱신 */
   var CPNS = [
     {
-      ko: { n: '돈키호테 공식 할인 쿠폰', d: '면세 10% + 1만엔↑ 5% / 3만엔↑ 7% (세금 포함 11,000·33,000엔 · 1회 한정)' },
-      en: { n: 'Don Quijote official discount coupon', d: 'Tax-free 10% + 5% over ¥11,000 / 7% over ¥33,000 incl. tax (one use)' },
+      ko: { n: '돈키호테 공식 할인 쿠폰', d: '면세(리펀드) 10% + 세금 포함 1.1만 엔↑ 5% / 3.3만 엔↑ 7% (1회 한정 · 주류 제외)' },
+      en: { n: 'Don Quijote official discount coupon', d: '10% tax refund + 5% over ¥11,000 / 7% over ¥33,000 incl. tax (one use · alcohol excluded)' },
       url: {
         ko: 'https://japanportal.donki-global.com/coupon/?ptcd=0000000204',
         en: 'https://japanportal.donki-global.com/coupon/?ptcd=0000000204'
       }
     },
     {
-      ko: { n: '마츠모토키요시 공식 쿠폰', d: '1만엔↑ 3% / 3만엔↑ 5% / 5만엔↑ 7% (면세 10%와 중복 · 2027-03-31까지)' },
-      en: { n: 'Matsumoto Kiyoshi official coupon', d: '3% over ¥10,000 / 5% over ¥30,000 / 7% over ¥50,000 (stacks with tax-free, to 31 Mar 2027)' },
+      ko: { n: '마츠모토키요시·코코카라파인 공식 쿠폰', d: '1만 엔↑ 3% / 3만 엔↑ 5% / 5만 엔↑ 7% (면세 10%와 중복 · 2027-03-31까지)' },
+      en: { n: 'Matsumoto Kiyoshi & Cocokara Fine official coupon', d: '3% over ¥10,000 / 5% over ¥30,000 / 7% over ¥50,000 (stacks with 10% tax-free · to 31 Mar 2027)' },
       url: { ko: 'https://kr.matsumotokiyoshi.net/coupon', en: 'https://en.matsumotokiyoshi.net/coupon' }
+    },
+    {
+      ko: { n: '스기약국 공식 할인 쿠폰', d: '1만~3만 엔 미만 4% / 3만~5만 엔 미만 6% / 5만 엔↑ 8% (면세 결제 전용 · 2027-02-28까지)' },
+      en: { n: 'Sugi Pharmacy official discount coupon', d: '4% ¥10,000–29,999 / 6% ¥30,000–49,999 / 8% ¥50,000+ (tax-free checkout only · to 28 Feb 2027)' },
+      url: { ko: 'https://www.sugi-net.jp/kr/coupon/', en: 'https://www.sugi-net.jp/en/coupon/' }
+    },
+    {
+      ko: { n: '빅카메라 공식 할인 쿠폰', d: '가전·카메라 7% / 생활용품·화장품·의약품 5% / 위스키·일본주 3% + 면세 10% (5천 엔↑ · 2027-04-30까지)' },
+      en: { n: 'Bic Camera official discount coupon', d: '7% cameras & appliances / 5% daily goods, cosmetics, medicine / 3% whisky & sake + 10% tax refund (¥5,000+ · to 30 Apr 2027)' },
+      url: { ko: 'https://livejapan.com/public/operation/coupon/biccamera/ko.html', en: 'https://livejapan.com/public/operation/coupon/biccamera/en.html' }
+    },
+    {
+      ko: { n: '선드럭 공식 할인 쿠폰', d: '세전 1만 엔↑ 3% / 3만 엔↑ 5% / 5만 엔↑ 7% (면세 결제 전용 · 유효기간 미표기)' },
+      en: { n: 'Sundrug official discount coupon', d: '3% over ¥10,000 / 5% over ¥30,000 / 7% over ¥50,000 pre-tax (tax-free checkout only · no end date listed)' },
+      url: { ko: 'https://livejapan.com/public/operation/coupon/sundrug/ko.html', en: 'https://livejapan.com/public/operation/coupon/sundrug/en.html' }
+    },
+    {
+      ko: { n: '츠루하 드럭 공식 할인 쿠폰', d: '세금 포함 1만 엔↑ 3% / 3만 엔↑ 5% / 5만 엔↑ 7% (면세 고객 전용 · 유효기간 미표기)' },
+      en: { n: 'Tsuruha Drug official discount coupon', d: '3% over ¥10,000 / 5% over ¥30,000 / 7% over ¥50,000 incl. tax (tax-free customers only · no end date listed)' },
+      url: { ko: 'https://livejapan.com/public/operation/coupon/tsuruhadrug/ko.html', en: 'https://livejapan.com/public/operation/coupon/tsuruhadrug/en.html' }
     }
   ];
   function renderCoupons() {
@@ -2227,6 +2306,25 @@
         '<a class="cpn-go" href="' + c.url[lang] + '" target="_blank" rel="noopener noreferrer">' + esc(t('cpnGo')) + '</a></li>';
     }).join('');
   }
+  function renderQuickPick() {
+    var sel = $('quickPick');
+    if (!sel) return;
+    var keep = sel.value;
+    var html = '<option value="">' + esc(t('quickPickPh')) + '</option>';
+    html += '<optgroup label="' + esc(t('quickGroupItems', ITEMS.length)) + '">';
+    ITEMS.forEach(function (it) {
+      html += '<option value="i:' + esc(it.id) + '">' + esc(lang === 'ko' ? it.ko : it.en) + ' · ¥' + fmt(it.jp) + '</option>';
+    });
+    html += '</optgroup><optgroup label="' + esc(t('quickGroupDf', DUTYFREE.length)) + '">';
+    DUTYFREE.forEach(function (it) {
+      var priced = it.yen !== null && it.yen !== undefined;
+      html += '<option value="d:' + esc(it.id) + '"' + (priced ? '' : ' disabled') + '>' + esc(lang === 'ko' ? it.ko : it.en) + (priced ? ' · ¥' + fmt(it.yen) : ' · ' + esc(t('quickDfShopPrice'))) + '</option>';
+    });
+    html += '</optgroup>';
+    sel.innerHTML = html;
+    sel.setAttribute('aria-label', t('quickPickAria'));
+    if (keep) sel.value = keep;
+  }
 
   function renderCalcSub() {
     $('calcSub').textContent = cur === 'JPY' ? ('¥' + fmt(5500) + ' / ¥' + fmt(5000)) : (moneyYen(5500) + ' / ' + moneyYen(5000));
@@ -2237,18 +2335,16 @@
     if (!cart.length) { box.innerHTML = ''; }
     else {
       box.innerHTML = cart.map(function (c, i) {
-        var it = null;
-        for (var k = 0; k < ITEMS.length; k++) if (ITEMS[k].id === c.id) it = ITEMS[k];
-        var nm = it ? (lang === 'ko' ? it.ko : it.en) : (lang === 'ko' ? '직접 입력' : 'Manual entry');
         return '<div class="crow">' +
           '<span class="idx">' + (i + 1) + '</span>' +
-          '<span class="info"><b>' + esc(nm) + '</b> × ' + c.qty +
+          '<span class="info"><b>' + esc(cartItemName(c)) + '</b> × ' + c.qty +
             '<em>' + moneyYen(c.yen * c.qty) + '</em></span>' +
           '<button type="button" class="del" data-del="' + i + '" aria-label="' + esc(t('remove')) + '">✕</button>' +
         '</div>';
       }).join('');
     }
-    var total = cartYen();
+    var sp = cartSplit();
+    var total = sp.incl, dfTotal = sp.df;
     var pre = total / 1.1;
     var pct = Math.max(0, Math.min(100, total / TARGET_INCL * 100));
     $('gaugeFill').style.width = pct + '%';
@@ -2258,9 +2354,11 @@
     var left = Math.max(0, TARGET_INCL - total);
     $('gaugeLeft').textContent = pre >= 5000 - 1e-9 ? t('gaugeDone') : moneyYen(Math.ceil(left));
     $('gaugeLabel').textContent = t('gaugeLabel');
-    $('gaugeNote').innerHTML = pre >= 5000 - 1e-9
-      ? esc(tt('gaugeNoteDone', { pre: moneyYen(Math.round(pre)) }))
-      : esc(tt('gaugeNote', { pre: moneyYen(Math.round(pre)), left: moneyYen(Math.ceil(left)) }));
+    $('gaugeNote').innerHTML = (total <= 0 && dfTotal > 0)
+      ? esc(t('gaugeNoteDfOnly'))
+      : (pre >= 5000 - 1e-9
+        ? esc(tt('gaugeNoteDone', { pre: moneyYen(Math.round(pre)) }))
+        : esc(tt('gaugeNote', { pre: moneyYen(Math.round(pre)), left: moneyYen(Math.ceil(left)) })));
 
     var paid = total * (1 - coupon / 100);
     var refund = paid / 1.1 * 0.10;
@@ -2271,26 +2369,46 @@
       res.innerHTML = '<p class="k">' + esc(t('calcTitle')) + '</p><p class="v">—</p><p class="res-note">' + esc(t('cartEmpty')) + '</p>';
       return;
     }
+    if (total <= 0 && dfTotal > 0) {
+      res.className = 'res free';
+      res.innerHTML =
+        '<p class="k">' + esc(t('resDfOnly')) + '</p>' +
+        '<p class="v">' + moneyYen(dfTotal) + '</p><ul>' +
+          '<li><span>' + esc(t('resItems')) + '</span><span>' + cart.length + '</span></li>' +
+          '<li><span>' + esc(t('resDfLine')) + '</span><span>' + moneyYen(dfTotal) + '</span></li>' +
+        '</ul><p class="res-note">' + esc(t('dfInclNote')) + '</p>';
+      return;
+    }
     res.className = 'res ' + (over ? 'free' : 'over');
     res.innerHTML =
       '<p class="k">' + esc(over ? t('resFree') : t('resNotYet')) + '</p>' +
-      '<p class="v">' + (over ? moneyYen(paid - refund) : (moneyYen(Math.ceil(left)) + ' ' + (lang === 'ko' ? '더' : 'more'))) + '</p><ul>' +
+      '<p class="v">' + (over ? moneyYen(paid - refund + dfTotal) : (moneyYen(Math.ceil(left)) + ' ' + (lang === 'ko' ? '더' : 'more'))) + '</p><ul>' +
         '<li><span>' + esc(t('resItems')) + '</span><span>' + cart.length + '</span></li>' +
         '<li><span>' + esc(t('resPre')) + '</span><span>' + moneyYen(Math.round(pre)) + '</span></li>' +
         (coupon ? '<li><span>' + esc(t('resPaid')) + ' (−' + coupon + '%)</span><span>' + moneyYen(Math.round(paid)) + '</span></li>' : '') +
         (over ? '<li><span>' + esc(t('resRefund')) + '</span><span>−' + moneyYen(Math.round(refund)) + '</span></li>' : '') +
-        (over ? '<li><span>' + esc(t('resNet')) + '</span><span>' + moneyYen(paid - refund) + '</span></li>' : '<li><span>' + esc(t('resLeft')) + '</span><span>' + moneyYen(Math.ceil(left)) + '</span></li>') +
-      '</ul><p class="res-note">' + esc(t('resNote')) + '</p>';
+        (dfTotal > 0 ? '<li><span>' + esc(t('resDfLine')) + '</span><span>' + moneyYen(dfTotal) + '</span></li>' : '') +
+        (over ? '<li><span>' + esc(t('resNet')) + '</span><span>' + moneyYen(paid - refund + dfTotal) + '</span></li>' : '<li><span>' + esc(t('resLeft')) + '</span><span>' + moneyYen(Math.ceil(left)) + '</span></li>') +
+      '</ul><p class="res-note">' + esc(t('resNote') + (dfTotal > 0 ? ' ' + t('dfInclNote') : '')) + '</p>';
   }
   function addToCart(id) {
     var it = null;
     for (var k = 0; k < ITEMS.length; k++) if (ITEMS[k].id === id) it = ITEMS[k];
     if (!it) return;
     for (var i = 0; i < cart.length; i++) {
-      if (cart[i].id === id) { cart[i].qty += 1; renderCart(); return; }
+      if (cart[i].id === id && cart[i].kind !== 'df') { cart[i].qty += 1; renderCart(); return; }
     }
-    cart.push({ id: id, yen: it.jp, qty: 1 });
+    cart.push({ id: id, kind: 'item', yen: it.jp, qty: 1 });
     renderCart();
+  }
+  function addDfToCart(df) {
+    if (!df || df.yen === null || df.yen === undefined) return false;
+    for (var i = 0; i < cart.length; i++) {
+      if (cart[i].kind === 'df' && cart[i].id === df.id) { cart[i].qty += 1; renderCart(); return true; }
+    }
+    cart.push({ id: df.id, kind: 'df', yen: df.yen, qty: 1 });
+    renderCart();
+    return true;
   }
 
   /* ------------------------------------------------------------------ shops */
@@ -2493,7 +2611,11 @@
     if ($('itemReset')) $('itemReset').textContent = t('reset');
     if ($('shopReset')) $('shopReset').textContent = t('reset');
     $('manualPrice').placeholder = t('manualPh');
+    $('manualName').placeholder = t('manualNamePh');
+    $('manualName').setAttribute('aria-label', t('manualNameAria'));
     $('manualAdd').textContent = t('manualAdd');
+    $('quickAdd').textContent = t('manualAdd');
+    renderQuickPick();
     renderCalcSub();
     document.title = l === 'ko'
       ? ('일본 쇼핑 절약 도우미 — 인기템 ' + ITEMS.length + '종·공항 면세·면세 계산')
@@ -2717,9 +2839,31 @@
   $('manualAdd').onclick = function () {
     var v = parseFloat(($('manualPrice').value || '').replace(/,/g, ''));
     if (isNaN(v) || v <= 0) { toast(lang === 'ko' ? '금액을 입력하세요' : 'Enter an amount'); return; }
-    cart.push({ id: null, yen: v, qty: 1 });
+    var nm = ($('manualName').value || '').trim().slice(0, 40);
+    cart.push({ id: null, kind: 'manual', yen: v, qty: 1, name: nm });
     $('manualPrice').value = '';
+    $('manualName').value = '';
     renderCart();
+  };
+  $('manualPrice').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('manualAdd').click(); } });
+  $('manualName').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('manualPrice').focus(); } });
+  $('quickAdd').onclick = function () {
+    var sel = $('quickPick');
+    var v = sel.value;
+    if (!v) { toast(t('quickPickPh')); return; }
+    var kind = v.slice(0, 1), id = v.slice(2);
+    if (kind === 'i') {
+      addToCart(id);
+      var it = null;
+      for (var k = 0; k < ITEMS.length; k++) if (ITEMS[k].id === id) it = ITEMS[k];
+      toast(t('addedCalc', it ? (lang === 'ko' ? it.ko : it.en) : ''));
+    } else {
+      var df = null;
+      for (var j = 0; j < DUTYFREE.length; j++) if (DUTYFREE[j].id === id) df = DUTYFREE[j];
+      if (!df || !addDfToCart(df)) { toast(t('quickNoPrice')); return; }
+      toast(t('addedCalc', lang === 'ko' ? df.ko : df.en));
+    }
+    sel.value = '';
   };
 
   $('shopRows').addEventListener('click', function (e) {
@@ -2782,7 +2926,8 @@
         var it = null;
         for (var k = 0; k < ITEMS.length; k++) if (ITEMS[k].id === c.id) it = ITEMS[k];
         if (it) out.push({ nm: lang === 'ko' ? it.ko : it.en, qty: c.qty, kr: it.kr, jp: krwFromYen(taxFreeYen(it.jp)), hasKr: true });
-        else out.push({ nm: t('rcManual'), qty: c.qty, kr: 0, jp: krwFromYen(c.yen), hasKr: false });
+        else if (c.kind === 'df') out.push({ nm: cartItemName(c), qty: c.qty, kr: 0, jp: krwFromYen(c.yen), hasKr: false });
+        else out.push({ nm: (c.name && String(c.name).trim()) || t('rcManual'), qty: c.qty, kr: 0, jp: krwFromYen(taxFreeYen(c.yen)), hasKr: false });
       });
       return { isSample: false, items: out };
     }

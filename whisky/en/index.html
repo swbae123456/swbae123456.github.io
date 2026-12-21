@@ -755,6 +755,22 @@
   @media (prefers-reduced-motion:no-preference){.rc-sheet{animation:rcIn .16s ease-out}}
   @keyframes rcIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .shop,.pcard{border:2px solid #c9a24d;box-shadow:0 2px 12px rgba(201,162,77,.16)}
+  /* 공식 할인 쿠폰 카드 (세금계산 탭) */
+  .cpn{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px 12px;margin-top:14px;box-shadow:var(--shadow)}
+  .cpn-head{display:flex;align-items:center;gap:7px}
+  .cpn-ico{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center}
+  .cpn-head h2{margin:0;flex:1 1 auto;min-width:0;font-size:15.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+  .cpn-free{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--green);background:var(--green-soft);border:1px solid #cfe7d6;border-radius:999px;padding:3px 8px;line-height:1.2;letter-spacing:-.01em}
+  .cpn-sub{margin:5px 0 0;font-size:12px;line-height:1.55;color:var(--muted);font-weight:700}
+  .cpn-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .cpn-row{display:flex;align-items:center;gap:9px;background:#fafafa;border:1px solid var(--line-2);border-radius:12px;padding:10px 11px}
+  .cpn-txt{flex:1 1 auto;min-width:0}
+  .cpn-txt b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.025em;line-height:1.35}
+  .cpn-term{display:block;margin-top:2px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .cpn-go{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;background:var(--brand);border:1px solid var(--brand);color:#fff;text-decoration:none;border-radius:10px;padding:8px 10px;font-family:var(--font);font-size:12px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;box-shadow:0 3px 10px rgba(17,17,17,.22)}
+  .cpn-go:active{transform:scale(.98)}
+  .cpn-go:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .cpn-foot{margin:9px 0 0;font-size:11px;line-height:1.55;color:var(--muted)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2489401647123304" crossorigin="anonymous"></script>
 
@@ -938,6 +954,17 @@
         <div class="rows" id="crowRows"><div class="crow"><span class="idx">1</span><span class="info"><b>¥17,600</b> × 1 · 700ml<em>Total ₩146,140</em></span><button type="button" class="del" data-del="0" aria-label="Remove">✕</button></div></div>
         <div class="res free" id="calcRes"><p class="k">Within the allowance · no tax due</p><p class="v">₩146,140</p><ul><li><span>Total volume</span><span>0.70L / 2L</span></li><li><span>Total value</span><span>$108.88 / $400</span></li><li><span>Volume left</span><span>1.30L</span></li><li><span>Value left</span><span>$291.12</span></li></ul><p class="res-note">A taxed bottle is charged on its full price, not just the excess. The final bill depends on the customs value and exchange rate applied at the port.</p></div>
         <button class="rc-open" id="shareReceiptBtn" type="button">🧾 Share SAVE Receipt</button>
+      </div>
+
+      <div class="cpn" id="whCpnCard">
+        <div class="cpn-head">
+          <span class="cpn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5V7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V17a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.5a2.5 2.5 0 0 0 0-5z"></path><path d="M8 8v8" stroke-dasharray="1.5 2.5"></path></svg></span>
+          <h2 id="whCpnTitle">Official coupons for buying whisky</h2>
+          <span class="cpn-free" id="whCpnBadge">Free</span>
+        </div>
+        <p class="cpn-sub" id="whCpnSub">Stacks with the 10% tax refund · show the barcode before you pay</p>
+        <ul class="cpn-list" id="whCpnList"><li class="cpn-row"><span class="cpn-txt"><b>Bic Camera official coupon · 3% on alcohol</b><span class="cpn-term">10% tax refund + 3% on whisky, sake and other alcohol (¥5,000+ after discount · to 30 Apr 2027 · some whisky, Dassai &amp; Hakkaisan excluded)</span></span><a class="cpn-go" href="https://livejapan.com/public/operation/coupon/biccamera/en.html" target="_blank" rel="noopener noreferrer">Open coupon →</a></li></ul>
+        <p class="cpn-foot" id="whCpnFoot">Valid at all Bic Camera and Kojima stores; alcohol is paid separately at the liquor register. The total after the discount must be ¥5,000 or more, and some whisky, Dassai and Hakkaisan are excluded from the 3%. Official LIVE JAPAN partner page — not an affiliate or commission link.</p>
       </div>
 
       <div class="section-title"><h2 id="tipTitle">Cabin vs checked baggage</h2><span id="tipSub">Packing</span></div>
@@ -1167,6 +1194,10 @@
       priceFoot: '정가는 산토리·닛카(아사히)·기린·혼보·벤처위스키 공개 가격(2026-11 기준, 2026-04 인상 반영), 실판매는 2026-10~11 도쿄·오사카 리쿼샵 실측과 라쿠텐·아마존 최저가, 한국 시세는 2026-11-27~28 국내 최저 매물가(위스키핫·데일리샷)입니다. 인기병은 일본에서도 추첨·1인 1병 제한이 붙고, 표시 금액은 환율에 따라 달라집니다. 매장별 실시간 재고는 일본 리쿼샵이 공개하지 않아 ‘주로 파는 곳’과 리쿼샵 탭의 대표 취급 병은 매장 유형에 따른 참고 예시입니다. 일본 정가·실판매가와 한국 시세 모두 상단 기준일 환율로 선택한 통화에 맞춰 환산해 표시하며, 법령상 정해진 금액(면세 한도 US$400 등)만 원래 통화로 둡니다.',
       taxTitle: '면세 한도·세금 계산',
       taxNote: '술은 합계 2L 이하이면서 총 US$400 이하일 때 면세입니다. 2025-03-21부터 병수 제한(2병)은 폐지됐고, 일반물품 800달러 면세와는 따로 계산합니다.',
+      whCpnTitle: '위스키 살 때 쓰는 공식 쿠폰', whCpnBadge: '무료',
+      whCpnSub: '면세(리펀드) 10%와 함께 · 계산대 결제 전 바코드 제시',
+      whCpnGo: '쿠폰 열기 →',
+      whCpnFoot: '빅카메라·코지마 전 점에서 쓸 수 있고, 주류는 주류 전용 계산대에서 따로 결제합니다. 쿠폰 적용 후 5,000엔 이상이어야 하며 일부 위스키·닷사이·핫가이산 등은 3% 대상에서 빠집니다. LIVE JAPAN 공식 제휴 페이지이며 제휴·수수료 링크가 아닙니다.',
       lbPrice: '병 가격',
       lbVol: '용량 ml',
       lbQty: '수량',
@@ -1312,6 +1343,10 @@
       priceFoot: 'List prices are Suntory, Nikka (Asahi), Kirin, Hombo and Venture Whisky published prices (Nov 2026, after the Apr 2026 rise). Street prices are Tokyo/Osaka shop sightings in Oct–Nov 2026 plus Rakuten/Amazon lows. Korean figures are the lowest domestic listings on 2026-11-27~28 (Whisky Hot, Dailyshot). Rare bottles are lottery or one-per-person even in Japan, and every number moves with the exchange rate. Shops do not publish live stock, so “Where to buy” and the typical bottles on each shop card are the usual shelf for that kind of shop — treat them as a guide. Japanese and Korean figures alike are converted into the currency you pick at the rate shown at the top; only fixed statutory figures (the US$400 allowance) stay in their own currency.',
       taxTitle: 'Duty-free cap & tax',
       taxNote: 'Liquor is duty-free when the total is 2L or less AND US$400 or less. The two-bottle cap was dropped on 2025-03-21, and this allowance is separate from the US$800 for ordinary goods.',
+      whCpnTitle: 'Official coupons for buying whisky', whCpnBadge: 'Free',
+      whCpnSub: 'Stacks with the 10% tax refund · show the barcode before you pay',
+      whCpnGo: 'Open coupon →',
+      whCpnFoot: 'Valid at all Bic Camera and Kojima stores; alcohol is paid separately at the liquor register. The total after the discount must be ¥5,000 or more, and some whisky, Dassai and Hakkaisan are excluded from the 3%. Official LIVE JAPAN partner page — not an affiliate or commission link.',
       lbPrice: 'Bottle price',
       lbVol: 'Volume ml',
       lbQty: 'Qty',
@@ -2063,6 +2098,26 @@
     }).join('');
   }
 
+  /* 위스키에 쓸 수 있는 공식 쿠폰 — 2026-12-21 실제 접속 검증.
+     빅카메라(LIVE JAPAN 공식 제휴): 면세(리펀드) 10% + 위스키·일본주 등 주류 3%, 2027-04-30까지, 쿠폰 후 5,000엔↑.
+     돈키호테·마츠모토키요시·츠루하 등 다른 공식 쿠폰은 주류가 할인 제외라 넣지 않는다. */
+  var WH_CPNS = [
+    {
+      ko: { n: '빅카메라 공식 할인 쿠폰 · 주류 3%', d: '면세(리펀드) 10% + 위스키·일본주 등 주류 3% (쿠폰 후 5천 엔↑ · 2027-04-30까지 · 일부 위스키·닷사이·핫가이산 제외)' },
+      en: { n: 'Bic Camera official coupon · 3% on alcohol', d: '10% tax refund + 3% on whisky, sake and other alcohol (¥5,000+ after discount · to 30 Apr 2027 · some whisky, Dassai & Hakkaisan excluded)' },
+      url: { ko: 'https://livejapan.com/public/operation/coupon/biccamera/ko.html', en: 'https://livejapan.com/public/operation/coupon/biccamera/en.html' }
+    }
+  ];
+  function renderWhCoupons() {
+    var box = $('whCpnList');
+    if (!box) return;
+    box.innerHTML = WH_CPNS.map(function (c) {
+      var x = c[lang];
+      return '<li class="cpn-row"><span class="cpn-txt"><b>' + esc(x.n) + '</b><span class="cpn-term">' + esc(x.d) + '</span></span>' +
+        '<a class="cpn-go" href="' + c.url[lang] + '" target="_blank" rel="noopener noreferrer">' + esc(t('whCpnGo')) + '</a></li>';
+    }).join('');
+  }
+
   /* ------------------------------------------------------------------ tabs */
   /* 필터 칩 줄: 넘칠 때만 가장자리 페이드 (지시 없이 글자가 잘려 보이던 문제) */
   (function chipCue() {
@@ -2144,6 +2199,7 @@
     document.documentElement.lang = l;
     var d = T[l];
     var ids = ['brandTitle', 'affBarEsim', 'affBarTrain', 'affBarHotel', 'affBarNote', 'tabShopsL', 'tabPricesL', 'tabTaxL', 'tabPrepL', 'priceTitle', 'priceFoot', 'taxTitle', 'taxNote',
+      'whCpnTitle', 'whCpnSub', 'whCpnBadge', 'whCpnFoot',
       'lbPrice', 'lbVol', 'lbQty', 'addBtn', 'tipTitle', 'prepTitle', 'prepSub', 'affTitle', 'affNotice', 'affEsimName', 'affEsimSub',
       'affSkylinerName', 'affSkylinerSub', 'affHotelName', 'affHotelSub', 'affFoot', 'ruleTitle', 'ruleSub', 'tipSub', 'crossKicker', 'crossTitle',
       'cpTitle', 'cpNotice', 'cpGlassName', 'cpGlassSub', 'cpFoot', 'affCtaDeal', 'cpCtaCoupang',
@@ -2184,6 +2240,7 @@
     renderSortChips();
     renderPrices();
     renderPrep();
+    renderWhCoupons();
     calc();
     if (fromUser) {
       save(KEY_LANG, l);

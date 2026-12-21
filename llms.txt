@@ -14,9 +14,9 @@
 - URL: https://jpsave.com/shopping/ · English: https://jpsave.com/shopping/en/
 - 20 popular drugstore, Don Quijote and Daiso items with Japan reference prices and Korean comparison prices.
 - For each item, which shop is cheapest (1st, 2nd and 3rd), plus 18 shops (Tokyo 8, Osaka 6, Fukuoka 4) with opening hours, walk time from the station and tax-free status.
-- Duty-free and coupon calculator: the ¥5,500 tax-included line (¥5,000 before tax, one shop, one day), the refund method that applies from 2026-11-01, and estimated refund.
+- Duty-free and coupon calculator: the ¥5,500 tax-included line (¥5,000 before tax, one shop, one day), the refund method that applies from 2026-11-01, and estimated refund. A quick pick adds any of the 20 popular items or 29 airport duty-free items straight into the cart; manual entries can carry an optional item name.
 - 29 Narita and Haneda airport duty-free items in four categories (snacks, liquor, beauty, tech/AI glasses) with photos, duty-free prices and five official pre-order sites.
-- Official discount coupon entry pages (Don Quijote, Matsumotokiyoshi) with the steps to show the barcode at the till.
+- Six official discount coupon pages with the steps to show the barcode at the till: Don Quijote, Matsumoto Kiyoshi & Cocokara Fine, Sugi Pharmacy, Bic Camera (7% cameras/appliances, 5% cosmetics/medicine, 3% whisky and sake), Sundrug and Tsuruha Drug — store-official pages or official LIVE JAPAN partner coupon pages, not affiliate links (checked 2026-12-21).
 - A “shopping-friendly stays” tab: 6 hotels near the main shopping streets with a city filter, walking notes and an Agoda booking link (affiliate).
 - Shopping tips: liquids in the cabin, what to keep sealed, Korean import limits for medicines — including an inline customs warning that appears when you search “EVE” / “이브” / “두통약” (EVE A and EVE Quick contain apronal and have been blocked by Korea Customs since April 2025).
 - City guide pages, each listing only that city's shops by station with hours, walking time and tax-free status, the ten items with the biggest saving against Korea, the ¥5,500 refund rules, a departure checklist, that city's shops with a stay nearby, and 6 city FAQs:
@@ -42,6 +42,7 @@
 - 23 liquor shops (Tokyo 12, Osaka 6, Fukuoka 5) with opening hours, walk time from the station, a typical bottle list and rough street prices.
 - 24 bottles compared Japan versus Korea in KRW, JPY or USD: 18 Japanese whiskies (Yamazaki, Hakushu, Hibiki, Yoichi, Ichiro's Malt and others) and 6 imported bottles (Macallan, Balvenie, Kavalan, Johnnie Walker Blue).
 - Duty-free cap (2 L and US$400 per person) and an excess-tax calculator for what goes over it.
+- Tax tab also carries the Bic Camera official coupon link: 10% tax refund plus 3% off whisky and other alcohol (to 2027-04-30, alcohol paid at the liquor register, some exclusions).
 - City guide pages, each listing only that city's shops with hours, walk time, tax-free status and typical bottles, six bottles priced against Korea, the 2 L / US$400 rules and 4 city FAQs:
   Tokyo `https://jpsave.com/whisky/tokyo/` (EN `https://jpsave.com/whisky/en/tokyo/`), Osaka `/whisky/osaka/` (EN `/whisky/en/osaka/`), Fukuoka `/whisky/fukuoka/` (EN `/whisky/en/fukuoka/`).
 
