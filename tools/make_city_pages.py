@@ -23,7 +23,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://jpsave.com'
-TODAY = '2026-12-08'
+TODAY = '2026-12-21'
 
 
 # --------------------------------------------------------------- JS literals
@@ -165,9 +165,17 @@ def usd(n) -> str:
     return 'US$' + format(int(round(n)), ',')
 
 
-def won_short(n) -> str:
-    """Compact won for card prices: exact below 10,000, 만 below 1억, 억 above."""
+def won_short(n, lang: str = 'ko') -> str:
+    """Compact won for card prices. KO: 만/억; EN: K/M (e.g. ₩6.68M)."""
     n = float(n)
+    if lang == 'en':
+        if n >= 100_000_000:
+            return f'₩{n / 1_000_000:,.0f}M'
+        if n >= 1_000_000:
+            return f'₩{n / 1_000_000:.2f}M'
+        if n >= 1_000:
+            return f'₩{round(n / 1_000):,}K'
+        return f'₩{round(n):,}'
     if n >= 100_000_000:
         return f'₩{n / 100_000_000:.2f}억'
     if n >= 10_000:
@@ -177,6 +185,23 @@ def won_short(n) -> str:
 
 def multi(n: float) -> str:
     return f'{n:.1f}배'
+
+
+def size_en(size: str) -> str:
+    """English unit label for a Korean item size such as '10매' / '60정' / '12개'."""
+    m = re.match(r'^\s*([0-9.,]+)\s*(.+)$', size or '')
+    if not m:
+        return size
+    n, unit = m.group(1), m.group(2).strip()
+    if unit in ('g', 'ml', 'L', 'kg', 'cm'):
+        return f'{n}{unit}'
+    unit_map = {'매': 'pcs', '정': 'tablets', '포': 'sachets', '식': 'servings', '개': 'pcs', '입': 'pcs'}
+    if unit in unit_map:
+        u = unit_map[unit]
+        if u == 'pcs' and n in ('1', '1.0'):
+            u = 'pc'
+        return f'{n} {u}'
+    return size
 
 
 # -------------------------------------------------------------------- data in
@@ -829,7 +854,7 @@ a{color:var(--brand-2);text-decoration:none}
 }
 .brand-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 9px}
 .brand-top .brand-home{display:inline-flex;align-items:center;gap:7px;min-width:0;text-decoration:none;color:#111111}
-.brand-top .brand-logo{width:28px;height:28px;border-radius:50%;object-fit:contain;display:block;flex:0 0 auto}.brand-stamp{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e11d48;color:#ffffff;font-size:13px;font-weight:900;line-height:1;letter-spacing:0;flex:0 0 auto}
+.brand-top .brand-logo{width:28px;height:28px;border-radius:50%%;object-fit:contain;display:block;flex:0 0 auto}.brand-stamp{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e11d48;color:#ffffff;font-size:13px;font-weight:900;line-height:1;letter-spacing:0;flex:0 0 auto}
 .brand-top .brand-word{font-size:17px;font-weight:900;letter-spacing:-.04em;color:#111111;line-height:1;white-space:nowrap}
 .brand-top .brand-home:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:6px}
 .qs-row{
@@ -1303,12 +1328,14 @@ def build_shopping_page(slug, lang, shops_all, items, hotels, rules, preps, rate
     for it in top:
         mult = it['kr'] / (it['jp'] * krw_per_yen)
         name = it['en'] if lang == 'en' else it['ko']
-        rows.append(f'<tr><th scope="row">{esc(name)}<em>{esc(it["size"])} · {esc(it["ja"])}</em></th>'
+        size_txt = size_en(it['size']) if lang == 'en' else it['size']
+        mult_txt = f'{mult:.1f}×' if lang == 'en' else multi(mult)
+        rows.append(f'<tr><th scope="row">{esc(name)}<em>{esc(size_txt)} · {esc(it["ja"])}</em></th>'
                     f'<td>{yen(it["jp"])}<em>{won(it["jp"] * krw_per_yen)}</em></td>'
-                    f'<td>{won(it["kr"])}</td><td class="hi">{multi(mult)}</td></tr>')
+                    f'<td>{won(it["kr"])}</td><td class="hi">{mult_txt}</td></tr>')
 
     ntf = len(tf_shops)
-    title = (f'{city["ko"]} 쇼핑 매장 {n}곳 — 드럭스토어·돈키호테·다이소·면세'
+    title = (f'{city["ko"]} 쇼핑 매장 {n}곳 — 드럭스토어·돈키호테·다이소 영업시간·면세'
              if lang == 'ko' else
              f'{city["en"]} drugstores & Daiso: {n} shops, hours, tax-free')
     desc = (f'{city["ko"]} 드럭스토어·돈키호테·다이소 매장 {n}곳의 위치·영업시간·도보·면세 여부와 인기템 한국 대비 가격, '
@@ -1698,8 +1725,8 @@ def build_pokemon_page(slug, lang, shops_all, cards, rate_date):
         nm = card['n']
         setn = (sets.get(card['set']) or {}).get('name', card['set'])
         sub = '#' + str(card.get('num', ''))
-        raw_cell = (f'{usd(raw)}<em>{won_short(raw * krw_per_usd)}</em>' if raw else '—')
-        psa_cell = (f'{usd(psa10)}<em>{won_short(psa10 * krw_per_usd)}</em>' if psa10 else '—')
+        raw_cell = (f'{usd(raw)}<em>{won_short(raw * krw_per_usd, lang)}</em>' if raw else '—')
+        psa_cell = (f'{usd(psa10)}<em>{won_short(psa10 * krw_per_usd, lang)}</em>' if psa10 else '—')
         rows.append(f'<tr><th scope="row">{esc(nm)}<em>{esc(setn)} {esc(sub)}</em></th>'
                     f'<td>{raw_cell}</td><td>{psa_cell}</td></tr>')
 
@@ -1814,7 +1841,7 @@ def build_pokemon_page(slug, lang, shops_all, cards, rate_date):
 
   <div class="cta">
     <b>{esc(t['app_cta_b'].format(city=city[lang]))}</b>
-    <p>{esc(t['app_cta_p'])}</p>
+    <p>{esc(t['app_cta_p'].replace('3,750여', format(cards['meta'].get('cardCount', 0), ',') + '여').replace('3,750+', format(cards['meta'].get('cardCount', 0), ',') + '+'))}</p>
     <a href="{app_href}">{esc(t['app_cta_a'].format(city=city[lang]))} {SVG_ARROW}</a>
   </div>
 
@@ -1823,7 +1850,7 @@ def build_pokemon_page(slug, lang, shops_all, cards, rate_date):
     <div class="row">{nav}</div>
   </nav>
 
-  <p class="foot">{esc(t['foot'])}<br><a href="/privacy/">{esc(t['privacy'])}</a></p>""",
+  <p class="foot">{esc(t['foot'].replace('2026-12-05', snap))}<br><a href="/privacy/">{esc(t['privacy'])}</a></p>""",
     )
 
 

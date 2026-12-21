@@ -26,7 +26,7 @@ sys.path.insert(0, str(REPO / 'tools'))
 import make_city_pages as mcp  # noqa: E402  (the app data loaders live here)
 
 ORIGIN = 'https://jpsave.com'
-TODAY = '2026-12-08'
+TODAY = '2026-12-21'
 
 CITIES = [
     ('tokyo', '도쿄', 'Tokyo'),
@@ -126,7 +126,8 @@ def build_data():
     s_shops, _s_items, _s_hotels, _s_rules, _s_preps, _s_rate, _s_date = mcp.load_shopping()
     clinics = load_jmh()['clinics']
 
-    data = {}
+    data = {'_snap': _p_cards.get('meta', {}).get('snapshot', TODAY),
+            '_jmh_total': len(clinics), '_pk_total': len(p_shops)}
     for slug, ko, en in CITIES:
         rows = [s for s in s_shops if s['city'] == ko]
         sts = stations_of(rows)
@@ -416,6 +417,12 @@ def guide_card(tool: dict, slug: str, lang: str, row: dict) -> str:
 def tool_section(tool: dict, lang: str, data: dict) -> str:
     total = sum(data[(tool['key'], s)]['n'] for s, _, _ in CITIES)
     count = (f'도시 3 · {total}곳' if lang == 'ko' else f'3 cities · {total}')
+    if tool['key'] == 'jmh':
+        count = (f'도시 3 · {total}곳 (앱 전체 {data["_jmh_total"]}곳)' if lang == 'ko'
+                 else f'3 cities · {total} ({data["_jmh_total"]} in the app)')
+    elif tool['key'] == 'pokemon-cards':
+        count = (f'도시 3 · {total}곳 (앱 전체 {data["_pk_total"]}곳)' if lang == 'ko'
+                 else f'3 cities · {total} ({data["_pk_total"]} in the app)')
     sub = tool['sub_ko'] if lang == 'ko' else tool['sub_en']
     cards = ''.join(guide_card(tool, slug, lang, data[(tool['key'], slug)]) for slug, _, _ in CITIES)
     open_txt = '앱 전체 열기' if lang == 'ko' else 'Open the full tool'
@@ -452,6 +459,7 @@ def city_section(lang: str, data: dict) -> str:
 def page(lang: str, data: dict) -> str:
     shops = sum(data[(t['key'], s)]['n'] for t in TOOLS if t['key'] != 'jmh' for s, _, _ in CITIES)
     clinics = sum(data[('jmh', s)]['n'] for s, _, _ in CITIES)
+    snap = data.get('_snap', TODAY)
     total = shops + clinics
     ko = lang == 'ko'
     ko_url, en_url = ORIGIN + '/guides/', ORIGIN + '/guides/en/'
@@ -471,12 +479,14 @@ def page(lang: str, data: dict) -> str:
         hero_h2 = '쇼핑·마운자로·위스키·포켓몬,<br>도시별 가이드 24페이지'
         hero_sub = '도쿄·오사카·후쿠오카를 도구별로, 같은 도시를 한 번에. 카드를 누르면 가이드가 열립니다.'
         stats = [('도구', '4'), ('도시', '3'), ('가이드', '24'), ('매장·클리닉', f'{total}곳')]
-        points = f'{TODAY} 기준 · 가이드 24페이지 = 도시 12개 × 한국어/영어. 영업시간·도보·면세·공개가는 각 가이드에 적힌 확인일 기준입니다.'
+        points = (f'{TODAY} 기준 · 가이드 24페이지 = 도시 12개 × 한국어/영어. 영업시간·도보·면세·공개가는 각 가이드에 적힌 확인일 기준입니다. '
+                  f'가이드는 도쿄·오사카·후쿠오카 3도시만 다루며, 클리닉 {clinics}곳(앱 전체 {data["_jmh_total"]}곳 중)과 '
+                  f'포켓몬 카드숍 {sum(data[("pokemon-cards", s)]["n"] for s, _, _ in CITIES)}곳(앱 전체 {data["_pk_total"]}곳 중)이 실려 있습니다.')
         jump_label = '도시로 바로 가기'
         jump = ''.join(f'<a href="#city-{s}">{esc(c)} <em>{sum(data[(t["key"], s)]["n"] for t in TOOLS)}</em></a>'
                        for s, c, _ in CITIES)
         foot_src = (f'출처: 각 도구 앱의 매장·클리닉 데이터와 Google 지도 영업시간(2026-11-28~29), '
-                    f'클리닉 공개가(2026-11 확인), 포켓몬 카드 시세 스냅숏(2026-12-08). '
+                    f'클리닉 공개가(2026-12 확인), 포켓몬 카드 시세 스냅숏({snap}). '
                     f'가이드의 수치는 각 페이지에서 확인한 값이며 매장·가격은 바뀔 수 있습니다. '
                     f'판매·중개·의료 알선을 하지 않는 정보 사이트입니다.')
         foot_links = '<a href="/">jpsave.com 홈</a> · <a href="/privacy/">개인정보처리방침 · 면책</a>'
@@ -497,12 +507,15 @@ def page(lang: str, data: dict) -> str:
         hero_h2 = 'Tokyo, Osaka &amp; Fukuoka —<br>every guide in one place'
         hero_sub = 'Tokyo, Osaka and Fukuoka by tool, and each city in one place. Tap a card to open the guide.'
         stats = [('Tools', '4'), ('Cities', '3'), ('Guides', '24'), ('Places', str(total))]
-        points = f'Checked {TODAY} · 24 pages = 12 city guides in Korean and English. Hours, walk times, tax-free status and prices are as of the date on each guide.'
+        points = (f'Checked {TODAY} · 24 pages = 12 city guides in Korean and English. Hours, walk times, tax-free status and prices are as of the date on each guide. '
+                  f'The guides cover Tokyo, Osaka and Fukuoka only: {clinics} of the {data["_jmh_total"]} clinics in the mounjaro app and '
+                  f'{sum(data[("pokemon-cards", s)]["n"] for s, _, _ in CITIES)} of the {data["_pk_total"]} card shops in the Pokémon app '
+                  f'(Nagoya and Sapporo listings appear in the apps only).')
         jump_label = 'Jump to a city'
         jump = ''.join(f'<a href="#city-{s}">{esc(en_c)} <em>{sum(data[(t["key"], s)]["n"] for t in TOOLS)}</em></a>'
                        for s, _, en_c in CITIES)
         foot_src = ('Sources: shop and clinic data from each tool, Google Maps hours (2026-11-28 to 29), '
-                    'clinic published prices (checked 2026-11), Pokémon card price snapshot (2026-12-08). '
+                    'clinic published prices (checked 2026-12), Pokémon card price snapshot (' + snap + '). '
                     'Figures are as checked on each guide; shops and prices change. '
                     'An information site — no sales, brokerage or medical referrals.')
         foot_links = '<a href="/en/">jpsave.com home</a> · <a href="/privacy/">Privacy &amp; disclaimer</a>'

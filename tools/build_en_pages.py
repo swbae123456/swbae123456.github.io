@@ -19,6 +19,7 @@ Japan-mounjaro-helper repo for that page.
 from __future__ import annotations
 
 import functools
+import html as html_lib
 import http.server
 import json
 import posixpath
@@ -32,6 +33,56 @@ from playwright.sync_api import sync_playwright
 
 REPO = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://jpsave.com'
+FAQ_EN_PATH = Path(__file__).resolve().parent / 'faq_en.json'
+
+
+def load_en_faq(cfg):
+    """English FAQ for the /en/ copy, kept in tools/faq_en.json so the Korean
+    source pages stay Korean-only. Returns [{q, a(html)}] or None."""
+    if cfg.get('faq') != 'qa':
+        return None
+    key = Path(cfg['ko']).parent.name
+    data = json.loads(FAQ_EN_PATH.read_text(encoding='utf-8'))
+    return data.get(key)
+
+
+def plain_text(s: str) -> str:
+    s = re.sub(r'<[^>]+>', ' ', s)
+    return re.sub(r'\s+', ' ', html_lib.unescape(s)).strip()
+
+
+def en_faq_items_html(items) -> str:
+    out = []
+    for it in items:
+        q = html_lib.escape(it['q'], quote=False)
+        out.append('        <details class="qa-item">\n'
+                   f'          <summary><span class="qa-qk">{q}</span></summary>\n'
+                   f'          <div class="qa-a"><div class="qa-bk">{it["a"]}</div></div>\n'
+                   '        </details>')
+    return '\n'.join(out)
+
+
+def replace_qa_body(html: str, items) -> str:
+    """Swap the Korean FAQ body for the English-only items in the /en/ stage."""
+    marker = '<div class="qa-body">'
+    i = html.find(marker)
+    if i < 0:
+        return html
+    start = i + len(marker)
+    depth, j = 1, start
+    while depth > 0:
+        nxt_open = html.find('<div', j)
+        nxt_close = html.find('</div>', j)
+        if nxt_close < 0:
+            break
+        if nxt_open != -1 and nxt_open < nxt_close:
+            depth += 1
+            j = nxt_open + 4
+        else:
+            depth -= 1
+            j = nxt_close + 6
+    body_end = j - 6
+    return html[:start] + '\n' + en_faq_items_html(items) + '\n      ' + html[body_end:]
 
 PAGES = [
     {
@@ -147,19 +198,19 @@ PAGES = [
         'base': 'pokemon-cards',
         'slug': 'en',
         'title': 'Japan Pokémon Card Shop Helper — Prices, PSA 10',
-        'desc': ('23 Pokémon card shops with hours and original-pack stock, prices for 3,750+ cards by '
+        'desc': ('23 Pokémon card shops with hours and original-pack stock, prices for 3,790+ cards by '
                  'set, PSA 10 vs raw, and a JPY/KRW/USD converter.'),
         'og_title': 'Japan Pokémon Card Shop Helper — 23 shops, set prices, PSA 10',
-        'og_desc': ('23 card shops with location and hours, 3,750+ card prices by set, PSA 10 vs raw, '
+        'og_desc': ('23 card shops with location and hours, 3,790+ card prices by set, PSA 10 vs raw, '
                     'recent movers and a currency converter.'),
         'tw_title': 'Pokémon Card Shop Helper — 23 shops in Japan, set prices',
-        'tw_desc': '23 Pokémon card shops in Japan · prices for 28 sets and 3,750+ cards · PSA 10 vs raw · JPY/KRW/USD.',
+        'tw_desc': '23 Pokémon card shops in Japan · prices for 28 sets and 3,790+ cards · PSA 10 vs raw · JPY/KRW/USD.',
         'site_name': 'Japan Pokémon Card Shop Visit Helper',
         'app_type': 'WebApplication',
         'app_name': 'Japan Pokémon Card Shop Visit Helper',
         'app_alt': '포켓몬 카드샵 절약 도우미',
         'app_desc': ('Locations, hours and original-pack stock for 23 Pokémon card shops in Tokyo, Osaka, '
-                     'Fukuoka and Nagoya, set-by-set prices for 3,750+ cards, PSA 10 against raw prices and '
+                     'Fukuoka and Nagoya, set-by-set prices for 3,790+ cards, PSA 10 against raw prices and '
                      'a JPY/KRW/USD converter.'),
         'og_image': '/img/og/pokemon-en.png',
         'og_image_alt': 'Japan Pokémon Card Shop Helper — check the price before you buy',
@@ -170,7 +221,7 @@ PAGES = [
         'itemlist': {
             'name': 'Japan Pokémon card shop helper — comparison topics',
             'items': [
-                ('3,750+ card prices by set, with a ranking', '?tab=rank'),
+                ('3,790+ card prices by set, with a ranking', '?tab=rank'),
                 ('23 card shops with locations and hours', '?tab=shops'),
                 ('PSA 10 against raw prices', '?tab=psa'),
                 ('JPY / KRW / USD converter', '?tab=fx'),
@@ -327,7 +378,7 @@ def build_ldjson(cfg, en_url: str, faq) -> str:
         graph[0]['publisher'] = {
             '@type': 'Organization', '@id': ORIGIN + '/#org', 'name': 'jpsave.com',
             'url': ORIGIN + '/', 'logo': ORIGIN + '/jpsave-logo.png',
-            'email': 'swbae123456@users.noreply.github.com',
+            'sameAs': 'https://github.com/swbae123456/swbae123456.github.io',
         }
     else:
         graph[0].update({
@@ -431,15 +482,23 @@ def main():
                 en_path = ko_path.parent / cfg['slug'] / 'index.html'
                 en_path.parent.mkdir(parents=True, exist_ok=True)
 
-                # stage: Korean body + English head, so the app runs in English at the real URL
+                # stage: Korean body + English head, so the app runs in English at the real URL.
+                # The English FAQ comes from tools/faq_en.json; the Korean FAQ body is swapped out.
+                en_faq = load_en_faq(cfg)
+                stage_body = KO_BODY(ko_html)
+                if en_faq is not None:
+                    stage_body = replace_qa_body(stage_body, en_faq)
                 stage = ('<!DOCTYPE html>\n<html lang="en" data-page-lang="en">\n<head>\n'
                          + en_head(cfg) + '\n</head>\n<body' + body_attrs + '>'
-                         + KO_BODY(ko_html) + '</body>\n</html>\n')
+                         + stage_body + '</body>\n</html>\n')
                 en_path.write_text(rewrite_urls(stage, cfg['base']), encoding='utf-8')
 
                 ctx = browser.new_context(viewport={'width': 390, 'height': 844},
                                           device_scale_factor=2, is_mobile=True, has_touch=True,
                                           locale='en-US', timezone_id='Asia/Seoul')
+                # 도중에 광고 스크립트가 숨김 <ins>·iframe을 DOM에 주입해 정적 HTML에 남지 않도록 차단
+                ctx.route(re.compile(r'googlesyndication\.com|doubleclick\.net|googletagservices\.com|googleadservices\.com'),
+                          lambda route: route.abort())
                 page = ctx.new_page()
                 errs = []
                 page.on('console', lambda m, e=errs: e.append(m.text) if m.type == 'error' else None)
@@ -451,7 +510,10 @@ def main():
                     page.click(sel)
                     page.wait_for_timeout(500)
                 page.wait_for_timeout(600)
-                faq = page.evaluate(FAQ_JS, cfg['faq']) if cfg['faq'] else []
+                if en_faq is not None:
+                    faq = [{'q': it['q'], 'a': plain_text(it['a'])} for it in en_faq]
+                else:
+                    faq = page.evaluate(FAQ_JS, cfg['faq']) if cfg['faq'] else []
                 en_url = ORIGIN + '/' + (cfg['base'] + '/' if cfg['base'] else '') + cfg['slug'] + '/'
                 body_html = page.evaluate('document.body.innerHTML')
                 attrs = page.evaluate(
