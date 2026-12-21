@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T09:14:38+09:00",
+ "updatedAt": "2026-12-21T09:13:42+09:00",
  "items": [
   {
    "id": "pkm-familymart-pokopia",
@@ -10,7 +10,7 @@
    "card_name_ko": "프로모 카드 아님 — 한정 브로마이드 3종 중 1종",
    "card_name_en": "Not a card — one of three limited bromides",
    "card_no": "",
-   "status": "active",
+   "status": "ending_soon",
    "how_ko": "패밀리마트에서 「ぽこ あ ポケモン エキスパンションパス」 POSA 카드를 사고 패밀리마트 앱 바코드를 스캔하면 스탬프 1개. 스탬프를 한정 브로마이드 3종 중 1종으로 교환(교환 12/31까지, 출력 2027/1/11까지).",
    "how_en": "Buy the Pokémon Pokopia Expansion Pass POSA card at FamilyMart and scan the FamilyMart app barcode for one stamp; exchange it for one of three limited bromides (exchange by Dec 31, print by Jan 11, 2027).",
    "period": "2026.12.01 ~ 2026.12.28",
@@ -215,35 +215,6 @@
    "start": "2026-12-25",
    "end": "2027-02-28",
    "img": "./img/promo/pkm-tenmondai-nagasaki_1.webp"
-  },
-  {
-   "id": "op-op18-kids",
-   "series": "onepiece",
-   "category": "store",
-   "title_ko": "[초중학생 한정] 「神の支配」 OP-18 발매 기념 이벤트",
-   "title_en": "[Elementary & junior high only] OP-18 “God's Rule” release event",
-   "card_name_ko": "참가 프로모션 팩 Vol.10(5매입·전 5종) · P-160 네페르타리 비비 · 세계통일기념 돈!! 카드(나미·우솝)",
-   "card_name_en": "Participation: Promo Pack Vol.10 (5 cards, 5 types) · P-160 Nefertari Vivi · World Unification DON!! cards (Nami, Usopp)",
-   "card_no": "P-160 · Promo Pack Vol.10",
-   "status": "ending_soon",
-   "how_ko": "전국 공식숍 초중학생 한정 교류회. BANDAI TCG+ 사전 응모·추첨, 초중학생 확인과 마이넘버카드 지참. 회장 부스터 구매 시 추첨회(돈!! 카드)도.",
-   "how_en": "Exchange meet at official shops for elementary and junior high students only. Apply via BANDAI TCG+ (lottery); bring student ID and Individual Number Card. Buying packs on site enters a draw for DON!! cards.",
-   "period": "2026.12.19 ~ 2026.12.20",
-   "region_ko": "일본 전국 공식숍",
-   "region_en": "Pokémon/One Piece official shops, Japan",
-   "price_note_ko": "참가 무료(사전 응모) · 초중학생 한정",
-   "price_note_en": "Free with lottery entry · elementary/junior high students only",
-   "url": "https://www.onepiece-cardgame.com/events/release-event-op18-junior.html",
-   "source": "onepiece-cardgame.com",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "img": "./img/promo/op-op18-kids_1.webp",
-   "images": [
-    "./img/promo/op-op18-kids_1.webp",
-    "./img/promo/op-op18-kids_2.webp",
-    "./img/promo/op-op18-kids_3.webp",
-    "./img/promo/op-op18-kids_4.webp"
-   ]
   },
   {
    "id": "op-8pack-dec",
