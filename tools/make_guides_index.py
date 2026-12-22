@@ -26,7 +26,7 @@ sys.path.insert(0, str(REPO / 'tools'))
 import make_city_pages as mcp  # noqa: E402  (the app data loaders live here)
 
 ORIGIN = 'https://jpsave.com'
-TODAY = '2026-12-21'
+TODAY = '2026-12-22'
 
 CITIES = [
     ('tokyo', '도쿄', 'Tokyo'),
@@ -53,6 +53,72 @@ TOOLS = [
          sub_ko='카드숍 위치·영업시간 · PSA 10 시세 · 오리파',
          sub_en='card shop locations and hours · PSA 10 prices · sealed packs'),
 ]
+
+
+ARTICLES = [
+    dict(cat_ko='면세·통관', cat_en='Tax-free & customs', items=[
+        ('tax-free', '일본 쇼핑 면세 완벽 가이드', '2026-11-01 리펀드 조건·계산·출국 절차'),
+        ('airport-duty-free', '나리타·하네다 공항 면세점 활용법', '사전예약 5곳·시내 매장과 가격 비교'),
+        ('korea-customs-guide', '한국 귀국 세관 통관 가이드', '800달러·술·담배·향수·신고·가산세'),
+        ('mounjaro-customs', '일본 의약품·마운자로 한국 반입 체크리스트', '6병·3개월분·영문 처방전·기내 반입'),
+    ]),
+    dict(cat_ko='쇼핑', cat_en='Shopping', items=[
+        ('drugstore-coupons', '일본 드럭스토어 할인·쿠폰 실전 전략', '6개 체인 공식 쿠폰 비교·계산 예시'),
+    ]),
+    dict(cat_ko='위스키', cat_en='Whisky', items=[
+        ('whisky-import-tax', '일본 위스키 구매 & 한국 반입 세금 계산', '2L·US$400 면세 한도와 초과 세액 예시'),
+        ('whisky-city-guide', '도쿄·오사카·후쿠오카 위스키 성지 비교', '23곳을 도시별·용도별로'),
+    ]),
+    dict(cat_ko='포켓몬 카드', cat_en='Pokémon cards', items=[
+        ('pokemon-cards-guide', '포켓몬·원피스 카드 일본 구매 & 한국 시세 비교', '공인 매장·PSA 등급·면세'),
+    ]),
+    dict(cat_ko='교통·숙소·환율', cat_en='Transport, stays & FX', items=[
+        ('transport-esim', '일본 여행 교통·통신 절약 체크리스트', 'eSIM vs 로밍, 스카이라이너·모노레일 요금'),
+        ('hotel-hidden-costs', '일본 숙소 숨은 비용 줄이기', '숙박세·입욕세·체크인·수하물 보관'),
+        ('yen-exchange', '엔화 환율 변동 시 실구매가 계산법', '트래블카드·환전 우대·해외결제 수수료'),
+    ]),
+    dict(cat_ko='도시 동선', cat_en='City routes', items=[
+        ('tokyo-shopping-route', '도쿄 쇼핑·위스키·카드 실전 동선', '우에노·아키하바라·긴자·신주쿠'),
+        ('osaka-fukuoka-route', '오사카·후쿠오카 쇼핑·위스키·카드 동선', '난바·심사이바시·텐진·하카타'),
+    ]),
+]
+
+ARTICLE_CSS = (
+    ".arts{margin-top:24px}"
+    ".arts h3.sec{display:flex;align-items:baseline;gap:7px;margin:0 2px 9px;font-size:16px;letter-spacing:-.035em;font-weight:800}"
+    ".arts h3.sec small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.01em}"
+    ".art-cat{margin-top:11px}"
+    ".art-cat b{display:block;margin:0 2px 6px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em}"
+    ".art-list{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}"
+    ".art{display:block;background:#fff;border:2px solid #c9a24d;border-radius:14px;padding:11px 13px;box-shadow:0 2px 12px rgba(201,162,77,.16);text-decoration:none;min-width:0}"
+    ".art b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}"
+    ".art span{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.45}"
+)
+
+
+def articles_section(lang: str) -> str:
+    if lang != 'ko':
+        rows = ''.join(
+            f'<a class="art" href="/guides/{slug}/"><b>{esc(t)}</b></a>'
+            for cat in ARTICLES for slug, t, _ in cat['items'])
+        return ('<section class="arts" id="articles">\n'
+                '<style>' + ARTICLE_CSS + '</style>\n'
+                '  <h3 class="sec">In-depth guides <small>· 13 Korean articles on tax-free, coupons, customs, whisky, cards, transport, stays and FX</small></h3>\n'
+                '  <div class="art-list">' + rows + '</div>\n'
+                '  <p class="points">These in-depth guides are written in Korean.</p>\n'
+                '</section>\n')
+    blocks = []
+    for cat in ARTICLES:
+        rows = ''.join(
+            f'<a class="art" href="/guides/{slug}/"><b>{esc(t)}</b><span>{esc(d)}</span></a>'
+            for slug, t, d in cat['items'])
+        blocks.append(f'<div class="art-cat"><b>{esc(cat["cat_ko"])}</b><div class="art-list">{rows}</div></div>')
+    return ('<section class="arts" id="articles">\n'
+            '<style>' + ARTICLE_CSS + '</style>\n'
+            '  <h3 class="sec">심화 가이드 13편 <small>· 면세·통관·쇼핑·위스키·카드·교통·숙소·환율</small></h3>\n'
+            + '\n'.join(blocks) + '\n'
+            '  <p class="points">2026-12-22 기준 확인 · 각 가이드 하단에 공식 출처와 확인 날짜를 적었습니다.</p>\n'
+            '</section>\n')
 
 
 def esc(v) -> str:
@@ -481,7 +547,7 @@ def page(lang: str, data: dict) -> str:
         stats = [('도구', '4'), ('도시', '3'), ('가이드', '24'), ('매장·클리닉', f'{total}곳')]
         points = (f'{TODAY} 기준 · 가이드 24페이지 = 도시 12개 × 한국어/영어. 영업시간·도보·면세·공개가는 각 가이드에 적힌 확인일 기준입니다. '
                   f'가이드는 도쿄·오사카·후쿠오카 3도시만 다루며, 클리닉 {clinics}곳(앱 전체 {data["_jmh_total"]}곳 중)과 '
-                  f'포켓몬 카드숍 {sum(data[("pokemon-cards", s)]["n"] for s, _, _ in CITIES)}곳(앱 전체 {data["_pk_total"]}곳 중)이 실려 있습니다.')
+                  f'포켓몬 카드숍 {sum(data[("pokemon-cards", s)]["n"] for s, _, _ in CITIES)}곳(앱 전체 {data["_pk_total"]}곳 중)이 실려 있습니다.' + ' 아래 ‘심화 가이드 13편’에서 면세·통관·쇼핑·위스키·카드·교통·숙소·환율을 자세히 다룹니다.')
         jump_label = '도시로 바로 가기'
         jump = ''.join(f'<a href="#city-{s}">{esc(c)} <em>{sum(data[(t["key"], s)]["n"] for t in TOOLS)}</em></a>'
                        for s, c, _ in CITIES)
@@ -489,7 +555,7 @@ def page(lang: str, data: dict) -> str:
                     f'클리닉 공개가(2026-12 확인), 포켓몬 카드 시세 스냅숏({snap}). '
                     f'가이드의 수치는 각 페이지에서 확인한 값이며 매장·가격은 바뀔 수 있습니다. '
                     f'판매·중개·의료 알선을 하지 않는 정보 사이트입니다.')
-        foot_links = '<a href="/">jpsave.com 홈</a> · <a href="/privacy/">개인정보처리방침 · 면책</a>'
+        foot_links = '<a href="/">jpsave.com 홈</a> · <a href="/about/">소개</a> · <a href="/terms/">이용약관</a> · <a href="/privacy/">개인정보처리방침 · 면책</a> · <a href="/guides/">가이드</a>'
         item_name = 'jpsave.com 도시별 가이드 12개 (한국어)'
     else:
         title = 'Tokyo, Osaka & Fukuoka guides — 24 pages, four tools'
@@ -518,7 +584,7 @@ def page(lang: str, data: dict) -> str:
                     'clinic published prices (checked 2026-12), Pokémon card price snapshot (' + snap + '). '
                     'Figures are as checked on each guide; shops and prices change. '
                     'An information site — no sales, brokerage or medical referrals.')
-        foot_links = '<a href="/en/">jpsave.com home</a> · <a href="/privacy/">Privacy &amp; disclaimer</a>'
+        foot_links = '<a href="/en/">jpsave.com home</a> · <a href="/about/">About</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy &amp; disclaimer</a> · <a href="/guides/en/">Guides</a>'
         item_name = 'City guides on jpsave.com (Korean)'
 
     ld = {
@@ -619,6 +685,7 @@ def page(lang: str, data: dict) -> str:
     <b>{esc(jump_label)}</b>{jump}
   </nav>
 
+{articles_section(lang)}
 {''.join(tool_section(t, lang, data) for t in TOOLS)}
 {city_section(lang, data)}
 

@@ -291,6 +291,7 @@ WH = {
         'foot': ('출처: Google 지도 영업시간·도보(2026-11-28) · 산토리·닛카·기린·맥캘란 공개 가격 · '
                  '위스키핫·데일리샷 국내 시세 · 관세청 여행자 휴대품 안내. 정보 도우미이며 판매·알선하지 않습니다.'),
         'privacy': '개인정보처리방침 · 면책',
+        'about': '소개', 'terms': '이용약관', 'guides': '가이드',
         'stat3': '면세 가능',
         'points': '역별 리쿼샵 · 면세 · 6종 한국 시세 비교',
         'lead_price_src': '',
@@ -339,6 +340,7 @@ WH = {
                  'prices; Whisky Hot and Dailyshot Korean listings; Korea Customs traveller guidance. An information '
                  'helper — it does not sell or broker.'),
         'privacy': 'Privacy policy & disclaimer',
+        'about': 'About', 'terms': 'Terms of use', 'guides': 'Guides',
         'stat3': 'Tax-free',
         'points': 'By station · duty-free · 6 bottles vs Korea',
         'lead_price_src': '',
@@ -379,6 +381,7 @@ PK = {
         'foot': ('출처: Google 지도 위치·영업시간(2026-11-28) · 매장 공식 페이지 · TCGdex·PriceCharting 공개 시세 '
                  '(2026-12-05) · ExchangeRate-API 환율. 정보 도우미이며 판매·알선하지 않습니다.'),
         'privacy': '개인정보처리방침 · 면책',
+        'about': '소개', 'terms': '이용약관', 'guides': '가이드',
         'stat3': '오리파 취급',
         'points': '역별 카드숍 · 오리파 · PSA 시세 비교',
         't_ko': 'ko',
@@ -416,6 +419,7 @@ PK = {
         'foot': ('Sources: Google Maps locations and hours (2026-11-28); shop official pages; TCGdex and PriceCharting '
                  'published prices (2026-12-05); ExchangeRate-API rates. An information helper — it does not sell or broker.'),
         'privacy': 'Privacy policy & disclaimer',
+        'about': 'About', 'terms': 'Terms of use', 'guides': 'Guides',
         'stat3': 'Oripa',
         'points': 'By station · oripa · PSA prices',
     },
@@ -672,6 +676,7 @@ SH = {
         'foot': ('출처: 매장 위치·영업시간 Google 지도(2026-11-30) · 돈키호테·마츠모토키요시·선드럭·다이소 공개 판매가 · '
                  '관세청 여행자 휴대품 안내. 정보 도우미이며 판매·알선하지 않습니다.'),
         'privacy': '개인정보처리방침 · 면책',
+        'about': '소개', 'terms': '이용약관', 'guides': '가이드',
         'stat1': '매장',
         'stat2': '면세 가능',
         'stat3': '24시간 영업',
@@ -722,6 +727,7 @@ SH = {
                  'Matsumotokiyoshi, Sundrug and Daiso; Korea Customs traveller guidance. An information helper — it '
                  'does not sell or broker.'),
         'privacy': 'Privacy policy & disclaimer',
+        'about': 'About', 'terms': 'Terms of use', 'guides': 'Guides',
         'stat1': 'Shops',
         'stat2': 'Tax-free',
         'stat3': '24 hours',
@@ -1507,7 +1513,7 @@ def build_shopping_page(slug, lang, shops_all, items, hotels, rules, preps, rate
     <div class="row">{nav}</div>
   </nav>
 
-  <p class="foot">{esc(t['foot'])}<br><a href="/privacy/">{esc(t['privacy'])}</a></p>""",
+  <p class="foot">{esc(t['foot'])}<br><a href="/about/">{esc(t['about'])}</a> · <a href="/terms/">{esc(t['terms'])}</a> · <a href="/privacy/">{esc(t['privacy'])}</a> · <a href="/guides/">{esc(t['guides'])}</a></p>""",
     )
 
 
@@ -1694,7 +1700,7 @@ def build_whisky_page(slug, lang, shops_all, prices, rate, rate_date):
     <div class="row">{nav}</div>
   </nav>
 
-  <p class="foot">{esc(t['foot'])}<br><a href="/privacy/">{esc(t['privacy'])}</a></p>""",
+  <p class="foot">{esc(t['foot'])}<br><a href="/about/">{esc(t['about'])}</a> · <a href="/terms/">{esc(t['terms'])}</a> · <a href="/privacy/">{esc(t['privacy'])}</a> · <a href="/guides/">{esc(t['guides'])}</a></p>""",
     )
 
 
@@ -1850,7 +1856,7 @@ def build_pokemon_page(slug, lang, shops_all, cards, rate_date):
     <div class="row">{nav}</div>
   </nav>
 
-  <p class="foot">{esc(t['foot'].replace('2026-12-05', snap))}<br><a href="/privacy/">{esc(t['privacy'])}</a></p>""",
+  <p class="foot">{esc(t['foot'].replace('2026-12-05', snap))}<br><a href="/about/">{esc(t['about'])}</a> · <a href="/terms/">{esc(t['terms'])}</a> · <a href="/privacy/">{esc(t['privacy'])}</a> · <a href="/guides/">{esc(t['guides'])}</a></p>""",
     )
 
 

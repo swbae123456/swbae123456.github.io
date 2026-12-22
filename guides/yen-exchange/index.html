@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>엔화 환율 변동 시 일본 쇼핑 실구매가 계산법 — 트래블카드·환전 우대·해외결제 수수료 비교 — jpsave.com</title>
+<meta name="description" content="매매기준율과 현찰 살 때 스프레드의 차이, 은행 창구·앱 우대·트래블카드(트래블월렛·트래블로그 등)의 환전 비용을 10만 엔 기준으로 비교하고, 면세 환급·쿠폰을 반영한 실구매가 계산 공식을 예시로 풀었습니다.">
+<link rel="canonical" href="https://jpsave.com/guides/yen-exchange/">
+<link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/yen-exchange/">
+<link rel="alternate" hreflang="x-default" href="https://jpsave.com/guides/yen-exchange/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jpsave.com">
+<meta property="og:title" content="엔화 환율 변동 시 일본 쇼핑 실구매가 계산법 — 트래블카드·환전 우대·해외결제 수수료 비교 — jpsave.com">
+<meta property="og:description" content="매매기준율과 현찰 살 때 스프레드의 차이, 은행 창구·앱 우대·트래블카드(트래블월렛·트래블로그 등)의 환전 비용을 10만 엔 기준으로 비교하고, 면세 환급·쿠폰을 반영한 실구매가 계산 공식을 예시로 풀었습니다.">
+<meta property="og:url" content="https://jpsave.com/guides/yen-exchange/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jpsave.com/img/og/home-ko.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="엔화 환율 변동 시 일본 쇼핑 실구매가 계산법 — 트래블카드·환전 우대·해외결제 수수료 비교 — jpsave.com">
+<meta name="twitter:description" content="매매기준율과 현찰 살 때 스프레드의 차이, 은행 창구·앱 우대·트래블카드(트래블월렛·트래블로그 등)의 환전 비용을 10만 엔 기준으로 비교하고, 면세 환급·쿠폰을 반영한 실구매가 계산 공식을 예시로 풀었습니다.">
+<link rel="icon" type="image/png" href="/jpsave-logo.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/pretendard-qs.woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://jpsave.com/guides/yen-exchange/#article", "headline": "엔화 환율 변동 시 일본 쇼핑 실구매가 계산법 — 트래블카드·환전 우대·해외결제 수수료 비교", "description": "매매기준율과 현찰 살 때 스프레드의 차이, 은행 창구·앱 우대·트래블카드(트래블월렛·트래블로그 등)의 환전 비용을 10만 엔 기준으로 비교하고, 면세 환급·쿠폰을 반영한 실구매가 계산 공식을 예시로 풀었습니다.", "inLanguage": "ko", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://jpsave.com/guides/yen-exchange/", "author": {"@type": "Organization", "name": "jpsave.com", "url": "https://jpsave.com/"}, "publisher": {"@type": "Organization", "name": "jpsave.com", "url": "https://jpsave.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "jpsave.com", "item": "https://jpsave.com/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://jpsave.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "엔화 환율과 일본 쇼핑 실구매가 계산법 — 환전 수수료가 숨어 있는 곳", "item": "https://jpsave.com/guides/yen-exchange/"}]}]}</script>
+<style>
+@font-face{font-family:'PretendardQS';src:url('/fonts/pretendard-qs.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
+:root{--bg:#f7f7f8;--card:#ffffff;--ink:#111111;--ink-2:#3f3f46;--muted:#71717a;--line:#e4e4e7;--line-soft:#f4f4f5;--gold:#c9a24d;--warn:#fff7ed;--warn-line:#fed7aa;--warn-ink:#9a3412}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'PretendardQS','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Hiragino Sans','Noto Sans KR',system-ui,sans-serif;font-size:15px;line-height:1.75;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 44px}
+@media(min-width:680px){body{background:#ececee}.wrap{background:var(--bg);box-shadow:0 0 0 1px rgba(17,17,17,.05),0 18px 60px rgba(17,17,17,.10);padding:0 26px 48px}}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 0 9px;background:linear-gradient(var(--bg) 82%,rgba(247,247,248,0));margin-bottom:6px}
+.brand{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:900;font-size:15px;letter-spacing:-.04em;flex:0 0 auto;white-space:nowrap}
+.brand img{width:28px;height:28px;border-radius:50%;display:block}
+.topnav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+.topnav a{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 8px;font-size:11px;font-weight:800;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.topnav a:hover{border-color:var(--ink);color:var(--ink)}
+.crumb{font-size:12px;color:var(--muted);font-weight:700;margin:2px 0 10px}
+.crumb a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+.kicker{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#7c5a12;background:#fbf3df;border:1px solid #ecd6a3;border-radius:999px;padding:4px 11px}
+h1{font-size:26px;line-height:1.32;letter-spacing:-.04em;font-weight:850;margin:10px 0 8px}
+.lead{margin:0 0 8px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.meta{margin:0 0 6px;font-size:12px;color:var(--muted);font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px;margin:16px 0 20px;box-shadow:0 1px 2px rgba(17,17,17,.04)}
+.toc b{display:block;font-size:12px;color:var(--muted);letter-spacing:.06em;margin-bottom:6px}
+.toc ol{margin:0;padding-left:19px;font-size:13.5px;font-weight:700}
+.toc li{margin:3px 0}
+.toc a{color:var(--ink-2);text-decoration:none}
+.toc a:hover{color:var(--gold);text-decoration:underline}
+article section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 17px 8px;margin:0 0 12px;box-shadow:0 1px 2px rgba(17,17,17,.04)}
+article h2{font-size:18px;line-height:1.4;letter-spacing:-.03em;font-weight:830;margin:0 0 10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+article h2 .n{font-size:12px;font-weight:800;color:#9a7a2e;font-variant-numeric:tabular-nums}
+article h3{font-size:15.5px;letter-spacing:-.025em;font-weight:800;margin:14px 0 6px}
+article p,article li{font-size:14.5px;color:var(--ink-2);line-height:1.78}
+article p{margin:0 0 10px}
+article ul,article ol{margin:0 0 11px;padding-left:19px}
+article li{margin:0 0 5px}
+article b,article strong{color:var(--ink);font-weight:780}
+article a{color:#1d4ed8;text-underline-offset:2px}
+.tbl{overflow-x:auto;margin:8px 0 12px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);padding:8px 7px;text-align:left;vertical-align:top;word-break:keep-all}
+thead th{background:var(--line-soft);font-weight:800;color:var(--ink);white-space:nowrap}
+tbody th{font-weight:750;color:var(--ink);background:#fafafa}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.callout{background:var(--warn);border:1px solid var(--warn-line);border-radius:12px;padding:11px 13px;margin:8px 0 12px}
+.callout p{margin:0;color:var(--warn-ink);font-size:13.5px}
+.note{background:var(--line-soft);border-radius:12px;padding:10px 13px;margin:8px 0 12px;font-size:13px;color:var(--muted)}
+.note p{font-size:13px;margin:0 0 6px;color:var(--ink-2)}
+.note p:last-child{margin:0}
+.checklist{list-style:none;padding:0;margin:4px 0 12px}
+.checklist li{position:relative;padding-left:24px;margin:0 0 6px}
+.checklist li::before{content:'☑';position:absolute;left:0;top:0;font-size:14px;color:#9a7a2e;font-weight:900}
+.calc{background:#f8fafc;border:1px solid #dbe3ee;border-radius:12px;padding:11px 13px;margin:8px 0 12px;font-size:13.5px}
+.calc p{margin:0 0 5px;font-size:13.5px}
+.sources{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 8px}
+.sources h2{font-size:14px;margin:0 0 8px;font-weight:800}
+.sources ul{margin:0 0 8px;padding-left:18px}
+.sources li{font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 4px}
+.related{margin-top:14px}
+.related b{display:block;font-size:12px;color:var(--muted);letter-spacing:.05em;margin:0 0 8px}
+.rel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rel{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;text-decoration:none;box-shadow:0 1px 2px rgba(17,17,17,.04)}
+.rel:hover{border-color:var(--gold)}
+.rel strong{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.rel span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+footer.site-foot{margin:26px 0 0;border-top:1px solid var(--line);padding-top:15px;font-size:12px;color:var(--muted);line-height:1.7}
+footer.site-foot p{margin:0 0 7px}
+.foot-nav{display:flex;flex-wrap:wrap;gap:6px 10px;font-weight:800}
+.foot-nav a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+.foot-nav a:hover{color:var(--gold);border-color:var(--gold)}
+.back-home{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:800;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px;text-decoration:none}
+.back-home:hover{border-color:var(--gold);color:var(--gold)}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2489401647123304" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <a class="brand" href="/"><img src="/jpsave-logo.png" alt="JP-SAVE 로고" width="28" height="28"><span>JP-SAVE</span></a>
+  <nav class="topnav" aria-label="사이트 안내">
+    <a href="/guides/">가이드</a>
+    <a href="/about/">소개</a>
+    <a href="/terms/">이용약관</a>
+    <a href="/privacy/">개인정보</a>
+  </nav>
+</div>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">홈</a> › <a href="/guides/">가이드</a> › <span>숙소·환율</span></nav>
+  <header>
+    <span class="kicker">GUIDE 09 · 숙소·환율</span>
+    <h1>엔화 환율과 일본 쇼핑 실구매가 계산법 — 환전 수수료가 숨어 있는 곳</h1>
+    <p class="lead">"환율 우대 90%"는 엔화 값을 90% 깎아준다는 뜻이 아닙니다. 기준 환율에 붙는 수수료(스프레드)를 줄여주는 말입니다. 같은 날 같은 금액을 바꿔도 방법에 따라 10만 엔에 1만 4천 원 넘게 차이가 납니다. 환전·해외결제 수수료 구조와 실구매가 계산법을 정리했습니다.</p>
+    <p class="meta">확인·개정 2026-12-22 · jpsave.com 편집 · 읽는 시간 약 7분</p>
+  </header>
+  <main>
+<nav class="toc" aria-label="목차"><b>목차</b><ol><li><a href="#s1">환율표의 네 숫자 — 어떤 걸로 바꾸느냐가 수수료다</a></li><li><a href="#s2">10만 엔을 바꿀 때 얼마 차이 나나</a></li><li><a href="#s3">트래블카드 5종 — 수수료보다 ATM 조건이 갈린다</a></li><li><a href="#s4">실구매가 계산 공식 — 면세·쿠폰·수수료를 한 번에</a></li><li><a href="#s5">환율이 움직일 때 대응</a></li><li><a href="#s6">환전·결제 체크리스트</a></li></ol></nav>
+<article>
+<section>
+  <h2 id="s1"><span class="n">01</span>환율표의 네 숫자 — 어떤 걸로 바꾸느냐가 수수료다</h2>
+  <p>은행 환율표에는 같은 엔화에도 여러 가격이 적혀 있습니다. 수수료가 표에 따로 적히지 않는 이유는 <b>환율 안에 녹아 있기</b> 때문입니다.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>구분</th><th>100엔당(예시)</th><th>의미</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">매매기준율</th><td>816.53원</td><td>환전 수수료가 0인 기준 가격</td></tr>
+        <tr><th scope="row">현찰 살 때</th><td>830.81원 (스프레드 1.75%)</td><td>창구에서 엔화 현금을 살 때, 우대 없음</td></tr>
+        <tr><th scope="row">현찰 팔 때</th><td>802.25원</td><td>남은 엔화를 원화로 되팔 때</td></tr>
+        <tr><th scope="row">송금 보낼 때</th><td>824.53원</td><td>해외 송금용(여행 환전과 무관)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>“환율 우대 90%”는 엔화 값을 90% 깎아준다는 뜻이 아니라, <b>스프레드 1.75%의 90%를 깎아 0.175%만 남긴다</b>는 뜻입니다. 같은 날 같은 은행에서 바꿔도 우대 여부만으로 비용이 10배 차이 납니다.</p>
+</section>
+
+<section>
+  <h2 id="s2"><span class="n">02</span>10만 엔을 바꿀 때 얼마 차이 나나</h2>
+  <p>하나은행 2026-12-11 고시환율(매매기준율 816.53원/100엔)로 10만 엔을 준비하는 방법별 원화 비용입니다.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>방법</th><th class="num">10만 엔 비용</th><th class="num">기준 대비</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">은행 창구 현찰, 우대 없음</th><td class="num">830,810원</td><td class="num">+14,280원</td></tr>
+        <tr><th scope="row">은행 앱 환전, 50% 우대</th><td class="num">823,670원</td><td class="num">+7,140원</td></tr>
+        <tr><th scope="row">은행 앱 환전, 90% 우대</th><td class="num">817,960원</td><td class="num">+1,430원</td></tr>
+        <tr><th scope="row">트래블카드 충전(매매기준율) 후 결제</th><td class="num">816,530원</td><td class="num">0원</td></tr>
+        <tr><th scope="row">트래블카드 + 유초은행 ATM 5만 엔 × 2회</th><td class="num">약 820,120원</td><td class="num">+3,590원(ATM 220엔×2)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>가장 비싼 방법은 출국 직전 창구에서 우대 없이 사는 것이고, 가장 싼 방법은 <b>트래블카드로 매매기준율에 충전해 카드로 결제</b>하는 것입니다. 현금이 꼭 필요하면 은행 앱 90% 우대 환전과 트래블카드 ATM 인출이 비슷한 수준입니다.</p>
+</section>
+
+<section>
+  <h2 id="s3"><span class="n">03</span>트래블카드 5종 — 수수료보다 ATM 조건이 갈린다</h2>
+  <p>트래블카드는 원화를 외화로 미리 충전해 해외에서 체크카드처럼 쓰는 카드입니다. 엔화 충전과 가맹점 결제는 대부분 무료·면제이고, 차이는 <b>일본 ATM 인출</b>과 <b>남은 엔화 환불</b>에서 갈립니다.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>카드</th><th>엔화 충전·결제</th><th>일본 ATM(카드사 수수료)</th><th>남은 엔화 환불</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">트래블월렛</th><td>매매기준율 충전 · 결제 0%</td><td>월 US$500까지 무료, 초과분 2% (1회 $400·1일 $1,000)</td><td>별도 수수료 없음(파실 때 환율)</td></tr>
+        <tr><th scope="row">하나 트래블로그</th><td>엔화 환율 100% 우대 · 해외서비스·브랜드 수수료 면제</td><td>건당 US$3·1% 면제(실적 무관)</td><td>환급수수료 1%</td></tr>
+        <tr><th scope="row">신한 SOL트래블</th><td>환전 수수료 면제(100% 우대)</td><td>건당 $3·1% 면제(횟수 제한 없음)</td><td>공식 미확인</td></tr>
+        <tr><th scope="row">KB 트래블러스</th><td>외화머니 환전 수수료 없음</td><td>월 10회까지 면제</td><td>공식 미확인</td></tr>
+        <tr><th scope="row">토스뱅크 외화통장+체크</th><td>살 때·팔 때 0원(매매기준율)</td><td>월 5회 또는 US$700까지 면제</td><td>팔 때 0원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><p><b>ATM 기기 수수료는 별개입니다.</b> 카드사가 면제해 주는 것은 카드사 몫이고, 일본 ATM 운영사가 받는 기기 이용 수수료(Surcharge)는 별도입니다. 유초은행 ATM은 일부 해외 카드에 1회 220엔, 세븐은행 ATM은 1회 10만 엔까지(브랜드별 수수료 화면 표시), 이온은행 ATM은 <b>2026-12-16부터 해외 발행 Visa·Mastercard에 건당 880엔</b>을 받으므로 피하는 편이 낫습니다.</p></div>
+</section>
+
+<section>
+  <h2 id="s4"><span class="n">04</span>실구매가 계산 공식 — 면세·쿠폰·수수료를 한 번에</h2>
+  <p>일본 매장에서 산 물건의 한국 원화 실구매가는 이 순서로 계산합니다.</p>
+  <ol>
+    <li><b>세전 가격 × (1 − 쿠폰율)</b> = 실제 엔화 부담(면세 환급 10%까지 반영된 값)</li>
+    <li><b>실제 엔화 부담 × (100엔 환율 ÷ 100)</b> = 원화 환산</li>
+    <li><b>× (1 + 카드 해외결제 수수료율)</b> = 최종 실구매가. 트래블카드는 수수료 0%, 일반 신용카드는 보통 1~2% 안팎입니다.</li>
+  </ol>
+  <div class="calc">
+    <p><b>예시</b> — 세전 30,000엔 상품에 7% 쿠폰 → 실제 부담 27,900엔. 100엔당 816.53원이면 <b>227,812원</b>. 일반 신용카드 해외결제 수수료 1.5%를 붙이면 약 <b>231,229원</b>.</p>
+    <p>같은 상품이 한국에서 30만 원이라면 트래블카드 기준 약 <b>7만 2천 원(24%)</b>, 일반 카드 기준 약 6만 9천 원을 아낍니다.</p>
+  </div>
+  <p>이 계산을 매번 하기 번거로우면 쇼핑 도우미의 ‘면세·쿠폰’ 계산기에 금액과 쿠폰을 넣고 통화를 원화로 바꿔 보면 됩니다. 위스키는 ‘세금’ 탭에서 한·일 가격을 원화로 비교할 수 있습니다.</p>
+</section>
+
+<section>
+  <h2 id="s5"><span class="n">05</span>환율이 움직일 때 대응</h2>
+  <ul>
+    <li><b>나눠 충전</b> — 여행 전에 한 번에 다 바꾸지 말고, 2~3번 나눠 충전하면 환율 변동 위험을 줄일 수 있습니다.</li>
+    <li><b>과하게 충전하지 않기</b> — 남은 엔화를 원화로 되돌릴 때 환율이 내려가 있으면 손실이 납니다. 트래블월렛은 환불 수수료가 없고, 트래블로그는 환급수수료 1%가 붙습니다.</li>
+    <li><b>다음 여행에 쓰기</b> — 자주 일본에 가는 편이라면 남은 엔화를 환불하지 않고 두었다가 다음에 쓰는 것도 방법입니다.</li>
+    <li><b>DCC 거절</b> — 결제 단말기에서 원화(KRW) 결제를 고르면 가맹점 환율이 적용돼 불리합니다. 항상 <b>엔화(JPY)</b>를 선택합니다.</li>
+    <li><b>면세 한도 계산</b> — 환율은 세금에도 영향을 줍니다. 한국 입국 면세 한도(800달러·주류 400달러)는 달러 기준이고, 과세환율은 입국일이 속한 주의 관세청 고시환율을 씁니다.</li>
+    <li><b>원화 약세일 때</b> — 엔화가 오르면 같은 엔화 가격도 원화로 더 듭니다. 이때는 쿠폰·면세 환급·트래블카드 수수료 면제로 상쇄하고, 고가품은 한국 판매가와 다시 비교해 볼 필요가 있습니다.</li>
+    <li><b>환율 확인 시점</b> — 환전 전에 같은 시각의 매매기준율과 카드사 환율을 함께 보고, 충전 시점을 나누면 유리합니다.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 id="s6"><span class="n">06</span>환전·결제 체크리스트</h2>
+  <ul class="checklist">
+    <li><b>트래블카드 충전</b> — 매매기준율로 엔화를 충전했습니다.</li>
+    <li><b>ATM 수수료</b> — 자주 쓰는 ATM의 기기 수수료(세븐·유초 220엔, 이온 880엔)를 확인했습니다.</li>
+    <li><b>현금 준비</b> — 현금만 받는 가게·숙박세·입욕세용으로 1~2만 엔은 현금으로 둡니다.</li>
+    <li><b>DCC 끄기</b> — 카드 결제 시 엔화(JPY)를 선택합니다.</li>
+    <li><b>남은 엔화</b> — 환불 수수료(트래블월렛 0%·트래블로그 1%)를 확인하고 처리합니다.</li>
+    <li><b>면세 한도</b> — 물건 가격을 달러로 환산해 800달러 기준을 확인했습니다.</li>
+  </ul>
+</section>
+
+</article>
+<section class="sources" aria-label="출처와 확인 기준">
+  <h2>출처 · 확인 기준</h2>
+  <ul><li>하나은행 고시환율 (2026-12-11 1회차, 매매기준율 100엔당 816.53원·현찰 살 때 830.81원)</li><li>트래블월렛·하나 트래블로그·신한 SOL트래블·KB 트래블러스·토스뱅크 공식 안내 (2026-12-01~14 확인)</li><li>일본 유초은행·세븐은행·이온은행 ATM 해외카드 안내 (2026-12-12 확인)</li><li>ExchangeRate-API 공개 환율 (jpsave.com 계산기 사용)</li></ul>
+  <div class="note"><p>모든 수치와 규정은 2026-12-22 확인 기준입니다. 제도·요금·영업시간은 바뀔 수 있으니 결정 전에 링크된 공식 기관·공식 페이지에서 다시 확인하세요. 이 글은 정보 안내이며 구매·투약·투자 권유가 아닙니다.</p></div>
+</section>
+<section class="related" aria-label="관련 도구">
+  <b>관련 도구 바로가기</b>
+  <div class="rel-grid"><a class="rel" href="/whisky/?tab=prices"><strong>위스키 한일 시세</strong><span>원화 환산 비교</span></a><a class="rel" href="/shopping/?tab=calc"><strong>면세·쿠폰 계산기</strong><span>환급 반영 결제액</span></a><a class="rel" href="/pokemon-cards/?tab=fx"><strong>JPY/KRW/USD 환율 환산</strong><span>카드 시세 환산</span></a><a class="rel" href="/guides/tax-free/"><strong>일본 면세 완벽 가이드</strong><span>2026-11-01 리펀드</span></a></div>
+</section>
+<p><a class="back-home" href="/guides/">← 가이드 전체 목록</a></p>
+  </main>
+  <footer class="site-foot">
+    <p class="foot-nav"><a href="/about/">소개</a> · <a href="/terms/">이용약관</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/guides/">가이드</a></p>
+    <p>jpsave.com은 판매·중개·의료 알선을 하지 않는 무료 정보 사이트입니다. 가격·영업시간·규정은 확인한 시점 기준이며 실제와 다를 수 있습니다.</p>
+    <p><a href="/">jpsave.com 홈</a></p>
+  </footer>
+
+</div>
+<script data-goatcounter="https://swbae12345.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

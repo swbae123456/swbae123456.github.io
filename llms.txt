@@ -2,7 +2,7 @@
 
 > jpsave.com is a free, no-signup collection of Japan travel and shopping helpers. Four mobile-first web tools list published prices, shop locations and opening hours, and do the duty-free maths for you. Every page has a Korean version and a dedicated English version under `/en/`, and nothing needs to be installed — it all runs in the browser.
 
-- Languages: Korean (`https://jpsave.com/…/`) and English (`https://jpsave.com/…/en/`). Each page pairs the two with `hreflang`; Korean browsers land on Korean, other browsers are sent to the English page, and the KO / EN buttons switch between the two URLs.
+- Languages: Korean (`https://jpsave.com/…/`) and English (`https://jpsave.com/…/en/`). Each tool and city-guide page pairs the two with `hreflang`; Korean browsers land on Korean, other browsers are sent to the English page, and the KO / EN buttons switch between the two URLs. The 13 in-depth articles (`/guides/<slug>/`) are Korean only.
 - Tools, in home-page order: Japan Shopping Helper (`/shopping/`), Japan Mounjaro Helper (`/Japan-mounjaro-helper/`), Japan Whisky Shop Helper (`/whisky/`), Japan Pokémon Card Shop Helper (`/pokemon-cards/`). All four cards and links are in the static HTML of the home page.
 - Price basis (each page shows its own check date): shopping shelf prices checked Oct–Nov 2026, shop hours from Google Maps checked 2026-11-30, FX 2026-11-29; whisky street prices measured Oct–Nov 2026, Korean comparison prices 2026-11-27–28, FX 2026-11-28; mounjaro clinic published prices re-checked weekly, latest 2026-12-21; Pokémon card prices snapshot 2026-12-21, refreshed daily at 09:00 KST. Shelf prices and stock change daily.
 - Model: information only. The sites do not sell, broker, book, or refer patients; they do not take payment.
@@ -66,11 +66,38 @@
 - Structured data: `BreadcrumbList`, `WebPage` and `ItemList` of the 12 Korean guides; `hreflang` pairs the Korean and English index; its own 1200×630 OG image.
 - The home page, all four tool apps and every city guide link to this index (city guides via a “가이드 전체 보기 · 24페이지” button under the same-city cross cards).
 
+## In-depth guides (13 Korean articles)
+
+- Index: https://jpsave.com/guides/#articles — a section on the all-guides page; each article is static HTML with a table of contents, tables, checklists, calculation examples, a “sources and check date” block (2026-12-22) and the Google AdSense code.
+- Tax-free & customs:
+  - Japan tax-free guide — 2026-11-01 refund method, ¥5,000 before tax, 90 days, customs kiosk at departure, calculation examples: https://jpsave.com/guides/tax-free/
+  - Narita & Haneda airport duty-free — five official pre-order sites (Fa-So-La, JAL DUTYFREE, ANA DUTY FREE SHOP, JAPAN DUTY FREE, TIAT), discounts and city-vs-airport price comparison: https://jpsave.com/guides/airport-duty-free/
+  - Korea arrival customs guide — US$800 general allowance, alcohol 2 L / US$400, perfume 100 mL, simplified rates 15%/18%, voluntary declaration (30% off) and penalties (40%/60%): https://jpsave.com/guides/korea-customs-guide/
+  - Japan medicine & mounjaro Korea import checklist — since 2026-11-12 up to 6 bottles or a 3-month dose, cabin cold-chain and cool-pack rules, documents: https://jpsave.com/guides/mounjaro-customs/
+- Shopping:
+  - Drugstore coupon strategy — official coupons of Don Quijote, Matsumoto Kiyoshi, Sugi, Bic Camera, Sundrug and Tsuruha, thresholds and net-price examples: https://jpsave.com/guides/drugstore-coupons/
+- Whisky:
+  - Whisky import tax guide — 2 L / US$400 liquor allowance, 20% duty + 72% liquor tax + 30% education tax + 10% VAT, worked examples: https://jpsave.com/guides/whisky-import-tax/
+  - Whisky shops by city — Tokyo 12, Osaka 6, Fukuoka 5 compared by chain, hours and tax-free: https://jpsave.com/guides/whisky-city-guide/
+- Pokémon cards:
+  - Pokémon & One Piece cards in Japan — 23 card shops, singles vs sealed packs, PSA 10 vs raw, PSA submission costs (Value $39.99, Bulk $31.99, Korean BRG): https://jpsave.com/guides/pokemon-cards-guide/
+- Transport, stays & FX:
+  - Transport & eSIM checklist — eSIM vs roaming prices (Dec 2026), Skyliner ¥2,580 (online ¥2,310), Haneda Keikyu ¥330 / Monorail ¥520: https://jpsave.com/guides/transport-esim/
+  - Hotel hidden costs — Tokyo/Osaka/Fukuoka/Kyoto/Sapporo lodging tax, 2027 Tokyo 3% change, bath tax, luggage: https://jpsave.com/guides/hotel-hidden-costs/
+  - Yen exchange & real purchase cost — spreads, travel cards, DCC, the real-cost formula: https://jpsave.com/guides/yen-exchange/
+- City routes:
+  - Tokyo shopping route — Ueno, Akihabara, Ginza/Yurakucho, Shinjuku, Shibuya, Ikebukuro, Machida: https://jpsave.com/guides/tokyo-shopping-route/
+  - Osaka & Fukuoka route — Namba/Shinsaibashi, Nihonbashi, Umeda; Tenjin, Hakata, Nakasu: https://jpsave.com/guides/osaka-fukuoka-route/
+
 ## Pages and technical notes
 
 - Home: https://jpsave.com/ (Korean) · https://jpsave.com/en/ (English) — lists the four tools in this order: shopping, mounjaro, whisky, Pokémon cards, and links to the all-guides index.
+- About (data sources, verification, calculation methods, advertising and affiliate disclosure): https://jpsave.com/about/ — dated 2026-12-22.
+- Terms of use: https://jpsave.com/terms/ — effective 2026-12-22: service nature, accuracy and liability disclaimers, external links and affiliates, intellectual property, contact via GitHub issues.
 - Privacy policy and disclaimer: https://jpsave.com/privacy/ — effective 2026-12-21: no personal data collected, no cookies of its own (Google AdSense may use cookies once ads are served), anonymous GoatCounter traffic counts, Google AdSense advertising disclosure (publisher ID pub-2489401647123304, under review, `/ads.txt` published), affiliate disclosure (Coupang Partners; eSIM, Skyliner and hotels via 3ha.in), and medical/investment/customs disclaimers. Contact is via GitHub issues only.
-- Sitemap: https://jpsave.com/sitemap.xml (site pages and the three root tools' city guides; lastmod 2026-12-21) and https://jpsave.com/Japan-mounjaro-helper/sitemap.xml (the mounjaro app and its city guides).
+- Sitemap: https://jpsave.com/sitemap.xml (site pages, the three root tools' city guides, /about/, /terms/ and the 13 in-depth guides; lastmod 2026-12-22) and https://jpsave.com/Japan-mounjaro-helper/sitemap.xml (the mounjaro app and its city guides; lastmod 2026-12-22).
 - Static HTML pages, no runtime build and no CDN required; each tool has its own page and the four are cross-linked by a quick switcher at the top. The `/en/` pages are pre-rendered English copies generated from the Korean source with `tools/build_en_pages.py` (English FAQ text lives in `tools/faq_en.json`), so they serve English text to crawlers before any JavaScript runs. Korean app pages carry only Korean FAQ text.
 - Crawling is allowed for search engines and AI assistants (see https://jpsave.com/robots.txt).
+- Footer links: every tool page, all-guides index and city guide carries 소개(/about/) · 이용약관(/terms/) · 개인정보처리방침(/privacy/) · 가이드(/guides/); the four tool pages and the mounjaro app also end with a static Korean summary paragraph linking the in-depth guides.
+- Checked/updated 2026-12-22.
 - When quoting a price or opening hour, include the check date shown on the page, and say that it may have changed.
