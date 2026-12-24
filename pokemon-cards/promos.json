@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T09:12:37+09:00",
+ "updatedAt": "2026-12-24T09:14:19+09:00",
  "items": [
   {
    "id": "pkm-familymart-pokopia",
@@ -225,7 +225,7 @@
    "card_name_ko": "참가 P 몽키·D·루피(이 이벤트 전용 6색 리더) / 우승 OP16-034 몽키·D·루피",
    "card_name_en": "Participation: P Monkey D. Luffy (6-color leader usable only here) / Winner: OP16-034 Monkey D. Luffy",
    "card_no": "P (event-only leader) · OP16-034",
-   "status": "active",
+   "status": "ending_soon",
    "how_ko": "개최 점포에서 부스터팩 「神の支配【OP-18】」 8팩을 사서 그 자리에서 덱을 구성해 대전. BANDAI TCG+ 사전 응모·추첨, 얼굴 사진 등록 필요. 참가상 6색 리더 루피, 우승 OP16-034 루피.",
    "how_en": "Buy 8 packs of booster “God's Rule OP-18” at the store and build a deck on the spot. Lottery entry via BANDAI TCG+ with photo registration. Participation prize: a 6-color Luffy leader; winner: OP16-034 Luffy.",
    "period": "2026.12.01 ~ 2026.12.31",
@@ -252,7 +252,7 @@
    "card_name_ko": "우승 ST32-003 쥬라큘 미호크 / 상위 OP17-027 벤 벡만 / 참가 프로모션 팩 Vol.10(5매입·전 5종)",
    "card_name_en": "Winner: ST32-003 Dracule Mihawk / Top finish: OP17-027 Benn Beckman / Participation: Promo Pack Vol.10 (5 cards, 5 types)",
    "card_no": "ST32-003 · OP17-027",
-   "status": "active",
+   "status": "ending_soon",
    "how_ko": "전국 공인점 본격 배틀. BANDAI TCG+ 사전 응모·추첨, 얼굴 사진 등록과 덱 등록 필요. 참가자 전원 프로모션 팩 Vol.10, 우승 ST32-003 미호크(64명 규모는 상위 2명), 상위 OP17-027 벤 벡만.",
    "how_en": "Competitive event at authorized stores; lottery entry via BANDAI TCG+, photo and deck registration required. All participants get Promo Pack Vol.10; winner gets ST32-003 Mihawk (top 2 at 64-player stores), top finishers get OP17-027 Benn Beckman.",
    "period": "2026.12.01 ~ 2026.12.31",
@@ -281,7 +281,7 @@
    "card_name_ko": "P-160 네페르타리 비비 · 세계통일기념 돈!! 카드(나미·우솝) · P-163 쥬라큘 미호크",
    "card_name_en": "P-160 Nefertari Vivi · World Unification DON!! cards (Nami, Usopp) · P-163 Dracule Mihawk",
    "card_no": "P-160 · P-163",
-   "status": "active",
+   "status": "ending_soon",
    "how_ko": "전국 공인점의 승패에 얽매이지 않는 대전·교류 이벤트. BANDAI TCG+ 사전 응모(빈자리 있으면 당일 참가 가능). 참가자 전원에게 위 3종 참가상.",
    "how_en": "A casual meetup at authorized stores with no pressure on winning; apply in BANDAI TCG+. Every participant gets the three prizes listed.",
    "period": "2026.12.01 ~ 2026.12.31",
@@ -310,7 +310,7 @@
    "card_name_ko": "스탠다드배틀 팩 Vol.18(전 4종) · 세계통일기념 돈!! 카드(나미·우솝) · P-163 쥬라큘 미호크 / 우승 EB05-050 아틀라스",
    "card_name_en": "Standard Battle Pack Vol.18 (4 types) · World Unification DON!! cards (Nami, Usopp) · P-163 Dracule Mihawk / Winner: EB05-050 Atlas",
    "card_no": "P-163 · EB05-050",
-   "status": "active",
+   "status": "ending_soon",
    "how_ko": "전국 공인점 월간 배틀. BANDAI TCG+ 사전 응모(빈자리 있으면 당일 참가 가능). 참가상은 위 3종, 우승상은 EB05-050 아틀라스(종료 후 참가자 추첨 기회도 있음).",
    "how_en": "Monthly battle at authorized stores; apply in BANDAI TCG+. Participation prizes as listed; the winner gets EB05-050 Atlas (plus a post-event draw among participants).",
    "period": "2026.12.01 ~ 2026.12.31",
