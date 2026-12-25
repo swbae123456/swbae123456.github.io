@@ -230,8 +230,12 @@ html[lang="en"] .sort-chip{font-size:11.5px;padding:7px 8px}
 /* ---- price rank cards (영수증형 · 2px 샴페인 골드) ---- */
 .price-list{display:flex;flex-direction:column;gap:10px}
 .pcard{background:linear-gradient(180deg,#ffffff 0%,#fffdf7 100%);border:2px solid #c9a24d;border-radius:16px;padding:13px 14px 13px;box-shadow:0 2px 12px rgba(201,162,77,.16)}
-.pcard-head{display:flex;align-items:flex-start;gap:9px}
-.prank{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--num);font-variant-numeric:tabular-nums;font-size:13px;font-weight:800;line-height:1;background:#faf7ef;color:#8a6a22;border:1px solid #e6d8b4;margin-top:1px}
+.pcard-head{display:flex;align-items:flex-start;gap:11px}
+.pthumb{flex:0 0 auto;width:72px;height:72px;border:1px solid #ece6d8;border-radius:14px;background:#fff;object-fit:contain;display:block;padding:3px;box-shadow:0 1px 3px rgba(17,17,17,.06)}
+.pcard-main{flex:1 1 auto;min-width:0}
+.pcard-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.pcard-meta .catchip{margin-left:auto}
+.prank{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--num);font-variant-numeric:tabular-nums;font-size:13px;font-weight:800;line-height:1;background:#faf7ef;color:#8a6a22;border:1px solid #e6d8b4}
 .prank.r1{background:linear-gradient(155deg,#fce49b 0%,#e0a919 62%,#c68d06 100%);color:#4a2c00;border-color:#bf8b07;box-shadow:0 2px 7px rgba(198,141,6,.32)}
 .prank.r2{background:linear-gradient(155deg,#f2f4f7 0%,#c9cfd9 60%,#a9b1bd 100%);color:#2f3540;border-color:#a4acb8;box-shadow:0 2px 6px rgba(120,130,145,.22)}
 .prank.r3{background:linear-gradient(155deg,#f4d4b3 0%,#d0955a 62%,#b3753a 100%);color:#43230a;border-color:#af7940;box-shadow:0 2px 6px rgba(175,121,64,.24)}
@@ -918,7 +922,7 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
   function itemById(id) { return ITEM_BY_ID[id] || null; }
   function nmOf(o) { return LANG === 'ko' ? o.nk : o.ne; }
   function itemName(it) { return LANG === 'ko' ? it.nk : it.ne; }
-  function catKey(c) { return 'cat' + c.charAt(0).toUpperCase() + c.slice(1); }
+  function catKey(c) { return c === 'jewelry' ? 'catJewel' : 'cat' + c.charAt(0).toUpperCase() + c.slice(1); }
 
   var TT_KEY = { clothing: 'ttClothing', general: 'ttGeneral', watchX: 'ttWatch', jewelX: 'ttJewel' };
   function typeLabel(tt) { return t(TT_KEY[tt] || 'ttGeneral'); }
@@ -1121,10 +1125,15 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
     if (it.tif) flags.push('<span class="pflag warn">' + esc(t('tifWarn')) + '</span>');
     if (it.krs) flags.push('<span class="pflag sale">' + esc(t('saleFlag').replace('{n}', won(it.krs))) + '</span>');
     var note = LANG === 'ko' ? it.nk_note : it.ne_note;
+    var thumb = '/luxury/img/' + it.id + '.webp';
     return '<article class="pcard" data-id="' + it.id + '">' +
-      '<div class="pcard-head"><span class="' + rankCls + '">' + rank + '</span>' +
-        '<div class="pcard-title"><span class="brandline">' + esc(brandline) + '</span><b>' + esc(itemName(it)) + '</b></div>' +
-        '<span class="catchip">' + esc(t(catKey(it.cat))) + '</span></div>' +
+      '<div class="pcard-head">' +
+        '<img class="pthumb" src="' + esc(thumb) + '" alt="" width="300" height="300" loading="lazy" decoding="async">' +
+        '<div class="pcard-main">' +
+          '<div class="pcard-meta"><span class="' + rankCls + '">' + rank + '</span>' +
+            '<span class="catchip">' + esc(t(catKey(it.cat))) + '</span></div>' +
+          '<div class="pcard-title"><span class="brandline">' + esc(brandline) + '</span><b>' + esc(itemName(it)) + '</b></div>' +
+        '</div></div>' +
       (sub ? '<p class="pcard-sub">' + esc(sub) + '</p>' : '') +
       (flags.length ? '<div class="pcard-flags">' + flags.join('') + '</div>' : '') +
       '<div class="pcard-rows">' +
