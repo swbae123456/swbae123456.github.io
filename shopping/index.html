@@ -497,11 +497,11 @@
   .affbox.cp .aff-thumb{background:#f4f4f5;border-color:#e4e4e7}
   .affbox.cp .aff-notice{background:#f4f4f5;border-color:#e4e4e7;color:#3f3f46}
   .affbox.cp .aff-txt .aff-cta{background:#111111;box-shadow:0 1px 2px rgba(17,17,17,.32)}
-  /* 동전파스 카드에 다는 쿠팡 링크 */
-  .cp-link{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:9px;border:1px solid #d9b24e;background:#fffdf7;color:#18181b;border-radius:12px;padding:10px 10px;font-family:var(--font);font-size:12.5px;font-weight:800;text-decoration:none;letter-spacing:-.02em;box-shadow:0 1px 3px rgba(201,162,77,.16)}
-  .cp-link:active{background:#ffedd5}
+  /* 인기템 카드에 다는 쿠팡 파트너스 슬림 버튼 + 대가성 고지 1줄 */
+  .cp-link{display:flex;align-items:center;justify-content:center;gap:4px;height:36px;margin-top:10px;padding:0 12px;border:1px solid #e6e3da;background:#fbfaf7;color:#2f2f33;border-radius:10px;font-family:var(--font);font-size:12px;font-weight:700;text-decoration:none;letter-spacing:-.02em;line-height:1;box-sizing:border-box;-webkit-tap-highlight-color:transparent;transition:background .14s}
+  .cp-link:active{background:#f3f1ea}
   .cp-link:focus-visible{outline:2px solid #111111;outline-offset:1px}
-  .cp-note{margin:6px 0 0;font-size:10px;line-height:1.5;color:#3f3f46;letter-spacing:-.005em}
+  .cp-note{margin:5px 0 0;font-size:10.5px;line-height:1.4;color:var(--muted);letter-spacing:-.005em;text-align:center;word-break:keep-all}
 
   /* photo zoom */
   .bzoom{position:fixed;inset:0;z-index:90;background:rgba(12,12,14,.94);display:flex;align-items:center;justify-content:center;padding:20px 18px;cursor:zoom-out}
@@ -857,9 +857,9 @@
   .judge.loss{background:#fafafa;color:#71717a}
   .home-banner{background:#111111;box-shadow:0 6px 18px rgba(17,17,17,.16)}
   .home-banner-kicker{color:#a1a1aa}
-  .cp-link{border-color:#d9b24e;background:#fffdf7;color:#18181b}
-  .cp-link:active{background:#fbf3df}
-  .cp-link:focus-visible{outline:2px solid #c9a24d}
+  .cp-link{border-color:#e6e3da;background:#fbfaf7;color:#2f2f33}
+  .cp-link:active{background:#f3f1ea}
+  .cp-link:focus-visible{outline:2px solid #111111;outline-offset:1px}
   .df-price{color:var(--ink)}
   .irack{background:var(--brand-soft)}
   .irank.r1,.prank.r1{background:linear-gradient(155deg,#fce49b 0%,#e0a919 62%,#c68d06 100%);color:#4a2c00;border-color:#bf8b07}
@@ -1664,7 +1664,8 @@
       cpRoihiSub: '무거워서 못 사왔다면 · 한국에서 바로 받기',
       cpCtaCoupang: '쿠팡에서 보기 →',
       cpFoot: '일본에서 사 온 재고가 떨어졌을 때 쓰는 링크입니다. 가격·배송은 쿠팡 기준이고, 필요하지 않으면 건너뛰셔도 됩니다.',
-      cpLink: '일본 못 가시나요? 쿠팡 최저가로 보기 →',
+      cpLink: '쿠팡에서 바로 사기 →',
+      cpNoticeSlim: '쿠팡 파트너스 활동으로 수수료를 제공받습니다.',
       bagTitle: '기내·위탁 반입', bagSub: '짐싸기',
       careTitle: '사기 전에 확인', careSub: '주의',
       prepTitle: '출국 전 체크리스트', prepSub: '6개',
@@ -1842,7 +1843,8 @@
       cpRoihiSub: 'Too heavy to carry back? Get it in Korea',
       cpCtaCoupang: 'View on Coupang →',
       cpFoot: 'For when the box you brought back runs out. Prices and shipping follow Coupang; skip it if you do not need it.',
-      cpLink: 'Not going to Japan? See the Coupang low →',
+      cpLink: 'Buy on Coupang →',
+      cpNoticeSlim: 'Coupang Partners affiliate link; commission may be earned.',
       bagTitle: 'Cabin vs checked bag', bagSub: 'packing',
       careTitle: 'Check before you buy', careSub: 'care',
       prepTitle: 'Before you fly', prepSub: '6 items',
@@ -2507,6 +2509,16 @@
       '<div class="tk-rail">' + cards + '</div>' +
       '<p class="tk-note">' + esc(d.note) + '</p></section>';
   }
+  /* 쿠팡 파트너스 링크 (사용자가 직접 발급한 단축 링크 · 문자 하나도 바꾸지 말 것) */
+  var CP_LINKS = {
+    roihi: 'https://link.coupang.com/a/i3Z2bLZ7Nk',
+    ichiran: 'https://link.coupang.com/a/jMmGdb5ER2',
+    bioreuv: 'https://link.coupang.com/a/jMmMkvnm4y',
+    melano: 'https://link.coupang.com/a/jMmTTL85qS',
+    perfectwhip: 'https://link.coupang.com/a/jMm0BwSbMO',
+    orihiro: 'https://link.coupang.com/a/jMm5TcAdTE',
+    kyusoku: 'https://link.coupang.com/a/jMnbhcHby0'
+  };
   function renderItems() {
     var q = ($('itemSearch').value || '').trim().toLowerCase();
     var rows = ITEMS.filter(function (it) {
@@ -2555,9 +2567,9 @@
           '<div class="irow jp jp-tf"><span class="l">' + esc(t('taxFree')) + '</span><span class="v">' + moneyYen(tf) + '</span></div>' +
         '</div>' +
         '<div class="judge ' + cls + '"><span>' + esc(t('vsKr')) + '</span><span>' + (diff > 0 ? '<b>' + fmt(pct) + '% SAVE</b> · <b>' + moneyKRW(diff) + '</b> ' + esc(word) : esc(word) + ' <b>' + fmt(pct) + '%</b>') + '<small>' + (lang === 'ko' ? '면세 기준' : 'tax-free') + '</small></span></div>' +
-        (it.id === 'roihi'
-          ? '<a class="cp-link" href="https://link.coupang.com/a/i3Z2bLZ7Nk" target="_blank" rel="noopener noreferrer sponsored">' + esc(t('cpLink')) + '</a>' +
-            '<p class="cp-note">' + esc(t('cpNotice')) + '</p>'
+        (CP_LINKS[it.id]
+          ? '<a class="cp-link" data-cp="' + esc(it.id) + '" href="' + CP_LINKS[it.id] + '" target="_blank" rel="noopener noreferrer sponsored">' + esc(t('cpLink')) + '</a>' +
+            '<p class="cp-note">' + esc(t('cpNoticeSlim')) + '</p>'
           : '') +
         '<div class="iwhere"><span class="lb">' + esc(t('whereL')) + '</span><ol>' + whereRows + '</ol></div>' +
         '<p class="inote">' + esc(convMoney(lang === 'ko' ? it.note : (it.noteEn || it.note))) + '</p>' +
@@ -4028,7 +4040,9 @@ document.addEventListener('click', function (e) {
   }
   var cp = e.target.closest && e.target.closest('a.cp-link');
   if (cp) {
-    window.goatcounter.count({ path: 'click-aff-coupang', title: 'Affiliate Coupang', event: true });
+    var cid = cp.getAttribute('data-cp') || 'item';
+    window.goatcounter.count({ path: 'click-coupang-' + cid, title: 'Coupang ' + cid, event: true });
+    if (cid === 'roihi') window.goatcounter.count({ path: 'click-aff-coupang', title: 'Affiliate Coupang', event: true });
     return;
   }
   var qs = e.target.closest && e.target.closest('a.qs-item, a.app-open');
