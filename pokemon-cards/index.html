@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <!-- lang-router: 비한국어 방문자는 /en/ 으로 보낸다 (크롤러·한국어 사용자·KO 선택자는 제자리) -->
@@ -212,7 +217,7 @@
     --muted:#71717a;
     --line:#e4e4e7;
     --line-2:#f4f4f5;
-    --qs-h:118px;
+    --qs-h:129px;
     --brand:#111111;
     --brand-2:#111111;
     --brand-soft:#f4f4f5;
@@ -227,8 +232,8 @@
     --radius:14px;
     --radius-sm:10px;
     --shadow:0 1px 2px rgba(17,17,17,.04);
-    --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,'Segoe UI',Roboto,sans-serif;
-    --num:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;
+    --font:'Pretendard Variable',Pretendard,'Plus Jakarta Sans',system-ui,sans-serif;
+    --num:'Plus Jakarta Sans','Pretendard Variable',Pretendard,system-ui,sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -272,49 +277,48 @@
   .head-row h1{margin:0;min-width:0;font-size:18px;line-height:1.25;letter-spacing:-.03em;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   html[lang="en"] .head-row h1{font-size:16px;letter-spacing:-.032em}
   .lang-switch{flex:0 0 auto;display:flex;gap:2px;background:#f4f4f6;border:1px solid var(--line);padding:3px;border-radius:999px}
-  .lang-btn{border:0;background:transparent;font-family:var(--font);font-size:11px;font-weight:800;color:var(--muted);padding:5px 8px;border-radius:999px;cursor:pointer;line-height:1.1;min-width:34px}
+  .lang-btn{border:0;background:transparent;font-family:var(--num);font-size:11px;font-weight:800;color:var(--muted);padding:5px 8px;border-radius:999px;cursor:pointer;line-height:1.1;min-width:34px}
   .lang-btn.is-active{background:#fff;color:var(--brand-2);box-shadow:0 1px 4px rgba(17,17,17,.14)}
   .lang-btn:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
 
-    /* 상단 고정 브랜드 헤더 + 숏컷 타일 — A안 모던 에디토리얼 라이트 */
+    /* 상단 고정 브랜드 헤더 + 크림식 누끼 숏컷 바 — A안 모던 에디토리얼 라이트 */
   .qs-bar{
     position:sticky;top:0;z-index:34;
     background:#ffffff;
     border-bottom:1px solid #ebebee;
-    padding:calc(10px + env(safe-area-inset-top)) 14px 9px;
-    font-family:'PretendardQS','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+    padding:calc(10px + env(safe-area-inset-top)) 0 0;
+    font-family:var(--font);
     -webkit-font-smoothing:antialiased;
   }
-  .brand-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 9px}
+  .brand-top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:480px;margin:0 auto 6px;padding:0 16px}
   .brand-top .brand-home{display:inline-flex;align-items:center;gap:7px;min-width:0;text-decoration:none;color:#111111}
   .brand-top .brand-logo{width:28px;height:28px;border-radius:50%;object-fit:contain;display:block;flex:0 0 auto}.brand-stamp{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e11d48;color:#ffffff;font-size:13px;font-weight:900;line-height:1;letter-spacing:0;flex:0 0 auto}
-  .brand-top .brand-word{font-size:17px;font-weight:900;letter-spacing:-.04em;color:#111111;line-height:1;white-space:nowrap}
+  .brand-top .brand-word{font-family:var(--num,'Plus Jakarta Sans','Pretendard Variable',Pretendard,system-ui,sans-serif);font-size:17px;font-weight:800;letter-spacing:-.04em;color:#111111;line-height:1;white-space:nowrap}
   .brand-top .brand-home:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:6px}
   .qs-row{
-    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:start;
+    display:flex;align-items:flex-start;gap:0;max-width:480px;margin:0 auto;padding:0 2px 9px;
   }
   .qs-pill{
-    display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;
-    padding:0;border:0;background:none;text-decoration:none;
-    font-family:inherit;font-size:11px;font-weight:600;line-height:13px;
-    letter-spacing:-.02em;color:#71717a;white-space:nowrap;
+    flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;
+    padding:0;border:0;background:none;text-decoration:none;position:relative;
+    font-family:inherit;font-size:11.5px;font-weight:500;line-height:14px;
+    letter-spacing:-.3px;color:#666666;white-space:nowrap;
     -webkit-tap-highlight-color:transparent;transition:color .15s;
   }
   .qs-ico{
-    width:42px;height:42px;border-radius:13px;flex:0 0 auto;
-    display:flex;align-items:center;justify-content:center;
-    background:#f4f4f6;border:1px solid rgba(0,0,0,.04);
-    transition:transform .12s,background .15s,border-color .15s,box-shadow .15s;
+    width:52px;height:52px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    background:transparent;border:0;border-radius:0;
+    transition:transform .12s;
   }
-  .qs-ico svg{width:22px;height:22px;display:block}
+  .qs-ico img{display:block;width:100%;height:100%;object-fit:contain;background:#ffffff;border-radius:0}
+  .qs-lblwrap{display:inline-flex;align-items:flex-start;gap:2px;max-width:100%;min-width:0;margin-top:1px}
   .qs-lbl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .qs-dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#e0354b;margin-top:2px}
+  .qs-mark{display:block;width:16px;height:3px;border-radius:2px;background:transparent;margin-top:3px}
   .qs-pill:active .qs-ico{transform:scale(.94)}
   .qs-pill:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:6px}
   .qs-pill.is-active{color:#111111;font-weight:800}
-  .qs-pill.is-active .qs-ico{
-    background:#111111;border:1px solid #111111;
-    box-shadow:0 4px 12px rgba(0,0,0,.14);
-  }
+  .qs-pill.is-active .qs-mark{background:#c9a24d}
 
   .head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:0;flex-wrap:nowrap}
   .pill{font-size:10.5px;font-weight:700;color:var(--muted);background:#f4f4f5;border:1px solid var(--line);border-radius:999px;padding:4px 8px;white-space:nowrap}
@@ -330,8 +334,7 @@
   /* ---------- figures ---------- */
   .hero .stat b,.row .px,.row .px small,.badge,.psa-row .mult b,.cmp,.calc .res b,.calc input,
   .bag-total .v,.bag-total .alts,.bag-item .sum,.qty span,.pblock b,.rate b,.mrow .r,.pill b,.shop-hours{
-    font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
-  }
+    font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;font-family:var(--num)}
   .hero .stat b,.row .px,.psa-row .mult b,.calc .res b,.bag-total .v,.bag-item .sum,.pblock b,.rate b,.badge,.cmp,.bag-total .alts{
     font-family:var(--num);
   }
@@ -383,8 +386,7 @@
     position:absolute;left:3px;top:3px;z-index:2;display:inline-block;padding:2px 5px;border-radius:6px;
     font-size:9px;font-weight:800;line-height:1.25;letter-spacing:-.02em;white-space:nowrap;
     font-variant-numeric:tabular-nums;border:1px solid rgba(255,255,255,.28);
-    box-shadow:0 1px 5px rgba(0,0,0,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
-  }
+    box-shadow:0 1px 5px rgba(0,0,0,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-family:var(--num)}
   .hot-badge.gain{background:rgba(225,29,72,.92);color:#fff;border-color:rgba(254,202,202,.45)}
   .hot-badge.new{background:rgba(217,162,24,.94);color:#1f2937;border-color:rgba(253,230,138,.6)}
   .hot-badge.top{background:linear-gradient(140deg,#f4f4f5,#c7c7cf);color:#111111;border-color:rgba(255,255,255,.75)}
@@ -398,8 +400,7 @@
   }
   .hot-sub{
     display:block;font-size:9px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:#a1a1aa;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;
-  }
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;font-family:var(--num)}
   .hot-sub b{color:#fcd34d;font-weight:800}
   @media (prefers-reduced-motion:reduce){.hotc{transition:none}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -475,8 +476,7 @@
   .row .right{flex:0 0 auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
   .badge{
     font-size:12.5px;font-weight:800;letter-spacing:-.02em;border-radius:8px;padding:3px 7px;white-space:nowrap;line-height:1.2;
-    font-variant-numeric:tabular-nums;
-  }
+    font-variant-numeric:tabular-nums;font-family:var(--num)}
   .badge.up{color:var(--up);background:var(--up-bg)}
   .badge.down{color:var(--down);background:var(--down-bg)}
   .badge.flat{color:var(--muted);background:#f4f4f5}
@@ -484,8 +484,7 @@
   .badge.lose{color:#b91c1c;background:#fee2e2;box-shadow:inset 0 0 0 1px #fecaca}
   .rank{
     flex:0 0 auto;width:22px;text-align:center;font-size:13.5px;font-weight:800;color:#a1a1aa;
-    font-variant-numeric:tabular-nums;letter-spacing:-.04em;
-  }
+    font-variant-numeric:tabular-nums;letter-spacing:-.04em;font-family:var(--num)}
   .rank.t1{color:#b45309}
   .rank.t2{color:#475569}
   .rank.t3{color:#9a3412}
@@ -572,13 +571,13 @@
   .psa-row .mult{
     margin-left:auto;flex:0 0 auto;text-align:right;min-width:54px;
   }
-  .psa-row .mult b{display:block;font-size:17.5px;font-weight:800;color:var(--brand-2);letter-spacing:-.025em;line-height:1.2;font-variant-numeric:tabular-nums}
+  .psa-row .mult b{display:block;font-size:17.5px;font-weight:800;color:var(--brand-2);letter-spacing:-.025em;line-height:1.2;font-variant-numeric:tabular-nums;font-family:var(--num)}
   .psa-row .mult span{display:block;font-size:10.5px;color:var(--muted);font-weight:800;line-height:1.3;margin-top:1px}
   .psa-row .mult b.thin{font-size:10.5px;color:#b45309;letter-spacing:0;line-height:1.35}
-  .cmp{display:flex;align-items:stretch;gap:6px;margin-top:2px;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.2}
+  .cmp{display:flex;align-items:stretch;gap:6px;margin-top:2px;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.2;font-family:var(--num)}
   .cmp .cell{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;border-radius:10px;padding:6px 9px;border:1px solid #e5e9f1;background:#fafafa}
   .cmp .lbl{font-size:10px;color:#7a8497;font-weight:800;letter-spacing:.01em;line-height:1.1;margin-bottom:2px}
-  .cmp .v{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.025em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cmp .v{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.025em;white-space:nowrap;font-variant-numeric:tabular-nums;font-family:var(--num)}
   .cmp .cell.psa{background:#f4f4f5;border-color:#c3cdf7;box-shadow:inset 0 0 0 1px rgba(67,56,202,.05)}
   .cmp .cell.psa .lbl{color:#111111}
   .cmp .cell.psa .v{color:#111111}
@@ -588,7 +587,7 @@
   .rate-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}
   .rate{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 12px;box-shadow:0 1px 2px rgba(17,17,17,.03)}
   .rate span{display:block;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.02em}
-  .rate b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums}
+  .rate b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums;font-family:var(--num)}
   .rate i{font-style:normal;font-size:10.5px;color:var(--muted);font-weight:700}
   .calc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
   .calc .inp{display:flex;gap:7px;align-items:center}
@@ -601,7 +600,7 @@
   .calc .res{display:grid;gap:6px;margin-top:10px}
   .calc .res div{display:flex;align-items:baseline;justify-content:space-between;background:var(--tile);border:1px solid var(--tile-line);border-radius:11px;padding:9px 11px}
   .calc .res span{font-size:11px;font-weight:800;color:var(--muted)}
-  .calc .res b{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums}
+  .calc .res b{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums;font-family:var(--num)}
 
   /* bag */
   .bag-total{
@@ -609,15 +608,15 @@
     padding:16px;box-shadow:0 10px 26px rgba(17,17,17,.2)
   }
   .bag-total .k{font-size:10.5px;font-weight:800;color:#c7d2fe;letter-spacing:.05em;text-transform:uppercase}
-  .bag-total .v{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:2px 0 0;font-variant-numeric:tabular-nums}
+  .bag-total .v{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:2px 0 0;font-variant-numeric:tabular-nums;font-family:var(--num)}
   .bag-total .alts{display:flex;gap:12px;margin-top:7px;font-size:12px;color:#dbe1ff;font-weight:700;letter-spacing:-.01em}
   .bag-item{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:9px 10px}
   .bag-item .nm{font-size:12.5px;font-weight:800;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bag-item .sub{font-size:10px;color:var(--muted);font-weight:700;margin-top:1px}
   .qty{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:0 0 auto}
   .qty button{border:0;background:#fafafa;width:26px;height:26px;font-size:14px;font-weight:800;color:var(--ink-2);cursor:pointer;font-family:var(--font);line-height:1}
-  .qty span{width:26px;text-align:center;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
-  .bag-item .sum{flex:0 0 auto;text-align:right;font-size:12.5px;font-weight:800;letter-spacing:-.01em;min-width:78px;font-variant-numeric:tabular-nums;line-height:1.3}
+  .qty span{width:26px;text-align:center;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;font-family:var(--num)}
+  .bag-item .sum{flex:0 0 auto;text-align:right;font-size:12.5px;font-weight:800;letter-spacing:-.01em;min-width:78px;font-variant-numeric:tabular-nums;line-height:1.3;font-family:var(--num)}
   .gchip{
     margin-top:4px;border:1px solid var(--line);background:#fafafa;border-radius:999px;padding:2px 8px;
     font-family:var(--font);font-size:9.5px;font-weight:800;color:var(--ink-2);cursor:pointer;letter-spacing:-.01em;
@@ -638,7 +637,7 @@
     -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
     border-top:1px solid #e4e4e7;
     padding:0 4px calc(12px + env(safe-area-inset-bottom));
-    font-family:'PretendardNav','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+    font-family:'Pretendard Variable',Pretendard,'Plus Jakarta Sans',system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
   .tab{
@@ -680,7 +679,7 @@
   .shop-tags span.t-pokemon{color:#111111;background:#f4f4f5;border-color:#c7d2fe}
   .shop-tags span.t-oripa{color:#9a3412;background:#fff7ed;border-color:#fed7aa}
   .shop-tags span.t-gacha{color:#9d174d;background:#fdf2f8;border-color:#fbcfe8}
-  .shop-hours{margin-top:7px;font-size:11px;color:var(--ink-2);font-weight:700;line-height:1.65;font-variant-numeric:tabular-nums}
+  .shop-hours{margin-top:7px;font-size:11px;color:var(--ink-2);font-weight:700;line-height:1.65;font-variant-numeric:tabular-nums;font-family:var(--num)}
   .shop-hours .d{font-size:9.5px;color:var(--muted);font-weight:800;margin-right:2px}
   .shop-hours .dot{color:#c7c7cf;margin:0 3px}
   .shop-hours .closed{display:inline-block;margin-left:5px;font-size:9.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:#ecfdf5;color:#047857;vertical-align:1px}
@@ -708,7 +707,7 @@
   .pblock{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:13px 0}
   .pblock div{background:var(--tile);border:1px solid var(--tile-line);border-radius:11px;padding:8px 9px}
   .pblock span{display:block;font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
-  .pblock b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin-top:1px;font-variant-numeric:tabular-nums;word-break:break-all}
+  .pblock b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin-top:1px;font-variant-numeric:tabular-nums;word-break:break-all;font-family:var(--num)}
   .mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-2);font-size:12px}
   .mrow:last-child{border-bottom:0}
   .mrow .l{color:var(--ink-2);font-weight:700;min-width:0}
@@ -834,16 +833,14 @@
     position:absolute;left:5px;top:5px;z-index:2;min-width:18px;height:18px;padding:0 4px;border-radius:7px;
     background:rgba(255,255,255,.95);color:#71717a;font-size:10.5px;font-weight:800;line-height:18px;
     text-align:center;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
-    box-shadow:0 1px 3px rgba(17,17,17,.18);
-  }
+    box-shadow:0 1px 3px rgba(17,17,17,.18);font-family:var(--num)}
   .tile .t-rank.t1{background:#f59e0b;color:#fff}
   .tile .t-rank.t2{background:#a1a1aa;color:#fff}
   .tile .t-rank.t3{background:#c2703f;color:#fff}
   .tile .t-pill{
     position:absolute;right:5px;bottom:5px;z-index:2;border-radius:7px;padding:2px 5px;
     font-size:10px;font-weight:800;line-height:1.25;letter-spacing:-.02em;white-space:nowrap;
-    font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(17,17,17,.2);
-  }
+    font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(17,17,17,.2);font-family:var(--num)}
   .tile .t-pill.up{background:#dc2626;color:#fff}
   .tile .t-pill.down{background:#2563eb;color:#fff}
   .tile .t-pill.flat{background:#e4e4e7;color:#475569}
@@ -944,7 +941,7 @@
   /* ==== A안 브랜드 통합 오버라이드 ==== */
 
   .lang-switch{flex:0 0 auto;display:flex;gap:2px;background:#f4f4f6;border:1px solid #ececef;padding:3px;border-radius:999px}
-  .lang-btn{border:0;background:transparent;font-family:var(--font);font-size:11px;font-weight:800;color:#71717a;padding:5px 10px;border-radius:999px;cursor:pointer;line-height:1.1;min-width:34px;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
+  .lang-btn{border:0;background:transparent;font-family:var(--num);font-size:11px;font-weight:800;color:#71717a;padding:5px 10px;border-radius:999px;cursor:pointer;line-height:1.1;min-width:34px;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
   .lang-btn.is-active{background:#111111;color:#ffffff;box-shadow:none}
   .lang-btn:focus-visible{outline:2px solid #111111;outline-offset:1px}
   .cur-switch{background:#f4f4f6;border-color:#ececef}
@@ -1128,26 +1125,17 @@
 <div class="page-bg" aria-hidden="true"></div>
 <div class="shell">
   <nav class="qs-bar" aria-label="jpsave.com 사이트 이동" data-en-aria="jpsave.com site switcher">
-  <div class="brand-top"><a class="brand-home" href="https://jpsave.com/" aria-label="JP-SAVE 홈"><img class="brand-logo" src="/jpsave-logo.png" alt="JP-SAVE" width="28" height="28"><span class="brand-word">JP-SAVE</span></a><div class="lang-switch" role="group" aria-label="언어">
+    <div class="brand-top"><a class="brand-home" href="https://jpsave.com/" aria-label="JP-SAVE 홈"><img class="brand-logo" src="/jpsave-logo.png" alt="JP-SAVE" width="28" height="28"><span class="brand-word">JP-SAVE</span></a><div class="lang-switch" role="group" aria-label="언어">
         <button class="lang-btn is-active" id="langKo" type="button">KO</button>
         <button class="lang-btn" id="langEn" type="button">EN</button>
       </div></div>
   <div class="qs-row">
-    <a class="qs-pill" href="https://jpsave.com/" data-qs-href="https://jpsave.com/">
-        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fb923c" d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H4.5A1.5 1.5 0 0 1 3 20v-9.5z"/><path fill="#fed7aa" d="M10 15.5h4v6h-4z"/></svg></span><span class="qs-lbl" id="qsLblHome">홈</span>
-      </a>
-      <a class="qs-pill" href="https://jpsave.com/shopping/" data-qs-href="https://jpsave.com/shopping/">
-        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#60a5fa" d="M5 8h14l-1.2 12.2A1.5 1.5 0 0 1 16.3 21.5H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="qs-lbl" id="qsLblShopping">쇼핑</span>
-      </a>
-      <a class="qs-pill" href="https://jpsave.com/Japan-mounjaro-helper/" data-qs-href="https://jpsave.com/Japan-mounjaro-helper/">
-        <span class="qs-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m14.2 5.2 4.6 4.6-7.6 7.6a1.5 1.5 0 0 1-1.06.44H6.5v-3.64c0-.4.16-.78.44-1.06l7.26-7.94Z" fill="#10b981"/><path d="m16.5 3 4.5 4.5M18.8 5.2l-1.8 1.8M6.5 17.5 3 21" stroke="#047857" stroke-width="1.9" stroke-linecap="round"/><path d="m11 9.5 2 2m-4.2.7 2 2" stroke="#ecfdf5" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="qs-lbl" id="qsLblJmh">마운자로</span>
-      </a>
-      <a class="qs-pill" href="https://jpsave.com/whisky/" data-qs-href="https://jpsave.com/whisky/">
-        <span class="qs-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 4.5h6l.8 5.2c.3 2-.8 4-2.8 4.6v3.7h2.5v1.5h-7V18H11v-3.7c-2-.6-3.1-2.6-2.8-4.6L9 4.5Z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.4 10.5c0 1.8 1.4 3.3 3.6 3.3s3.6-1.5 3.6-3.3H8.4Z" fill="#f59e0b"/></svg></span><span class="qs-lbl" id="qsLblWhisky">위스키</span>
-      </a>
-      <span class="qs-pill is-active" aria-current="page">
-        <span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/><path d="M2.5 12a9.5 9.5 0 0 1 19 0z" fill="#ef4444" stroke="#1e293b" stroke-width="1.5"/><path d="M2.5 12h19" stroke="#1e293b" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><circle cx="12" cy="12" r="1.2" fill="#cbd5e1"/></svg></span><span class="qs-lbl" id="qsLblPk">포켓몬</span>
-      </span>
+    <a class="qs-pill" href="https://jpsave.com/" data-qs-href="https://jpsave.com/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/home.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl" id="qsLblHome">홈</span></span><i class="qs-mark" aria-hidden="true"></i></a>
+    <a class="qs-pill" href="https://jpsave.com/shopping/" data-qs-href="https://jpsave.com/shopping/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/shopping.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl" id="qsLblShopping">쇼핑</span></span><i class="qs-mark" aria-hidden="true"></i></a>
+    <a class="qs-pill" href="https://jpsave.com/Japan-mounjaro-helper/" data-qs-href="https://jpsave.com/Japan-mounjaro-helper/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/mounjaro.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl" id="qsLblJmh">마운자로</span></span><i class="qs-mark" aria-hidden="true"></i></a>
+    <a class="qs-pill" href="https://jpsave.com/whisky/" data-qs-href="https://jpsave.com/whisky/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/whisky.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl" id="qsLblWhisky">위스키</span></span><i class="qs-mark" aria-hidden="true"></i></a>
+    <span class="qs-pill is-active" aria-current="page"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/pokemon.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl" id="qsLblPk">포켓몬</span></span><i class="qs-mark" aria-hidden="true"></i></span>
+    <a class="qs-pill" href="https://jpsave.com/luxury/" data-qs-href="https://jpsave.com/luxury/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/luxury.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl" id="qsLblLux">명품·시계</span><i class="qs-dot" aria-hidden="true"></i></span><i class="qs-mark" aria-hidden="true"></i></a>
   </div>
 </nav>
   <header class="app-header">
@@ -1465,7 +1453,7 @@
     ko: {
       brandTitle: '포켓몬 카드샵 절약 도우미',
       pillHome: 'jpsave.com 홈',
-      qsHome: '홈', qsJmh: '마운자로', qsPk: '포켓몬', qsWhisky: '위스키', qsShopping: '쇼핑',
+      qsHome: '홈', qsJmh: '마운자로', qsPk: '포켓몬', qsWhisky: '위스키', qsShopping: '쇼핑', qsLux: '명품·시계',
       crossKicker: '다음에 도움이 되는 도구 · jpsave.com',
       crossTitle: '일본 여행 다른 도우미 3곳',
       heroK: "Today's Movers",
@@ -1574,7 +1562,7 @@
     en: {
       brandTitle: 'Japan Pokémon Card Shop Helper',
       pillHome: 'jpsave.com',
-      qsHome: 'Home', qsJmh: 'Mounjaro', qsPk: 'Cards', qsWhisky: 'Whisky', qsShopping: 'Shop',
+      qsHome: 'Home', qsJmh: 'Mounjaro', qsPk: 'Pokémon', qsWhisky: 'Whisky', qsShopping: 'Shopping', qsLux: 'Luxury',
       crossKicker: 'MORE JPSAVE TOOLS',
       crossTitle: 'Other Japan travel helpers',
       heroK: "Today's Movers",
@@ -1697,7 +1685,7 @@
   function t(k) { var v = T[state.lang][k]; return v === undefined ? (T.ko[k] || k) : v; }
   /* 상단 퀵 스위처 — KO/EN 문구와 ?lang= 을 맞춘다 */
   function syncQs(lang) {
-    var map = { qsLblHome: 'qsHome', qsLblJmh: 'qsJmh', qsLblPk: 'qsPk', qsLblWhisky: 'qsWhisky', qsLblShopping: 'qsShopping' };
+    var map = { qsLblHome: 'qsHome', qsLblJmh: 'qsJmh', qsLblPk: 'qsPk', qsLblWhisky: 'qsWhisky', qsLblShopping: 'qsShopping', qsLblLux: 'qsLux' };
     Object.keys(map).forEach(function (id) { var e = $(id); if (e) e.textContent = t(map[id]); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-qs-href]'), function (a) {
       var base = a.getAttribute('data-qs-href');

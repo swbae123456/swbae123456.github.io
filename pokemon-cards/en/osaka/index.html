@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
@@ -37,7 +42,8 @@
   --bg:#f7f7f8;--card:#fff;--ink:#111111;--ink-2:#3f3f46;--muted:#71717a;
   --line:#e4e4e7;--line-2:#f4f4f5;--brand:#111111;--brand-2:#111111;--brand-soft:#f4f4f5;
   --radius:14px;--shadow:0 1px 2px rgba(17,17,17,.04);
-  --font:'PretendardQS','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,'Segoe UI',Roboto,sans-serif;
+  --font:'Pretendard Variable',Pretendard,'Plus Jakarta Sans',system-ui,sans-serif;
+  --num:'Plus Jakarta Sans','Pretendard Variable',Pretendard,system-ui,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -45,45 +51,43 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15p
 a{color:var(--brand-2);text-decoration:none}
 .shell{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:30px}
 @media(min-width:620px){body{background:#ececee}.shell{box-shadow:0 0 0 1px rgba(17,17,17,.05),0 18px 60px rgba(17,17,17,.10)}}
-/* 상단 고정 브랜드 헤더 + 숏컷 타일 — A안 모던 에디토리얼 라이트 */
+/* 상단 고정 브랜드 헤더 + 크림식 누끼 숏컷 바 — A안 모던 에디토리얼 라이트 */
 .qs-bar{
   position:sticky;top:0;z-index:34;
   background:#ffffff;
   border-bottom:1px solid #ebebee;
-  padding:calc(10px + env(safe-area-inset-top)) 14px 9px;
-  font-family:'PretendardQS','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+  padding:calc(10px + env(safe-area-inset-top)) 0 0;
+  font-family:var(--font);
   -webkit-font-smoothing:antialiased;
 }
-.brand-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 9px}
+.brand-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 auto 6px;padding:0 16px}
 .brand-top .brand-home{display:inline-flex;align-items:center;gap:7px;min-width:0;text-decoration:none;color:#111111}
 .brand-top .brand-logo{width:28px;height:28px;border-radius:50%;object-fit:contain;display:block;flex:0 0 auto}.brand-stamp{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e11d48;color:#ffffff;font-size:13px;font-weight:900;line-height:1;letter-spacing:0;flex:0 0 auto}
-.brand-top .brand-word{font-size:17px;font-weight:900;letter-spacing:-.04em;color:#111111;line-height:1;white-space:nowrap}
+.brand-top .brand-word{font-family:var(--num);font-size:17px;font-weight:800;letter-spacing:-.04em;color:#111111;line-height:1;white-space:nowrap}
 .brand-top .brand-home:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:6px}
 .qs-row{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:start;
+  display:flex;align-items:flex-start;gap:0;padding:0 2px 9px;
 }
 .qs-pill{
-  display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;
-  padding:0;border:0;background:none;text-decoration:none;
-  font-family:inherit;font-size:11px;font-weight:600;line-height:13px;
-  letter-spacing:-.02em;color:#71717a;white-space:nowrap;
+  flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;
+  padding:0;border:0;background:none;text-decoration:none;position:relative;
+  font-family:inherit;font-size:11.5px;font-weight:500;line-height:14px;
+  letter-spacing:-.3px;color:#666666;white-space:nowrap;
   -webkit-tap-highlight-color:transparent;transition:color .15s;
 }
 .qs-ico{
-  width:42px;height:42px;border-radius:13px;flex:0 0 auto;
-  display:flex;align-items:center;justify-content:center;
-  background:#f4f4f6;border:1px solid rgba(0,0,0,.04);
-  transition:transform .12s,background .15s,border-color .15s,box-shadow .15s;
+  width:52px;height:52px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  background:transparent;border:0;border-radius:0;transition:transform .12s;
 }
-.qs-ico svg{width:22px;height:22px;display:block}
+.qs-ico img{display:block;width:100%;height:100%;object-fit:contain;background:#ffffff;border-radius:0}
+.qs-lblwrap{display:inline-flex;align-items:flex-start;gap:2px;max-width:100%;min-width:0;margin-top:1px}
 .qs-lbl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qs-dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#e0354b;margin-top:2px}
+.qs-mark{display:block;width:16px;height:3px;border-radius:2px;background:transparent;margin-top:3px}
 .qs-pill:active .qs-ico{transform:scale(.94)}
 .qs-pill:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:6px}
 .qs-pill.is-active{color:#111111;font-weight:800}
-.qs-pill.is-active .qs-ico{
-  background:#111111;border:1px solid #111111;
-  box-shadow:0 4px 12px rgba(0,0,0,.14);
-}
+.qs-pill.is-active .qs-mark{background:#c9a24d}
 .head{padding:14px 16px 10px}
 .brand{display:flex;align-items:center;gap:11px}
 .logo{width:42px;height:42px;border-radius:12px;flex:0 0 auto;display:block;object-fit:contain;background:#fff;border:1px solid #e4e4e7;box-shadow:0 1px 2px rgba(17,17,17,.04);padding:2px}
@@ -108,7 +112,7 @@ main{padding:10px 14px 0}
 .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
 .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:7px 8px 8px;min-width:0}
 .stat span{display:block;font-size:10.5px;font-weight:600;color:#a1a1aa;line-height:1.3}
-.stat strong{display:block;margin-top:3px;font-size:16px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat strong{display:block;margin-top:3px;font-size:16px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums;font-family:var(--num)}
 .lead{margin:12px 2px 0;font-size:13px;line-height:1.74;color:var(--ink-2)}
 .points{margin:8px 2px 0;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;line-height:1.45}
 h3.sec{margin:24px 2px 9px;font-size:16.5px;letter-spacing:-.035em;font-weight:800;display:flex;align-items:baseline;gap:7px}
@@ -132,14 +136,14 @@ dl.kv div{display:grid;grid-template-columns:64px 1fr;gap:8px;font-size:12px;lin
 dl.kv dt{color:var(--muted);font-weight:700;font-size:10.5px;padding-top:2px}
 dl.kv dd{margin:0;color:var(--ink-2)}
 .btl{display:flex;flex-wrap:wrap;gap:4px}
-.btl span{font-size:10.5px;font-weight:700;background:#f8fafb;border:1px solid var(--line);border-radius:8px;padding:3px 7px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.btl span{font-size:10.5px;font-weight:700;background:#f8fafb;border:1px solid var(--line);border-radius:8px;padding:3px 7px;color:var(--ink-2);font-variant-numeric:tabular-nums;font-family:var(--num)}
 .s-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;padding:0 13px;border-radius:11px;font-size:12px;font-weight:700;letter-spacing:-.02em;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
 .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
 .btn svg{width:13px;height:13px;flex:0 0 auto}
 .applink{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:11px;font-weight:700;color:var(--brand-2)}
 .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
-table.cmp{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+table.cmp{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums;font-family:var(--num)}
 table.cmp th,table.cmp td{padding:9px 8px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap}
 table.cmp thead th{font-size:10px;color:var(--muted);font-weight:700;background:#f8fafb}
 table.cmp th:first-child,table.cmp td:first-child{text-align:left;position:sticky;left:0;background:#fff;font-weight:700;color:var(--ink);min-width:132px;box-shadow:1px 0 0 var(--line-2);white-space:normal}
@@ -202,7 +206,7 @@ table.cmp td.lo{font-weight:800;color:#15803d}
 </head>
 <body>
 <div class="shell">
-<nav class="qs-bar" aria-label="jpsave.com site switcher"><div class="brand-top"><a class="brand-home" href="/en/" aria-label="JP-SAVE Home"><img class="brand-logo" src="/jpsave-logo.png" alt="JP-SAVE" width="28" height="28"><span class="brand-word">JP-SAVE</span></a><div class="lang-switch" role="group" aria-label="Language"><a class="lang-btn" href="https://jpsave.com/pokemon-cards/osaka/" hreflang="ko">한국어</a><a class="lang-btn is-active" href="https://jpsave.com/pokemon-cards/en/osaka/" hreflang="en">EN</a></div></div><div class="qs-row"><a class="qs-pill" href="https://jpsave.com/en/"><span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fb923c" d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H4.5A1.5 1.5 0 0 1 3 20v-9.5z"/><path fill="#fed7aa" d="M10 15.5h4v6h-4z"/></svg></span><span class="qs-lbl">Home</span></a><a class="qs-pill" href="https://jpsave.com/shopping/en/"><span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#60a5fa" d="M5 8h14l-1.2 12.2A1.5 1.5 0 0 1 16.3 21.5H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="qs-lbl">Shop</span></a><a class="qs-pill" href="https://jpsave.com/Japan-mounjaro-helper/en/"><span class="qs-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m14.2 5.2 4.6 4.6-7.6 7.6a1.5 1.5 0 0 1-1.06.44H6.5v-3.64c0-.4.16-.78.44-1.06l7.26-7.94Z" fill="#10b981"/><path d="m16.5 3 4.5 4.5M18.8 5.2l-1.8 1.8M6.5 17.5 3 21" stroke="#047857" stroke-width="1.9" stroke-linecap="round"/><path d="m11 9.5 2 2m-4.2.7 2 2" stroke="#ecfdf5" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="qs-lbl">Mounjaro</span></a><a class="qs-pill" href="https://jpsave.com/whisky/en/"><span class="qs-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 4.5h6l.8 5.2c.3 2-.8 4-2.8 4.6v3.7h2.5v1.5h-7V18H11v-3.7c-2-.6-3.1-2.6-2.8-4.6L9 4.5Z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.4 10.5c0 1.8 1.4 3.3 3.6 3.3s3.6-1.5 3.6-3.3H8.4Z" fill="#f59e0b"/></svg></span><span class="qs-lbl">Whisky</span></a><span class="qs-pill is-active" aria-current="page"><span class="qs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/><path d="M2.5 12a9.5 9.5 0 0 1 19 0z" fill="#ef4444" stroke="#1e293b" stroke-width="1.5"/><path d="M2.5 12h19" stroke="#1e293b" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><circle cx="12" cy="12" r="1.2" fill="#cbd5e1"/></svg></span><span class="qs-lbl">Cards</span></span></div></nav>
+<nav class="qs-bar" aria-label="jpsave.com site switcher"><div class="brand-top"><a class="brand-home" href="/en/" aria-label="JP-SAVE Home"><img class="brand-logo" src="/jpsave-logo.png" alt="JP-SAVE" width="28" height="28"><span class="brand-word">JP-SAVE</span></a><div class="lang-switch" role="group" aria-label="Language"><a class="lang-btn" href="https://jpsave.com/pokemon-cards/osaka/" hreflang="ko">한국어</a><a class="lang-btn is-active" href="https://jpsave.com/pokemon-cards/en/osaka/" hreflang="en">EN</a></div></div><div class="qs-row"><a class="qs-pill" href="https://jpsave.com/en/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/home.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl">Home</span></span><i class="qs-mark" aria-hidden="true"></i></a><a class="qs-pill" href="https://jpsave.com/shopping/en/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/shopping.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl">Shopping</span></span><i class="qs-mark" aria-hidden="true"></i></a><a class="qs-pill" href="https://jpsave.com/Japan-mounjaro-helper/en/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/mounjaro.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl">Mounjaro</span></span><i class="qs-mark" aria-hidden="true"></i></a><a class="qs-pill" href="https://jpsave.com/whisky/en/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/whisky.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl">Whisky</span></span><i class="qs-mark" aria-hidden="true"></i></a><span class="qs-pill is-active" aria-current="page"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/pokemon.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl">Pokémon</span></span><i class="qs-mark" aria-hidden="true"></i></span><a class="qs-pill" href="https://jpsave.com/luxury/en/"><span class="qs-ico" aria-hidden="true"><img src="/img/nav/luxury.png" alt="" width="52" height="52" decoding="async"></span><span class="qs-lblwrap"><span class="qs-lbl">Luxury</span><i class="qs-dot" aria-hidden="true"></i></span><i class="qs-mark" aria-hidden="true"></i></a></div></nav>
 <header class="head">
   <div class="brand">
     <img class="logo" src="/pokemon-cards/icon.svg" alt="" width="42" height="42" loading="eager" decoding="async">
@@ -213,7 +217,7 @@ table.cmp td.lo{font-weight:800;color:#15803d}
   </div>
   <div class="meta-row">
     <a class="pill brand" href="/pokemon-cards/en/">Japan Pokémon Card Shop Visit Helper</a>
-    <span class="verified">Prices 2026-12-22</span>
+    <span class="verified">Prices 2026-12-25</span>
   </div>
 </header>
 <nav class="crumb" aria-label="Breadcrumb">
@@ -269,12 +273,12 @@ table.cmp td.lo{font-weight:800;color:#15803d}
       <div class="s-acts"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=magi%20%E5%A4%A7%E9%98%AA%E3%82%AA%E3%82%BF%E3%83%AD%E3%83%BC%E3%83%89%E5%BA%97&amp;query_place_id=ChIJX_XcPcnnAGARdR3rivtrLos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Map</a><a class="btn" href="https://cardshopmagi.com/shop/magi-osaka-otaroad/" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>Website</a></div>
     </article>
 
-  <h3 class="sec">Card prices in the set <small>snapshot 2026-12-22</small></h3>
+  <h3 class="sec">Card prices in the set <small>snapshot 2026-12-25</small></h3>
   <div class="tbl-wrap"><table class="cmp">
     <thead><tr><th scope="col">Card</th><th scope="col">Ungraded</th><th scope="col">PSA 10</th></tr></thead>
-    <tbody><tr><th scope="row">Charizard<em>Skyridge #146</em></th><td>US$4,132<em>₩5.51M</em></td><td>US$127,747<em>₩170M</em></td></tr><tr><th scope="row">Gengar<em>Skyridge #H09</em></th><td>US$3,247<em>₩4.33M</em></td><td>US$128,100<em>₩171M</em></td></tr><tr><th scope="row">Umbreon<em>Skyridge #H30</em></th><td>US$2,200<em>₩2.93M</em></td><td>US$98,851<em>₩132M</em></td></tr><tr><th scope="row">Umbreon VMAX<em>Evolving Skies #215</em></th><td>US$1,550<em>₩2.07M</em></td><td>US$3,325<em>₩4.43M</em></td></tr><tr><th scope="row">Ho-oh<em>Skyridge #149</em></th><td>US$1,336<em>₩1.78M</em></td><td>US$28,841<em>₩38.45M</em></td></tr><tr><th scope="row">Celebi<em>Skyridge #145</em></th><td>US$1,100<em>₩1.47M</em></td><td>US$27,006<em>₩36.00M</em></td></tr></tbody>
+    <tbody><tr><th scope="row">Charizard<em>Skyridge #146</em></th><td>US$3,875<em>₩5.17M</em></td><td>US$111,020<em>₩148M</em></td></tr><tr><th scope="row">Gengar<em>Skyridge #H09</em></th><td>US$3,307<em>₩4.41M</em></td><td>US$128,100<em>₩171M</em></td></tr><tr><th scope="row">Umbreon<em>Skyridge #H30</em></th><td>US$2,200<em>₩2.94M</em></td><td>US$91,300<em>₩122M</em></td></tr><tr><th scope="row">Umbreon VMAX<em>Evolving Skies #215</em></th><td>US$1,712<em>₩2.29M</em></td><td>US$3,342<em>₩4.46M</em></td></tr><tr><th scope="row">Shining Charizard<em>Neo Destiny #107</em></th><td>US$1,485<em>₩1.98M</em></td><td>US$21,258<em>₩28.37M</em></td></tr><tr><th scope="row">Ho-oh<em>Skyridge #149</em></th><td>US$1,336<em>₩1.78M</em></td><td>US$28,789<em>₩38.42M</em></td></tr></tbody>
   </table></div>
-  <p class="tbl-note">A snapshot of TCGdex (TCGplayer market) and PriceCharting (ungraded, PSA 10) published values, refreshed 2026-12-22 09:00 KST. Figures are in USD; the won figure is converted at that day’s rate for reference. Shops and actual sales can differ. <a href="/pokemon-cards/en/?tab=rank">Full set-by-set ranking</a></p>
+  <p class="tbl-note">A snapshot of TCGdex (TCGplayer market) and PriceCharting (ungraded, PSA 10) published values, refreshed 2026-12-25 09:00 KST. Figures are in USD; the won figure is converted at that day’s rate for reference. Shops and actual sales can differ. <a href="/pokemon-cards/en/?tab=rank">Full set-by-set ranking</a></p>
 
   <h3 class="sec">Osaka before you go <small>oripa · PSA · raw</small></h3>
   <div class="box"><ul><li>CardeX Osaka Nipponbashi carries PSA-graded cards and opens 12:00–22:00 — start here for graded stock.</li><li>magi Osaka Ota-road closes at 19:30, the earliest of the four; a late stop will find it shut.</li><li>Hobby Station Nipponbashi head shop is the furthest at 10 minutes on foot — leave it for last on a Nippombashi loop.</li><li>Arashi Nipponbashi runs 12:00–22:00 on weekdays and 10:00–22:00 at weekends; a weekend morning is the quietest.</li></ul></div>
@@ -298,7 +302,7 @@ table.cmp td.lo{font-weight:800;color:#15803d}
   <div class="xt-grid"><a class="xt-card" href="/shopping/en/osaka/"><span class="xt-ico" aria-hidden="true">🛒</span><b>Osaka Shop</b><em>shops, prices, tax-free</em></a><a class="xt-card" href="/Japan-mounjaro-helper/en/osaka/"><span class="xt-ico" aria-hidden="true">💉</span><b>Osaka Mounjaro</b><em>clinic prices, fees</em></a><a class="xt-card" href="/whisky/en/osaka/"><span class="xt-ico" aria-hidden="true">🥃</span><b>Osaka Whisky</b><em>shops, 2 L / US$400</em></a></div>
   <a class="xt-all" href="/guides/en/" aria-label="All city guides">All city guides · 24 pages →</a>
 </nav>
-  <p class="foot">Sources: Google Maps locations and hours (2026-11-28); shop official pages; TCGdex and PriceCharting published prices (2026-12-22); ExchangeRate-API rates. An information helper — it does not sell or broker.<br><a href="/about/">About</a> · <a href="/terms/">Terms of use</a> · <a href="/privacy/">Privacy policy &amp; disclaimer</a> · <a href="/guides/">Guides</a></p>
+  <p class="foot">Sources: Google Maps locations and hours (2026-11-28); shop official pages; TCGdex and PriceCharting published prices (2026-12-25); ExchangeRate-API rates. An information helper — it does not sell or broker.<br><a href="/about/">About</a> · <a href="/terms/">Terms of use</a> · <a href="/privacy/">Privacy policy &amp; disclaimer</a> · <a href="/guides/">Guides</a></p>
 </main>
 </div>
 </body>
