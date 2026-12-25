@@ -667,7 +667,9 @@
   /* shops */
   .shop-rows{display:flex;flex-direction:column;gap:8px}
   .shop{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px 11px;box-shadow:0 1px 2px rgba(17,17,17,.03)}
-  .shop-top{display:flex;align-items:flex-start;gap:8px}
+  .shop-top{display:flex;align-items:flex-start;gap:10px}
+  /* 카드숍 외관 실사 썸네일 — 카드 상단 좌측 84×62 라운드 */
+  .shop-thumb{flex:0 0 auto;width:84px;height:62px;object-fit:cover;border-radius:10px;border:1px solid #ece6d8;background:#f4f4f5;display:block}
   .shop-name{flex:1 1 auto;min-width:0}
   .shop-name b{display:block;font-size:14px;font-weight:800;letter-spacing:-.03em;line-height:1.28}
   .shop-name .ja{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:2px;word-break:break-all;line-height:1.45}
@@ -1399,6 +1401,8 @@
       <p id="footSources"></p>
       <p id="footDisclaimer"></p>
       <p id="footPrivacy"></p>
+      <!-- 매장 외관 사진 출처: research/jpsave-pokemon/store-photos/manifest.json. Wikimedia Commons 1장(#3 cardlabo_akiba — 秋葉原ラジオ会館 건물 외관, CC BY 2.0, Stephen Kelly, 크롭·축소) + Google 지도 매장 리스팅 사진 22장(#9 hbst_machida는 같은 건물 임차인 리스팅 사진) -->
+      <p id="footPhotos"><span data-en-tx="Shop photos:">매장 외관 사진:</span> <a href="https://commons.wikimedia.org/wiki/File:Akihabara_Radio_Kaikan_Shopping_Building_(53416976349).jpg" target="_blank" rel="noopener">Wikimedia Commons</a> <span data-en-tx="1 — Akihabara Radio Kaikan building exterior (Card Labo Akihabara is on 9F; CC BY 2.0, Stephen Kelly; cropped and resized)">1장 — 카드라보 아키하바라점이 입점한 秋葉原ラジオ会館 건물 외관(CC BY 2.0, Stephen Kelly · 크롭·축소)</span> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> <span data-en-tx="· 22 Google Maps store listing photos, © the original uploaders (Hobby Station Machida: photo from a same-building tenant listing)">· Google 지도 매장 리스팅 사진 22장, © 원 업로더(호비스테이션 마치다점은 같은 건물 임차인 리스팅 사진)</span></p>
       <p><a href="/">jpsave.com</a> · <a href="/Japan-mounjaro-helper/" id="footJmhLink">일본 마운자로 절약 도우미</a> · <a href="/guides/" data-en-tx="All 24 city guides">도시별 가이드</a></p>
       <p><a href="/about/" data-en-tx="About">소개</a> · <a href="/terms/" data-en-tx="Terms of use">이용약관</a> · <a href="/privacy/" id="footPolicy">개인정보처리방침 · 면책</a> · <a href="/guides/" data-en-tx="Guides">가이드</a></p>
     </footer>
@@ -2486,8 +2490,9 @@
       var tags = s.tags.map(function (k) {
         return '<span class="t-' + k + '">' + esc(TAGLBL[k][state.lang]) + '</span>';
       }).join('');
+      var thumb = '<img class="shop-thumb" src="/pokemon-cards/img/stores/' + esc(s.id) + '.webp" alt="" width="84" height="62" loading="lazy" decoding="async">';
       return '<article class="shop">' +
-        '<div class="shop-top"><div class="shop-name"><b>' + esc(state.lang === 'en' ? s.ja : s.ko) + '</b>' + (state.lang === 'en' ? '' : '<span class="ja">' + esc(s.ja) + '</span>') + '</div>' +
+        '<div class="shop-top">' + thumb + '<div class="shop-name"><b>' + esc(state.lang === 'en' ? s.ja : s.ko) + '</b>' + (state.lang === 'en' ? '' : '<span class="ja">' + esc(s.ja) + '</span>') + '</div>' +
         '<span class="citytag">' + esc(CITY[s.city][state.lang]) + '</span></div>' +
         '<p class="shop-loc">' + esc(s.area[state.lang]) + '<span class="dot">·</span>' + esc(s.st[state.lang]) + ' ' + esc(t('walk')(s.walk)) + '</p>' +
         '<div class="shop-tags">' + tags + '</div>' +
