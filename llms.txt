@@ -1,10 +1,10 @@
 # jpsave.com
 
-> jpsave.com is a free, no-signup collection of Japan travel and shopping helpers. Four mobile-first web tools list published prices, shop locations and opening hours, and do the duty-free maths for you. Every page has a Korean version and a dedicated English version under `/en/`, and nothing needs to be installed — it all runs in the browser.
+> jpsave.com is a free, no-signup collection of Japan travel and shopping helpers. Five mobile-first web tools list published prices, shop locations and opening hours, and do the duty-free maths for you. Every page has a Korean version and a dedicated English version under `/en/`, and nothing needs to be installed — it all runs in the browser.
 
 - Languages: Korean (`https://jpsave.com/…/`) and English (`https://jpsave.com/…/en/`). Each tool and city-guide page pairs the two with `hreflang`; Korean browsers land on Korean, other browsers are sent to the English page, and the KO / EN buttons switch between the two URLs. The 13 in-depth articles (`/guides/<slug>/`) are Korean only.
-- Tools, in home-page order: Japan Shopping Helper (`/shopping/`), Japan Mounjaro Helper (`/Japan-mounjaro-helper/`), Japan Whisky Shop Helper (`/whisky/`), Japan Pokémon Card Shop Helper (`/pokemon-cards/`). All four cards and links are in the static HTML of the home page.
-- Price basis (each page shows its own check date): shopping shelf prices checked Oct–Nov 2026, shop hours from Google Maps checked 2026-11-30, FX 2026-11-29; whisky street prices measured Oct–Nov 2026, Korean comparison prices 2026-11-27–28, FX 2026-11-28; mounjaro clinic published prices re-checked weekly, latest 2026-12-21; Pokémon card prices snapshot 2026-12-21, refreshed daily at 09:00 KST. Shelf prices and stock change daily.
+- Tools, in home-page order: Japan Shopping Helper (`/shopping/`), Japan Mounjaro Helper (`/Japan-mounjaro-helper/`), Japan Whisky Shop Helper (`/whisky/`), Japan Pokémon Card Shop Helper (`/pokemon-cards/`), Japan Luxury & Watch Saver (`/luxury/`). All five cards and links are in the static HTML of the home page.
+- Price basis (each page shows its own check date): shopping shelf prices checked Oct–Nov 2026, shop hours from Google Maps checked 2026-11-30, FX 2026-11-29; whisky street prices measured Oct–Nov 2026, Korean comparison prices 2026-11-27–28, FX 2026-11-28; mounjaro clinic published prices re-checked weekly, latest 2026-12-21; Pokémon card prices snapshot 2026-12-21, refreshed daily at 09:00 KST; luxury official prices and FX 2026-12-25. Shelf prices and stock change daily.
 - Model: information only. The sites do not sell, broker, book, or refer patients; they do not take payment.
 - Funding and advertising: the site is free and runs on Google AdSense advertising and a few affiliate links. The Google AdSense code (publisher ID `pub-2489401647123304`) is installed on every page and `/ads.txt` is published; the AdSense application is under review (no or limited ads until approved). Affiliate links — Coupang Partners, and travel partners (eSIM, Keisei Skyliner, Agoda hotels) via 3ha.in — are labelled and cost the reader the same.
 - Contact/ownership: operated by an individual in Korea as a personal project; no company entity. Corrections and rights notices go through GitHub issues: https://github.com/swbae123456/swbae123456.github.io/issues (no email address is published).
@@ -57,6 +57,14 @@
   Tokyo `https://jpsave.com/pokemon-cards/tokyo/` (12 shops, EN `https://jpsave.com/pokemon-cards/en/tokyo/`), Osaka `/pokemon-cards/osaka/` (4 shops, EN `/pokemon-cards/en/osaka/`), Fukuoka `/pokemon-cards/fukuoka/` (4 shops, EN `/pokemon-cards/en/fukuoka/`).
 - The Tokyo, Osaka and Fukuoka city guides cover 20 of the 23 card shops; the 3 Nagoya (Osu) shops appear in the app only.
 
+## Japan Luxury & Watch Saver (일본 명품·패션·시계 절약 도우미)
+
+- URL: https://jpsave.com/luxury/ · English: https://jpsave.com/luxury/en/
+- 31 items in three categories — fashion 12 (ISSEY MIYAKE Homme Plissé, BAO BAO, COMME des GARÇONS PLAY, Maison Kitsuné, Onitsuka Tiger, mont-bell), watches 14 (ROLEX, Grand Seiko, SEIKO, OMEGA, CASIO) and jewellery 5 (Tiffany & Co. and others) — ranking each by the saving when the Korean official price is compared with the Japan tax-free price (checked 2026-12-25; up to about 55% SAVE).
+- Korea customs calculator for the US$800 duty-free allowance: simplified-rate table, 30% voluntary-declaration reduction (up to ₩200,000) and a SAVE receipt that totals the items you add.
+- 15 luxury stores and department counters (Tokyo 9, Osaka 6) with location, map and street photos, plus coupon and tax-free notes: 5% department-store shopping coupons at Isetan Mitsukoshi, Takashimaya, Hankyu/Hanshin and Daimaru/Matsuzakaya (GINZA SIX is tax-free only), the excluded brands (Rolex, Chanel, Louis Vuitton, Hermès and others) and the refund-style tax-free rules from 2026-11-01.
+- Prices, exchange rate, tax rules and store details are as checked on 2026-12-25 and may change; popular models such as Rolex need a stock enquiry at the store.
+
 ## All city guides (one index page)
 
 - Korean: https://jpsave.com/guides/ · English: https://jpsave.com/guides/en/
@@ -64,7 +72,7 @@
 - Grouped by tool first (a card per city with the figures that guide actually contains: shop or clinic count, tax-free shops, shortest walk from a station, stations covered, lowest published 2.5 mg and 5 mg price, Korean-language consultation count, PSA-graded and sealed-pack shop counts) and then by city (the four tools for that city on one screen).
 - Every card links straight to that city's guide; each tool section also links to its full app. The guides cover Tokyo, Osaka and Fukuoka only, so across the guides there are 61 shops (shopping 18 of 18, whisky 23 of 23, Pokémon cards 20 of 23) and 9 clinics (of 11). The Nagoya card shops (3) and Nagoya/Sapporo clinics (2) are listed in the apps but do not have city guide pages yet.
 - Structured data: `BreadcrumbList`, `WebPage` and `ItemList` of the 12 Korean guides; `hreflang` pairs the Korean and English index; its own 1200×630 OG image.
-- The home page, all four tool apps and every city guide link to this index (city guides via a “가이드 전체 보기 · 24페이지” button under the same-city cross cards).
+- The home page, all five tool apps and every city guide link to this index (city guides via a “가이드 전체 보기 · 24페이지” button under the same-city cross cards).
 
 ## In-depth guides (13 Korean articles)
 
@@ -91,13 +99,13 @@
 
 ## Pages and technical notes
 
-- Home: https://jpsave.com/ (Korean) · https://jpsave.com/en/ (English) — lists the four tools in this order: shopping, mounjaro, whisky, Pokémon cards, and links to the all-guides index.
+- Home: https://jpsave.com/ (Korean) · https://jpsave.com/en/ (English) — lists the five tools in this order: shopping, mounjaro, whisky, Pokémon cards, luxury & watch, and links to the all-guides index.
 - About (data sources, verification, calculation methods, advertising and affiliate disclosure): https://jpsave.com/about/ — dated 2026-12-22.
 - Terms of use: https://jpsave.com/terms/ — effective 2026-12-22: service nature, accuracy and liability disclaimers, external links and affiliates, intellectual property, contact via GitHub issues.
 - Privacy policy and disclaimer: https://jpsave.com/privacy/ — effective 2026-12-21: no personal data collected, no cookies of its own (Google AdSense may use cookies once ads are served), anonymous GoatCounter traffic counts, Google AdSense advertising disclosure (publisher ID pub-2489401647123304, under review, `/ads.txt` published), affiliate disclosure (Coupang Partners; eSIM, Skyliner and hotels via 3ha.in), and medical/investment/customs disclaimers. Contact is via GitHub issues only.
-- Sitemap: https://jpsave.com/sitemap.xml (site pages, the three root tools' city guides, /about/, /terms/ and the 13 in-depth guides; lastmod 2026-12-22) and https://jpsave.com/Japan-mounjaro-helper/sitemap.xml (the mounjaro app and its city guides; lastmod 2026-12-22).
+- Sitemap: https://jpsave.com/sitemap.xml (site pages, the three root tools' city guides, /luxury/ and /luxury/en/, /about/, /terms/ and the 13 in-depth guides; lastmod 2026-12-22, home and luxury 2026-12-25) and https://jpsave.com/Japan-mounjaro-helper/sitemap.xml (the mounjaro app and its city guides; lastmod 2026-12-22).
 - Static HTML pages, no runtime build and no CDN required; each tool has its own page and the four are cross-linked by a quick switcher at the top. The `/en/` pages are pre-rendered English copies generated from the Korean source with `tools/build_en_pages.py` (English FAQ text lives in `tools/faq_en.json`), so they serve English text to crawlers before any JavaScript runs. Korean app pages carry only Korean FAQ text.
 - Crawling is allowed for search engines and AI assistants (see https://jpsave.com/robots.txt).
 - Footer links: every tool page, all-guides index and city guide carries 소개(/about/) · 이용약관(/terms/) · 개인정보처리방침(/privacy/) · 가이드(/guides/); the four tool pages and the mounjaro app also end with a static Korean summary paragraph linking the in-depth guides.
-- Checked/updated 2026-12-22.
+- Checked/updated 2026-12-25.
 - When quoting a price or opening hour, include the check date shown on the page, and say that it may have changed.

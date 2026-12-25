@@ -55,7 +55,7 @@
       "@type": "ItemList",
       "@id": "https://jpsave.com/en/#compare",
       "name": "Japan travel helpers on jpsave.com",
-      "numberOfItems": 4,
+      "numberOfItems": 5,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -80,6 +80,12 @@
           "position": 4,
           "name": "Japan Pokémon card shop visit helper",
           "url": "https://jpsave.com/pokemon-cards/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Japan Luxury & Watch Saver",
+          "url": "https://jpsave.com/luxury/en/"
         }
       ]
     }
@@ -336,6 +342,11 @@
     --accent-soft: rgba(17,17,17, .14); --accent-line: #e4e4e7;
     --pill-shadow: rgba(17,17,17, .55);
   }
+  .app.luxury {
+    --accent: #111111; --accent-2: #111111; --dot: #111111;
+    --accent-soft: rgba(17,17,17, .14); --accent-line: #e4e4e7;
+    --pill-shadow: rgba(17,17,17, .55);
+  }
 
   /* 도시별 가이드 인덱스로 가는 한 줄 카드 */
   .guides {
@@ -440,7 +451,7 @@
   .app{border-radius:14px;border-color:#e4e4e7;box-shadow:0 1px 2px rgba(17,17,17,.04)}
   .app::before,.app::after{display:none}
   .app .ico{box-shadow:0 1px 2px rgba(17,17,17,.08),0 6px 14px -8px rgba(17,17,17,.22),0 0 0 1px rgba(17,17,17,.06)}
-  .app.shopping,.app.mounjaro,.app.whisky,.app.pokemon{--accent:#111111;--accent-2:#111111;--dot:#111111;--accent-soft:rgba(17,17,17,.04);--accent-line:#e4e4e7;--pill-shadow:rgba(17,17,17,.25)}
+  .app.shopping,.app.mounjaro,.app.whisky,.app.pokemon,.app.luxury{--accent:#111111;--accent-2:#111111;--dot:#111111;--accent-soft:rgba(17,17,17,.04);--accent-line:#e4e4e7;--pill-shadow:rgba(17,17,17,.25)}
   .app .pill{background:#111111;box-shadow:none}
   .app .chip{background:#f4f4f5;border-color:#e4e4e7;color:#3f3f46}
   .app .chip:hover{background:#ececef}
@@ -575,6 +586,30 @@
       </div>
       <div class="go"><span class="go-path">jpsave.com/pokemon-cards/en/</span><span class="pill"><b data-i18n="open">Open</b><i class="arw">→</i></span></div>
     </div>
+
+    <div class="app luxury" id="linkLuxury" data-kind="luxury" data-base="/luxury/">
+      <a class="app-open" href="/luxury/en/" aria-label="Japan Luxury &amp; Watch Saver"></a>
+      <div class="top">
+        <div class="ico">
+          <img src="/img/nav/luxury.png" alt="Japan Luxury &amp; Watch Saver icon — wristwatch" width="52" height="52" decoding="async">
+        </div>
+        <div>
+          <h2 data-i18n="lxTitle">Japan Luxury &amp; Watch Saver</h2>
+          <p class="kicker" data-i18n="lxKicker">Japan Luxury Helper · Korean / English</p>
+        </div>
+      </div>
+      <ul>
+        <li data-i18n="lx1">Issey Miyake Homme Plissé · BAO BAO · Seiko · Tiffany &amp; Co. — 31 items</li>
+        <li data-i18n="lx2">Korea official price vs Japan tax-free price · up to 55% SAVE</li>
+        <li data-i18n="lx3">US$800 customs calculator · 15 stores · 5% coupons</li>
+      </ul>
+      <div class="chips">
+        <a class="chip" href="/luxury/en/?tab=rank" data-tab="rank"><span data-i18n="lxChip1">31 items</span></a>
+        <a class="chip" href="/luxury/en/?tab=calc" data-tab="calc"><span data-i18n="lxChip2">Customs calculator</span></a>
+        <a class="chip" href="/luxury/en/?tab=stores" data-tab="stores"><span data-i18n="lxChip3">15 stores</span></a>
+      </div>
+      <div class="go"><span class="go-path">jpsave.com/luxury/en/</span><span class="pill"><b data-i18n="open">Open</b><i class="arw">→</i></span></div>
+    </div>
   </div>
 
   <a class="guides" href="/guides/en/" id="guidesLink">
@@ -589,8 +624,8 @@
   <section class="about" aria-labelledby="aboutTitle">
     <p class="about-kicker" data-i18n="aboutKicker">ABOUT JPSAVE</p>
     <h2 id="aboutTitle" data-i18n="aboutTitle">What does jpsave.com do?</h2>
-    <p class="about-p" data-i18n="aboutP1">A free set of information tools for checking prices before you travel or shop in Japan: published prices for 11 mounjaro clinics, Pokémon card market prices with 23 card shops, whisky prices and duty-free math, and prices for popular Don Quijote and drugstore items.</p>
-    <p class="about-p" data-i18n="aboutP2">All four tools work the same way. Type a card, whisky or item name, or pick a city, and published prices, shop locations and opening hours appear as cards. The 24 city guides for Tokyo, Osaka and Fukuoka are built from the same data.</p>
+    <p class="about-p" data-i18n="aboutP1">A free set of information tools for checking prices before you travel or shop in Japan: published prices for 11 mounjaro clinics, Pokémon card market prices with 23 card shops, whisky prices and duty-free math, and prices for popular Don Quijote and drugstore items, and Korea-vs-Japan prices for 31 luxury, fashion and watch items with a customs calculator.</p>
+    <p class="about-p" data-i18n="aboutP2">All five tools work the same way. Type a card, whisky or item name, or pick a city, and published prices, shop locations and opening hours appear as cards. The 24 city guides for Tokyo, Osaka and Fukuoka are built from the same data.</p>
     <div class="about-grid">
       <div class="about-card">
         <h3><span class="em" aria-hidden="true">📚</span><span data-i18n="aboutSrcT">Where the prices and shop details come from</span></h3>
@@ -633,7 +668,7 @@
 .seo-jp .seo-all a{color:var(--ink,#111);text-decoration:none;border-bottom:1px solid var(--line,#e4e4e7)}
 </style>
     <h2 id="seoTitle" data-i18n="seoTitle">Practical Japan travel guides — tax-free, coupons, customs, whisky</h2>
-    <p data-i18n="seoP">jpsave.com is a free set of Japan trip helpers built so you can check prices and rules before you go. Shopping Helper lists 20 popular drugstore and Don Quijote items with Japan and Korean prices and 18 shops with hours and tax-free status; Whisky Helper covers 23 liquor shops, 24 bottles and the 2 L / US$400 duty-free maths; Pokémon Card Shop Helper covers 23 card shops and 3,793 cards with PSA 10 comparisons; Mounjaro Helper compares published prices from 11 clinics. It also explains Japan’s refund-style tax-free system (from 1 Nov 2026) and Korea’s arrival allowances (US$800; alcohol 2 L / US$400), with check dates.</p>
+    <p data-i18n="seoP">jpsave.com is a free set of Japan trip helpers built so you can check prices and rules before you go. Shopping Helper lists 20 popular drugstore and Don Quijote items with Japan and Korean prices and 18 shops with hours and tax-free status; Whisky Helper covers 23 liquor shops, 24 bottles and the 2 L / US$400 duty-free maths; Pokémon Card Shop Helper covers 23 card shops and 3,793 cards with PSA 10 comparisons; Mounjaro Helper compares published prices from 11 clinics; Luxury & Watch Saver compares 31 luxury, fashion and watch items with a US$800 customs calculator and 15 stores. It also explains Japan’s refund-style tax-free system (from 1 Nov 2026) and Korea’s arrival allowances (US$800; alcohol 2 L / US$400), with check dates.</p>
     <div class="seo-links">
       <a href="/guides/tax-free/"><b data-i18n="seoL1t">Japan tax-free guide</b><span data-i18n="seoL1s">Refund rules from 1 Nov 2026, maths, departure steps</span></a>
       <a href="/guides/drugstore-coupons/"><b data-i18n="seoL2t">Drugstore coupon strategy</b><span data-i18n="seoL2s">Six chains’ official coupons compared and calculated</span></a>
@@ -644,7 +679,7 @@
   </section>
 
   <footer>
-    <p data-i18n="foot1">All four sites are informational only — no sales, brokerage or medical referrals. Prices are as published when checked and may differ from what you are charged.</p>
+    <p data-i18n="foot1">All five sites are informational only — no sales, brokerage or medical referrals. Prices are as published when checked and may differ from what you are charged.</p>
     <p data-i18n="foot2">Talk to a doctor before any decision about medication. Card and whisky prices are for reference only and are not investment advice.</p>
     <p class="foot-legal"><a href="/about/"><span data-i18n="footAbout">About</span></a> · <a href="/terms/"><span data-i18n="footTerms">Terms</span></a> · <a href="/privacy/"><span data-i18n="footPolicy">Privacy &amp; disclaimer</span></a> · <a href="/guides/"><span data-i18n="footGuides">Guides</span></a></p>
   </footer>
@@ -693,12 +728,20 @@
       pcChip1: '카드 시세',
       pcChip2: '카드샵 23곳',
       pcChip3: 'PSA 10',
+      lxTitle: '일본 명품·패션·시계 절약 도우미',
+      lxKicker: 'Japan Luxury Helper · 한국어 / English',
+      lx1: '옴므플리세·바오바오·세이코·티파니 31종',
+      lx2: '한국 공식가 vs 일본 면세가 · 최대 55% SAVE',
+      lx3: '$800 관세 계산기 · 매장 15곳 · 5% 쿠폰',
+      lxChip1: '패션·시계 31종',
+      lxChip2: '관세 계산기',
+      lxChip3: '매장 15곳',
       guideT: '도시별 가이드 24페이지',
       guideS: '도쿄·오사카·후쿠오카를 도구별·도시별로 한눈에',
       aboutKicker: 'ABOUT JPSAVE',
       aboutTitle: 'jpsave.com, 어떤 사이트인가요?',
-      aboutP1: '일본 여행·쇼핑 전에 값을 미리 확인하려고 만든 무료 정보 도구입니다. 마운자로 클리닉 11곳의 공개가 비교, 포켓몬 카드 시세와 카드샵 23곳, 위스키 시세와 면세 계산, 돈키호테·드럭스토어 인기템 가격을 한곳에서 봅니다.',
-      aboutP2: '네 도구 모두 같은 방식입니다. 검색창에 카드·위스키·아이템 이름을 넣거나 도시를 고르면 공개된 가격과 매장 위치·영업시간이 카드로 나옵니다. 도쿄·오사카·후쿠오카 도시별 가이드 24페이지도 같은 데이터로 묶었습니다.',
+      aboutP1: '일본 여행·쇼핑 전에 값을 미리 확인하려고 만든 무료 정보 도구입니다. 마운자로 클리닉 11곳의 공개가 비교, 포켓몬 카드 시세와 카드샵 23곳, 위스키 시세와 면세 계산, 돈키호테·드럭스토어 인기템 가격, 명품·패션·시계 31종의 한·일 가격과 관세 계산을 한곳에서 봅니다.',
+      aboutP2: '다섯 도구 모두 같은 방식입니다. 검색창에 카드·위스키·아이템 이름을 넣거나 도시를 고르면 공개된 가격과 매장 위치·영업시간이 카드로 나옵니다. 도쿄·오사카·후쿠오카 도시별 가이드 24페이지도 같은 데이터로 묶었습니다.',
       aboutSrcT: '가격·매장 정보의 출처',
       aboutSrc1: '포켓몬 카드: TCGdex API와 PriceCharting이 공개한 시장가, 환율은 공개 환율 API 값',
       aboutSrc2: '마운자로: 각 클리닉이 공식 홈페이지에 올린 진료비·용량',
@@ -715,12 +758,12 @@
       aboutNoteLink: '개인정보처리방침·면책',
       aboutNoteEnd: ' 페이지에 있습니다.',
       open: '바로 열기',
-      foot1: '네 사이트 모두 판매·중개·의료 알선을 하지 않는 정보 사이트입니다. 시세와 공개가는 조회 시점 기준이며 실제 거래가와 다를 수 있습니다.',
+      foot1: '다섯 사이트 모두 판매·중개·의료 알선을 하지 않는 정보 사이트입니다. 시세와 공개가는 조회 시점 기준이며 실제 거래가와 다를 수 있습니다.',
       foot2: '투약 결정은 반드시 의료진과 상담하세요. 카드·위스키 가격은 참고용이며 투자 권유가 아닙니다.',
       footPolicy: '개인정보처리방침 · 면책',
       footAbout: '소개', footTerms: '이용약관', footGuides: '가이드',
       seoTitle: '일본 여행 실전 가이드 — 면세·쿠폰·세관·위스키',
-      seoP: 'jpsave.com은 일본 여행·쇼핑 전에 가격과 제도를 미리 확인하려고 만든 무료 정보 도우미입니다. 쇼핑 도우미에는 드럭스토어·돈키호테 인기 20종의 한·일 가격과 매장 18곳의 영업시간·면세, 위스키 도우미에는 리쿼샵 23곳과 위스키 24종 시세 및 2L·US$400 세금 계산, 포켓몬 카드샵 도우미에는 카드숍 23곳과 카드 3,793종 시세·PSA 10 비교, 마운자로 도우미에는 클리닉 11곳의 공개가가 정리되어 있습니다. 2026-11-01부터 바뀐 일본 면세(리펀드) 제도와 한국 입국 세관 한도(800달러·술 2L·US$400)까지 공식 안내를 기준으로 확인 날짜와 함께 안내합니다.',
+      seoP: 'jpsave.com은 일본 여행·쇼핑 전에 가격과 제도를 미리 확인하려고 만든 무료 정보 도우미입니다. 쇼핑 도우미에는 드럭스토어·돈키호테 인기 20종의 한·일 가격과 매장 18곳의 영업시간·면세, 위스키 도우미에는 리쿼샵 23곳과 위스키 24종 시세 및 2L·US$400 세금 계산, 포켓몬 카드샵 도우미에는 카드숍 23곳과 카드 3,793종 시세·PSA 10 비교, 마운자로 도우미에는 클리닉 11곳의 공개가, 명품·패션·시계 도우미에는 31종의 한·일 가격과 US$800 관세 계산·매장 15곳이 정리되어 있습니다. 2026-11-01부터 바뀐 일본 면세(리펀드) 제도와 한국 입국 세관 한도(800달러·술 2L·US$400)까지 공식 안내를 기준으로 확인 날짜와 함께 안내합니다.',
       seoL1t: '일본 면세 완벽 가이드', seoL1s: '2026-11-01 리펀드 조건·계산·출국 절차',
       seoL2t: '드럭스토어 쿠폰 전략', seoL2s: '6개 체인 공식 쿠폰 비교·계산 예시',
       seoL3t: '공항 면세점 활용법', seoL3s: '나리타·하네다 사전예약 5곳·가격 비교',
@@ -766,12 +809,20 @@
       pcChip1: 'Card prices',
       pcChip2: '23 card shops',
       pcChip3: 'PSA 10',
+      lxTitle: 'Japan Luxury & Watch Saver',
+      lxKicker: 'Japan Luxury Helper · Korean / English',
+      lx1: 'Issey Miyake Homme Plissé · BAO BAO · Seiko · Tiffany & Co. — 31 items',
+      lx2: 'Korea official price vs Japan tax-free price · up to 55% SAVE',
+      lx3: 'US$800 customs calculator · 15 stores · 5% coupons',
+      lxChip1: '31 items',
+      lxChip2: 'Customs calculator',
+      lxChip3: '15 stores',
       guideT: 'All 24 city guides',
       guideS: 'Tokyo, Osaka and Fukuoka, by tool and by city',
       aboutKicker: 'ABOUT JPSAVE',
       aboutTitle: 'What does jpsave.com do?',
-      aboutP1: 'A free set of information tools for checking prices before you travel or shop in Japan: published prices for 11 mounjaro clinics, Pokémon card market prices with 23 card shops, whisky prices and duty-free math, and prices for popular Don Quijote and drugstore items.',
-      aboutP2: 'All four tools work the same way. Type a card, whisky or item name, or pick a city, and published prices, shop locations and opening hours appear as cards. The 24 city guides for Tokyo, Osaka and Fukuoka are built from the same data.',
+      aboutP1: 'A free set of information tools for checking prices before you travel or shop in Japan: published prices for 11 mounjaro clinics, Pokémon card market prices with 23 card shops, whisky prices and duty-free math, and prices for popular Don Quijote and drugstore items, and Korea-vs-Japan prices for 31 luxury, fashion and watch items with a customs calculator.',
+      aboutP2: 'All five tools work the same way. Type a card, whisky or item name, or pick a city, and published prices, shop locations and opening hours appear as cards. The 24 city guides for Tokyo, Osaka and Fukuoka are built from the same data.',
       aboutSrcT: 'Where the prices and shop details come from',
       aboutSrc1: 'Pokémon cards: market prices published by the TCGdex API and PriceCharting; exchange rates from a public rates API',
       aboutSrc2: 'Mounjaro: treatment prices and doses each clinic publishes on its official site',
@@ -788,12 +839,12 @@
       aboutNoteLink: 'privacy & disclaimer',
       aboutNoteEnd: ' page.',
       open: 'Open',
-      foot1: 'All four sites are informational only — no sales, brokerage or medical referrals. Prices are as published when checked and may differ from what you are charged.',
+      foot1: 'All five sites are informational only — no sales, brokerage or medical referrals. Prices are as published when checked and may differ from what you are charged.',
       foot2: 'Talk to a doctor before any decision about medication. Card and whisky prices are for reference only and are not investment advice.',
       footPolicy: 'Privacy & disclaimer',
       footAbout: 'About', footTerms: 'Terms', footGuides: 'Guides',
       seoTitle: 'Practical Japan travel guides — tax-free, coupons, customs, whisky',
-      seoP: 'jpsave.com is a free set of Japan trip helpers built so you can check prices and rules before you go. Shopping Helper lists 20 popular drugstore and Don Quijote items with Japan and Korean prices and 18 shops with hours and tax-free status; Whisky Helper covers 23 liquor shops, 24 bottles and the 2 L / US$400 duty-free maths; Pokémon Card Shop Helper covers 23 card shops and 3,793 cards with PSA 10 comparisons; Mounjaro Helper compares published prices from 11 clinics. It also explains Japan\u2019s refund-style tax-free system (from 1 Nov 2026) and Korea\u2019s arrival allowances (US$800; alcohol 2 L / US$400), with check dates.',
+      seoP: 'jpsave.com is a free set of Japan trip helpers built so you can check prices and rules before you go. Shopping Helper lists 20 popular drugstore and Don Quijote items with Japan and Korean prices and 18 shops with hours and tax-free status; Whisky Helper covers 23 liquor shops, 24 bottles and the 2 L / US$400 duty-free maths; Pokémon Card Shop Helper covers 23 card shops and 3,793 cards with PSA 10 comparisons; Mounjaro Helper compares published prices from 11 clinics; Luxury & Watch Saver compares 31 luxury, fashion and watch items with a US$800 customs calculator and 15 stores. It also explains Japan\u2019s refund-style tax-free system (from 1 Nov 2026) and Korea\u2019s arrival allowances (US$800; alcohol 2 L / US$400), with check dates.',
       seoL1t: 'Japan tax-free guide', seoL1s: 'Refund rules from 1 Nov 2026, maths, departure steps',
       seoL2t: 'Drugstore coupon strategy', seoL2s: 'Six chains\u2019 official coupons compared and calculated',
       seoL3t: 'Airport duty-free guide', seoL3s: 'Five Narita/Haneda pre-order sites, price comparison',
@@ -846,7 +897,7 @@
     }
     var sfx = (l === 'en' ? 'en/' : '');
     /* 카드 하나하나: 전체 열기 링크·세부 바로가기 칩·경로 표시를 같은 언어 주소로 맞춘다. */
-    var TITLE_KEY = { shopping: 'shTitle', mounjaro: 'mjTitle', whisky: 'whTitle', pokemon: 'pcTitle' };
+    var TITLE_KEY = { shopping: 'shTitle', mounjaro: 'mjTitle', whisky: 'whTitle', pokemon: 'pcTitle', luxury: 'lxTitle' };
     Array.prototype.forEach.call(document.querySelectorAll('.app'), function (card) {
       var base = card.getAttribute('data-base') || '/', tk = TITLE_KEY[card.getAttribute('data-kind') || ''];
       var open = card.querySelector('.app-open');
