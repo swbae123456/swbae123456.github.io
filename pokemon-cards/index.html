@@ -1383,6 +1383,19 @@
 .seo-jp .seo-links span{display:block;font-size:10.5px;color:var(--muted,#71717a);margin-top:2px;line-height:1.4}
 .seo-jp .seo-all{margin:0;font-size:12px;font-weight:800}
 .seo-jp .seo-all a{color:var(--ink,#111);text-decoration:none;border-bottom:1px solid var(--line,#e4e4e7)}
+  /* 카드 상세창: 쿠팡 슬리브·탑로더 맥락형 CTA */
+  .cpc-box{margin-top:14px;padding:11px 11px 9px;border:1.5px solid #e6d8b4;border-radius:14px;background:#fffdf7}
+  .cpc-t{margin:0 2px 8px;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#6b5320}
+  .cpc-l{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .cpc-a{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 8px;border-radius:12px;background:#fff;border:1px solid #e6d8b4;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(138,106,34,.12);transition:transform .08s ease,background .14s ease;-webkit-tap-highlight-color:transparent}
+  .cpc-a:active{transform:scale(.985);background:#faf5e8}
+  .cpc-a:focus-visible{outline:2px solid #c9a24d;outline-offset:1px}
+  .cpc-th{flex:0 0 auto;width:40px;height:40px;border-radius:11px;overflow:hidden;display:block;box-shadow:0 2px 6px rgba(17,17,17,.10)}
+  .cpc-th svg{display:block;width:100%;height:100%}
+  .cpc-x{flex:1 1 auto;min-width:0;display:block}
+  .cpc-x b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cpc-x small{display:block;margin-top:1px;font-size:10px;font-weight:700;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cpc-n{margin:7px 2px 0;font-size:10px;line-height:1.45;color:var(--muted);letter-spacing:-.005em}
 </style>
       <h2 id="seoPkTitle" data-en-tx="Pokémon &amp; One Piece cards in Japan — prices, PSA, tax-free">포켓몬·원피스 카드 구매 가이드 — 시세·PSA·면세</h2>
       <p data-en-tx="Japan Pokémon Card Shop Helper lists 23 card shops (Tokyo 12, Osaka 4, Fukuoka 4, Nagoya 3) with location, hours and what they carry (sealed packs, singles, PSA-graded cards, gacha, play space), plus prices for 3,793 cards across 28 sets (TCGdex and PriceCharting, refreshed daily at 09:00 KST). Compare raw and PSA 10 prices, recent movers, and 25 Pokémon and One Piece promo events. From February 2026 PSA submissions from Korea go through the Hong Kong submission centre: Value $39.99, Bulk $31.99 (US$149 Collectors Club, 15+ cards); Korean BRG bulk is ₩13,800 per card for 20+. Cards count toward Korea’s US$800 arrival allowance.">포켓몬 카드샵 도우미는 도쿄 12곳·오사카 4곳·후쿠오카 4곳·나고야 3곳의 카드숍 23곳(위치·영업시간·오리파/싱글/PSA 감정품/가챠 취급)과 카드 28세트·3,793종의 시세(TCGdex·PriceCharting 기준, 매일 09:00 KST 갱신)를 다룹니다. 미등급과 PSA 10 가격을 나란히 비교하고, 최근 급등락 카드와 포켓몬·원피스 프로모 25건도 볼 수 있습니다. 2026년 2월부터 한국의 PSA 접수는 홍콩 센터를 거치며 Value $39.99, Bulk $31.99(연 $149 멤버십, 15장 이상), 국내 BRG 벌크는 20장 이상 장당 13,800원입니다. 카드도 한국 입국 800달러 면세 한도에 합산됩니다.</p>
@@ -1543,6 +1556,11 @@
       cpToploaderName: '포켓몬 카드 탑로더',
       cpToploaderSub: '구김 없는 보관 · PSA 발송 보호',
       cpCtaCoupang: '쿠팡에서 보기 →',
+      cpcTitle: '내 카드 긁히기 전에 슬리브·탑로더 챙기기 →',
+      cpcSleeve: '슬리브 (소프트)',
+      cpcSleeveSub: '스크래치 방지',
+      cpcToploader: '탑로더',
+      cpcToploaderSub: '구김 없는 보관',
       cpFoot: '일본에서 산 카드를 한국에서 정리할 때 쓰는 준비물입니다. 가격·배송은 쿠팡 기준이고, 필요하지 않으면 건너뛰셔도 됩니다.',
       shopSearchPh: '매장 이름·지역 검색 (예: 하레츠, 秋葉原)',
       cityAll: '전체',
@@ -1647,6 +1665,11 @@
       cpToploaderName: 'Pokémon card toploaders',
       cpToploaderSub: 'Keeps corners flat · protection before PSA shipping',
       cpCtaCoupang: 'View on Coupang →',
+      cpcTitle: 'Before your card gets scratched: sleeves & toploaders →',
+      cpcSleeve: 'Soft sleeves',
+      cpcSleeveSub: 'Scratch protection',
+      cpcToploader: 'Toploaders',
+      cpcToploaderSub: 'Keeps corners flat',
       cpFoot: 'Supplies for sorting the cards you brought back from Japan. Prices and shipping follow Coupang; skip them if you do not need them.',
       shopSearchPh: 'Search shop or area (e.g. Hareruya, 秋葉原)',
       cityAll: 'All',
@@ -2327,6 +2350,19 @@
     } else {
       html += '<p class="small muted" style="margin:10px 0 0">' + esc(t('noPsa')) + '</p>';
     }
+    /* 가격·PSA 10 바로 아래 — 내 카드 긁히기 전에 슬리브·탑로더 (쿠팡 파트너스) */
+    html += '<div class="cpc-box">' +
+      '<p class="cpc-t">' + esc(t('cpcTitle')) + '</p>' +
+      '<div class="cpc-l">' +
+        '<a class="cpc-a" href="https://link.coupang.com/a/i3ZFGB7O20" target="_blank" rel="noopener noreferrer sponsored">' +
+          '<span class="cpc-th" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcSleeve"/></svg></span>' +
+          '<span class="cpc-x"><b>' + esc(t('cpcSleeve')) + '</b><small>' + esc(t('cpcSleeveSub')) + '</small></span></a>' +
+        '<a class="cpc-a" href="https://link.coupang.com/a/i3ZO2HpjNs" target="_blank" rel="noopener noreferrer sponsored">' +
+          '<span class="cpc-th" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcToploader"/></svg></span>' +
+          '<span class="cpc-x"><b>' + esc(t('cpcToploader')) + '</b><small>' + esc(t('cpcToploaderSub')) + '</small></span></a>' +
+      '</div>' +
+      '<p class="cpc-n">' + esc(t('cpNotice')) + '</p>' +
+      '</div>';
     if (c.vs && c.vs.length) {
       html += '<p class="sect-m">' + esc(t('sectVar')) + '</p>';
       c.vs.forEach(function (v) {

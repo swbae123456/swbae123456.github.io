@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T09:17:46+09:00",
+ "updatedAt": "2026-12-25T10:24:12+09:00",
  "items": [
   {
    "id": "pkm-familymart-pokopia",
@@ -493,6 +493,35 @@
     "./img/promo/op-8pack-jan_1.webp",
     "./img/promo/op-8pack-jan_2.webp",
     "./img/promo/op-8pack-jan_3.webp"
+   ]
+  },
+  {
+   "id": "op-flagship-jan",
+   "series": "onepiece",
+   "category": "store",
+   "title_ko": "플래그십 배틀 1월 (우승 OP18-119 샴록 성, 참가 프로모션 팩 Vol.10·P-163)",
+   "title_en": "Flagship Battle, January (OP18-119 Shamrock, promo pack Vol.10, P-163)",
+   "card_name_ko": "우승 OP18-119 샴록 성 / 상위 OP17-048 시키 / 참가 프로모션 팩 Vol.10(전 5종) + P-163 쥬라큘 미호크",
+   "card_name_en": "Winner: OP18-119 Shamrock / Top finish: OP17-048 Shiki / Participation: Promo Pack Vol.10 + P-163 Dracule Mihawk",
+   "card_no": "OP18-119 · OP17-048 · P-163",
+   "status": "upcoming",
+   "how_ko": "전국 공인점 본격 배틀. BANDAI TCG+ 사전 응모(2026.12.01~12.13)·추첨. 참가자 전원 프로모션 팩 Vol.10과 P-163 미호크, 우승 OP18-119 샴록 성, 상위 OP17-048 시키.",
+   "how_en": "Competitive event at authorized stores; lottery entry via BANDAI TCG+ (Dec 1–13, 2026). All participants get Promo Pack Vol.10 and P-163 Mihawk; winner gets OP18-119 Shamrock, top finishers OP17-048 Shiki.",
+   "period": "2027.01.01 ~ 2027.01.31",
+   "region_ko": "일본 전국 공인점",
+   "region_en": "Authorized stores, Japan",
+   "price_note_ko": "참가비는 매장 안내 확인 · 덱 등록 필수",
+   "price_note_en": "Entry fee per store · deck registration required",
+   "url": "https://www.onepiece-cardgame.com/events/flagship-battle-202701.html",
+   "source": "onepiece-cardgame.com",
+   "start": "2027-01-01",
+   "end": "2027-01-31",
+   "img": "./img/promo/op-flagship-jan_1.webp",
+   "images": [
+    "./img/promo/op-flagship-jan_1.webp",
+    "./img/promo/op-flagship-jan_2.webp",
+    "./img/promo/op-flagship-jan_3.webp",
+    "./img/promo/op-flagship-jan_4.webp"
    ]
   },
   {
