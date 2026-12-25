@@ -1032,6 +1032,25 @@
   .row.rk.t2{border-color:#c9a24d;box-shadow:inset 3px 0 0 #94a3b8,0 2px 12px rgba(201,162,77,.16)}
   .row.rk.t3{border-color:#c9a24d;box-shadow:inset 3px 0 0 #c2703f,0 2px 12px rgba(201,162,77,.16)}
   .tile.gain .t-thumb,.tile.lose .t-thumb{border:2px solid #c9a24d;box-shadow:0 2px 12px rgba(201,162,77,.16)}
+  /* ==== 인피드 실사 사진 카드 레일 (목록 5번째 카드 뒤) ==== */
+  .tk-sec.tk-infeed{margin:0}
+  .tk-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 8px}
+  .tk-title{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
+  .tk-sub{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+  .tk-rail{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tk-rail::-webkit-scrollbar{display:none}
+  .tk-card{flex:0 0 232px;scroll-snap-align:start;display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid #c9a24d;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(201,162,77,.18);-webkit-tap-highlight-color:transparent;transition:transform .09s ease,box-shadow .16s ease}
+  .tk-card:active{transform:scale(.99);box-shadow:0 4px 18px rgba(201,162,77,.30)}
+  .tk-card:focus-visible{outline:2px solid #111111;outline-offset:2px}
+  .tk-ph{position:relative;display:block;aspect-ratio:16/10;background:#e9e5da;overflow:hidden}
+  .tk-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+  .tk-card:active .tk-ph img{transform:scale(1.04)}
+  .tk-ph::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(17,17,17,0) 52%,rgba(17,17,17,.46) 100%)}
+  .tk-go{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.95);color:#111111;font-size:10.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+  .tk-tx{display:block;padding:8px 10px 10px;background:#fffdf7}
+  .tk-tx b{display:block;font-size:13px;font-weight:800;letter-spacing:-.025em;color:#111111;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tk-tx small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#71717a;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tk-note{margin:6px 2px 0;font-size:10px;font-weight:650;line-height:1.4;color:var(--muted);letter-spacing:-.01em}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2489401647123304" crossorigin="anonymous"></script>
 </head>
@@ -1287,25 +1306,6 @@
       </div>
       <div class="shop-rows" id="shopRows"></div>
 
-      <div class="affbox" id="affCard">
-        <p class="aff-title" data-t="affTitle">일본 카드샵 투어 준비 (제휴)</p>
-        <p class="aff-notice" data-t="affNotice">제휴 링크 포함 · 예약·구매 시 추가 비용 없이 사이트 운영에 도움이 됩니다</p>
-        <div class="aff-rows">
-          <a class="aff-row" href="https://3ha.in/r/973283" target="_blank" rel="noopener noreferrer sponsored">
-            <span class="aff-thumb" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcEsim"/></svg></span>
-            <span class="aff-txt"><b data-t="affEsimName">유심사 일본 eSIM</b><span class="aff-hook" data-t="affEsimSub">공항 유심보다 간편 · 출국 전 1분 QR 개통</span><span class="aff-cta" data-t="affCtaDeal">혜택 보기 →</span></span>
-          </a>
-          <a class="aff-row" href="https://3ha.in/r/973265" target="_blank" rel="noopener noreferrer sponsored">
-            <span class="aff-thumb" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcTrain"/></svg></span>
-            <span class="aff-txt"><b data-t="affSkylinerName">게이세이 스카이라이너</b><span class="aff-hook" data-t="affSkylinerSub">나리타 → 우에노 41분 직통 · QR 바로 탑승</span><span class="aff-cta" data-t="affCtaDeal">혜택 보기 →</span></span>
-          </a>
-          <a class="aff-row" href="https://3ha.in/r/973276" target="_blank" rel="noopener noreferrer sponsored">
-            <span class="aff-thumb" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#affIcHotel"/></svg></span>
-            <span class="aff-txt"><b data-t="affHotelName">APA 호텔 신주쿠 가부키초 타워</b><span class="aff-hook" data-t="affHotelSub">가부키초 중심 · 돈키·식당 도보 5분</span><span class="aff-cta" data-t="affCtaDeal">혜택 보기 →</span></span>
-          </a>
-        </div>
-        <p class="aff-foot" data-t="affFoot">링크로 예약·구매해도 결제 금액은 같고, 사이트 운영에 일부 수수료가 돌아옵니다. 필요하지 않으면 건너뛰셔도 됩니다.</p>
-      </div>
 
       <div class="affbox cp" id="affCoupang">
         <p class="aff-title" data-t="cpTitle">카드 보관 필수템 · 한국에서 바로 준비</p>
@@ -1862,7 +1862,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('.tab span[data-t]'), function (s) { s.textContent = t(s.getAttribute('data-t')); });
     $('shopTitle').textContent = t('shopTitle');
     $('shopSub').textContent = t('shopSub')(SHOPS.length);
-    Array.prototype.forEach.call(document.querySelectorAll('#affSlimCta [data-t], #affCard [data-t], #affCoupang [data-t]'), function (s) {
+    Array.prototype.forEach.call(document.querySelectorAll('#affSlimCta [data-t], #affCoupang [data-t]'), function (s) {
       s.textContent = t(s.getAttribute('data-t'));
     });
     $('shopSearch').placeholder = t('shopSearchPh');
@@ -2442,6 +2442,39 @@
       return '<button type="button" class="chip' + (state.shopCity === k ? ' is-active' : '') + '" data-shopcity="' + k + '">' + esc(lbl) + '</button>';
     }).join('');
   }
+  /* ---- 인피드 실사 카드 레일: 목록 5번째 카드 뒤 (남은 카드 5개 미만이면 미삽입) ---- */
+  var PREP_RAIL = {
+    ko: {
+      title: '출발 전 한 번에 챙기기', sub: '나리타·도쿄 필수', go: '최저가 보기 →',
+      note: '제휴 링크 · 예약 시 수수료를 받습니다',
+      cards: [
+        ['https://3ha.in/r/973265', '/shopping/img/prep/skyliner.webp', 800, 500, '게이세이 스카이라이너', '나리타 → 우에노 41분 직통 · QR 바로 탑승'],
+        ['https://3ha.in/r/973283', '/shopping/img/prep/esim.webp', 800, 500, '유심사 일본 eSIM', '공항 유심보다 간편 · 출국 전 1분 QR 개통'],
+        ['https://3ha.in/r/973276', '/shopping/img/prep/hotel.webp', 320, 200, 'APA 호텔 신주쿠 가부키초 타워', '가부키초 중심 · 돈키·식당 도보 5분']
+      ]
+    },
+    en: {
+      title: 'Before you fly', sub: 'Tokyo essentials', go: 'See price →',
+      note: 'Affiliate links · we earn a commission on bookings',
+      cards: [
+        ['https://3ha.in/r/973265', '/shopping/img/prep/skyliner.webp', 800, 500, 'Keisei Skyliner', 'Narita → Ueno 41 min direct · QR'],
+        ['https://3ha.in/r/973283', '/shopping/img/prep/esim.webp', 800, 500, 'Japan eSIM', 'Skip airport SIMs · 1-min QR setup'],
+        ['https://3ha.in/r/973276', '/shopping/img/prep/hotel.webp', 320, 200, 'APA Hotel Shinjuku Kabukicho Tower', 'Central Kabukicho · 5-min walk']
+      ]
+    }
+  };
+  function prepRailHtml() {
+    var d = PREP_RAIL[state.lang === 'en' ? 'en' : 'ko'];
+    var cards = d.cards.map(function (c) {
+      return '<a class="tk-card" href="' + c[0] + '" target="_blank" rel="noopener noreferrer sponsored">' +
+        '<span class="tk-ph"><img src="' + c[1] + '" alt="" width="' + c[2] + '" height="' + c[3] + '" loading="lazy" decoding="async"><span class="tk-go">' + esc(d.go) + '</span></span>' +
+        '<span class="tk-tx"><b>' + esc(c[4]) + '</b><small>' + esc(c[5]) + '</small></span></a>';
+    }).join('');
+    return '<section class="tk-sec tk-infeed" id="prepRail" aria-labelledby="prepRailTitle">' +
+      '<div class="tk-head"><h2 class="tk-title" id="prepRailTitle">' + esc(d.title) + '</h2><span class="tk-sub">' + esc(d.sub) + '</span></div>' +
+      '<div class="tk-rail">' + cards + '</div>' +
+      '<p class="tk-note">' + esc(d.note) + '</p></section>';
+  }
   function renderShops() {
     var host = $('shopRows');
     if (!host) return;
@@ -2456,7 +2489,7 @@
     }
     var icoCopy = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
     var icoPin = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>';
-    host.innerHTML = list.map(function (s) {
+    var cardsHtml = list.map(function (s) {
       var hrs = s.hours.map(function (h) {
         return '<span class="d">' + esc(shopHoursLabel(h[0])) + '</span> ' + esc(h[1]);
       }).join('<span class="dot">·</span>');
@@ -2476,7 +2509,11 @@
           '<button class="sbtn" type="button" data-copyshop="' + esc(s.id) + '">' + icoCopy + esc(t('copyJa')) + '</button>' +
           '<a class="sbtn primary" href="' + esc(shopMaps(s)) + '" target="_blank" rel="noopener">' + icoPin + esc(t('openMaps')) + '</a>' +
         '</div></article>';
-    }).join('');
+    });
+    var listHtml = cardsHtml.slice(0, 5).join('');
+    if (cardsHtml.length >= 5) listHtml += prepRailHtml();
+    listHtml += cardsHtml.slice(5).join('');
+    host.innerHTML = listHtml;
   }
   function copyShopName(id) {
     var s = SHOPS.filter(function (x) { return x.id === id; })[0];
