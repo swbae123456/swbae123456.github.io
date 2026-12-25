@@ -1238,6 +1238,29 @@
 
     </section>
 
+    <section class="tk-sec" id="mustTickets" aria-labelledby="ticketTitle">
+      <div class="tk-head">
+        <h2 class="tk-title" id="ticketTitle" data-en-tx="Essential Japan tickets">일본 여행 필수 티켓</h2>
+        <span class="tk-sub" data-en-tx="Osaka · Tokyo lowest price">오사카·도쿄 최저가</span>
+      </div>
+      <div class="tk-rail">
+        <a class="tk-card" href="https://myrealt.rip/1L8Mtcd" target="_blank" rel="noopener noreferrer sponsored">
+          <span class="tk-ph"><img src="/shopping/img/tickets/usj.webp" alt="" width="800" height="500" loading="lazy" decoding="async"><span class="tk-go" data-en-tx="See lowest price →">최저가 보기 →</span></span>
+          <span class="tk-tx"><b data-en-tx="Universal Studios Japan">유니버설 스튜디오 재팬</b><small data-en-tx="Osaka must-do · 1-day pass">오사카 일정 필수 코스 · 1일권</small></span>
+        </a>
+        <a class="tk-card" href="https://myrealt.rip/1L8Nq39" target="_blank" rel="noopener noreferrer sponsored">
+          <span class="tk-ph"><img src="/shopping/img/tickets/disney.webp" alt="" width="800" height="500" loading="lazy" decoding="async"><span class="tk-go" data-en-tx="See lowest price →">최저가 보기 →</span></span>
+          <span class="tk-tx"><b data-en-tx="Tokyo Disneyland · DisneySea">도쿄 디즈니랜드·디즈니씨</b><small data-en-tx="1-Day Passport price check">1데이 패스포트 최저가 비교</small></span>
+        </a>
+        <a class="tk-card" href="https://myrealt.rip/1L8NO41" target="_blank" rel="noopener noreferrer sponsored">
+          <span class="tk-ph"><img src="/shopping/img/tickets/teamlab.webp" alt="" width="800" height="500" loading="lazy" decoding="async"><span class="tk-go" data-en-tx="See lowest price →">최저가 보기 →</span></span>
+          <span class="tk-tx"><b data-en-tx="teamLab Planets Tokyo">도쿄 팀랩 플래닛</b><small data-en-tx="QR direct entry · popular ticket">QR 바로 입장 인기 티켓</small></span>
+        </a>
+      </div>
+      <p class="tk-more"><a href="https://myrealt.rip/1L8Nj35" target="_blank" rel="noopener noreferrer sponsored" data-en-tx="Osaka Amazing Pass 1·2-day → see lowest price">오사카 주유패스 1·2일권도 최저가로 보기 →</a></p>
+      <p class="tk-note" data-en-tx="Affiliate links · we earn a commission when you book">제휴 링크 · 예약 시 수수료를 받습니다</p>
+    </section>
+
     <section class="cross-tools" aria-labelledby="crossTitle">
       <span class="cross-kicker" id="crossKicker">다음에 도움이 되는 도구 · jpsave.com</span>
       <h2 class="cross-title" id="crossTitle">일본 여행 다른 도우미 3곳</h2>
@@ -1338,6 +1361,34 @@
   .rc-next-x b{display:block;font-size:12px;font-weight:800;letter-spacing:-.02em;color:#111111;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rc-next-x small{display:block;margin-top:1px;font-size:10px;font-weight:700;color:#71717a;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rc-next-note{margin:7px 2px 0;font-size:10px;font-weight:650;line-height:1.4;color:var(--muted);letter-spacing:-.01em}
+  /* 영수증 모달 상단 — 도쿄·오사카 최저가 항공권 한 줄 CTA (마이리얼트립 제휴) */
+  .rc-next-f{margin:0 0 7px;padding:8px 9px 9px;border:1px solid #e6d8b4;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(138,106,34,.10)}
+  .rc-next-f-t{display:flex;align-items:center;gap:5px;margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:#6b5320;line-height:1.3}
+  .rc-next-f-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .rc-next-f-a{display:flex;align-items:center;justify-content:center;height:36px;padding:0 6px;border-radius:10px;background:linear-gradient(180deg,#1c1c1f 0%,#111111 100%);color:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;box-shadow:0 2px 6px rgba(17,17,17,.22);-webkit-tap-highlight-color:transparent;transition:transform .08s ease}
+  .rc-next-f-a:active{transform:scale(.985)}
+  .rc-next-f-a:focus-visible{outline:2px solid #c9a24d;outline-offset:1px}
+  /* 일본 여행 필수 티켓 — 가로 스와이프 실사 사진 카드 (마이리얼트립 제휴) */
+  .tk-sec{margin:18px 0 0}
+  .tk-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 8px}
+  .tk-title{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
+  .tk-sub{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+  .tk-rail{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tk-rail::-webkit-scrollbar{display:none}
+  .tk-card{flex:0 0 232px;scroll-snap-align:start;display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid #c9a24d;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(201,162,77,.18);-webkit-tap-highlight-color:transparent;transition:transform .09s ease,box-shadow .16s ease}
+  .tk-card:active{transform:scale(.99);box-shadow:0 4px 18px rgba(201,162,77,.30)}
+  .tk-card:focus-visible{outline:2px solid #111111;outline-offset:2px}
+  .tk-ph{position:relative;display:block;aspect-ratio:16/10;background:#e9e5da;overflow:hidden}
+  .tk-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+  .tk-card:active .tk-ph img{transform:scale(1.04)}
+  .tk-ph::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(17,17,17,0) 52%,rgba(17,17,17,.46) 100%)}
+  .tk-go{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.95);color:#111111;font-size:10.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+  .tk-tx{display:block;padding:8px 10px 10px;background:#fffdf7}
+  .tk-tx b{display:block;font-size:13px;font-weight:800;letter-spacing:-.025em;color:#111111;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tk-tx small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#71717a;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tk-more{margin:1px 2px 0;font-size:11.5px;font-weight:700;line-height:1.4}
+  .tk-more a{color:var(--brand-2);text-decoration:none;border-bottom:1px solid #e4e4e7}
+  .tk-note{margin:6px 2px 0;font-size:10px;font-weight:650;line-height:1.4;color:var(--muted);letter-spacing:-.01em}
 </style>
       <h2 id="seoShopTitle" data-en-tx="Japan shopping guide — tax-free, coupons, airport duty-free">일본 쇼핑 절약 가이드 — 면세·쿠폰·공항 면세점</h2>
       <p data-en-tx="Japan Shopping Helper compares 20 popular drugstore, Don Quijote and Daiso items between Japan and Korea, and lists 18 shops in Tokyo, Osaka and Fukuoka with hours, walk time and tax-free status. From 1 Nov 2026 Japan’s tax-free system is a refund: pay the tax-included price and claim the consumption tax back after a customs check on departure, on purchases of ¥5,000 or more before tax at one shop on one day (¥5,500 as tagged). Six official discount coupons (Don Quijote, Matsumoto Kiyoshi, Sugi, Bic Camera, Sundrug, Tsuruha) stack with the refund — show the barcode before paying. The page also covers 29 Narita and Haneda airport duty-free items and five official pre-order sites.">일본 쇼핑 도우미는 드럭스토어·돈키호테·다이소에서 자주 사는 20종의 일본 참고가와 한국 최저가를 비교하고, 도쿄·오사카·후쿠오카 매장 18곳의 영업시간·역에서 도보 시간·면세 여부를 정리합니다. 2026-11-01부터 일본 면세는 세금 포함 가격으로 결제하고 출국 때 세관 확인을 거쳐 소비세를 돌려받는 리펀드 방식이며, 조건은 같은 날 같은 매장 세전 5,000엔(세금 포함 5,500엔) 이상입니다. 공식 할인 쿠폰 6종(돈키호테·마츠모토키요시·스기약국·빅카메라·선드럭·츠루하 드럭)은 면세와 중복되며 계산대에서 결제 전에 바코드를 보여 줍니다. 나리타·하네다 공항 면세점 품목 29종과 사전예약 사이트 5곳도 함께 비교할 수 있습니다.</p>
@@ -1429,6 +1480,13 @@
     </div>
     <div class="rc-next" id="rcNext">
       <p class="rc-next-t" id="rcNextTitle">아낀 돈으로 일본 여행 준비 끝내기</p>
+      <div class="rc-next-f" id="rcNextFlight">
+        <p class="rc-next-f-t"><span aria-hidden="true">✈️</span><span id="rcNextFlightLbl">도쿄·오사카 최저가 항공권</span></p>
+        <div class="rc-next-f-b">
+          <a class="rc-next-f-a" href="https://myrealt.rip/1L8OI89" target="_blank" rel="noopener noreferrer sponsored"><span id="rcNextFlightTy">도쿄 항공권 →</span></a>
+          <a class="rc-next-f-a" href="https://myrealt.rip/1L8Oz90" target="_blank" rel="noopener noreferrer sponsored"><span id="rcNextFlightOs">오사카 항공권 →</span></a>
+        </div>
+      </div>
       <div class="rc-next-l">
         <a class="rc-next-a" href="https://3ha.in/r/973276" target="_blank" rel="noopener noreferrer sponsored">
           <span class="rc-next-ph"><img src="/shopping/img/hotel-apa-shinjuku.webp" alt="" width="180" height="101" loading="lazy" decoding="async"><span class="rc-next-go">보기 →</span></span>
@@ -1624,6 +1682,9 @@
       rcNextEsimSub: '출국 전 1분 QR 개통',
       rcNextGo: '보기 →',
       rcNextNote: '제휴 링크 · 예약 시 수수료를 받습니다',
+      rcNextFlightLbl: '도쿄·오사카 최저가 항공권',
+      rcNextFlightTy: '도쿄 항공권 →',
+      rcNextFlightOs: '오사카 항공권 →',
     },
     en: {
       brandTitle: 'Japan Shopping Visit Helper',
@@ -1789,6 +1850,9 @@
       rcNextEsimSub: '1-min QR setup before you fly',
       rcNextGo: 'View →',
       rcNextNote: 'Affiliate links · we earn a commission',
+      rcNextFlightLbl: 'Tokyo & Osaka lowest fares',
+      rcNextFlightTy: 'Tokyo flights →',
+      rcNextFlightOs: 'Osaka flights →',
     }
   };
 
@@ -2885,7 +2949,7 @@
     $('bzoomHint').textContent = t('zoomHint');
     $('bzoomClose').setAttribute('aria-label', t('zoomClose'));
     var rcIds = { shareReceiptBtn: 'shareReceipt', rcTopBtn: 'rcTopBtn', rcTitle: 'rcTitle', rcSave: 'rcSavePng', rcCopy: 'rcCopy',
-      rcNextTitle: 'rcNextTitle', rcNextHotel: 'rcNextHotel', rcNextHotelSub: 'rcNextHotelSub', rcNextEsim: 'rcNextEsim', rcNextEsimSub: 'rcNextEsimSub', rcNextNote: 'rcNextNote' };
+      rcNextTitle: 'rcNextTitle', rcNextHotel: 'rcNextHotel', rcNextHotelSub: 'rcNextHotelSub', rcNextEsim: 'rcNextEsim', rcNextEsimSub: 'rcNextEsimSub', rcNextNote: 'rcNextNote', rcNextFlightLbl: 'rcNextFlightLbl', rcNextFlightTy: 'rcNextFlightTy', rcNextFlightOs: 'rcNextFlightOs' };
     Object.keys(rcIds).forEach(function (id) { var el = $(id); if (el && d[rcIds[id]]) el.textContent = d[rcIds[id]]; });
     $('rcClose').setAttribute('aria-label', d.rcClose);
     try { rcSyncUI(); rcApplyShareMode(); } catch (e) { }
