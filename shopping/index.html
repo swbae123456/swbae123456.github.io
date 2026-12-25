@@ -468,15 +468,16 @@
   html[lang="en"] .df-add{font-size:11.5px;letter-spacing:-.01em}
 
   /* 제휴 카드 · 1탭 직행 바 (포켓몬·위스키 페이지와 같은 결) */
-  /* 제휴 1탭 직행 바 — A안: 화이트 + 헤어라인 보더 + 로즈 도트 */
+  /* 도쿄 항공권 1줄 실사 카드 (기존 제휴 1탭 직행 바 자리) — 화이트 + 헤어라인 보더 + 로즈 필 */
   .aff-bar{display:block;margin:10px 0 8px;padding:0;border:0;background:transparent;box-shadow:none}
-  .aff-bar .ab-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .aff-bar .ab-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;height:38px;padding:0 8px;border-radius:10px;border:1px solid #e4e4e7;background:#ffffff;color:#18181b;text-decoration:none;font-family:var(--font);font-size:11.5px;font-weight:700;letter-spacing:-.02em;line-height:1;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:background .14s,transform .06s}
-  .aff-bar .ab-btn:active{background:#f4f4f5;transform:scale(.99)}
-  .aff-bar .ab-btn:focus-visible{outline:2px solid #111111;outline-offset:1px}
-  .ab-ic{font-size:12px;line-height:1;flex:0 0 auto}
-  .ab-em{font-size:12px;line-height:1;flex:0 0 auto}
-  .aff-bar .ab-tag{font-style:normal;font-size:9.5px;font-weight:800;color:#e11d48;background:#fff1f2;padding:1px 4px;border-radius:4px;margin-left:1px;line-height:1.2;flex:0 0 auto}.ab-lb{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .fl-card{display:flex;align-items:center;gap:9px;min-height:64px;padding:7px 9px 7px 7px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:background .14s,transform .06s;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+  .fl-card:active{background:#fafafa;transform:scale(.995)}
+  .fl-card:focus-visible{outline:2px solid #111111;outline-offset:1px}
+  .fl-ph{flex:0 0 auto;display:block;width:68px;height:48px;border-radius:9px;object-fit:cover;object-position:center 42%;background:#e9e5da}
+  .fl-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+  .fl-title{display:block;font-size:clamp(12px,3.6vw,13.5px);font-weight:800;letter-spacing:-.025em;line-height:1.25;color:#111111;white-space:normal;word-break:keep-all}
+  .fl-sub{display:block;font-size:11px;font-weight:600;letter-spacing:-.02em;line-height:1.3;color:var(--muted);white-space:normal}
+  .fl-pill{flex:0 0 auto;display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:999px;background:#fff1f2;color:#e11d48;font-size:10.5px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap}
   .aff-bar .ab-note{margin:5px 0 0;text-align:center;font-size:9.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--muted)}
   .affbox{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;box-shadow:var(--shadow)}
   .aff-title{margin:0 0 2px;font-size:14.5px;font-weight:800;letter-spacing:-.025em}
@@ -1056,17 +1057,15 @@
       </div>
       <div class="chips" id="itemCatChips"></div>
       <div class="aff-bar" id="affSlimCta">
-        <div class="ab-row">
-          <a class="ab-btn" href="https://3ha.in/r/973283" target="_blank" rel="noopener noreferrer sponsored">
-            <span class="ab-em" aria-hidden="true">📱</span><span class="ab-lb" id="affBarEsim">eSIM 할인</span>
-          </a>
-          <a class="ab-btn" href="https://3ha.in/r/973265" target="_blank" rel="noopener noreferrer sponsored">
-            <span class="ab-em" aria-hidden="true">🚄</span><span class="ab-lb" id="affBarTrain">스카이라이너</span>
-          </a>
-          <a class="ab-btn" href="https://3ha.in/r/973276" target="_blank" rel="noopener noreferrer sponsored">
-            <span class="ab-em" aria-hidden="true">🏨</span><span class="ab-lb" id="affBarHotel">신주쿠 숙소</span>
-          </a>
-        </div>
+        <!-- 도쿄 항공권 실사 카드 · 사진: Pexels 35473348 (Tapas S, Pexels License) → /shopping/img/prep/flight-tokyo.webp -->
+        <a class="fl-card" href="https://myrealt.rip/1L8OI89" target="_blank" rel="noopener noreferrer sponsored">
+          <img class="fl-ph" src="/shopping/img/prep/flight-tokyo.webp" alt="" width="68" height="48" loading="lazy" decoding="async">
+          <span class="fl-tx">
+            <b class="fl-title" id="affBarTitle">도쿄 최저가 항공권 보기</b>
+            <small class="fl-sub" id="affBarSub">아낀 돈으로 항공권 본전 회수!</small>
+          </span>
+          <span class="fl-pill" id="affBarCta">최저가 →</span>
+        </a>
         <p class="ab-note" id="affBarNote">제휴 링크 · 예약 시 수수료를 받습니다</p>
       </div>
       <div class="item-list" id="itemRows"></div>
@@ -1554,9 +1553,9 @@
       hotelCta: '아고다에서 요금 보기 →', hotelCtaAff: '아고다 최저가 보기 →', hotelAffTag: '제휴', hotelCount: '{n}곳', hotelPhotoGo: '최저가 보기 →',
       hotelNote: '도보 시간은 2026-11-30 Google 지도 기준이고, 사진은 같은 지도에 등록된 호텔 사진입니다. 아고다 링크로 예약해도 결제 금액은 같고 사이트 운영에 일부 수수료가 돌아옵니다.',
       tipsTitle: '쇼핑 팁', tipsSub: '면세·반입',
-      affBarEsim: 'eSIM 할인',
-      affBarTrain: '스카이라이너',
-      affBarHotel: '신주쿠 숙소',
+      affBarTitle: '도쿄 최저가 항공권 보기',
+      affBarSub: '아낀 돈으로 항공권 본전 회수!',
+      affBarCta: '최저가 →',
       affBarNote: '제휴 링크 · 예약 시 수수료를 받습니다',
       affTitle: '일본 쇼핑 여행 준비 (제휴)',
       affNotice: '제휴 링크 포함 · 예약·구매 시 추가 비용 없이 사이트 운영에 도움이 됩니다',
@@ -1722,10 +1721,10 @@
       hotelCta: 'Check rates on Agoda →', hotelCtaAff: 'See best price on Agoda →', hotelAffTag: 'Affiliate', hotelCount: '{n} hotels', hotelPhotoGo: 'See best price →',
       hotelNote: 'Walking times are from Google Maps as of 2026-11-30, and the photos are the ones attached to each hotel on Google Maps. Booking through an Agoda link costs you the same and sends a small commission to this site.',
       tipsTitle: 'Shopping tips', tipsSub: 'tax & import',
-      affBarEsim: 'eSIM',
-      affBarTrain: 'Skyliner',
-      affBarHotel: 'Hotel',
-      affBarNote: 'Affiliate links · we earn a commission',
+      affBarTitle: 'Tokyo cheapest flights',
+      affBarSub: 'Put your savings toward airfare',
+      affBarCta: 'Check →',
+      affBarNote: 'Affiliate link · commission on bookings',
       affTitle: 'Japan shopping-trip prep (affiliate)',
       affNotice: 'Affiliate links · supports this free guide at no extra cost',
       affEsimName: 'Japan eSIM (Usimsa)',
@@ -2920,7 +2919,7 @@
       'tipsTitle', 'tipsSub', 'bagTitle', 'bagSub', 'careTitle', 'careSub', 'prepTitle', 'prepSub',
       'refundTitle', 'refundSub', 'crossKicker', 'crossTitle', 'footSources', 'footHours', 'footDisclaimer',
       'footJmh', 'footPk', 'footWh', 'footPolicy', 'itemFoot',
-      'affBarEsim', 'affBarTrain', 'affBarHotel', 'affBarNote', 'affTitle', 'affNotice', 'affEsimName', 'affEsimSub', 'affSkylinerName', 'affSkylinerSub',
+      'affBarTitle', 'affBarSub', 'affBarCta', 'affBarNote', 'affTitle', 'affNotice', 'affEsimName', 'affEsimSub', 'affSkylinerName', 'affSkylinerSub',
       'affHotelName', 'affHotelSub', 'affFoot', 'cpTitle', 'cpNotice', 'cpRoihiName', 'cpRoihiSub', 'cpFoot',
       'cpnTitle', 'cpnSub', 'cpnBadge', 'cpnFoot',
       'affCtaDeal', 'cpCtaCoupang', 'hotelTitle', 'hotelIntro', 'hotelNote'];
@@ -3815,11 +3814,9 @@
 <script>
 document.addEventListener('click', function (e) {
   if (!window.goatcounter || typeof window.goatcounter.count !== 'function') return;
-  var ab = e.target.closest && e.target.closest('a.ab-btn');
-  if (ab) {
-    var href = ab.getAttribute('href') || '';
-    var id = href.indexOf('973283') !== -1 ? 'esim' : (href.indexOf('973265') !== -1 ? 'skyliner' : 'hotel');
-    window.goatcounter.count({ path: 'click-aff-' + id, title: 'Affiliate ' + id, event: true });
+  var fl = e.target.closest && e.target.closest('a.fl-card');
+  if (fl) {
+    window.goatcounter.count({ path: 'click-aff-flight', title: 'Affiliate flight', event: true });
     return;
   }
   var cp = e.target.closest && e.target.closest('a.cp-link');
