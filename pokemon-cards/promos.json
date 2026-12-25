@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T09:14:19+09:00",
+ "updatedAt": "2026-12-25T09:17:46+09:00",
  "items": [
   {
    "id": "pkm-familymart-pokopia",
@@ -115,6 +115,29 @@
    ]
   },
   {
+   "id": "pkm-tenmondai-nagasaki",
+   "series": "pokemon",
+   "category": "museum",
+   "title_ko": "특별전 「포켓몬 천문대」 나가사키 — 방문 기념 메달·스탬프 랠리",
+   "title_en": "Special Exhibition “Pokémon Observatory” Nagasaki — visitor medal & stamp rally",
+   "card_name_ko": "프로모 카드 없음 — Pokémon HOME 방문 기념 메달 · 스탬프 랠리 한정 스티커",
+   "card_name_en": "No promo card — Pokémon HOME visitor medal and stamp-rally sticker",
+   "card_no": "",
+   "status": "active",
+   "how_ko": "나가사키역사문화박물관 특별전. 전시장의 전용 패널에 스마트폰 Pokémon HOME을 대면 기념 메달을 받고, 「冬のながさき デンリュウラリー」(12/25~1/17)에서 스탬프 3개를 모으면 덴류 오리지널 스티커(나가사키 스타디움 시티에서 수령). 12/26~27은 「ほしぞらピカチュウ」 포토 타임.",
+   "how_en": "At Nagasaki Museum of History and Culture. Scan the venue panel with the Pokémon HOME app for a visitor medal; collect 3 stamps in the “Winter Nagasaki Denryu Rally” (Dec 25 – Jan 17) for a Denryu sticker (collected at Nagasaki Stadium City). Photo time with starry-sky Pikachu on Dec 26–27.",
+   "period": "2026.12.25 ~ 2027.02.28",
+   "region_ko": "일본 나가사키 (나가사키역사문화박물관)",
+   "region_en": "Nagasaki, Japan (Nagasaki Museum of History and Culture)",
+   "price_note_ko": "성인 당일 1,500엔(사전 1,300엔) · 휴관일 있음",
+   "price_note_en": "Adult ¥1,500 at the door (¥1,300 advance) · closed on some days",
+   "url": "https://event.nagasaki-np.co.jp/observatory-pokemon/",
+   "source": "event.nagasaki-np.co.jp",
+   "start": "2026-12-25",
+   "end": "2027-02-28",
+   "img": "./img/promo/pkm-tenmondai-nagasaki_1.webp"
+  },
+  {
    "id": "pkm-deck-as-is",
    "series": "pokemon",
    "category": "store",
@@ -192,29 +215,6 @@
    "start": "2027-01-29",
    "end": "2027-02-14",
    "img": "./img/promo/pkm-card-store-2027_1.webp"
-  },
-  {
-   "id": "pkm-tenmondai-nagasaki",
-   "series": "pokemon",
-   "category": "museum",
-   "title_ko": "특별전 「포켓몬 천문대」 나가사키 — 방문 기념 메달·스탬프 랠리",
-   "title_en": "Special Exhibition “Pokémon Observatory” Nagasaki — visitor medal & stamp rally",
-   "card_name_ko": "프로모 카드 없음 — Pokémon HOME 방문 기념 메달 · 스탬프 랠리 한정 스티커",
-   "card_name_en": "No promo card — Pokémon HOME visitor medal and stamp-rally sticker",
-   "card_no": "",
-   "status": "upcoming",
-   "how_ko": "나가사키역사문화박물관 특별전. 전시장의 전용 패널에 스마트폰 Pokémon HOME을 대면 기념 메달을 받고, 「冬のながさき デンリュウラリー」(12/25~1/17)에서 스탬프 3개를 모으면 덴류 오리지널 스티커(나가사키 스타디움 시티에서 수령). 12/26~27은 「ほしぞらピカチュウ」 포토 타임.",
-   "how_en": "At Nagasaki Museum of History and Culture. Scan the venue panel with the Pokémon HOME app for a visitor medal; collect 3 stamps in the “Winter Nagasaki Denryu Rally” (Dec 25 – Jan 17) for a Denryu sticker (collected at Nagasaki Stadium City). Photo time with starry-sky Pikachu on Dec 26–27.",
-   "period": "2026.12.25 ~ 2027.02.28",
-   "region_ko": "일본 나가사키 (나가사키역사문화박물관)",
-   "region_en": "Nagasaki, Japan (Nagasaki Museum of History and Culture)",
-   "price_note_ko": "성인 당일 1,500엔(사전 1,300엔) · 휴관일 있음",
-   "price_note_en": "Adult ¥1,500 at the door (¥1,300 advance) · closed on some days",
-   "url": "https://event.nagasaki-np.co.jp/observatory-pokemon/",
-   "source": "event.nagasaki-np.co.jp",
-   "start": "2026-12-25",
-   "end": "2027-02-28",
-   "img": "./img/promo/pkm-tenmondai-nagasaki_1.webp"
   },
   {
    "id": "op-8pack-dec",
@@ -493,35 +493,6 @@
     "./img/promo/op-8pack-jan_1.webp",
     "./img/promo/op-8pack-jan_2.webp",
     "./img/promo/op-8pack-jan_3.webp"
-   ]
-  },
-  {
-   "id": "op-flagship-jan",
-   "series": "onepiece",
-   "category": "store",
-   "title_ko": "플래그십 배틀 1월 (우승 OP18-119 샴록 성, 참가 프로모션 팩 Vol.10·P-163)",
-   "title_en": "Flagship Battle, January (OP18-119 Shamrock, promo pack Vol.10, P-163)",
-   "card_name_ko": "우승 OP18-119 샴록 성 / 상위 OP17-048 시키 / 참가 프로모션 팩 Vol.10(전 5종) + P-163 쥬라큘 미호크",
-   "card_name_en": "Winner: OP18-119 Shamrock / Top finish: OP17-048 Shiki / Participation: Promo Pack Vol.10 + P-163 Dracule Mihawk",
-   "card_no": "OP18-119 · OP17-048 · P-163",
-   "status": "upcoming",
-   "how_ko": "전국 공인점 본격 배틀. BANDAI TCG+ 사전 응모(2026.12.01~12.13)·추첨. 참가자 전원 프로모션 팩 Vol.10과 P-163 미호크, 우승 OP18-119 샴록 성, 상위 OP17-048 시키.",
-   "how_en": "Competitive event at authorized stores; lottery entry via BANDAI TCG+ (Dec 1–13, 2026). All participants get Promo Pack Vol.10 and P-163 Mihawk; winner gets OP18-119 Shamrock, top finishers OP17-048 Shiki.",
-   "period": "2027.01.01 ~ 2027.01.31",
-   "region_ko": "일본 전국 공인점",
-   "region_en": "Authorized stores, Japan",
-   "price_note_ko": "참가비는 매장 안내 확인 · 덱 등록 필수",
-   "price_note_en": "Entry fee per store · deck registration required",
-   "url": "https://www.onepiece-cardgame.com/events/flagship-battle-202701.html",
-   "source": "onepiece-cardgame.com",
-   "start": "2027-01-01",
-   "end": "2027-01-31",
-   "img": "./img/promo/op-flagship-jan_1.webp",
-   "images": [
-    "./img/promo/op-flagship-jan_1.webp",
-    "./img/promo/op-flagship-jan_2.webp",
-    "./img/promo/op-flagship-jan_3.webp",
-    "./img/promo/op-flagship-jan_4.webp"
    ]
   },
   {
