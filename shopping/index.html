@@ -1314,7 +1314,7 @@
 
     <section class="cross-tools" aria-labelledby="crossTitle">
       <span class="cross-kicker" id="crossKicker">다음에 도움이 되는 도구 · jpsave.com</span>
-      <h2 class="cross-title" id="crossTitle">일본 여행 다른 도우미 3곳</h2>
+      <h2 class="cross-title" id="crossTitle">일본 여행 다른 도우미 4곳</h2>
       <div class="cross-list">
         <a class="cross-card" href="https://jpsave.com/Japan-mounjaro-helper/">
           <img class="cross-ico" src="/img/icon-mounjaro-3d.webp" alt="" width="38" height="38" loading="lazy" decoding="async">
@@ -1331,8 +1331,13 @@
           <span class="cross-tx"><b data-en-tx="Pokémon card shops (23)">포켓몬 카드숍 23곳</b><small data-en-tx="set prices · PSA 10">팩별 시세 · PSA 10 비교</small></span>
           <span class="cross-arw" aria-hidden="true">&#8250;</span>
         </a>
+        <a class="cross-card" href="https://jpsave.com/luxury/">
+          <img class="cross-ico" src="/img/nav/luxury.png" alt="" width="38" height="38" loading="lazy" decoding="async">
+          <span class="cross-tx"><b data-en-tx="Luxury, fashion &amp; watches (31)">일본 명품·패션·시계 31종</b><small data-en-tx="US$800 customs calculator · 15 stores">$800 관세 계산 · 매장 15곳</small></span>
+          <span class="cross-arw" aria-hidden="true">&#8250;</span>
+        </a>
       </div>
-      <a class="cross-all" href="/" data-en-tx="jpsave.com home — all four tools →">jpsave.com 홈 — 네 도구 한눈에 보기 →</a>
+      <a class="cross-all" href="/" data-en-tx="jpsave.com home — all five tools →">jpsave.com 홈 — 다섯 도구 한눈에 보기 →</a>
     </section>
 
     <details class="qa-faq" id="qaFaq">
@@ -1664,7 +1669,7 @@
       careTitle: '사기 전에 확인', careSub: '주의',
       prepTitle: '출국 전 체크리스트', prepSub: '6개',
       crossKicker: '다음에 도움이 되는 도구 · jpsave.com',
-      crossTitle: '일본 여행 다른 도우미 3곳',
+      crossTitle: '일본 여행 다른 도우미 4곳',
       footSources: '출처: 각 제조사 공식 가격(고와·에스에스·히사미쓰·라이온·료각산·다이닛폰스미토모·로트·가오·넷슬레·부르봉·오리히로·로이즈·이치란·다이소), ものログ 실구매 영수증 집계(2025-11~2026-10), 価格.com·요도바시·그린빈스 온라인가, 국내 약국가(발키리)·쿠팡 최저가, Google 지도(2026-11-29).',
       footHours: '영업시간은 2026-11-29 Google 지도 기준(다음 7일)입니다. 임시 휴업·단축 영업이 있을 수 있어 출발 전 한 번 더 확인하세요. 면세 표시는 공식·현지 안내로 확인된 매장만 O로 적었습니다.',
       footDisclaimer: '판매·중개를 하지 않는 정보 사이트입니다. 가격·영업시간·재고는 조회 시점 기준이며 실제와 다를 수 있습니다. 의약품은 한국 반입 규정(성분·수량)을 확인하고, 만 19세 이상만 구매할 수 있는 품목이 있습니다.',
@@ -3161,8 +3166,8 @@
     var qs = location.search.replace(/([?&])lang=[^&#]*&?/, '$1').replace(/[?&]$/, '');
     location.href = langPath(l) + (qs ? (qs.charAt(0) === '?' ? qs : '?' + qs) : '') + (location.hash || '');
   }
-  /* 영어 화면에서 사이트 안 상호 링크(홈·네 도구)는 /en/ 짝으로 보낸다 */
-  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1, '/guides/': 1 };
+  /* 영어 화면에서 사이트 안 상호 링크(홈·다섯 도구)는 /en/ 짝으로 보낸다 */
+  var SITE_PATHS = { '/': 1, '/shopping/': 1, '/whisky/': 1, '/pokemon-cards/': 1, '/Japan-mounjaro-helper/': 1, '/luxury/': 1, '/guides/': 1 };
   function localizeSiteLinks() {
     if ((document.documentElement.getAttribute('data-page-lang') || 'ko') !== 'en') return;
     var as = document.querySelectorAll('a[href]'), host = location.hostname;

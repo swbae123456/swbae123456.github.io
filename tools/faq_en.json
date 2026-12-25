@@ -58,7 +58,7 @@
     },
     {
       "q": "How fresh are the card prices?",
-      "a": "<p>Prices combine TCGdex API (TCGplayer market values) and PriceCharting (ungraded and PSA 10) with an ExchangeRate-API rate, refreshed <b>every day at 09:00 KST</b>. The dataset currently holds 28 sets and <b>about 3,790 cards</b>, and the date it carries is shown in the badge at the top and in the footer.</p><p>The percentages in the Movers tab are PriceCharting's change since its previous update, not this site's day-over-day move. Treat the figures as a snapshot — shops and actual sales can differ.</p>"
+      "a": "<p>Prices combine TCGdex API (TCGplayer market values) and PriceCharting (ungraded and PSA 10) with an ExchangeRate-API rate, refreshed <b>every day at 09:00 KST</b>. The dataset currently holds 28 sets and <b>3,793 cards</b>, and the date it carries is shown in the badge at the top and in the footer.</p><p>The percentages in the Movers tab are PriceCharting's change since its previous update, not this site's day-over-day move. Treat the figures as a snapshot — shops and actual sales can differ.</p>"
     },
     {
       "q": "Where do I buy sealed packs, single cards or gacha?",

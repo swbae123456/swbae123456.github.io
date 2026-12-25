@@ -17,6 +17,7 @@ from __future__ import annotations
 import html
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -26,7 +27,7 @@ sys.path.insert(0, str(REPO / 'tools'))
 import make_city_pages as mcp  # noqa: E402  (the app data loaders live here)
 
 ORIGIN = 'https://jpsave.com'
-TODAY = '2026-12-22'
+TODAY = '2026-12-26'
 
 CITIES = [
     ('tokyo', '도쿄', 'Tokyo'),
@@ -46,8 +47,8 @@ TOOLS = [
          sub_en='published clinic prices · consultation fees · carry-on check'),
     dict(key='whisky', ico='🥃', ko='일본 위스키 절약 도우미', en='Japan whisky shop visit helper',
          app='/whisky/', icon='/img/icon-whisky-3d.webp', short_ko='위스키', short_en='Whisky',
-         sub_ko='리쿼샵 23곳 · 18종 한·일 시세 · 2L·US$400 면세',
-         sub_en='23 liquor shops · 18 whiskies Japan vs Korea · 2 L / US$400'),
+         sub_ko='리쿼샵 23곳 · 일본 위스키 18종·수입 6종 총 24종 시세 · 2L·US$400 면세',
+         sub_en='23 liquor shops · 24 bottles (18 Japanese + 6 imported) · 2 L / US$400'),
     dict(key='pokemon-cards', ico='🃏', ko='포켓몬 카드샵 절약 도우미', en='Pokémon card shop visit helper',
          app='/pokemon-cards/', icon='/pokemon-cards/icon.svg', short_ko='포켓몬', short_en='Cards',
          sub_ko='카드숍 위치·영업시간 · PSA 10 시세 · 오리파',
@@ -244,6 +245,22 @@ def build_data():
     return data
 
 
+def load_luxury() -> dict:
+    """Counts for the /luxury/ shortcut (31 items, 15 stores) from the app's inline data."""
+    src = (REPO / 'luxury' / 'index.html').read_text(encoding='utf-8')
+    items = json.loads(re.search(r'var ITEMS = (\[.*?\]);', src, re.S).group(1))
+    stores = json.loads(re.search(r'var STORES = (\[.*?\]);', src, re.S).group(1))
+    cats = {}
+    for it in items:
+        cats[it.get('cat')] = cats.get(it.get('cat'), 0) + 1
+    cities = {}
+    for st in stores:
+        cities[st.get('city')] = cities.get(st.get('city'), 0) + 1
+    return dict(items=len(items), stores=len(stores), fashion=cats.get('fashion', 0),
+                watch=cats.get('watch', 0), jewelry=cats.get('jewelry', 0),
+                tokyo=cities.get('tokyo', 0), osaka=cities.get('osaka', 0))
+
+
 # ------------------------------------------------------------------ paths ---
 def app_path(tool: str, lang: str) -> str:
     base = '/Japan-mounjaro-helper/' if tool == 'jmh' else f'/{tool}/'
@@ -348,6 +365,7 @@ main{padding:12px 14px 0}
 .tool.jmh{--accent:#111111;--accent-soft:#f4f4f5;--accent-line:#e4e4e7;--accent-ink:#111111}
 .tool.whisky{--accent:#111111;--accent-soft:#f4f4f5;--accent-line:#e4e4e7;--accent-ink:#111111}
 .tool.pokemon-cards{--accent:#111111;--accent-soft:#f4f4f5;--accent-line:#e4e4e7;--accent-ink:#111111}
+.tool.luxury{--accent:#111111;--accent-soft:#f4f4f5;--accent-line:#e4e4e7;--accent-ink:#111111}
 .t-head{display:flex;align-items:center;gap:9px}
 .t-ico{width:34px;height:34px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;background:#ffffff;
   box-shadow:0 0 0 1px #e4e4e7}
@@ -502,6 +520,41 @@ def tool_section(tool: dict, lang: str, data: dict) -> str:
             f'</section>\n')
 
 
+def luxury_section(lang: str, lx: dict) -> str:
+    """Direct link to the fifth tool (/luxury/). It has no Tokyo/Osaka/Fukuoka guide pages yet."""
+    ko = lang == 'ko'
+    name = '일본 명품·패션·시계 절약 도우미' if ko else 'Japan Luxury & Watch Saver'
+    badge = '앱에서 보기' if ko else 'Open the app'
+    if ko:
+        sub = (f'도시별 가이드 없이 앱에서 바로 봅니다. 명품·패션·시계 {lx["items"]}종 한·일 가격 · '
+               f'US$800 관세 계산 · 매장 {lx["stores"]}곳')
+        top = '명품·패션·시계'
+        unit = '종'
+        figs = [('패션', f'{lx["fashion"]}종'), ('시계', f'{lx["watch"]}종'), ('주얼리', f'{lx["jewelry"]}종')]
+        area = f'공식가 2026-12-25 확인 · 매장 {lx["stores"]}곳(도쿄 {lx["tokyo"]}·오사카 {lx["osaka"]})'
+        open_txt = '앱 전체 열기'
+    else:
+        sub = (f'No city guides yet — open the app directly. {lx["items"]} luxury, fashion and watch items, '
+               f'US$800 customs calculator, {lx["stores"]} stores')
+        top = 'Luxury, fashion & watches'
+        unit = ' items'
+        figs = [('Fashion', f'{lx["fashion"]}'), ('Watches', f'{lx["watch"]}'), ('Jewellery', f'{lx["jewelry"]}')]
+        area = f'Official prices checked 2026-12-25 · {lx["stores"]} stores (Tokyo {lx["tokyo"]}, Osaka {lx["osaka"]})'
+        open_txt = 'Open the full tool'
+    figs_html = ''.join(f'<span><i>{esc(a)}</i><b>{esc(b)}</b></span>' for a, b in figs)
+    app = app_path('luxury', lang)
+    return (f'<section class="tool luxury" id="tool-luxury">\n'
+            f'  <div class="t-head"><span class="t-ico"><img src="/img/nav/luxury.png" alt="" width="24" height="24" '
+            f'loading="lazy" decoding="async"></span><h3>{esc(name)}</h3>'
+            f'<span class="t-n">{esc(badge)}</span></div>\n'
+            f'  <p class="t-sub">{esc(sub)}</p>\n'
+            f'  <div class="gs"><a class="g" href="{app}"><div class="g-top"><b>{esc(top)}</b>'
+            f'<span class="g-n">{lx["items"]}<small>{unit}</small></span></div>'
+            f'<div class="g-figs">{figs_html}</div><p class="g-area">{esc(area)}</p></a></div>\n'
+            f'  <a class="t-app" href="{app}">{esc(open_txt)} →</a>\n'
+            f'</section>\n')
+
+
 def city_section(lang: str, data: dict) -> str:
     blocks = []
     for slug, ko, en in CITIES:
@@ -516,8 +569,8 @@ def city_section(lang: str, data: dict) -> str:
                       f'  <div class="c-head"><b>{esc(name)}</b><span>{esc(head)}</span></div>\n'
                       f'  <div class="c-grid">{links}</div>\n'
                       f'</div>')
-    title = '도시 하나로 보기' if lang == 'ko' else 'One city, four tools'
-    small = '· 같은 도시의 네 도구' if lang == 'ko' else '· everything for a city on one screen'
+    title = '도시 하나로 보기' if lang == 'ko' else 'One city, at a glance'
+    small = '· 이 도시의 가이드 4편' if lang == 'ko' else '· the four city guides for this city'
     return (f'<section class="cities" id="cities">\n  <h3 class="sec">{esc(title)} <small>{esc(small)}</small></h3>\n'
             + '\n'.join(blocks) + '\n</section>\n')
 
@@ -534,7 +587,7 @@ def page(lang: str, data: dict) -> str:
     if ko:
         title = '도쿄·오사카·후쿠오카 가이드 24페이지 — 쇼핑·마운자로·위스키·포켓몬'
         desc = (f'쇼핑·마운자로·위스키·포켓몬 카드의 도쿄·오사카·후쿠오카 가이드를 한국어·영어 24페이지로 모았습니다. '
-                f'매장 {shops}곳·클리닉 {clinics}곳의 영업시간·도보·면세·공개가를 도구별·도시별로.')
+                f'매장 {shops}곳·클리닉 {clinics}곳의 영업시간·도보·면세·공개가를 도구별·도시별로, 명품·시계 도우미 바로가기도 함께.')
         og_title = '가이드 24개 — 도쿄·오사카·후쿠오카 한눈에'
         og_desc = f'쇼핑·마운자로·위스키·포켓몬 카드 도시별 가이드 24개. 매장·클리닉 {total}곳의 영업시간·도보·면세·공개가.'
         tw_title = 'jpsave.com — 도시별 가이드 24개'
@@ -544,10 +597,10 @@ def page(lang: str, data: dict) -> str:
         pill = 'ALL GUIDES · KO 12 / EN 12'
         hero_h2 = '쇼핑·마운자로·위스키·포켓몬,<br>도시별 가이드 24페이지'
         hero_sub = '도쿄·오사카·후쿠오카를 도구별로, 같은 도시를 한 번에. 카드를 누르면 가이드가 열립니다.'
-        stats = [('도구', '4'), ('도시', '3'), ('가이드', '24'), ('매장·클리닉', f'{total}곳')]
+        stats = [('도구', '5'), ('도시', '3'), ('가이드', '24'), ('매장·클리닉', f'{total}곳')]
         points = (f'{TODAY} 기준 · 가이드 24페이지 = 도시 12개 × 한국어/영어. 영업시간·도보·면세·공개가는 각 가이드에 적힌 확인일 기준입니다. '
                   f'가이드는 도쿄·오사카·후쿠오카 3도시만 다루며, 클리닉 {clinics}곳(앱 전체 {data["_jmh_total"]}곳 중)과 '
-                  f'포켓몬 카드숍 {sum(data[("pokemon-cards", s)]["n"] for s, _, _ in CITIES)}곳(앱 전체 {data["_pk_total"]}곳 중)이 실려 있습니다.' + ' 아래 ‘심화 가이드 13편’에서 면세·통관·쇼핑·위스키·카드·교통·숙소·환율을 자세히 다룹니다.')
+                  f'포켓몬 카드숍 {sum(data[("pokemon-cards", s)]["n"] for s, _, _ in CITIES)}곳(앱 전체 {data["_pk_total"]}곳 중)이 실려 있습니다. 명품·시계 도우미(' + f'{data["_luxury"]["items"]}종·매장 {data["_luxury"]["stores"]}곳)' + '는 도시별 가이드 없이 앱에서 바로 봅니다.' + ' 아래 ‘심화 가이드 13편’에서 면세·통관·쇼핑·위스키·카드·교통·숙소·환율을 자세히 다룹니다.')
         jump_label = '도시로 바로 가기'
         jump = ''.join(f'<a href="#city-{s}">{esc(c)} <em>{sum(data[(t["key"], s)]["n"] for t in TOOLS)}</em></a>'
                        for s, c, _ in CITIES)
@@ -558,10 +611,11 @@ def page(lang: str, data: dict) -> str:
         foot_links = '<a href="/">jpsave.com 홈</a> · <a href="/about/">소개</a> · <a href="/terms/">이용약관</a> · <a href="/privacy/">개인정보처리방침 · 면책</a> · <a href="/guides/">가이드</a>'
         item_name = 'jpsave.com 도시별 가이드 12개 (한국어)'
     else:
-        title = 'Tokyo, Osaka & Fukuoka guides — 24 pages, four tools'
+        title = 'Tokyo, Osaka & Fukuoka guides — 24 pages, 4 city-guide tools'
         desc = (f'Every Tokyo, Osaka and Fukuoka guide of the shopping, mounjaro, whisky and Pokémon card '
                 f'tools on one page: 24 pages in Korean and English, covering {shops} shops and {clinics} '
-                f'clinics with hours, walk times, tax-free status and published prices.')
+                f'clinics with hours, walk times, tax-free status and published prices, plus a direct link '
+                f'to the Luxury & Watch Saver.')
         og_title = 'All 24 city guides — Tokyo, Osaka, Fukuoka'
         og_desc = (f'Shopping, mounjaro, whisky and Pokémon card guides for Tokyo, Osaka and Fukuoka: '
                    f'{shops} shops and {clinics} clinics with hours, walk times and prices.')
@@ -572,11 +626,12 @@ def page(lang: str, data: dict) -> str:
         pill = 'ALL GUIDES · KO 12 / EN 12'
         hero_h2 = 'Tokyo, Osaka &amp; Fukuoka —<br>every guide in one place'
         hero_sub = 'Tokyo, Osaka and Fukuoka by tool, and each city in one place. Tap a card to open the guide.'
-        stats = [('Tools', '4'), ('Cities', '3'), ('Guides', '24'), ('Places', str(total))]
+        stats = [('Tools', '5'), ('Cities', '3'), ('Guides', '24'), ('Places', str(total))]
         points = (f'Checked {TODAY} · 24 pages = 12 city guides in Korean and English. Hours, walk times, tax-free status and prices are as of the date on each guide. '
                   f'The guides cover Tokyo, Osaka and Fukuoka only: {clinics} of the {data["_jmh_total"]} clinics in the mounjaro app and '
                   f'{sum(data[("pokemon-cards", s)]["n"] for s, _, _ in CITIES)} of the {data["_pk_total"]} card shops in the Pokémon app '
-                  f'(Nagoya and Sapporo listings appear in the apps only).')
+                  f'(Nagoya and Sapporo listings appear in the apps only). The luxury & watch tool ('
+                  f'{data["_luxury"]["items"]} items, {data["_luxury"]["stores"]} stores) has no city guides and opens directly in the app.')
         jump_label = 'Jump to a city'
         jump = ''.join(f'<a href="#city-{s}">{esc(en_c)} <em>{sum(data[(t["key"], s)]["n"] for t in TOOLS)}</em></a>'
                        for s, _, en_c in CITIES)
@@ -687,6 +742,7 @@ def page(lang: str, data: dict) -> str:
 
 {articles_section(lang)}
 {''.join(tool_section(t, lang, data) for t in TOOLS)}
+{luxury_section(lang, data['_luxury'])}
 {city_section(lang, data)}
 
   <footer class="foot">
@@ -704,6 +760,7 @@ def page(lang: str, data: dict) -> str:
 
 def main():
     data = build_data()
+    data['_luxury'] = load_luxury()
     written = []
     for lang, rel in (('ko', Path('guides/index.html')), ('en', Path('guides/en/index.html'))):
         path = REPO / rel

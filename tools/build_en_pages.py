@@ -89,22 +89,24 @@ PAGES = [
         'ko': 'index.html',
         'base': '',
         'slug': 'en',
-        'title': 'Japan Travel Tools: Shopping, Mounjaro, Whisky, Cards',
+        'title': 'Japan Travel Tools: Shopping, Mounjaro, Whisky, Cards, Luxury',
         'desc': ('Free Japan travel tools: shopping prices and tax-free math, mounjaro clinic '
-                 'prices, whisky shops and Pokémon card shop prices. No install.'),
-        'og_title': 'jpsave.com — Japan shopping, mounjaro, whisky & Pokémon card helpers',
-        'og_desc': ('Four free Japan trip tools: shopping prices and tax-free math, mounjaro clinics, '
-                    'whisky shops and Pokémon card shops. No install.'),
-        'tw_title': 'jpsave.com — Japan travel tool set',
-        'tw_desc': 'Japan shopping, mounjaro, whisky and Pokémon card shop helpers. Free information site.',
+                 'prices, whisky shops, Pokémon card shop prices, and luxury &amp; watch prices with a '
+                 'customs calculator. No install.'),
+        'og_title': 'jpsave.com — Japan shopping, mounjaro, whisky, Pokémon card &amp; luxury helpers',
+        'og_desc': ('Five free Japan trip tools: shopping prices and tax-free math, mounjaro clinics, '
+                    'whisky shops, Pokémon card shops, and luxury &amp; watch prices with a customs '
+                    'calculator. No install.'),
+        'tw_title': 'jpsave.com — five Japan travel helpers',
+        'tw_desc': 'Japan shopping, mounjaro, whisky, Pokémon card shop and luxury &amp; watch helpers. Free information site.',
         'site_name': 'jpsave.com',
         'app_type': 'WebSite',
         'app_name': 'jpsave.com — Japan travel & shopping helpers',
         'app_alt': '일본 여행·쇼핑 절약 도우미',
         'app_desc': ('A free information site that collects the prices, shop locations, tax-free rules and '
-                     'import notes needed for shopping, mounjaro, whisky and Pokémon cards in Japan.'),
+                     'import notes needed for shopping, mounjaro, whisky, Pokémon cards and luxury & watches in Japan.'),
         'og_image': '/img/og/home-en.png',
-        'og_image_alt': 'jpsave.com — Japan travel tools: shopping, mounjaro, whisky, Pokémon cards',
+        'og_image_alt': 'jpsave.com — Japan travel tools: shopping, mounjaro, whisky, Pokémon cards, luxury &amp; watches',
         'itemlist': {
             'name': 'Japan travel helpers on jpsave.com',
             'items': [
@@ -112,7 +114,15 @@ PAGES = [
                 ('Japan mounjaro visit helper', '/Japan-mounjaro-helper/en/'),
                 ('Japan whisky shop visit helper', '/whisky/en/'),
                 ('Japan Pokémon card shop visit helper', '/pokemon-cards/en/'),
+                ('Japan Luxury & Watch Saver', '/luxury/en/'),
             ],
+        },
+        'alt_fixes': {
+            '일본 쇼핑 절약 도우미 아이콘 — 할인 태그와 엔화 동전이 달린 장바구니': 'Japan shopping visit helper icon — basket with discount tag and yen coin',
+            '일본 마운자로 절약 도우미 아이콘 — 마운자로 펜과 초록 플러스': 'Japan mounjaro visit helper icon — mounjaro pen and green plus',
+            '일본 위스키 절약 도우미 아이콘 — 얼음 든 위스키 잔과 오크통': 'Japan whisky shop visit helper icon — whisky glass with ice and oak barrel',
+            '포켓몬 카드샵 절약 도우미 아이콘 — 몬스터볼': 'Pokémon card shop visit helper icon — Poké Ball',
+            '일본 명품·패션·시계 절약 도우미 아이콘 — 손목시계': 'Japan Luxury &amp; Watch Saver icon — wristwatch',
         },
         'faq': None,
         'ready': "document.documentElement.lang === 'en'",
@@ -160,20 +170,20 @@ PAGES = [
         'ko': 'whisky/index.html',
         'base': 'whisky',
         'slug': 'en',
-        'title': 'Japan Whisky Helper — 23 Shops, Duty-Free Math',
-        'desc': ('23 whisky shops in Tokyo, Osaka and Fukuoka with hours and walk time, 18 Japanese '
-                 'whiskies priced against Korea, and the 2 L / US$400 duty-free calculator.'),
-        'og_title': 'Japan Whisky Shop Visit Helper — 23 shops, 18 whiskies, duty-free calculator',
-        'og_desc': ('23 whisky shops with hours and walk time, 18 Japanese whiskies with Japan and Korean '
-                    'prices, and the 2 L / US$400 duty-free calculator.'),
-        'tw_title': 'Japan Whisky Shop Visit Helper — 23 shops, 18 whiskies',
-        'tw_desc': '23 liquor shops in Tokyo, Osaka and Fukuoka · 18 Japanese whisky price comparisons · 2 L / US$400 duty-free calculator.',
+        'title': 'Japan Whisky Helper — 23 Shops, 24 Bottles, Duty-Free Math',
+        'desc': ('23 whisky shops in Tokyo, Osaka and Fukuoka with hours and walk time, 24 bottles '
+                 '(18 Japanese whiskies + 6 imported) priced against Korea, and the 2 L / US$400 duty-free calculator.'),
+        'og_title': 'Japan Whisky Shop Visit Helper — 23 shops, 24 bottles, duty-free calculator',
+        'og_desc': ('23 whisky shops with hours and walk time, 24 bottles (18 Japanese, 6 imported) with Japan '
+                    'and Korean prices, and the 2 L / US$400 duty-free calculator.'),
+        'tw_title': 'Japan Whisky Shop Visit Helper — 23 shops, 24 bottles',
+        'tw_desc': '23 liquor shops in Tokyo, Osaka and Fukuoka · 24 bottles: 18 Japanese + 6 imported · 2 L / US$400 duty-free calculator.',
         'site_name': 'Japan Whisky Shop Visit Helper',
         'app_type': 'WebApplication',
         'app_name': 'Japan Whisky Shop Visit Helper',
         'app_alt': '일본 위스키 절약 도우미',
         'app_desc': ('Opening hours and walk time from the station for 23 whisky and liquor shops in Tokyo, '
-                     'Osaka and Fukuoka, Japan and Korean prices for 18 Japanese whiskies, and the 2 L / '
+                     'Osaka and Fukuoka, Japan and Korean prices for 24 bottles (18 Japanese whiskies and 6 imported), and the 2 L / '
                      'US$400 duty-free allowance with an excess-tax calculator.'),
         'og_image': '/img/og/whisky-en.png',
         'og_image_alt': 'Japan Whisky Shop Visit Helper — Japanese whisky, priced shop by shop',
@@ -184,7 +194,7 @@ PAGES = [
         'itemlist': {
             'name': 'Japan whisky helper — comparison topics',
             'items': [
-                ('18 Japanese whiskies, Japan vs Korean prices', '?tab=prices'),
+                ('24 bottles (18 Japanese + 6 imported), Japan vs Korean prices', '?tab=prices'),
                 ('23 liquor shops with hours and walk time', '?tab=shops'),
                 ('2 L / US$400 duty-free and excess-tax calculator', '?tab=tax'),
                 ('Trip prep and carry-on rules', '?tab=prep'),
@@ -198,19 +208,19 @@ PAGES = [
         'base': 'pokemon-cards',
         'slug': 'en',
         'title': 'Japan Pokémon Card Shop Helper — Prices, PSA 10',
-        'desc': ('23 Pokémon card shops with hours and original-pack stock, prices for 3,790+ cards by '
+        'desc': ('23 Pokémon card shops with hours and original-pack stock, prices for 3,793 cards by '
                  'set, PSA 10 vs raw, and a JPY/KRW/USD converter.'),
         'og_title': 'Japan Pokémon Card Shop Helper — 23 shops, set prices, PSA 10',
-        'og_desc': ('23 card shops with location and hours, 3,790+ card prices by set, PSA 10 vs raw, '
+        'og_desc': ('23 card shops with location and hours, 3,793 card prices by set, PSA 10 vs raw, '
                     'recent movers and a currency converter.'),
         'tw_title': 'Pokémon Card Shop Helper — 23 shops in Japan, set prices',
-        'tw_desc': '23 Pokémon card shops in Japan · prices for 28 sets and 3,790+ cards · PSA 10 vs raw · JPY/KRW/USD.',
+        'tw_desc': '23 Pokémon card shops in Japan · prices for 28 sets and 3,793 cards · PSA 10 vs raw · JPY/KRW/USD.',
         'site_name': 'Japan Pokémon Card Shop Visit Helper',
         'app_type': 'WebApplication',
         'app_name': 'Japan Pokémon Card Shop Visit Helper',
         'app_alt': '포켓몬 카드샵 절약 도우미',
         'app_desc': ('Locations, hours and original-pack stock for 23 Pokémon card shops in Tokyo, Osaka, '
-                     'Fukuoka and Nagoya, set-by-set prices for 3,790+ cards, PSA 10 against raw prices and '
+                     'Fukuoka and Nagoya, set-by-set prices for 3,793 cards, PSA 10 against raw prices and '
                      'a JPY/KRW/USD converter.'),
         'og_image': '/img/og/pokemon-en.png',
         'og_image_alt': 'Japan Pokémon Card Shop Helper — check the price before you buy',
@@ -221,7 +231,7 @@ PAGES = [
         'itemlist': {
             'name': 'Japan Pokémon card shop helper — comparison topics',
             'items': [
-                ('3,790+ card prices by set, with a ranking', '?tab=rank'),
+                ('3,793 card prices by set, with a ranking', '?tab=rank'),
                 ('23 card shops with locations and hours', '?tab=shops'),
                 ('PSA 10 against raw prices', '?tab=psa'),
                 ('JPY / KRW / USD converter', '?tab=fx'),
@@ -524,6 +534,8 @@ def main():
                              + en_head(cfg).replace('__LDJSON__', build_ldjson(cfg, en_url, faq))
                              + '\n</head>\n<body ' + attrs + '>' + body_html + '</body>\n</html>\n')
                 page_html = rewrite_urls(page_html, cfg['base'])
+                for ko_alt, en_alt in cfg.get('alt_fixes', {}).items():
+                    page_html = page_html.replace(f'alt="{ko_alt}"', f'alt="{en_alt}"')
                 en_path.write_text(page_html, encoding='utf-8')
                 size = en_path.stat().st_size
                 print(f'built {en_path.relative_to(REPO)}  {size/1024:.0f} KB  faq={len(faq)}  '

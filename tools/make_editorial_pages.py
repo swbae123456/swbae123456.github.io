@@ -22,6 +22,8 @@ REPO = Path(__file__).resolve().parents[1]
 SRC = Path(__file__).resolve().parent / 'guides_src'
 ORIGIN = 'https://jpsave.com'
 TODAY = '2026-12-22'
+# about / terms were updated on this date (the 13 in-depth articles keep their 2026-12-22 check date).
+UPDATED = '2026-12-26'
 ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
            '?client=ca-pub-2489401647123304" crossorigin="anonymous"></script>')
 GOAT = ('<script data-goatcounter="https://swbae12345.goatcounter.com/count"\n'
@@ -128,7 +130,8 @@ def topbar(active: str = '') -> str:
 
 
 def doc_page(*, path: str, title: str, desc: str, kicker: str, h1: str, lead: str,
-             crumb: str, body: str, ld: dict, updated: bool = True) -> str:
+             crumb: str, body: str, ld: dict, updated: bool = True, date: str = None) -> str:
+    date = date or TODAY
     url = ORIGIN + path
     ld_txt = json.dumps(ld, ensure_ascii=False)
     return f"""<!DOCTYPE html>
@@ -169,7 +172,7 @@ def doc_page(*, path: str, title: str, desc: str, kicker: str, h1: str, lead: st
     <span class="kicker">{esc(kicker)}</span>
     <h1>{esc(h1)}</h1>
     <p class="lead">{lead}</p>
-    <p class="meta">확인·개정 {TODAY} · jpsave.com 편집</p>
+    <p class="meta">확인·개정 {date} · jpsave.com 편집</p>
   </header>
   <main>
 {body}
@@ -189,7 +192,7 @@ def make_about() -> str:
         '@context': 'https://schema.org',
         '@graph': [
             {'@type': 'AboutPage', '@id': ORIGIN + '/about/#page', 'url': ORIGIN + '/about/',
-             'name': '사이트 소개 — jpsave.com', 'inLanguage': 'ko', 'dateModified': TODAY,
+             'name': '사이트 소개 — jpsave.com', 'inLanguage': 'ko', 'dateModified': UPDATED,
              'isPartOf': {'@type': 'WebSite', 'name': 'jpsave.com', 'url': ORIGIN + '/'}},
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'jpsave.com', 'item': ORIGIN + '/'},
@@ -199,13 +202,13 @@ def make_about() -> str:
     }
     return doc_page(
         path='/about/', title='사이트 소개 — jpsave.com | 데이터 출처·검증·운영 방식',
-        desc=('jpsave.com(일본 쇼핑·마운자로·위스키·포켓몬 카드샵 절약 도우미)의 운영 목적, '
+        desc=('jpsave.com(일본 쇼핑·마운자로·위스키·포켓몬 카드샵·명품·시계 절약 도우미)의 운영 목적, '
               '데이터 수집·검증 방식, 가격·할인 산출 방식, 광고(Google AdSense)·제휴 링크 투명성 고지, '
               '오류 제보 경로를 안내합니다.'),
         kicker='ABOUT JP-SAVE', h1='jpsave.com, 어떤 사이트이고 어떻게 만드나요?',
         lead='일본 여행·쇼핑 전에 값을 미리 확인하려고 만든 무료 정보 사이트입니다. 어떤 자료를 어디서 가져와 '
              '어떻게 확인하는지, 계산은 어떤 식으로 하는지, 광고와 제휴가 어디에 붙는지 투명하게 적었습니다.',
-        crumb='<span>소개</span>', body=body, ld=ld)
+        crumb='<span>소개</span>', body=body, ld=ld, date=UPDATED)
     # body already carries the article markup inside <main>
 
 
@@ -215,7 +218,7 @@ def make_terms() -> str:
         '@context': 'https://schema.org',
         '@graph': [
             {'@type': 'WebPage', '@id': ORIGIN + '/terms/#page', 'url': ORIGIN + '/terms/',
-             'name': '이용약관 — jpsave.com', 'inLanguage': 'ko', 'dateModified': TODAY,
+             'name': '이용약관 — jpsave.com', 'inLanguage': 'ko', 'dateModified': UPDATED,
              'isPartOf': {'@type': 'WebSite', 'name': 'jpsave.com', 'url': ORIGIN + '/'}},
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'jpsave.com', 'item': ORIGIN + '/'},
@@ -227,10 +230,10 @@ def make_terms() -> str:
         path='/terms/', title='이용약관 — jpsave.com',
         desc=('jpsave.com 이용약관: 서비스 성격(무료 정보, 판매·중개·의료 알선 아님), 정보의 정확성과 변경, '
               '면세·세관·의료·투자·환율 면책, 지식재산권과 출처 표시, 외부 링크·제휴 고지, 약관 변경과 문의 경로.'),
-        kicker='TERMS OF USE · 시행일 2026-12-22', h1='이용약관',
-        lead='jpsave.com과 그 아래 네 개의 일본 여행 도우미(쇼핑·마운자로·위스키·포켓몬 카드샵) 및 '
+        kicker='TERMS OF USE · 시행일 2026-12-26', h1='이용약관',
+        lead='jpsave.com과 그 아래 다섯 개의 일본 여행 도우미(쇼핑·마운자로·위스키·포켓몬 카드샵·명품·패션·시계) 및 '
              '심화 가이드를 이용할 때 적용되는 조건입니다. 회원가입과 결제가 없는 무료 정보 사이트입니다.',
-        crumb='<span>이용약관</span>', body=body, ld=ld)
+        crumb='<span>이용약관</span>', body=body, ld=ld, date=UPDATED)
 
 
 # ----------------------------------------------------------------- articles
