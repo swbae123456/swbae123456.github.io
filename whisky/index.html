@@ -2145,7 +2145,7 @@
       return hay.indexOf(q) !== -1;
     });
     var box = $('shopRows');
-    box.innerHTML = rows.map(function (s, i) {
+    var cards = rows.map(function (s, i) {
       var name = lang === 'ko' ? s.ko : s.en;
       var st = lang === 'ko' ? s.st : s.stEn;
       var walk = s.w === 0 ? t('inStation') : t('walkMin', s.w);
@@ -2173,8 +2173,12 @@
             esc(t('openMap')) + '</a>' +
         '</div>' +
       '</article>';
-    }).join('');
-    if (!rows.length) box.innerHTML = '<p class="empty">' + esc(t('emptyShops')) + '</p>';
+    });
+    /* 인피드 실사 카드 레일: 5번째 리쿼샵 카드 뒤 (남은 리쿼샵 5개 미만이면 미삽입) */
+    var listHtml = cards.slice(0, 5).join('');
+    if (cards.length >= 5) listHtml += prepRailHtml('prepRailShops');
+    listHtml += cards.slice(5).join('');
+    box.innerHTML = rows.length ? listHtml : '<p class="empty">' + esc(t('emptyShops')) + '</p>';
     if ($('shopCount')) $('shopCount').textContent = (q ? t('countShopsFound', rows.length) : t('countShops', rows.length));
   }
 
@@ -2217,15 +2221,16 @@
       ]
     }
   };
-  function prepRailHtml() {
+  function prepRailHtml(id) {
+    id = id || 'prepRail';
     var d = PREP_RAIL[lang === 'en' ? 'en' : 'ko'];
     var cards = d.cards.map(function (c) {
       return '<a class="tk-card" href="' + c[0] + '" target="_blank" rel="noopener noreferrer sponsored">' +
         '<span class="tk-ph"><img src="' + c[1] + '" alt="" width="' + c[2] + '" height="' + c[3] + '" loading="lazy" decoding="async"><span class="tk-go">' + esc(d.go) + '</span></span>' +
         '<span class="tk-tx"><b>' + esc(c[4]) + '</b><small>' + esc(c[5]) + '</small></span></a>';
     }).join('');
-    return '<section class="tk-sec tk-infeed" id="prepRail" aria-labelledby="prepRailTitle">' +
-      '<div class="tk-head"><h2 class="tk-title" id="prepRailTitle">' + esc(d.title) + '</h2><span class="tk-sub">' + esc(d.sub) + '</span></div>' +
+    return '<section class="tk-sec tk-infeed" id="' + id + '" aria-labelledby="' + id + 'Title">' +
+      '<div class="tk-head"><h2 class="tk-title" id="' + id + 'Title">' + esc(d.title) + '</h2><span class="tk-sub">' + esc(d.sub) + '</span></div>' +
       '<div class="tk-rail">' + cards + '</div>' +
       '<p class="tk-note">' + esc(d.note) + '</p></section>';
   }
