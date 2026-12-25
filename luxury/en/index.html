@@ -330,6 +330,8 @@ html[lang="en"] .sort-chip{font-size:11.5px;padding:7px 8px}
 /* ---- stores ---- */
 .shop-list{display:flex;flex-direction:column;gap:10px}
 .shop{background:linear-gradient(180deg,#ffffff 0%,#fffdf7 100%);border:2px solid #c9a24d;border-radius:16px;padding:14px 15px 13px;box-shadow:0 2px 12px rgba(201,162,77,.16)}
+.shop-photo{margin:0 0 12px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#f4f1ea}
+.shop-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:12px}
 .shop-top{display:flex;align-items:flex-start;gap:10px}
 .shop-rank{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:#faf7ef;color:#8a6a22;border:1px solid #e6d8b4;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-size:12.5px;font-weight:800;margin-top:1px}
 .shop-name{flex:1 1 auto;min-width:0}
@@ -734,7 +736,7 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
 </div><a class="cross-all" href="/en/">jpsave.com home — all tools at a glance →</a></section>
 
     <footer class="site-foot">
-      <p>Price sources: each brand’s official online store or site (checked 2026-12-25). Store info: Google Maps Places (2026-12-25). Customs rules: Korea Customs traveller goods guide and Incheon Airport simple-rate table.</p><p>Prices, stock, FX and tax rates change. This site is for information only and does not guarantee a purchase or clearance. Popular models such as Rolex require a stock inquiry at the boutique.</p><p><a href="/en/">jpsave.com</a> · <a href="/shopping/en/">Japan shopping saver</a> · <a href="/whisky/en/">Japan whisky saver</a> · <a href="/pokemon-cards/en/">Pokémon card shop saver</a></p><p><a href="/about/">About</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy & disclaimer</a> · <a href="/guides/">Guides</a></p>
+      <p>Price sources: each brand’s official online store or site (checked 2026-12-25). Store info: Google Maps Places (2026-12-25). Customs rules: Korea Customs traveller goods guide and Incheon Airport simple-rate table.</p><p>Prices, stock, FX and tax rates change. This site is for information only and does not guarantee a purchase or clearance. Popular models such as Rolex require a stock inquiry at the boutique.</p><!-- Store photo sources: research/jpsave-luxury/store-photos/manifest.json --><p class="foot-photos">Store photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> 12 (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> etc. — Kakidai, ITA-ATU, Tokumeigakarinoaoshima, 663highland et al., cropped &amp; resized) · Google Places 3</p><p><a href="/en/">jpsave.com</a> · <a href="/shopping/en/">Japan shopping saver</a> · <a href="/whisky/en/">Japan whisky saver</a> · <a href="/pokemon-cards/en/">Pokémon card shop saver</a></p><p><a href="/about/">About</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy & disclaimer</a> · <a href="/guides/">Guides</a></p>
     </footer>
   </main>
 
@@ -1158,7 +1160,8 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
     var brands = LANG === 'ko' ? s.bk : s.be;
     var tips = LANG === 'ko' ? s.tk : s.te;
     var rating = s.rate ? '<span class="shop-rating">★ ' + Number(s.rate).toFixed(1) + '<small>' + fmt(s.rc) + '</small></span>' : '';
-    return '<article class="shop" data-id="' + esc(s.id) + '">' +
+    var photo = '<div class="shop-photo"><img src="/luxury/img/stores/' + esc(s.id) + '.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>';
+    return '<article class="shop" data-id="' + esc(s.id) + '">' + photo +
       '<div class="shop-top"><span class="shop-rank">' + (idx + 1) + '</span>' +
         '<div class="shop-name"><b>' + esc(name) + '</b><span class="ja">' + esc(s.nj) + '</span></div>' + rating + '</div>' +
       '<div class="shop-tags"><span class="tag city">' + esc(cityName) + '</span><span class="tag' + bcls + '">' + esc(badge) + '</span></div>' +

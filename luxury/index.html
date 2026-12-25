@@ -353,6 +353,8 @@ html[lang="en"] .sort-chip{font-size:11.5px;padding:7px 8px}
 /* ---- stores ---- */
 .shop-list{display:flex;flex-direction:column;gap:10px}
 .shop{background:linear-gradient(180deg,#ffffff 0%,#fffdf7 100%);border:2px solid #c9a24d;border-radius:16px;padding:14px 15px 13px;box-shadow:0 2px 12px rgba(201,162,77,.16)}
+.shop-photo{margin:0 0 12px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#f4f1ea}
+.shop-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:12px}
 .shop-top{display:flex;align-items:flex-start;gap:10px}
 .shop-rank{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:#faf7ef;color:#8a6a22;border:1px solid #e6d8b4;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-size:12.5px;font-weight:800;margin-top:1px}
 .shop-name{flex:1 1 auto;min-width:0}
@@ -757,7 +759,7 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
 </div><a class="cross-all" href="/">jpsave.com 홈 — 다섯 도구 한눈에 보기 →</a></section>
 
     <footer class="site-foot">
-      <p>가격 출처: 각 브랜드 공식 온라인 스토어·공식 사이트(2026-12-25 확인). 매장 정보: Google Maps Places(2026-12-25). 관세 규칙: 관세청 여행자 휴대품 통관·인천공항본부세관 간이세율표.</p><p>가격·재고·환율·세율은 변동됩니다. 이 사이트는 정보 제공용이며 구매·통관을 보장하지 않습니다. 롤렉스 등 인기 모델은 매장 재고 문의가 필요합니다.</p><p><a href="/">jpsave.com</a> · <a href="/shopping/">일본 쇼핑 절약 도우미</a> · <a href="/whisky/">일본 위스키 절약 도우미</a> · <a href="/pokemon-cards/">포켓몬 카드숍 절약 도우미</a></p><p><a href="/about/">소개</a> · <a href="/terms/">이용약관</a> · <a href="/privacy/">개인정보처리방침 · 면책</a> · <a href="/guides/">가이드</a></p>
+      <p>가격 출처: 각 브랜드 공식 온라인 스토어·공식 사이트(2026-12-25 확인). 매장 정보: Google Maps Places(2026-12-25). 관세 규칙: 관세청 여행자 휴대품 통관·인천공항본부세관 간이세율표.</p><p>가격·재고·환율·세율은 변동됩니다. 이 사이트는 정보 제공용이며 구매·통관을 보장하지 않습니다. 롤렉스 등 인기 모델은 매장 재고 문의가 필요합니다.</p><!-- 매장 외관 사진 출처: research/jpsave-luxury/store-photos/manifest.json --><p class="foot-photos">매장 외관 사진: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> 12장(<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 등 — Kakidai·ITA-ATU·Tokumeigakarinoaoshima·663highland 외, 크롭·축소) · Google Places 3장</p><p><a href="/">jpsave.com</a> · <a href="/shopping/">일본 쇼핑 절약 도우미</a> · <a href="/whisky/">일본 위스키 절약 도우미</a> · <a href="/pokemon-cards/">포켓몬 카드숍 절약 도우미</a></p><p><a href="/about/">소개</a> · <a href="/terms/">이용약관</a> · <a href="/privacy/">개인정보처리방침 · 면책</a> · <a href="/guides/">가이드</a></p>
     </footer>
   </main>
 
@@ -1181,7 +1183,8 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
     var brands = LANG === 'ko' ? s.bk : s.be;
     var tips = LANG === 'ko' ? s.tk : s.te;
     var rating = s.rate ? '<span class="shop-rating">★ ' + Number(s.rate).toFixed(1) + '<small>' + fmt(s.rc) + '</small></span>' : '';
-    return '<article class="shop" data-id="' + esc(s.id) + '">' +
+    var photo = '<div class="shop-photo"><img src="/luxury/img/stores/' + esc(s.id) + '.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>';
+    return '<article class="shop" data-id="' + esc(s.id) + '">' + photo +
       '<div class="shop-top"><span class="shop-rank">' + (idx + 1) + '</span>' +
         '<div class="shop-name"><b>' + esc(name) + '</b><span class="ja">' + esc(s.nj) + '</span></div>' + rating + '</div>' +
       '<div class="shop-tags"><span class="tag city">' + esc(cityName) + '</span><span class="tag' + bcls + '">' + esc(badge) + '</span></div>' +
