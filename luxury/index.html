@@ -625,6 +625,11 @@ html.rc-on .toast-wrap{z-index:120}
 html.rc-bar-on .shell{padding-bottom:calc(184px + env(safe-area-inset-bottom))}
 html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
 
+
+/* 상품 딥링크 스포트라이트 (?item=) — 샴페인 골드 펄스 (~2.5s) */
+@keyframes itemSpotlightPulse{0%{outline-color:rgba(201,162,77,0);box-shadow:0 0 0 0 rgba(201,162,77,0),0 2px 12px rgba(201,162,77,.16)}14%{outline-color:rgba(201,162,77,.95);box-shadow:0 0 0 5px rgba(201,162,77,.22),0 14px 30px -10px rgba(201,162,77,.55)}36%{outline-color:rgba(201,162,77,.45);box-shadow:0 0 0 2px rgba(201,162,77,.10),0 6px 18px -10px rgba(201,162,77,.30)}50%{outline-color:rgba(201,162,77,.95);box-shadow:0 0 0 5px rgba(201,162,77,.22),0 14px 30px -10px rgba(201,162,77,.55)}76%{outline-color:rgba(201,162,77,.45);box-shadow:0 0 0 2px rgba(201,162,77,.10),0 6px 18px -10px rgba(201,162,77,.30)}88%{outline-color:rgba(201,162,77,.95);box-shadow:0 0 0 5px rgba(201,162,77,.22),0 14px 30px -10px rgba(201,162,77,.55)}100%{outline-color:rgba(201,162,77,0);box-shadow:0 2px 12px rgba(201,162,77,.16)}}
+.pcard.item-spotlight,.icard.item-spotlight{outline:3px solid rgba(201,162,77,.95);outline-offset:3px;scroll-margin-top:120px;animation:itemSpotlightPulse 2.5s ease-out 1 both}
+@media (prefers-reduced-motion: reduce){.pcard.item-spotlight,.icard.item-spotlight{animation:none}}
 </style>
 </head>
 <body>
@@ -1273,6 +1278,7 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
     if (cards.length >= 5) box.innerHTML = cards.slice(0, 5).join('') + railHtml() + cards.slice(5).join('');
     else box.innerHTML = cards.join('') || '<p class="empty">' + esc(t('emptyItems')) + '</p>';
     $('priceCount').textContent = query.trim() ? t('countFound').replace('{n}', rows.length) : t('countItems').replace('{n}', rows.length);
+    if (spotId) spotlightMark(spotId);
   }
 
   function refreshAddButtons() {
@@ -1357,6 +1363,56 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
     }
     if (name && TAB_ALIAS[String(name).toLowerCase()]) showTab(String(name).toLowerCase());
   }
+
+  /* ------------------------------------------------------------------ item deep link (?item=F05) */
+  /* 대문 히어로·TOP 3 상품 카드에서 /luxury/?item=F05 로 들어오면 랭킹 탭에서 그 상품을 찾아
+     필터를 기본값으로 되돌리고, 카드로 스크롤한 뒤 샴페인 골드 스포트라이트(~2.5s)를 켠다. */
+  var SPOT_MS = 2500, spotId = null, spotTimer = null;
+  function spotCardEl(id) {
+    var q = String(id).replace(/[^A-Za-z0-9_-]/g, '');
+    try { return document.querySelector('#priceRows .pcard[data-id="' + q + '"]'); } catch (e) { return null; }
+  }
+  function spotlightMark(id) {
+    var card = spotCardEl(id);
+    if (card && !card.classList.contains('item-spotlight')) card.classList.add('item-spotlight');
+  }
+  function spotlightCard(id) {
+    if (!id) return;
+    spotId = id;
+    if (spotTimer) clearTimeout(spotTimer);
+    spotTimer = setTimeout(function () {
+      spotId = null;
+      Array.prototype.forEach.call(document.querySelectorAll('.item-spotlight'), function (el) { el.classList.remove('item-spotlight'); });
+    }, SPOT_MS);
+    spotlightMark(id);
+    var card = spotCardEl(id);
+    if (!card) return;
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch (e) { try { card.scrollIntoView(true); } catch (e2) { } }
+  }
+  function itemDeepLink() {
+    var id = null;
+    try { id = new URLSearchParams(location.search).get('item'); } catch (e) { id = null; }
+    if (!id) return false;
+    id = String(id).trim();
+    var it = itemById(id) || itemById(id.toUpperCase());
+    if (!it) return false;
+    query = ''; cat = 'all'; sort = 'pct';
+    if ($('priceSearch')) $('priceSearch').value = '';
+    renderCatChips(); renderSortChips(); renderPrices();
+    showTab('rank');
+    spotlightCard(it.id);
+    return true;
+  }
+  /* 언어 버튼(KO↔EN 링크): ?item= 같은 쿼리를 유지한 채 이동 */
+  (function () {
+    var qs = '';
+    try { var p = new URLSearchParams(location.search); p.delete('lang'); qs = p.toString(); } catch (e) { qs = ''; }
+    if (!qs) return;
+    Array.prototype.forEach.call(document.querySelectorAll('a.lang-btn[href]'), function (a) {
+      a.setAttribute('href', a.getAttribute('href').split('#')[0].split('?')[0] + '?' + qs + (location.hash || ''));
+    });
+  })();
 
   /* ------------------------------------------------------------------ add to calculator */
   function addItem(it) {
@@ -2071,6 +2127,7 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
   renderCalc();
   updateRcBar();
   initialTab();
+  itemDeepLink();
   if (window.__chipCue) window.__chipCue();
   window.addEventListener('resize', function () { try { rcFitRatePill(); } catch (e) { } });
 })();

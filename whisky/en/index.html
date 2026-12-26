@@ -909,6 +909,11 @@
   }
   html.rc-bar-on .shell{padding-bottom:calc(184px + env(safe-area-inset-bottom))}
   html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
+
+/* 상품 딥링크 스포트라이트 (?item=) — 샴페인 골드 펄스 (~2.5s) */
+@keyframes itemSpotlightPulse{0%{outline-color:rgba(201,162,77,0);box-shadow:0 0 0 0 rgba(201,162,77,0),0 2px 12px rgba(201,162,77,.16)}14%{outline-color:rgba(201,162,77,.95);box-shadow:0 0 0 5px rgba(201,162,77,.22),0 14px 30px -10px rgba(201,162,77,.55)}36%{outline-color:rgba(201,162,77,.45);box-shadow:0 0 0 2px rgba(201,162,77,.10),0 6px 18px -10px rgba(201,162,77,.30)}50%{outline-color:rgba(201,162,77,.95);box-shadow:0 0 0 5px rgba(201,162,77,.22),0 14px 30px -10px rgba(201,162,77,.55)}76%{outline-color:rgba(201,162,77,.45);box-shadow:0 0 0 2px rgba(201,162,77,.10),0 6px 18px -10px rgba(201,162,77,.30)}88%{outline-color:rgba(201,162,77,.95);box-shadow:0 0 0 5px rgba(201,162,77,.22),0 14px 30px -10px rgba(201,162,77,.55)}100%{outline-color:rgba(201,162,77,0);box-shadow:0 2px 12px rgba(201,162,77,.16)}}
+.pcard.item-spotlight,.icard.item-spotlight{outline:3px solid rgba(201,162,77,.95);outline-offset:3px;scroll-margin-top:120px;animation:itemSpotlightPulse 2.5s ease-out 1 both}
+@media (prefers-reduced-motion: reduce){.pcard.item-spotlight,.icard.item-spotlight{animation:none}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2489401647123304" crossorigin="anonymous"></script>
 
@@ -2352,7 +2357,7 @@
           '<img src="/whisky/img/' + esc(p.id) + '.webp" alt="' + esc(t('thumbAlt', nm)) + '" width="64" height="86" loading="' + (index < 6 ? 'eager' : 'lazy') + '" decoding="async" fetchpriority="' + (index < 6 ? 'high' : 'low') + '">' +
           '</button>'
         : '';
-      return '<article class="pcard">' +
+      return '<article class="pcard" data-id="' + esc(p.id || '') + '">' +
         '<div class="pcard-top">' + thumb +
           '<div class="pcard-main">' +
             '<div class="pcard-head"><span class="' + rankCls + '">' + rank + '</span><b>' + esc(nm) + '</b></div>' +
@@ -2387,6 +2392,7 @@
     });
     if ($('priceCount')) $('priceCount').textContent = t('countPrices', rows.length) + (sort === 'default' ? '' : ' · ' + sortLabel());
     updateCounts();
+    if (spotId) spotlightMark(spotId);
   }
 
   function sortLabel() {
@@ -2583,6 +2589,50 @@
     name = String(name).toLowerCase();
     if (!document.getElementById('panel-' + name)) return;
     showTab(name);
+  }
+
+  /* ------------------------------------------------------------------ item deep link (?item=...) */
+  /* 대문 히어로·TOP 3 상품 카드에서 ?item=<id> 로 들어오면 그 상품이 있는 탭을 열어
+     필터를 기본값으로 되돌리고, 카드로 스크롤한 뒤 샴페인 골드 스포트라이트(~2.5s)를 켠다. */
+  var SPOT_MS = 2500, spotId = null, spotTimer = null;
+  function spotCardEl(id) {
+    var q = String(id).replace(/[^A-Za-z0-9_-]/g, '');
+    try { return document.querySelector('#priceRows .pcard[data-id="' + q + '"]'); } catch (e) { return null; }
+  }
+  function spotlightMark(id) {
+    var card = spotCardEl(id);
+    if (card && !card.classList.contains('item-spotlight')) card.classList.add('item-spotlight');
+  }
+  function spotlightCard(id) {
+    if (!id) return;
+    spotId = id;
+    if (spotTimer) clearTimeout(spotTimer);
+    spotTimer = setTimeout(function () {
+      spotId = null;
+      Array.prototype.forEach.call(document.querySelectorAll('.item-spotlight'), function (el) { el.classList.remove('item-spotlight'); });
+    }, SPOT_MS);
+    spotlightMark(id);
+    var card = spotCardEl(id);
+    if (!card) return;
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch (e) { try { card.scrollIntoView(true); } catch (e2) { } }
+  }
+  function itemDeepLink() {
+    var id = null;
+    try { id = new URLSearchParams(location.search).get('item'); } catch (e) { id = null; }
+    if (!id) return false;
+    id = String(id).trim().toLowerCase();
+    var hit = null;
+    for (var i = 0; i < PRICES.length; i++) {
+      if (PRICES[i].id && String(PRICES[i].id).toLowerCase() === id) { hit = PRICES[i]; break; }
+    }
+    if (!hit) return false;
+    cat = 'all'; sort = 'default';
+    if ($('priceSearch')) $('priceSearch').value = '';
+    renderCatChips(); renderSortChips(); renderPrices();
+    showTab('prices');
+    spotlightCard(hit.id);
+    return true;
   }
 
   /* ------------------------------------------------------------------ language & currency */
@@ -3552,6 +3602,7 @@
   fx();
   initialTab();
   applyCityDeeplink();
+  itemDeepLink();
 })();
 </script>
 

@@ -1026,6 +1026,11 @@
   }
   html.rc-bar-on .shell{padding-bottom:calc(184px + env(safe-area-inset-bottom))}
   html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
+
+/* 상품 딥링크 스포트라이트 (?item=) — 샴페인 골드 펄스 (~2.5s) */
+@keyframes itemSpotlightPulse{0%{outline-color:rgba(201,162,77,0);box-shadow:0 0 0 0 rgba(201,162,77,0),0 2px 12px rgba(201,162,77,.16)}14%{outline-color:rgba(201,162,77,.95);box-shadow:0 0 0 5px rgba(201,162,77,.22),0 14px 30px -10px rgba(201,162,77,.55)}36%{outline-color:rgba(201,162,77,.45);box-shadow:0 0 0 2px rgba(201,162,77,.10),0 6px 18px -10px rgba(201,162,77,.30)}50%{outline-color:rgba(201,162,77,.95);box-shadow:0 0 0 5px rgba(201,162,77,.22),0 14px 30px -10px rgba(201,162,77,.55)}76%{outline-color:rgba(201,162,77,.45);box-shadow:0 0 0 2px rgba(201,162,77,.10),0 6px 18px -10px rgba(201,162,77,.30)}88%{outline-color:rgba(201,162,77,.95);box-shadow:0 0 0 5px rgba(201,162,77,.22),0 14px 30px -10px rgba(201,162,77,.55)}100%{outline-color:rgba(201,162,77,0);box-shadow:0 2px 12px rgba(201,162,77,.16)}}
+.pcard.item-spotlight,.icard.item-spotlight{outline:3px solid rgba(201,162,77,.95);outline-offset:3px;scroll-margin-top:120px;animation:itemSpotlightPulse 2.5s ease-out 1 both}
+@media (prefers-reduced-motion: reduce){.pcard.item-spotlight,.icard.item-spotlight{animation:none}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2489401647123304" crossorigin="anonymous"></script>
 </head>
@@ -2548,7 +2553,7 @@
       var whereRows = it.where.map(function (w) {
         return '<li><span class="m" aria-hidden="true">' + w[0] + '</span><span class="s">' + esc(convMoney(lang === 'ko' ? w[1] : w[2])) + '</span></li>';
       }).join('');
-      return '<article class="icard">' +
+      return '<article class="icard" data-id="' + esc(it.id) + '">' +
         '<div class="icard-top">' +
           '<button type="button" class="ithumb" data-zoom="img/' + esc(it.id) + '.webp" data-cap="' + esc(nm) + '" data-sub="' + esc(sizeLabel(it) + ' · ' + it.ja) + '" aria-label="' + esc(t('zoomAria')) + '">' +
             '<img src="img/' + esc(it.id) + '.webp" alt="' + esc(t('thumbAlt', nm)) + '" width="74" height="74" loading="' + (i < 6 ? 'eager' : 'lazy') + '" decoding="async" fetchpriority="' + (i < 6 ? 'high' : 'low') + '">' +
@@ -2590,6 +2595,7 @@
       im.addEventListener('error', function () { mark(false); });
     });
     if ($('itemCount')) $('itemCount').textContent = (q ? t('countItemsFound', rows.length) : t('countItems', rows.length)) + (sort === 'default' ? '' : ' · ' + sortLabel());
+    if (spotId) spotlightMark(spotId);
   }
   function sortLabel() {
     for (var i = 0; i < SORTS.length; i++) if (SORTS[i].id === sort) return t(SORTS[i].key);
@@ -3009,6 +3015,50 @@
     name = String(name).toLowerCase();
     if (!document.getElementById('panel-' + name)) return;
     showTab(name);
+  }
+
+  /* ------------------------------------------------------------------ item deep link (?item=...) */
+  /* 대문 히어로·TOP 3 상품 카드에서 ?item=<id> 로 들어오면 그 상품이 있는 탭을 열어
+     필터를 기본값으로 되돌리고, 카드로 스크롤한 뒤 샴페인 골드 스포트라이트(~2.5s)를 켠다. */
+  var SPOT_MS = 2500, spotId = null, spotTimer = null;
+  function spotCardEl(id) {
+    var q = String(id).replace(/[^A-Za-z0-9_-]/g, '');
+    try { return document.querySelector('#itemRows .icard[data-id="' + q + '"]'); } catch (e) { return null; }
+  }
+  function spotlightMark(id) {
+    var card = spotCardEl(id);
+    if (card && !card.classList.contains('item-spotlight')) card.classList.add('item-spotlight');
+  }
+  function spotlightCard(id) {
+    if (!id) return;
+    spotId = id;
+    if (spotTimer) clearTimeout(spotTimer);
+    spotTimer = setTimeout(function () {
+      spotId = null;
+      Array.prototype.forEach.call(document.querySelectorAll('.item-spotlight'), function (el) { el.classList.remove('item-spotlight'); });
+    }, SPOT_MS);
+    spotlightMark(id);
+    var card = spotCardEl(id);
+    if (!card) return;
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch (e) { try { card.scrollIntoView(true); } catch (e2) { } }
+  }
+  function itemDeepLink() {
+    var id = null;
+    try { id = new URLSearchParams(location.search).get('item'); } catch (e) { id = null; }
+    if (!id) return false;
+    id = String(id).trim().toLowerCase();
+    var hit = null;
+    for (var i = 0; i < ITEMS.length; i++) {
+      if (ITEMS[i].id && String(ITEMS[i].id).toLowerCase() === id) { hit = ITEMS[i]; break; }
+    }
+    if (!hit) return false;
+    cat = 'all'; sort = 'default';
+    if ($('itemSearch')) $('itemSearch').value = '';
+    renderCatChips(); if (typeof renderSortSelect === 'function') renderSortSelect(); renderItems();
+    showTab('items');
+    spotlightCard(hit.id);
+    return true;
   }
 
   /* ------------------------------------------------------------------ language & currency */
@@ -4027,6 +4077,7 @@
   fx();
   initialTab();
   applyCityDeeplink();
+  itemDeepLink();
 })();
 </script>
 
