@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T10:24:12+09:00",
+ "updatedAt": "2026-12-26T09:11:18+09:00",
  "items": [
   {
    "id": "pkm-familymart-pokopia",
@@ -217,6 +217,35 @@
    "img": "./img/promo/pkm-card-store-2027_1.webp"
   },
   {
+   "id": "op-st37-kids",
+   "series": "onepiece",
+   "category": "store",
+   "title_ko": "[초중학생 한정] 스타트 덱 ST-37·38 발매 기념 이벤트",
+   "title_en": "[Elementary & junior high only] Start Deck ST-37/38 release event",
+   "card_name_ko": "참가 프로모션 팩 Vol.10(5매입·전 5종) · P-160 네페르타리 비비 · 세계통일기념 돈!! 카드(나미·우솝)",
+   "card_name_en": "Participation: Promo Pack Vol.10 (5 cards, 5 types) · P-160 Nefertari Vivi · World Unification DON!! cards (Nami, Usopp)",
+   "card_no": "P-160 · Promo Pack Vol.10",
+   "status": "ending_soon",
+   "how_ko": "전국 공식숍 초중학생 한정 교류회. BANDAI TCG+ 사전 응모. 회장에서는 ST-37·ST-38(각 1,430엔)을 참가 학생만 구입 가능.",
+   "how_en": "Exchange meet at official shops for elementary and junior high students only. Apply via BANDAI TCG+. Attendees can buy Start Decks ST-37 and ST-38 (¥1,430 each) on site.",
+   "period": "2026.12.26 ~ 2026.12.30",
+   "region_ko": "일본 전국 공식숍",
+   "region_en": "Official shops, Japan",
+   "price_note_ko": "참가 무료(사전 응모) · 초중학생 한정",
+   "price_note_en": "Free with lottery entry · elementary/junior high students only",
+   "url": "https://www.onepiece-cardgame.com/events/release-event-st37-junior.html",
+   "source": "onepiece-cardgame.com",
+   "start": "2026-12-26",
+   "end": "2026-12-30",
+   "img": "./img/promo/op-st37-kids_1.webp",
+   "images": [
+    "./img/promo/op-st37-kids_1.webp",
+    "./img/promo/op-st37-kids_2.webp",
+    "./img/promo/op-st37-kids_3.webp",
+    "./img/promo/op-st37-kids_4.webp"
+   ]
+  },
+  {
    "id": "op-8pack-dec",
    "series": "onepiece",
    "category": "store",
@@ -384,35 +413,6 @@
     "./img/promo/op-extra-grand_2.webp",
     "./img/promo/op-extra-grand_3.webp",
     "./img/promo/op-extra-grand_4.webp"
-   ]
-  },
-  {
-   "id": "op-st37-kids",
-   "series": "onepiece",
-   "category": "store",
-   "title_ko": "[초중학생 한정] 스타트 덱 ST-37·38 발매 기념 이벤트",
-   "title_en": "[Elementary & junior high only] Start Deck ST-37/38 release event",
-   "card_name_ko": "참가 프로모션 팩 Vol.10(5매입·전 5종) · P-160 네페르타리 비비 · 세계통일기념 돈!! 카드(나미·우솝)",
-   "card_name_en": "Participation: Promo Pack Vol.10 (5 cards, 5 types) · P-160 Nefertari Vivi · World Unification DON!! cards (Nami, Usopp)",
-   "card_no": "P-160 · Promo Pack Vol.10",
-   "status": "upcoming",
-   "how_ko": "전국 공식숍 초중학생 한정 교류회. BANDAI TCG+ 사전 응모. 회장에서는 ST-37·ST-38(각 1,430엔)을 참가 학생만 구입 가능.",
-   "how_en": "Exchange meet at official shops for elementary and junior high students only. Apply via BANDAI TCG+. Attendees can buy Start Decks ST-37 and ST-38 (¥1,430 each) on site.",
-   "period": "2026.12.26 ~ 2026.12.30",
-   "region_ko": "일본 전국 공식숍",
-   "region_en": "Official shops, Japan",
-   "price_note_ko": "참가 무료(사전 응모) · 초중학생 한정",
-   "price_note_en": "Free with lottery entry · elementary/junior high students only",
-   "url": "https://www.onepiece-cardgame.com/events/release-event-st37-junior.html",
-   "source": "onepiece-cardgame.com",
-   "start": "2026-12-26",
-   "end": "2026-12-30",
-   "img": "./img/promo/op-st37-kids_1.webp",
-   "images": [
-    "./img/promo/op-st37-kids_1.webp",
-    "./img/promo/op-st37-kids_2.webp",
-    "./img/promo/op-st37-kids_3.webp",
-    "./img/promo/op-st37-kids_4.webp"
    ]
   },
   {
