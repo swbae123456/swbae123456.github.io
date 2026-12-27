@@ -42,6 +42,8 @@
   - 길찾기 버튼은 무료 Google Maps 딥링크(https://www.google.com/maps/dir/?api=1&...)만 사용.
   - 2026-12-27 v2.1: 영수증·미니 영수증·PNG에 '일본 실지출 합계(상품 − 면세 + 교통)' 행 추가 · 픽커 카탈로그 확대
     (명품 36종 · 마운자로 2.5/5/7.5/10mg × 1개월/3개월 · 위스키 확인 매장 확대 · 도쿄 6곳/후쿠오카 4곳 매장)
+  - 2026-12-27 v2.2: 출발역 선택(도쿄: 신주쿠·시부야·도쿄·긴자·우에노 / 후쿠오카: 하카타·텐진) + 📍 내 위치(GPS · 브라우저 기기 안에서만 계산 · 서버 전송 없음)
+    · 역→첫 매장 실제 요금·시간: 駅探 2026-12-27 조회(きっぷ 운임) · GPS는 직선거리로 가까운 순 정렬, 첫 구간 요금은 계산하지 않고 '교통비 별도(현 위치)' 표기
   - 가격 출처: jpsave 쇼핑 공개가(2026-11-29) · 위스키 시세(2026-11) · luxury 공식가(2026-12-25~27) · 마운자로 클리닉 공개가(모데나 텐진·도쿄실크 신주쿠 2026-12-27)
     · 환율: 100¥ = ₩824.86 (2026-12-26 open.er-api 스냅샷, 라이브 스크립트의 rate 값과 동일)
 -->
@@ -451,6 +453,23 @@ body.is-custom .tl-leg{margin:4px 0}
 .mini-rc .mr-spend .k{font-size:9.5px;font-weight:800;color:#17140d;white-space:nowrap}
 .mini-rc .mr-spend .v{font-family:var(--num);font-size:13px;font-weight:800;letter-spacing:-.02em;color:#17140d;white-space:nowrap}
 .mini-rc .mr-spend em{font-style:normal;font-family:var(--num);font-size:9.5px;font-weight:700;color:#6f6351;margin-left:4px}
+
+/* ═════════ v2.2: 출발역 선택 · 📍 내 위치 ═════════ */
+.start-wrap{margin-top:9px}
+.start-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 5px;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.2}
+.start-head .start-hint{font-size:9.5px;font-weight:700;color:var(--gold-won);letter-spacing:-.01em;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.start-row{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 0 1px}
+.start-row::-webkit-scrollbar{display:none}
+.start-pill{flex:0 0 auto;height:30px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:#1b1a17;color:var(--ink-2);font-size:10.5px;font-weight:800;letter-spacing:-.03em;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.start-pill.on{background:linear-gradient(180deg,#fcf9f2 0%,#eae1cd 100%);color:#17140d;border-color:transparent;box-shadow:0 8px 18px -12px rgba(212,175,87,.55)}
+.start-pill.geo{color:var(--gold-hi);border-color:rgba(212,175,87,.38);background:rgba(212,175,87,.07)}
+.start-pill.geo.on{background:linear-gradient(180deg,#f1d68b 0%,#c9a24d 100%);color:#17140d;border-color:transparent}
+.start-pill:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.start-msg{margin:6px 2px 0;font-size:10px;font-weight:700;color:#f0c987;line-height:1.4}
+.start-msg.ok{color:var(--gold-won)}
+.start-msg[hidden]{display:none}
+body.is-custom .start-wrap{margin-top:12px}
+body.is-custom .start-wrap .start-msg{margin-top:5px}
 </style>
 </head>
 <body>
@@ -483,6 +502,13 @@ body.is-custom .tl-leg{margin:4px 0}
     <div class="city-row" id="cityRow" role="tablist" aria-label="도시 선택"></div>
     <div class="chip-cap"><span>관심 카테고리</span><span id="chipCount">3 / 4 선택</span></div>
     <div class="cat-row" id="catRow" role="group" aria-label="관심 카테고리 선택"></div>
+  </section>
+
+  <!-- v2.2 · 출발역 선택 + 📍 내 위치(GPS · 기기 안에서만 계산, 서버 전송 없음) -->
+  <section class="start-wrap" id="startWrap" aria-label="출발역 선택">
+    <div class="start-head"><span>출발역</span><span class="start-hint" id="startHint"></span></div>
+    <div class="start-row" id="startRow" role="group" aria-label="출발역"></div>
+    <p class="start-msg" id="startMsg" role="status" aria-live="polite" hidden></p>
   </section>
 
   <!-- v2 · 상품 직접 담기 진입 버튼 (카테고리 칩 바로 아래) -->
@@ -793,6 +819,93 @@ body.is-custom .tl-leg{margin:4px 0}
     }
   };
   var V2_CITY = { tokyo: V2_TOKYO, fukuoka: V2_FUKUOKA };
+
+  /* ══════════════════════════════════════════════════════════════
+     v2.2 · 출발역 선택 + 📍 내 위치 (GPS · 전부 브라우저 기기 안에서만 계산 · 서버 전송 없음)
+     · 요금·소요시간: 駅探 ekitan.com 2026-12-27 14:39 조회 (きっぷ 운임 · IC는 1~4엔 차이)
+       - 시부야→신주쿠 JR 야마노테선 7분 ¥200 · 시부야→신주쿠3초메 후쿠토신선 6분 ¥180(1정거장)
+       - 시부야→신주쿠교엔마에 후쿠토신선→마루노우치선 12분 ¥180 · 시부야→아키하바라 JR 야마노테·소부선(요요기 환승) 24분 ¥260
+       - 도쿄→신주쿠 JR 주오선 쾌속 14분 ¥260 · 도쿄→신주쿠3초메 마루노우치선 17분 ¥210
+       - 도쿄→신주쿠교엔마에 마루노우치선 15분 ¥210 · 도쿄→아키하바라 JR 야마노테선 4분 ¥160
+       - 긴자→신주쿠 마루노우치선 15분 ¥210 · 긴자→신주쿠3초메 마루노우치선 14분 ¥210
+       - 긴자→신주쿠교엔마에 마루노우치선 12분 ¥180 · 긴자→아키하바라 도쿄메트로 긴자선 13분 ¥180(직통)
+       - 우에노→신주쿠 JR 야마노테선 25분 ¥260 · 우에노→신주쿠교엔마에 긴자선→마루노우치선(아카사카미쓰케 환승) 28분 ¥210
+       - 우에노→아키하바라 JR 야마노테선 3분 ¥160
+       - 하카타→텐진 후쿠오카 지하철 공항선 5분 ¥210(기존 값) · 텐진역 출발 = 텐진 매장 전부 도보 ¥0
+     · 좌표: 매장 = Google Maps Places 2026-12-27 / 역 = Google Maps·駅探 2026-12-27
+     ══════════════════════════════════════════════════════════════ */
+  var STARTS = {
+    fukuoka: [
+      { id:'hakata', name:'하카타역', sub:'JR 하카타역 하카타구치 · 지하철 하카타역', gmaps:'博多駅', endLabel:'하카타역 복귀', endSub:'하카타구치 · 다이소 하카타 버스터미널 5F 도보 1분' },
+      { id:'tenjin', name:'텐진역', sub:'니시테쓰 후쿠오카(텐진)역 · 지하철 텐진역', gmaps:'天神駅', endLabel:'텐진역 복귀', endSub:'니시테쓰 후쿠오카(텐진)역 · 지하철 텐진역' },
+      { id:'geo', geo:true, name:'📍 내 위치' }
+    ],
+    tokyo: [
+      { id:'shinjuku', name:'신주쿠역', sub:'JR 신주쿠역 서쪽 출구 · 지하철 신주쿠역', gmaps:'新宿駅', endLabel:'신주쿠역 복귀', endSub:'JR 신주쿠역 서쪽 출구' },
+      { id:'shibuya', name:'시부야역', sub:'JR 시부야역 하치코 출구 · 지하철 시부야역', gmaps:'渋谷駅', endLabel:'시부야역 복귀', endSub:'JR 시부야역 하치코 출구' },
+      { id:'tokyo', name:'도쿄역', sub:'JR 도쿄역 마루노우치 출구 · 지하철 도쿄역', gmaps:'東京駅', endLabel:'도쿄역 복귀', endSub:'JR 도쿄역 마루노우치 출구' },
+      { id:'ginza', name:'긴자역', sub:'도쿄메트로 긴자역 · 유라쿠초선 유라쿠초역 인접', gmaps:'銀座駅', endLabel:'긴자역 복귀', endSub:'도쿄메트로 긴자역' },
+      { id:'ueno', name:'우에노역', sub:'JR 우에노역 · 도쿄메트로 우에노역', gmaps:'上野駅', endLabel:'우에노역 복귀', endSub:'JR 우에노역' },
+      { id:'geo', geo:true, name:'📍 내 위치' }
+    ]
+  };
+  var START_DEFAULT = { fukuoka:'hakata', tokyo:'shinjuku' };
+  /* 출발역 → 도착 허브(역) 구간. 허브: shinjuku(신주쿠역) · sanchome(신주쿠3초메역) · gyoenmae(신주쿠교엔마에역) · akihabara(아키하바라역) · tenjin(텐진역 주변=전부 도보) */
+  var START_HUB_TRAVEL = {
+    tokyo: {
+      shibuya: {
+        shinjuku:  { mode:'jr',     short:'JR 야마노테선', label:'JR 야마노테선', detail:'시부야 → 신주쿠', min:7,  yen:200 },
+        sanchome:  { mode:'subway', short:'후쿠토신선', label:'도쿄메트로 후쿠토신선', detail:'시부야 → 신주쿠3초메 (1정거장)', min:6, yen:180 },
+        gyoenmae:  { mode:'subway', short:'후쿠토신선→마루노우치선', label:'도쿄메트로 후쿠토신선 → 마루노우치선', detail:'시부야 → 신주쿠3초메 → 신주쿠교엔마에', min:12, yen:180 },
+        akihabara: { mode:'jr',     short:'JR 야마노테·소부선', label:'JR 야마노테선 → JR 소부선', detail:'시부야 → 요요기 → 아키하바라', min:24, yen:260 }
+      },
+      tokyo: {
+        shinjuku:  { mode:'jr',     short:'JR 주오선 쾌속', label:'JR 주오선 쾌속', detail:'도쿄 → 신주쿠', min:14, yen:260 },
+        sanchome:  { mode:'subway', short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'도쿄 → 신주쿠3초메', min:17, yen:210 },
+        gyoenmae:  { mode:'subway', short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'도쿄 → 신주쿠교엔마에', min:15, yen:210 },
+        akihabara: { mode:'jr',     short:'JR 야마노테선', label:'JR 야마노테선', detail:'도쿄 → 아키하바라', min:4, yen:160 }
+      },
+      ginza: {
+        shinjuku:  { mode:'subway', short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'긴자 → 신주쿠', min:15, yen:210 },
+        sanchome:  { mode:'subway', short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'긴자 → 신주쿠3초메', min:14, yen:210 },
+        gyoenmae:  { mode:'subway', short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'긴자 → 신주쿠교엔마에', min:12, yen:180 },
+        akihabara: { mode:'subway', short:'긴자선', label:'도쿄메트로 긴자선', detail:'긴자 → 아키하바라 (직통)', min:13, yen:180 }
+      },
+      ueno: {
+        shinjuku:  { mode:'jr',     short:'JR 야마노테선', label:'JR 야마노테선', detail:'우에노 → 신주쿠', min:25, yen:260 },
+        gyoenmae:  { mode:'subway', short:'긴자선→마루노우치선', label:'도쿄메트로 긴자선 → 마루노우치선', detail:'우에노 → 아카사카미쓰케 → 신주쿠교엔마에', min:28, yen:210 },
+        akihabara: { mode:'jr',     short:'JR 야마노테선', label:'JR 야마노테선', detail:'우에노 → 아키하바라', min:3, yen:160 }
+      }
+    },
+    fukuoka: { tenjin: {} }   // 텐진역 출발: 텐진 매장 전부 도보(¥0)
+  };
+  /* 허브 역에서 매장까지 도보(분) — 신주쿠역 값은 기존 walkFromStation과 동일, 나머지는 매장 facts 기준 */
+  var HUB_WALK = {
+    tokyo: {
+      shinjuku:  { donki_shinjuku:3, isetan:4, liquormountain:8, montbell_shinjuku:3, bic_shinjuku:4, silk:15 },
+      sanchome:  { isetan:1 },
+      gyoenmae:  { silk:1 },
+      akihabara: { cardrush:1, donki_akiba:3 }
+    },
+    fukuoka: { tenjin: { modena:6, modena_tenjin:6, donki:9, donki_tenjin:9, bic:4, bic_tenjin:4, magi:2 } }
+  };
+  /* 매장 좌표 (Google Maps Places 2026-12-27) — GPS 직선거리 정렬용. v1 stop id와 v2 store id 모두 포함 */
+  var STOP_COORDS = {
+    tokyo: {
+      donki_shinjuku:[35.6937755,139.7017873], isetan:[35.691574,139.7046466], liquormountain:[35.6948984,139.7047988],
+      montbell_shinjuku:[35.6875707,139.6992203], bic_shinjuku:[35.6925129,139.6985563], silk:[35.6894315,139.7109666],
+      cardrush:[35.6987603,139.7722767], donki_akiba:[35.7007345,139.7717177]
+    },
+    fukuoka: {
+      modena:[33.5886471,130.3956117], modena_tenjin:[33.5886471,130.3956117],
+      donki:[33.5863485,130.3980199], donki_tenjin:[33.5863485,130.3980199],
+      bic:[33.587547,130.398624], bic_tenjin:[33.587547,130.398624],
+      magi:[33.5921823,130.3970793]
+    }
+  };
+  var CITY_CENTER = { tokyo:{ lat:35.6904, lng:139.7000 }, fukuoka:{ lat:33.5902, lng:130.4017 } }; // 新宿駅 · 天神 부근
+  var GEO_RADIUS_KM = 120;
+
 
   var V2_STORE_SHORT = {
     tokyo: {
@@ -1111,6 +1224,8 @@ body.is-custom .tl-leg{margin:4px 0}
   function computeCustom(){
     var cityId = state.city === 'fukuoka' ? 'fukuoka' : 'tokyo';
     var cfg = V2_CITY[cityId];
+    var st = startCfg(cityId);
+    var si = startInfo(cityId, st);
     var picked = state.picked.map(pickerItem).filter(function(p){ return p && p.yen != null; });
     var byStore = {};
     picked.forEach(function(p){ (byStore[p.store] = byStore[p.store] || []).push(p); });
@@ -1128,11 +1243,15 @@ body.is-custom .tl-leg{margin:4px 0}
       }
       cur = rest[bi].id; ordered.push(rest.splice(bi, 1)[0]);
     }
+    /* v2.2 GPS: 현재 위치에서 각 매장까지 직선거리(Haversine) 가까운 순 */
+    if(st.geo) ordered = sortByGeo(cityId, ordered);
 
     var city = CITIES[cityId];
     var legs = [];
-    for(var k=0;k<ordered.length;k++) legs.push(v2Leg(cityId, k === 0 ? null : ordered[k-1].id, ordered[k].id));
-    var endLeg = ordered.length ? v2Leg(cityId, ordered[ordered.length-1].id, 'station') : null;
+    for(var k=0;k<ordered.length;k++){
+      legs.push(k === 0 ? firstLegV2(cityId, st, ordered[0]) : v2Leg(cityId, ordered[k-1].id, ordered[k].id));
+    }
+    var endLeg = ordered.length ? lastLegV2(cityId, st, ordered[ordered.length-1]) : null;
     if(endLeg) legs.push(endLeg);
 
     var goods = 0, refund = 0, krTotal = 0, itemsCount = 0, stopCalc = [];
@@ -1163,7 +1282,9 @@ body.is-custom .tl-leg{margin:4px 0}
 
     return { custom:true, city:city, stops:ordered, legs:legs, endLeg:endLeg, stopCalc:stopCalc,
       goods:goods, refund:refund, transitYen:transitYen, krTotal:krTotal, netYen:netYen, netKrw:netKrw,
-      save:save, itemsCount:itemsCount, stayMin:stayMin, moveMin:moveMin, totalMin:totalMin };
+      save:save, itemsCount:itemsCount, stayMin:stayMin, moveMin:moveMin, totalMin:totalMin,
+      startId: si.startId, geo: si.geo, originGmaps: si.originGmaps,
+      startName: si.startName, startSub: si.startSub, endLabel: si.endLabel, endSub: si.endSub };
   }
 
   /* ══════════════════════════════════════════════════════════════
@@ -1175,7 +1296,10 @@ body.is-custom .tl-leg{margin:4px 0}
     mode: 'category',                     // 'category' = v1 카테고리 칩 동선 / 'custom' = 내가 담은 상품 맞춤 동선
     picked: [],                           // 맞춤 모드에서 담은 상품 id (PICKER)
     pill: 'all',                          // 픽커 카테고리 알약
-    q: ''                                 // 픽커 검색어
+    q: '',                                // 픽커 검색어
+    start: { fukuoka:'hakata', tokyo:'shinjuku' },  // v2.2 도시별 출발역 (기본값 = 기존 v1과 동일)
+    geo: { fukuoka:null, tokyo:null },             // v2.2 GPS 성공 좌표 {lat,lng} · 도시별
+    geoMsg: null                                   // v2.2 출발역 아래 안내문 {city, text, ok}
   };
 
   /* ══════════════════════════════════════════════════════════════
@@ -1192,6 +1316,126 @@ body.is-custom .tl-leg{margin:4px 0}
   function toast(msg){
     var t = $('toast'); t.textContent = msg; t.classList.add('on');
     clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('on'); }, 1700);
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     v2.2 · 출발역 · GPS 도우미
+     ══════════════════════════════════════════════════════════════ */
+  function startDefaultId(cityId){ return START_DEFAULT[cityId] || 'hakata'; }
+  function startCfg(cityId){
+    var list = STARTS[cityId] || STARTS.fukuoka;
+    var sid = state.start[cityId] || startDefaultId(cityId);
+    if(sid === 'geo'){
+      var g = state.geo[cityId];
+      if(g && g.lat != null && g.lng != null){
+        return { id:'geo', geo:true, name:'📍 내 위치', sub:'현재 위치에서 출발 · 가까운 매장부터', gm:'', lat:g.lat, lng:g.lng };
+      }
+      sid = startDefaultId(cityId);
+    }
+    for(var i = 0; i < list.length; i++) if(list[i].id === sid) return list[i];
+    return list[0];
+  }
+  function geoStr(g){ return (+(g.lat.toFixed(4))) + ',' + (+(g.lng.toFixed(4))); }
+  function haversineKm(lat1, lng1, lat2, lng2){
+    var R = 6371.0088, r = Math.PI / 180;
+    var dLat = (lat2 - lat1) * r, dLng = (lng2 - lng1) * r;
+    var a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1*r) * Math.cos(lat2*r) * Math.sin(dLng/2) * Math.sin(dLng/2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+  function kmText(km){
+    if(km < 0.1) return '<0.1km';
+    if(km >= 10) return Math.round(km) + 'km';
+    return (Math.round(km * 10) / 10).toFixed(1) + 'km';
+  }
+  function stopCoords(cityId, id){
+    var m = STOP_COORDS[cityId] || {};
+    return m[id] || null;
+  }
+  /* 매장이 속한 도착 허브(역) — 도쿄는 매장 위치에 따라, 후쿠오카는 전부 텐진 */
+  function storeHub(cityId, stationId, storeId){
+    if(cityId === 'fukuoka') return 'tenjin';
+    if(storeId === 'cardrush' || storeId === 'donki_akiba') return 'akihabara';
+    if(storeId === 'silk') return 'gyoenmae';
+    if(storeId === 'isetan') return stationId === 'ueno' ? 'shinjuku' : 'sanchome';
+    return 'shinjuku';
+  }
+  /* 출발역 → 매장(허브 경유) 구간. dir: 'out' 출발역→매장 / 'back' 매장→출발역 */
+  function stationLeg(cityId, stationId, hub, dir, storeId, walkOverride){
+    var byStation = START_HUB_TRAVEL[cityId] && START_HUB_TRAVEL[cityId][stationId];
+    var tr = byStation && byStation[hub];
+    var hw = HUB_WALK[cityId] && HUB_WALK[cityId][hub];
+    var walk = walkOverride != null ? walkOverride : (hw && hw[storeId] != null ? hw[storeId] : 5);
+    if(!tr){
+      return { mode:'walk', label:'도보', detail:'약 ' + walk + '분', min:walk, walk:0, yen:0, fromStart:true };
+    }
+    var detail = tr.detail;
+    if(dir === 'back') detail = revDetail(detail);
+    return { mode:tr.mode, short:tr.short, label:tr.label, detail:detail, min:tr.min, walk:walk, yen:tr.yen, fromStart:true, back:(dir === 'back') };
+  }
+  function revDetail(detail){
+    var m = String(detail).match(/^(.*?)(\s*\([^)]*\))?$/);
+    var core = (m && m[1]) || detail, tail = (m && m[2]) || '';
+    return core.split(' → ').reverse().join(' → ') + tail;
+  }
+  /* GPS 출발 첫 구간 — 좌표 사이 거리만 보여주고 소요시간·요금은 만들지 않는다 */
+  function geoLeg(cityId, stopId){
+    var g = state.geo[cityId];
+    var c = stopCoords(cityId, stopId);
+    var km = (g && c) ? haversineKm(g.lat, g.lng, c[0], c[1]) : null;
+    return { mode:'walk', geo:true, short:'현재 위치', label:'현재 위치에서 출발', detail:'', min:0, walk:0, yen:0, km:km };
+  }
+  function sortByGeo(cityId, stops){
+    var g = state.geo[cityId];
+    if(!g) return stops;
+    return stops.slice().sort(function(a, b){
+      var ca = stopCoords(cityId, a.id), cb = stopCoords(cityId, b.id);
+      var da = ca ? haversineKm(g.lat, g.lng, ca[0], ca[1]) : 1e9;
+      var db = cb ? haversineKm(g.lat, g.lng, cb[0], cb[1]) : 1e9;
+      return da - db;
+    });
+  }
+  /* v1 카테고리 모드: 첫 구간(출발역 → 첫 매장) */
+  function firstLegV1(cityId, st, to){
+    if(st.geo) return geoLeg(cityId, to.id);
+    if(st.id === startDefaultId(cityId)) return legFor(cityId, null, to);
+    var hub = storeHub(cityId, st.id, to.id);
+    return stationLeg(cityId, st.id, hub, 'out', to.id, to.stationWalk != null ? to.stationWalk : null);
+  }
+  /* v1 카테고리 모드: 마지막 구간(마지막 매장 → 출발역). GPS는 복귀 없음(null) */
+  function lastLegV1(cityId, st, last){
+    if(!last || st.geo) return null;
+    if(st.id === startDefaultId(cityId)) return endLegFor(cityId, last);
+    var hub = storeHub(cityId, st.id, last.id);
+    return stationLeg(cityId, st.id, hub, 'back', last.id, last.stationWalk != null ? last.stationWalk : null);
+  }
+  /* v2 맞춤 모드: 첫 구간 · 마지막 구간 */
+  function firstLegV2(cityId, st, s){
+    if(st.geo) return geoLeg(cityId, s.id);
+    if(st.id === startDefaultId(cityId)) return v2Leg(cityId, null, s.id);
+    return stationLeg(cityId, st.id, storeHub(cityId, st.id, s.id), 'out', s.id, null);
+  }
+  function lastLegV2(cityId, st, last){
+    if(!last || st.geo) return null;
+    if(st.id === startDefaultId(cityId)) return v2Leg(cityId, last.id, 'station');
+    return stationLeg(cityId, st.id, storeHub(cityId, st.id, last.id), 'back', last.id, null);
+  }
+  /* 출발·도착 노드 문구 — 역 선택이면 그 역, GPS면 '마지막 매장 종료' */
+  function startInfo(cityId, st){
+    if(st.geo){
+      var g = state.geo[cityId];
+      return {
+        startId:'geo', geo:true, lat:g.lat, lng:g.lng,
+        originGmaps: geoStr(g),
+        startName:'📍 내 위치', startSub:'현재 위치에서 출발 · 가까운 매장부터',
+        endLabel:'마지막 매장 종료', endSub:'현재 위치 출발 · 출발역 복귀 없음'
+      };
+    }
+    return {
+      startId: st.id, geo:false,
+      originGmaps: st.gmaps,
+      startName: st.name, startSub: st.sub,
+      endLabel: st.endLabel, endSub: st.endSub
+    };
   }
 
   /* ══════════════════════════════════════════════════════════════
@@ -1217,7 +1461,14 @@ body.is-custom .tl-leg{margin:4px 0}
       return { mode:'jr', short:'마루노우치+JR', label:'마루노우치선 → JR 주오·소부선', detail:'신주쿠교엔마에 → 신주쿠 → 아키하바라', min:20, walk:1 + to.stationWalk, yen:390 };
     if(fromId === 'bic_shinjuku' && A)
       return { mode:'jr', short:'JR 주오·소부선', label:'JR 주오·소부선', detail:'신주쿠 → 아키하바라', min:18, walk:5 + to.stationWalk, yen:210 };
-    return { mode:'walk', label:'도보', detail:'약 4분', min:4, walk:0, yen:0 }; // cardrush → donki_akiba
+    /* v2.2: GPS로 매장 순서가 뒤바뀐 경우를 위해 역방향 구간도 동일 기준을 둔다 */
+    if(fromId === 'bic_shinjuku' && to.id === 'silk')
+      return { mode:'subway', short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠 → 신주쿠교엔마에', min:2, walk:1, yen:180 };
+    if(A && to.id === 'bic_shinjuku')
+      return { mode:'jr', short:'JR 주오·소부선', label:'JR 주오·소부선', detail:'아키하바라 → 신주쿠', min:18, walk:(fromId === 'cardrush' ? 1 : 3) + 5, yen:210 };
+    if(A && to.id === 'silk')
+      return { mode:'jr', short:'마루노우치+JR', label:'JR 주오·소부선 → 마루노우치선', detail:'아키하바라 → 신주쿠 → 신주쿠교엔마에', min:20, walk:1 + (fromId === 'cardrush' ? 1 : 3), yen:390 };
+    return { mode:'walk', label:'도보', detail:'약 4분', min:4, walk:0, yen:0 }; // cardrush ↔ donki_akiba
   }
   function endLegFor(cityId, last){
     if(cityId === 'fukuoka'){
@@ -1233,14 +1484,18 @@ body.is-custom .tl-leg{margin:4px 0}
      계산 — 상품 합계 · 매장별 면세 환급(세전 ¥5,000 이상, 10/110) · 왕복 교통비 · 절약액
      ══════════════════════════════════════════════════════════════ */
   function compute(){
-    var city = CITIES[state.city];
+    var cityId = state.city;
+    var city = CITIES[cityId];
+    var st = startCfg(cityId);
+    var si = startInfo(cityId, st);
     var stops = city.stops.filter(function(s){ return state.cats.indexOf(s.cat) >= 0; });
+    if(st.geo) stops = sortByGeo(cityId, stops);   // v2.2 GPS: 현재 위치에서 직선거리 가까운 순
 
-    var legs = [];                       // legs[i] = stops[i] 앞 구간, legs[stops.length] = 복귀 구간
+    var legs = [];                       // legs[i] = stops[i] 앞 구간, legs[stops.length] = 복귀 구간(역 선택 시)
     for(var i = 0; i < stops.length; i++){
-      legs.push(legFor(state.city, i === 0 ? null : stops[i-1].id, stops[i]));
+      legs.push(i === 0 ? firstLegV1(cityId, st, stops[i]) : legFor(cityId, stops[i-1].id, stops[i]));
     }
-    var endLeg = endLegFor(state.city, stops.length ? stops[stops.length-1] : null);
+    var endLeg = lastLegV1(cityId, st, stops.length ? stops[stops.length-1] : null);
     if(endLeg) legs.push(endLeg);
 
     var goods = 0, refund = 0, krTotal = 0, itemsCount = 0;
@@ -1276,7 +1531,9 @@ body.is-custom .tl-leg{margin:4px 0}
       city: city, stops: stops, legs: legs, endLeg: endLeg, stopCalc: stopCalc,
       goods: goods, refund: refund, transitYen: transitYen, krTotal: krTotal,
       netYen: netYen, netKrw: netKrw, save: save, itemsCount: itemsCount,
-      stayMin: stayMin, moveMin: moveMin, totalMin: totalMin
+      stayMin: stayMin, moveMin: moveMin, totalMin: totalMin,
+      startId: si.startId, geo: si.geo, originGmaps: si.originGmaps,
+      startName: si.startName, startSub: si.startSub, endLabel: si.endLabel, endSub: si.endSub
     };
   }
 
@@ -1290,13 +1547,16 @@ body.is-custom .tl-leg{margin:4px 0}
       '&travelmode=' + (mode || 'transit');
   }
   /* 전체 동선은 반드시 walking — Google Maps는 transit 모드에서 다중 경유지(waypoints)를 무시한다.
-     개별 카드의 길찾기 버튼(dirUrl)은 항상 transit — 실시간 열차 출발 시간까지 확인. */
+     개별 카드의 길찾기 버튼(dirUrl)은 항상 transit — 실시간 열차 출발 시간까지 확인.
+     v2.2: 출발지는 선택한 출발역(res.originGmaps), GPS면 'lat,lng'. GPS는 도착을 마지막 매장으로 한다(복귀 없음). */
   function wholeRouteUrl(res){
-    var c = res.city;
+    var origin = res.originGmaps;
+    var dest = res.geo ? (res.stops.length ? res.stops[res.stops.length - 1].gmaps : origin) : origin;
+    var wps = res.geo ? res.stops.slice(0, -1) : res.stops;
     return 'https://www.google.com/maps/dir/?api=1' +
-      '&origin=' + enc(c.start.gmaps) +
-      '&destination=' + enc(c.start.gmaps) +
-      (res.stops.length ? '&waypoints=' + enc(res.stops.map(function(s){ return s.gmaps; }).join('|')) : '') +
+      '&origin=' + enc(origin) +
+      '&destination=' + enc(dest) +
+      (wps.length ? '&waypoints=' + enc(wps.map(function(s){ return s.gmaps; }).join('|')) : '') +
       '&travelmode=walking';
   }
   function hasTransitLeg(res){
@@ -1375,7 +1635,10 @@ body.is-custom .tl-leg{margin:4px 0}
       var k = (l.short || l.label) + ' ¥' + fmt(l.yen);
       fareMap[k] = (fareMap[k] || 0) + 1;
     });
-    var fareTxt = Object.keys(fareMap).map(function(k){ return k + '×' + fareMap[k]; }).join(' + ') || '도보만';
+    var fareKeys = Object.keys(fareMap).map(function(k){ return k + '×' + fareMap[k]; }).join(' + ');
+    var fareTxt = fareKeys || '도보만';
+    /* v2.2 GPS: 현재 위치에서 첫 매장까지의 교통비는 계산하지 않고 '교통비 별도(현 위치)'로 표기 */
+    var fareSub = res.geo ? ('교통비 별도(현 위치) · ' + fareTxt) : fareTxt;
 
     var flyPill = '항공권값 ' + pct + '% 회수';
     var flyCap = ratio >= 1
@@ -1393,7 +1656,7 @@ body.is-custom .tl-leg{margin:4px 0}
       '<div class="rows">' +
         '<div class="row"><div class="k">상품 합계<small>세금 포함 · ' + res.itemsCount + '개 ' + (isC ? '품목' : '아이템') + '</small></div><div class="v">' + yen(res.goods) + '</div></div>' +
         '<div class="row ref"><div class="k">예상 면세 환급<small>매장별 세전 ¥5,000 이상 · 10/110 추정 · 환급 수수료 차감 가능</small></div><div class="v">−' + yen(Math.round(res.refund)) + '</div></div>' +
-        '<div class="row"><div class="k">예상 왕복 교통비<small>' + esc(fareTxt) + '</small></div><div class="v">+' + yen(res.transitYen) + '</div></div>' +
+        '<div class="row"><div class="k">' + (res.geo ? '예상 교통비' : '예상 왕복 교통비') + '<small>' + esc(fareSub) + '</small></div><div class="v">+' + yen(res.transitYen) + '</div></div>' +
         '<div class="row spend"><div class="k">일본 실지출 합계<small>상품 − 면세 + 교통</small></div><div class="v">' + yen(Math.round(res.netYen)) + '<small>약 ' + won(Math.round(res.netKrw)) + '</small></div></div>' +
         '<div class="row tot"><div class="k">한국 대비 최종 절약액</div><div class="v">' + won(res.save) + '</div></div>' +
       '</div>' +
@@ -1408,10 +1671,21 @@ body.is-custom .tl-leg{margin:4px 0}
      렌더: 타임라인
      ══════════════════════════════════════════════════════════════ */
   function legHtml(l){
+    if(!l) return '';
     var ic = l.mode === 'walk' ? IC.walk : IC.train;
     var t;
-    if(l.mode === 'walk'){
+    if(l.geo){
+      /* v2.2 GPS 첫 구간: 직선거리만 정직하게 표시 (임의 좌표에서 운임·소요시간을 만들지 않음) */
+      var ktxt = l.km != null ? kmText(l.km) : '거리 확인 불가';
+      t = '<b>현재 위치에서 출발</b> <i>· 직선 ' + ktxt + '</i>' +
+          '<small>현재 위치에서 직선 ' + ktxt + ' · 정확한 소요시간은 길찾기 버튼 확인</small>';
+    }else if(l.mode === 'walk'){
       t = '<b>' + l.label + '</b> <i>' + l.detail + '</i>';
+    }else if(l.fromStart){
+      /* v2.2 출발역 → 첫 매장(또는 마지막 매장 → 출발역): 실제 노선·운임 · 차내 시간 + 도보 */
+      var tot0 = (l.min || 0) + (l.walk || 0);
+      t = '<b>' + esc(l.short || l.label) + '</b> <i>· ' + (l.yen ? '¥' + fmt(l.yen) + ' · ' : '') + '약 ' + tot0 + '분</i>' +
+          '<small>' + esc(l.detail) + ' · 차내 ' + (l.min || 0) + '분 + 도보 ' + (l.walk || 0) + '분</small>';
     }else if(l.walkAlt != null){
       /* 하이브리드 규칙(맞춤 동선): 🚇 마루노우치선 · ¥180 · 약 7분 / 도보 시 약 16분 */
       var tot = (l.min || 0) + (l.walk || 0);
@@ -1477,7 +1751,7 @@ body.is-custom .tl-leg{margin:4px 0}
     var tip = s.tip ? '<p class="tip">' + esc(s.tip) + '</p>' : '';
 
     /* 개별 카드 길찾기는 항상 transit — Google Maps에서 실시간 열차 출발 시간까지 확인 */
-    var url = dirUrl(prevGmaps || res.city.start.gmaps, s.gmaps, 'transit');
+    var url = dirUrl(prevGmaps || res.originGmaps, s.gmaps, 'transit');
 
     return '<li class="tl-stop">' +
       '<span class="num">' + n + '</span>' +
@@ -1513,7 +1787,7 @@ body.is-custom .tl-leg{margin:4px 0}
     }
 
     var tl = '<ol class="tl">';
-    tl += '<li class="tl-node"><span class="dot"></span><div><div class="nd-t">출발</div><div class="nd-n">' + esc(c.start.name) + '</div><div class="nd-s">' + esc(c.start.sub) + '</div></div></li>';
+    tl += '<li class="tl-node"><span class="dot"></span><div><div class="nd-t">출발</div><div class="nd-n">' + esc(res.startName) + '</div><div class="nd-s">' + esc(res.startSub) + '</div></div></li>';
 
     var prevGmaps = null;
     res.stops.forEach(function(s, i){
@@ -1522,7 +1796,7 @@ body.is-custom .tl-leg{margin:4px 0}
       prevGmaps = s.gmaps;
     });
     tl += legHtml(res.endLeg);
-    tl += '<li class="tl-node end"><span class="dot"></span><div><div class="nd-t">도착</div><div class="nd-n">' + esc(c.endLabel) + '</div><div class="nd-s">' + esc(c.endSub) + '</div></div></li>';
+    tl += '<li class="tl-node end"><span class="dot"></span><div><div class="nd-t">도착</div><div class="nd-n">' + esc(res.endLabel) + '</div><div class="nd-s">' + esc(res.endSub) + '</div></div></li>';
     tl += '</ol>';
 
     el.innerHTML = h + tl;
@@ -1555,7 +1829,7 @@ body.is-custom .tl-leg{margin:4px 0}
     var warn = s.warn ? '<p class="warn"><i>!</i><span>' + esc(s.warn) + '</span></p>' : '';
     var tip = s.tip ? '<p class="tip">' + esc(s.tip) + '</p>' : '';
     /* 개별 카드 길찾기는 항상 transit — Google Maps에서 실시간 열차 출발 시간까지 확인 */
-    var url = dirUrl(prevGmaps || res.city.start.gmaps, s.gmaps, 'transit');
+    var url = dirUrl(prevGmaps || res.originGmaps, s.gmaps, 'transit');
 
     var noRefundTxt = (s.cat === 'whisky') ? '면세 미확인 매장' : '면세 기준 미달';
     var subline = '';
@@ -1613,7 +1887,7 @@ body.is-custom .tl-leg{margin:4px 0}
       '<p class="sec-sub">체류 ' + minsText(res.stayMin) + ' · 이동 ' + minsText(res.moveMin) + ' <i>·</i> 상품 <b>' + res.itemsCount + '개</b> → <b>' + res.stops.length + '곳</b> 매장 · 같은 매장 통합 · 가까운 순</p>';
 
     var tl = '<ol class="tl">';
-    tl += '<li class="tl-node v2n"><span class="dot"></span><div class="v2n-tx"><span class="nd-t">출발</span><span class="nd-n">' + esc(res.city.start.name) + '</span><small>' + esc(res.city.start.sub) + '</small></div></li>';
+    tl += '<li class="tl-node v2n"><span class="dot"></span><div class="v2n-tx"><span class="nd-t">출발</span><span class="nd-n">' + esc(res.startName) + '</span><small>' + esc(res.startSub) + '</small></div></li>';
     var prevGmaps = null;
     res.stops.forEach(function(s, i){
       tl += legHtml(res.legs[i]);
@@ -1621,7 +1895,7 @@ body.is-custom .tl-leg{margin:4px 0}
       prevGmaps = s.gmaps;
     });
     tl += legHtml(res.endLeg);
-    tl += '<li class="tl-node v2n end"><span class="dot"></span><div class="v2n-tx"><span class="nd-t">도착</span><span class="nd-n">' + esc(res.city.endLabel) + '</span><small>' + esc(res.city.endSub) + '</small></div></li>';
+    tl += '<li class="tl-node v2n end"><span class="dot"></span><div class="v2n-tx"><span class="nd-t">도착</span><span class="nd-n">' + esc(res.endLabel) + '</span><small>' + esc(res.endSub) + '</small></div></li>';
     tl += '</ol>';
     el.innerHTML = h + tl;
   }
@@ -1633,12 +1907,28 @@ body.is-custom .tl-leg{margin:4px 0}
     var el = $('actions');
     var url = wholeRouteUrl(res);
     var tr = hasTransitLeg(res);
+    var noteTr = res.geo
+      ? '※ 현재 위치에서 출발해 마지막 매장에서 끝나는 동선(도보 기준) · 첫 구간은 첫 카드의 길찾기에서 확인'
+      : '※ 전체 핀 보기(도보 기준) · 긴 구간은 각 카드 버튼으로 열차 확인';
     el.innerHTML =
       '<button type="button" class="btn-save" id="openSheet">' + IC.receipt + '동선 영수증 이미지 저장</button>' +
       '<a class="btn-map" href="' + esc(url) + '" target="_blank" rel="noopener">' + (res.custom ? '구글 지도로' : 'Google 지도로') + ' 전체 동선 열기 <span class="ar" aria-hidden="true">→</span></a>' +
-      (tr ? '<p class="note note-tr" id="actNote">※ 전체 핀 보기(도보 기준) · 긴 구간은 각 카드 버튼으로 열차 확인</p>' : '') +
-      '<p class="note">무료 · 로그인 없음 · 지도는 Google Maps 앱에서 열려요</p>';
+      ((tr || res.geo) ? '<p class="note note-tr" id="actNote">' + noteTr + '</p>' : '') +
+      '<p class="note">무료 · 로그인 없음 · 지도는 Google Maps 앱에서 열려요' + (res.geo ? ' · 위치는 기기 밖으로 전송되지 않음' : '') + '</p>';
     $('openSheet').addEventListener('click', function(){ openSheet(); });
+  }
+
+  /* v2.2: 출발역 기준 첫 구간·복귀 구간 요금 설명 (駅探 2026-12-27 조회값) */
+  function startLegNote(res){
+    var seen = {}, parts = [];
+    res.legs.forEach(function(l){
+      if(!l || !l.fromStart || !l.yen) return;
+      var k = l.short + '|' + l.detail;
+      if(seen[k]) return; seen[k] = 1;
+      parts.push(esc(l.short) + ' ' + esc(l.detail) + ' 차내 ' + l.min + '분 + 도보 ' + l.walk + '분 ¥' + fmt(l.yen));
+    });
+    if(!parts.length) return '<li>출발역(' + esc(res.startName) + ') 기준 첫 구간·복귀 구간은 전부 도보(¥0)로 계산했어요 · 역 요금 출처: 駅探 2026-12-27</li>';
+    return '<li>출발역(' + esc(res.startName) + ') 기준 구간 요금·시간: ' + parts.join(' / ') + ' (駅探 2026-12-27 조회 · きっぷ 운임 · IC는 1~4엔 차이)</li>';
   }
 
   /* ══════════════════════════════════════════════════════════════
@@ -1680,7 +1970,7 @@ body.is-custom .tl-leg{margin:4px 0}
     if(res.transitYen > 0){
       cumExact -= res.transitYen * Y2K;
       var shownTr = Math.round(cumExact) - cumShown; cumShown = Math.round(cumExact);
-      rows += '<div class="brow"><div class="bk">왕복 교통비<small>코스 안 지하철·JR 요금만 (공항·숙소 이동 제외)</small></div><div class="bv">' + won(shownTr) + '</div></div>';
+      rows += '<div class="brow"><div class="bk">' + (res.geo ? '교통비' : '왕복 교통비') + '<small>' + (res.geo ? '교통비 별도(현 위치) · 코스 안 지하철·JR 요금만' : '코스 안 지하철·JR 요금만 (공항·숙소 이동 제외)') + '</small></div><div class="bv">' + won(shownTr) + '</div></div>';
     }
     rows += '<div class="brow spend"><div class="bk">일본 실지출 합계<small>상품 ' + yen(res.goods) + ' − 면세 ' + yen(Math.round(res.refund)) + ' + 교통 ' + yen(res.transitYen) + ' · 약 ' + won(Math.round(res.netKrw)) + '</small></div><div class="bv">' + yen(Math.round(res.netYen)) + '</div></div>';
     rows += '<div class="brow sum"><div class="bk">한국 대비 최종 절약액</div><div class="bv">' + won(res.save) + '</div></div>';
@@ -1695,7 +1985,9 @@ body.is-custom .tl-leg{margin:4px 0}
         '<li>마운자로(자유진료)는 소비세 비과세 — 면세 환급 대상이 아니에요 · 가격은 클리닉 공개가(세금 포함, 2026-12-27 공식 가격표): 후쿠오카 모데나 클리닉 텐진 본원 2.5/5/7.5/10mg 1개월(4펜) ¥12,500/¥22,800/¥32,300/¥40,500 (다개월 할인 없어 3개월 = 1개월×3) / 도쿄실크클리닉 신주쿠원 1개월 ¥10,700/¥21,400/¥31,800/¥34,800 · 3개월 ¥30,900/¥63,000/¥94,200/¥103,800(3~5개월 월액×3)</li>' +
         '<li>마운자로 한국 비교: 5mg 3개월은 3개월 112만~127만 원 중 낮은 값(2026-11-12 닥터나우·메디시세) · 그 외 용량·기간은 닥터나우 2026-11-12 전국 약국 최저가(4펜) 기준(2.5mg ₩275,000 · 5mg ₩369,000 · 7.5mg ₩529,000 · 10mg ₩530,000, 진료비 별도)으로, 3개월은 ×3</li>' +
         (isC ? '<li>맞춤 동선: 담은 상품을 매장별로 묶고(같은 매장 1곳) 출발역에서 가까운 순으로 정렬 · 도보 시간은 Google Maps 2026-12-27 조회값</li>' : '') +
-        (isC ? '<li>하이브리드 교통 규칙: 도보 12분 이하 구간은 도보(¥0) · 도보 12분 초과 또는 다른 역 이동 구간은 지하철을 추천하고 실제 요금(도쿄 메트로 마루노우치선 ¥180 · 후쿠오카 지하철 공항선 ¥210)을 영수증 교통비에 합산</li>' : '') +
+        (isC ? '<li>하이브리드 교통 규칙: 도보 12분 이하 구간은 도보(¥0) · 도보 12분 초과 또는 다른 역 이동 구간은 지하철을 추천하고 실제 요금(도쿄 메트로 마루노우치선 ¥180 · 후쿠오카 지하철 공항선 ¥210)을 영수증 교통비에 합산 · 출발역을 바꾸면 첫 구간·복귀 구간도 실제 JR·지하철 요금으로 합산</li>' : '') +
+        (res.geo ? '<li>📍 내 위치 출발: 현재 위치에서 첫 매장까지는 직선거리만 보여주고 운임·소요시간은 계산하지 않았어요 — 교통비 별도(현 위치) · 첫 매장 뒤 구간만 영수증 교통비에 합산 · 도착은 마지막 매장 종료(출발역 복귀 없음) · 위치는 브라우저 기기 안에서만 쓰고 서버로 보내지 않아요</li>' : '') +
+        (!res.geo && res.startId !== startDefaultId(state.city) ? startLegNote(res) : '') +
         (isC ? '<li>쇼핑' + (state.city === 'fukuoka' ? '' : '·명품') + '은 매장 합계 세전 ¥5,000 이상일 때만 면세 환급(10/110 추정) · ' + (state.city === 'fukuoka' ? '위스키(빅카메라 텐진 2호관)는 면세 O · ' : '위스키는 빅카메라 신주쿠서구점만 면세 O, 리카마운틴 신주쿠 가부키초는 면세 미확인 매장이라 환급 0 · ') + '마운자로(자유진료)는 비과세</li>' : '') +
         (isC && state.city === 'tokyo' ? '<li>명품 36종은 이세탄 신주쿠점(본관 5F 시계·4F 주얼리·남성관 B1F/6F · 이세탄 공식 브랜드 안내 2026-12-27) 34종 + 몬벨 신주쿠 남구점(몽벨 공식 매장 페이지 2026-12-27) 2종 · 이세탄 5% 쿠폰 제외 브랜드(까르띠에·티파니·롤렉스 등)는 할인 없이 세전가 비교</li>' : '') +
         (isC ? '<li>동선 매장(리카마운틴 신주쿠 가부키초·빅카메라 신주쿠서구점 / 빅카메라 텐진 2호관)에서 가격이 확인되지 않은 위스키는 시세만 보여주고 담기·절약액에서 제외했어요</li>' : '') +
@@ -1896,7 +2188,7 @@ body.is-custom .tl-leg{margin:4px 0}
       '<div class="mr-top"><span class="mr-t">맞춤 절약 영수증 · ' + esc(res.city.ko) + ' · ' + res.itemsCount + '품목 → ' + res.stops.length + '곳</span>' +
         '<span class="mr-amt"><em>약</em>' + (negSave ? '−' : '') + won(head) + '<span>' + (negSave ? '더 비쌈' : 'SAVE') + '</span></span></div>' +
       '<div class="mr-spend"><span class="k">일본 실지출 합계</span><span class="v">' + yen(Math.round(res.netYen)) + '<em>약 ' + won(Math.round(res.netKrw)) + '</em></span></div>' +
-      '<p class="mr-sub">상품 ' + yen(res.goods) + ' · 면세 −' + yen(Math.round(res.refund)) + ' · 교통 +' + yen(res.transitYen) + ' → 최종 ' + won(res.save) + '</p>';
+      '<p class="mr-sub">상품 ' + yen(res.goods) + ' · 면세 −' + yen(Math.round(res.refund)) + ' · ' + (res.geo ? ('교통 별도(현위치) ' + yen(res.transitYen)) : ('교통 +' + yen(res.transitYen))) + ' → 최종 ' + won(res.save) + '</p>';
   }
   /* 영수증 카드가 화면 밖으로 올라갔을 때만 미니 영수증을 보여준다 */
   var miniRaf = 0;
@@ -1912,11 +2204,64 @@ body.is-custom .tl-leg{margin:4px 0}
   }, { passive:true });
 
   /* ══════════════════════════════════════════════════════════════
+     v2.2 · 출발역 선택 바 · 📍 내 위치(GPS)
+     ══════════════════════════════════════════════════════════════ */
+  var startBarCity = null;
+  function buildStartBar(){
+    var row = $('startRow'); if(!row) return;
+    var list = STARTS[state.city] || STARTS.fukuoka;
+    row.innerHTML = list.map(function(s){
+      return '<button type="button" class="start-pill' + (s.geo ? ' geo' : '') + '" data-start="' + esc(s.id) + '" aria-pressed="false">' + esc(s.name) + '</button>';
+    }).join('');
+  }
+  function syncStartBar(){
+    if(startBarCity !== state.city){ buildStartBar(); startBarCity = state.city; }
+    var cur = state.start[state.city] || startDefaultId(state.city);
+    Array.prototype.forEach.call(document.querySelectorAll('#startRow .start-pill'), function(b){
+      var on = b.getAttribute('data-start') === cur;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var hint = $('startHint');
+    if(hint) hint.textContent = cur === 'geo' ? '현재 위치 출발 · 가까운 순' : '';
+    var msg = $('startMsg');
+    if(msg){
+      var m = state.geoMsg && state.geoMsg.city === state.city ? state.geoMsg : null;
+      msg.hidden = !m;
+      msg.classList.toggle('ok', !!(m && m.ok));
+      msg.textContent = m ? m.text : '';
+    }
+  }
+  /* 위치는 브라우저 기기 안에서만 읽고 어디에도 보내지 않는다. 실패/범위 밖이면 기존 출발역을 그대로 둔다. */
+  function requestGeo(cityId){
+    function fail(text){ state.geoMsg = { city:cityId, text:text, ok:false }; syncStartBar(); }
+    var denyTxt = '위치 권한이 꺼져 있거나 현재 도시와 멀어요 — 출발역을 선택해 주세요';
+    if(!navigator.geolocation){ fail(denyTxt); return; }
+    state.geoMsg = { city:cityId, text:'위치 확인 중…', ok:true }; syncStartBar();
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat = pos.coords.latitude, lng = pos.coords.longitude;
+      var c = CITY_CENTER[cityId] || CITY_CENTER.tokyo;
+      var d = haversineKm(lat, lng, c.lat, c.lng);
+      if(d > GEO_RADIUS_KM){
+        fail('현재 위치가 ' + CITIES[cityId].ko + '에서 약 ' + Math.round(d) + 'km 떨어져 있어요 — 현재 도시와 멀어요. 출발역을 선택해 주세요');
+        return;
+      }
+      state.geo[cityId] = { lat:lat, lng:lng };
+      state.start[cityId] = 'geo';
+      state.geoMsg = { city:cityId, text:'📍 현재 위치 확인 완료 — 가까운 매장부터 정렬했어요 · 위치는 기기 밖으로 전송되지 않아요', ok:true };
+      render();
+    }, function(){
+      fail(denyTxt);
+    }, { enableHighAccuracy:false, timeout:8000, maximumAge:60000 });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
      전체 렌더
      ══════════════════════════════════════════════════════════════ */
   var lastRes = null;
   function render(){
     syncPickers();
+    syncStartBar();
     buildPickerPills();
     var custom = state.mode === 'custom';
     var res = custom ? computeCustom() : compute();
@@ -1936,7 +2281,13 @@ body.is-custom .tl-leg{margin:4px 0}
     renderPartner(res);
     if(showCta) $('ctaMap').href = wholeRouteUrl(res);
     var ctaNote = $('ctaNote');
-    if(ctaNote) ctaNote.hidden = !(showCta && hasTransitLeg(res));
+    if(ctaNote){
+      var showNote = showCta && (hasTransitLeg(res) || !!res.geo);
+      ctaNote.hidden = !showNote;
+      ctaNote.textContent = res.geo
+        ? '※ 현재 위치 → 마지막 매장 종료 동선(도보 기준) · 첫 구간은 첫 카드의 길찾기에서 확인'
+        : '※ 전체 핀 보기(도보 기준) · 긴 구간은 각 카드 버튼으로 열차 확인';
+    }
     syncMiniRc();
   }
 
@@ -2034,7 +2385,7 @@ body.is-custom .tl-leg{margin:4px 0}
     var rows = [
       ['상품 합계', yen(res.goods), false],
       ['예상 면세 환급', '−' + yen(Math.round(res.refund)), true],
-      ['예상 왕복 교통비', '+' + yen(res.transitYen), false]
+      [res.geo ? '예상 교통비 (현 위치 별도)' : '예상 왕복 교통비', '+' + yen(res.transitYen), false]
     ];
     y += 44;
     rows.forEach(function(r){
@@ -2045,7 +2396,7 @@ body.is-custom .tl-leg{margin:4px 0}
     // 일본 실지출 합계 (상품 − 면세 + 교통) — 최종 절약액 바로 위
     y += 4;
     x.fillStyle = INK; x.font = '800 22px ' + KOF; x.textAlign = 'left'; x.fillText('일본 실지출 합계', pad, y);
-    x.fillStyle = MUTED; x.font = '600 13px ' + KOF; x.fillText('상품 − 면세 + 교통', pad, y + 19);
+    x.fillStyle = MUTED; x.font = '600 13px ' + KOF; x.fillText(res.geo ? '상품 − 면세 + 교통 · 첫 구간은 별도(현 위치)' : '상품 − 면세 + 교통', pad, y + 19);
     x.fillStyle = INK; x.font = '800 30px ' + NUMF; x.textAlign = 'right'; x.fillText(yen(Math.round(res.netYen)), right, y);
     x.fillStyle = MUTED; x.font = '700 14px ' + NUMF; x.fillText('약 ' + won(Math.round(res.netKrw)), right, y + 19);
     x.textAlign = 'left';
@@ -2107,6 +2458,18 @@ body.is-custom .tl-leg{margin:4px 0}
       if(state.city === id) return;
       state.city = id; render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    /* v2.2 출발역 선택 · 📍 내 위치 */
+    $('startRow').addEventListener('click', function(e){
+      var b = e.target.closest('button.start-pill'); if(!b) return;
+      var id = b.getAttribute('data-start');
+      if(id === 'geo'){ requestGeo(state.city); return; }
+      var list = STARTS[state.city] || [], ok = false;
+      for(var i = 0; i < list.length; i++) if(list[i].id === id) ok = true;
+      if(!ok) return;
+      state.start[state.city] = id;
+      state.geoMsg = null;
+      render();
     });
     $('catRow').addEventListener('click', function(e){
       var b = e.target.closest('button.chip'); if(!b) return;
@@ -2185,7 +2548,9 @@ body.is-custom .tl-leg{margin:4px 0}
     openPicker: openPicker,
     closePicker: closePicker,
     buildCustom: buildCustom,
-    setPicked: function(list){ state.picked = list.slice(); render(); if(!$('pickSheet').hidden) renderPickerList(); }
+    setPicked: function(list){ state.picked = list.slice(); render(); if(!$('pickSheet').hidden) renderPickerList(); },
+    setStart: function(id){ state.start[state.city] = id; state.geoMsg = null; render(); },
+    requestGeo: requestGeo
   };
 
   // 웹폰트가 늦게 와도 레이아웃이 흔들리지 않도록, 로드 완료 시 캔버스 미리보기는 열 때마다 다시 그림
