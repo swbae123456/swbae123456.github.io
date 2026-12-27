@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ko" data-page-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111110">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>도시별 하루 동선 계산기 — 하루 코스·절약 영수증 | jpsave.com</title>
+<meta name="description" content="후쿠오카·도쿄의 쇼핑·위스키·마운자로·포켓몬 카드숍을 하루 코스로 묶어 출구·층수·체류 시간과 한국 대비 절약액을 영수증처럼 계산해 주는 무료 동선 도우미.">
+<link rel="canonical" href="https://jpsave.com/route/">
+<link rel="alternate" hreflang="ko" href="https://jpsave.com/route/">
+<link rel="alternate" hreflang="x-default" href="https://jpsave.com/route/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jpsave.com">
+<meta property="og:title" content="도시별 하루 동선 계산기 — 하루 코스·절약 영수증">
+<meta property="og:description" content="후쿠오카·도쿄 하루 코스에 쇼핑·위스키·마운자로·포켓몬 카드숍을 담고, 면세·교통비까지 넣은 한국 대비 절약액을 영수증으로 계산.">
+<meta property="og:url" content="https://jpsave.com/route/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jpsave.com/img/og/home-ko.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="도시별 하루 동선 계산기 — 하루 코스·절약 영수증">
+<meta name="twitter:description" content="후쿠오카·도쿄 하루 코스 · 출구·층수·체류 시간 · 면세·교통비 반영 한국 대비 절약 영수증.">
+<meta name="twitter:image" content="https://jpsave.com/img/og/home-ko.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="하루 동선">
+<link rel="icon" href="/jpsave-logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/jpsave-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://jpsave.com/route/#webapp","name":"도시별 하루 동선 계산기","alternateName":"jpsave Day Route & Save Calculator","url":"https://jpsave.com/route/","description":"후쿠오카·도쿄의 쇼핑·위스키·마운자로·포켓몬 카드숍을 하루 코스로 묶어 출구·층수·체류 시간과 면세·교통비를 반영한 한국 대비 절약액을 영수증처럼 계산하는 무료 정보 도구.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"jpsave.com","url":"https://jpsave.com/"}},{"@type":"BreadcrumbList","@id":"https://jpsave.com/route/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"jpsave.com","item":"https://jpsave.com/"},{"@type":"ListItem","position":2,"name":"도시별 하루 동선 계산기","item":"https://jpsave.com/route/"}]}]}</script>
+<!--
+  jpsave 「도시별 하루 동선 계산기」 (https://jpsave.com/route/ · 2026-12-27 배포)
+  - 다크 매거진 톤: Pretendard Variable + Plus Jakarta Sans, 샴페인 골드, 크림 영수증 카드
+  - 비용 0원 구조: 모든 거리·도보 시간·교통 요금·가격은 정적 데이터(JS 객체). 외부 API 키 없음.
+  - 길찾기 버튼은 무료 Google Maps 딥링크(https://www.google.com/maps/dir/?api=1&...)만 사용.
+  - 가격 출처: jpsave 쇼핑 공개가(2026-11-29) · 위스키 시세(2026-11) · 마운자로 클리닉 공개가(모데나 텐진 2026-12-24 / 도쿄실크 신주쿠 2026-12-21)
+    · 환율: 100¥ = ₩824.86 (2026-12-26 open.er-api 스냅샷, 라이브 스크립트의 rate 값과 동일)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2489401647123304" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#111110;
+  --card-1:#1d1c18;
+  --card-2:#191815;
+  --ink:#f7f2e8;
+  --ink-2:#c3bcae;
+  --muted:#989283;
+  --muted-2:#8a8475;
+  --gold:#d4af57;
+  --gold-hi:#f1d68b;
+  --gold-won:#cdb67c;
+  --gold-line:rgba(212,175,87,.22);
+  --line:rgba(255,255,255,.08);
+  --cream-1:#fcf9f2;
+  --cream-2:#f4eddf;
+  --cream-3:#eae1cd;
+  --ink-cream:#17140d;
+  --gold-ink:#8a6416;
+  --brown:#5c503c;
+  --font:'Pretendard Variable',Pretendard,'Plus Jakarta Sans','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  --num:'Plus Jakarta Sans','Pretendard Variable',Pretendard,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100dvh;color:var(--ink);
+  font-family:var(--font);font-size:15px;line-height:1.45;letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  word-break:keep-all;overflow-wrap:break-word;
+  background:
+    radial-gradient(110% 28% at 88% -4%, rgba(212,175,87,.17) 0%, rgba(212,175,87,0) 62%),
+    radial-gradient(80% 20% at 0% 16%, rgba(212,175,87,.06) 0%, rgba(212,175,87,0) 70%),
+    var(--bg);
+}
+img{max-width:100%}
+button{font-family:inherit}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+
+/* ───────── header ───────── */
+.top{position:sticky;top:0;z-index:40;background:rgba(17,17,16,.92);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.top-in{max-width:480px;margin:0 auto;min-height:50px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.brand img{width:28px;height:28px;border-radius:50%;display:block}
+.brand b{font-family:var(--num);font-size:17px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.hdr-r{display:flex;align-items:center;gap:6px}
+.hdr-tag{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:4px 8px;line-height:1.1}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:#232220;border:1px solid var(--line)}
+.lang button{border:0;background:transparent;font-family:var(--num);font-size:11px;font-weight:800;line-height:1;color:var(--muted);padding:5px 9px;border-radius:999px;cursor:pointer;min-width:34px;min-height:26px}
+.lang button.on{background:#f6f1e6;color:#14120e}
+
+.page{max-width:480px;margin:0 auto;padding:0 16px 26px}
+
+/* ───────── intro ───────── */
+.intro{padding-top:16px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;margin:0;font-family:var(--num);font-size:10px;font-weight:800;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;line-height:1.2}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+h1{margin:7px 0 0;font-size:31px;line-height:1.15;font-weight:900;letter-spacing:-.045em;color:var(--ink)}
+h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,#f1d68b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro .sub{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--ink-2);font-weight:500}
+.intro .sub b{color:var(--ink);font-weight:800}
+
+/* ───────── pickers ───────── */
+.pickers{margin-top:14px}
+.city-row{display:flex;gap:6px}
+.city{flex:1;height:42px;border-radius:999px;border:1px solid var(--line);background:#1b1a17;color:var(--ink-2);font-size:13px;font-weight:800;letter-spacing:-.02em;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0 4px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.city .dot{display:none;width:6px;height:6px;border-radius:50%;background:#b88a22;flex:0 0 auto}
+.city.on{background:linear-gradient(180deg,#fcf9f2 0%,#eae1cd 100%);color:#17140d;border-color:transparent;box-shadow:0 10px 22px -14px rgba(212,175,87,.55)}
+.city.on .dot{display:inline-block}
+.city:disabled{color:var(--muted-2);cursor:default;border-style:dashed;border-color:rgba(255,255,255,.14);background:#161513}
+.city small{font-size:9.5px;font-weight:700;color:var(--muted-2);letter-spacing:0}
+.city:focus-visible,.chip:focus-visible,.btn-save:focus-visible,.btn-map:focus-visible,.go:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.chip-cap{display:flex;justify-content:space-between;align-items:center;margin:11px 2px 6px;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.2}
+.chip-cap b{color:var(--gold-won);font-family:var(--num);font-weight:800}
+.cat-row{display:flex;gap:6px}
+.chip{flex:1;height:46px;border-radius:13px;border:1px solid var(--line);background:#1a1916;color:var(--muted);font-size:11.5px;font-weight:800;letter-spacing:-.02em;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0 2px;white-space:nowrap;position:relative;-webkit-tap-highlight-color:transparent}
+.chip img{width:23px;height:23px;border-radius:7px;object-fit:cover;background:#fff;flex:0 0 auto;filter:grayscale(.75) brightness(.85);opacity:.72}
+.chip.on{color:var(--ink);border-color:rgba(212,175,87,.55);background:linear-gradient(180deg,rgba(212,175,87,.19) 0%,rgba(212,175,87,.05) 100%);box-shadow:0 0 0 1px rgba(212,175,87,.12) inset}
+.chip.on img{filter:none;opacity:1}
+.chip.on::after{content:'';position:absolute;top:7px;right:7px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+
+/* ───────── hero receipt ───────── */
+.hero{
+  margin-top:12px;position:relative;border-radius:22px;padding:15px 16px 14px;color:var(--ink-cream);overflow:hidden;
+  background:
+    radial-gradient(70% 46% at 100% 0%, rgba(212,175,87,.34) 0%, rgba(212,175,87,0) 68%),
+    linear-gradient(168deg,var(--cream-1) 0%,var(--cream-2) 56%,var(--cream-3) 100%);
+  box-shadow:0 26px 44px -26px rgba(0,0,0,.92), 0 0 0 1px rgba(255,255,255,.55) inset;
+}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.11em;color:var(--gold-ink);line-height:1.2}
+.hero-eyebrow i{width:7px;height:7px;border-radius:50%;background:#c9a24d;display:inline-block;flex:0 0 auto}
+.hero-stamp{width:30px;height:30px;border-radius:50%;display:block;flex:0 0 auto}
+.hero-amt{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin-top:7px;line-height:1}
+.hero-amt .approx{font-size:13px;font-weight:800;color:var(--gold-ink);letter-spacing:-.01em}
+.hero-amt .val{font-family:var(--num);font-size:clamp(34px,10.4vw,42px);font-weight:800;letter-spacing:-.045em;color:#17140d;font-variant-numeric:tabular-nums}
+.hero-amt .save{font-family:var(--num);font-size:23px;font-weight:800;letter-spacing:-.01em;background:linear-gradient(92deg,#8a6416 0%,#c39a3c 52%,#8a6416 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin:6px 0 0;font-size:11px;font-weight:600;color:#6f6351;line-height:1.4}
+.hero-sub b{font-family:var(--num);font-weight:800;color:#493f2d}
+.hero-cut{border:0;border-top:1.5px dashed rgba(138,100,22,.38);margin:12px 0 6px;height:0}
+.hero .rows{margin:0}
+.hero .row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:4px 0}
+.hero .row .k{font-size:12px;font-weight:700;color:var(--brown);line-height:1.35}
+.hero .row .k small{display:block;font-size:9.5px;font-weight:600;color:#6f6351;margin-top:1px;line-height:1.35}
+.hero .row .v{font-family:var(--num);font-size:14px;font-weight:800;letter-spacing:-.02em;color:#17140d;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.3}
+.hero .row.ref .v{color:var(--gold-ink)}
+.hero .row.tot{margin-top:3px;padding-top:8px;border-top:1px solid rgba(23,20,14,.16)}
+.hero .row.tot .k{font-size:12.5px;font-weight:800;color:#17140d;padding-top:2px}
+.hero .row.tot .v{font-size:19px;letter-spacing:-.03em;color:var(--gold-ink)}
+.fly{margin-top:10px;padding:10px 11px 9px;border-radius:14px;background:rgba(23,20,14,.06)}
+.fly-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fly-pill{display:inline-flex;align-items:center;background:#17140d;color:#f7f2e8;font-family:var(--num);font-size:10.5px;font-weight:800;letter-spacing:-.01em;padding:4px 8px;border-radius:999px;line-height:1.1;white-space:nowrap}
+.fly-base{font-size:10px;font-weight:700;color:#6f6351;white-space:nowrap}
+.fly-bar{margin-top:7px;height:6px;border-radius:999px;background:rgba(23,20,14,.11);overflow:hidden}
+.fly-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#c9a24d 0%,#f1d68b 100%);width:0}
+.fly-cap{margin:6px 0 0;font-size:10.5px;font-weight:700;color:var(--brown);line-height:1.4}
+.hero-empty{margin:10px 0 2px;font-size:12.5px;font-weight:700;color:var(--brown);line-height:1.5}
+
+/* ───────── route timeline ───────── */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:24px 0 0}
+.sec-head h2{margin:5px 0 0;font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1.2;color:var(--ink)}
+.sec-head h2 em{font-style:normal;color:var(--gold-hi);font-family:var(--num);letter-spacing:-.02em}
+.sec-head .meta{text-align:right;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.45;white-space:nowrap}
+.sec-head .meta b{display:block;font-family:var(--num);color:var(--gold-won);font-size:12px;font-weight:800;letter-spacing:-.02em}
+.sec-sub{margin:5px 0 0;font-size:11px;font-weight:600;color:var(--muted)}
+
+.tl{list-style:none;margin:13px 0 0;padding:0;position:relative}
+.tl::before{content:'';position:absolute;left:13px;top:20px;bottom:22px;border-left:1.5px dashed rgba(212,175,87,.28)}
+.tl-node{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:10px;align-items:start;position:relative}
+.tl-node .dot{width:12px;height:12px;margin:3px auto 0;border-radius:50%;border:2px solid var(--gold);background:#111110;position:relative;z-index:1}
+.tl-node.end .dot{background:var(--gold)}
+.tl-node .nd-t{font-size:10px;font-weight:800;letter-spacing:.09em;color:var(--gold);line-height:1.2}
+.tl-node .nd-n{margin-top:2px;font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.3}
+.tl-node .nd-s{margin-top:2px;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.4}
+
+.tl-leg{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:10px;align-items:center;margin:6px 0;position:relative}
+.tl-leg .li{width:20px;height:20px;margin:0 auto;border-radius:50%;background:#111110;border:1px solid rgba(212,175,87,.32);display:grid;place-items:center;color:var(--gold);position:relative;z-index:1}
+.tl-leg .li svg{width:11px;height:11px;display:block}
+.tl-leg .lt{font-size:10.5px;font-weight:700;color:var(--gold-won);line-height:1.4;letter-spacing:-.01em}
+.tl-leg .lt b{font-family:var(--num);font-weight:800;color:var(--gold-hi)}
+.tl-leg .lt span{color:var(--muted);font-weight:600}
+.tl-leg .lt i{font-style:normal;color:var(--muted);font-weight:600}
+
+.tl-stop{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:10px;align-items:start;position:relative}
+.tl-stop .num{width:26px;height:26px;margin:12px auto 0;border-radius:50%;background:linear-gradient(180deg,#f1d68b 0%,#c9a24d 100%);color:#17140d;font-family:var(--num);font-size:12px;font-weight:800;display:grid;place-items:center;position:relative;z-index:1;box-shadow:0 0 0 3px #111110;line-height:1}
+.card{border-radius:18px;border:1px solid rgba(212,175,87,.22);background:linear-gradient(180deg,var(--card-1) 0%,var(--card-2) 100%);padding:12px 13px 11px;box-shadow:0 16px 30px -22px rgba(0,0,0,.95)}
+.stop-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cat-pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:999px;line-height:1.25;border:1px solid;white-space:nowrap}
+.cat-pill.mounjaro{color:#8fe0c8;background:rgba(127,209,185,.12);border-color:rgba(127,209,185,.38)}
+.cat-pill.whisky{color:#f0b47c;background:rgba(233,168,106,.12);border-color:rgba(233,168,106,.38)}
+.cat-pill.shopping{color:#f09a92;background:rgba(232,133,124,.12);border-color:rgba(232,133,124,.38)}
+.cat-pill.pokemon{color:#f2d468;background:rgba(232,197,72,.12);border-color:rgba(232,197,72,.38)}
+.stay{font-size:10px;font-weight:700;color:var(--muted);font-family:var(--num);white-space:nowrap}
+.stop-name{margin:8px 0 0;font-size:17px;font-weight:800;letter-spacing:-.035em;line-height:1.25;color:var(--ink)}
+.stop-ja{margin:2px 0 0;font-size:10.5px;font-weight:600;color:var(--muted-2);line-height:1.3;letter-spacing:0}
+.facts{margin:9px 0 0;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.055);display:grid;gap:4px}
+.facts .f{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:8px;align-items:baseline}
+.facts dt{font-size:10px;font-weight:800;color:var(--gold);letter-spacing:.02em;line-height:1.55}
+.facts dd{margin:0;font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.45;letter-spacing:-.01em}
+.facts dd small{font-size:10px;color:var(--muted);font-weight:600}
+.facts dd b{color:var(--ink);font-weight:800}
+
+.items{margin:9px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.it{display:flex;align-items:center;gap:8px}
+.it img{width:30px;height:30px;border-radius:8px;background:#fff;object-fit:contain;flex:0 0 auto;display:block}
+.it .it-m{min-width:0;flex:1}
+.it .it-n{font-size:11.5px;font-weight:700;color:var(--ink);line-height:1.32;letter-spacing:-.01em}
+.it .it-s{font-size:10px;font-weight:600;color:var(--muted);line-height:1.35;margin-top:1px}
+.it .it-s b{font-family:var(--num);font-weight:700;color:var(--ink-2)}
+.it .it-v{flex:0 0 auto;text-align:right}
+.it .it-v b{display:block;font-family:var(--num);font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.2}
+.it .it-v span{display:block;font-family:var(--num);font-size:10px;font-weight:800;color:var(--gold-hi);line-height:1.3;margin-top:1px}
+.it .it-v span.mut{color:var(--muted)}
+
+.subline{margin:8px 0 0;padding-top:7px;border-top:1px dashed rgba(255,255,255,.11);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:10px;font-weight:700;color:var(--muted);line-height:1.4}
+.subline b{font-family:var(--num);color:var(--gold-won);font-weight:800}
+.warn{margin:8px 0 0;display:flex;gap:5px;align-items:flex-start;font-size:10px;font-weight:700;color:#f0c987;line-height:1.42}
+.warn i{flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:rgba(240,201,135,.22);display:inline-grid;place-items:center;font-style:normal;font-size:8px;font-weight:800;margin-top:2px;font-family:var(--num);color:#f0c987}
+.tip{margin:7px 0 0;font-size:10px;font-weight:600;color:var(--muted);line-height:1.42}
+.stop-foot{display:flex;justify-content:flex-end;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.07)}
+.go{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:var(--gold-hi);text-decoration:none;border:1px solid rgba(212,175,87,.32);border-radius:999px;padding:4px 9px;line-height:1.1;white-space:nowrap}
+.go:hover{background:rgba(212,175,87,.1)}
+.go span{font-family:var(--num)}
+.empty-route{margin:12px 0 0;padding:14px;border-radius:14px;border:1px dashed rgba(212,175,87,.3);font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.5;text-align:center}
+
+/* ───────── actions ───────── */
+.actions{margin-top:20px;display:grid;gap:8px}
+.btn-save{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border:0;border-radius:16px;background:linear-gradient(180deg,#fcf9f2 0%,#eadfc6 100%);color:#17140d;font-size:15px;font-weight:800;letter-spacing:-.02em;cursor:pointer;box-shadow:0 14px 26px -16px rgba(212,175,87,.45)}
+.btn-save svg{width:18px;height:18px;display:block}
+.btn-map{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:46px;border-radius:14px;border:1px solid rgba(212,175,87,.36);background:#191815;color:var(--gold-hi);font-size:13px;font-weight:800;text-decoration:none;letter-spacing:-.02em}
+.btn-map span.ar{font-family:var(--num)}
+.actions .note{margin:0;font-size:10px;font-weight:600;color:var(--muted);text-align:center;line-height:1.4}
+
+/* ───────── breakdown ───────── */
+.break{margin-top:18px;border-radius:18px;border:1px solid var(--line);background:#171613;padding:14px 14px 12px}
+.break .eyebrow{font-size:9.5px}
+.break h3{margin:5px 0 0;font-size:15px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.brows{margin:10px 0 0;display:grid;gap:9px}
+.brow{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.brow .bk{font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.4;min-width:0}
+.brow .bk small{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-top:1px;line-height:1.45}
+.brow .bv{font-family:var(--num);font-size:12px;font-weight:800;color:var(--gold-hi);white-space:nowrap;text-align:right;line-height:1.4}
+.brow.mut .bv{color:var(--muted)}
+.brow.sum{margin-top:1px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.14)}
+.brow.sum .bk{font-size:12px;font-weight:800;color:var(--ink)}
+.brow.sum .bv{font-size:15px;color:var(--gold-hi)}
+.notes{margin:11px 0 0;padding:10px 0 0;border-top:1px solid rgba(255,255,255,.07);list-style:none;display:grid;gap:4px}
+.notes li{position:relative;padding-left:9px;font-size:10px;font-weight:600;color:var(--muted);line-height:1.5}
+.notes li::before{content:'';position:absolute;left:0;top:6px;width:3px;height:3px;border-radius:50%;background:var(--gold)}
+
+/* ───────── partner slot ───────── */
+.partner{margin-top:18px;border-radius:18px;border:1px solid var(--gold-line);background:linear-gradient(180deg,#1c1a16 0%,#151411 100%);padding:13px 13px 11px;overflow:hidden}
+.partner .pe{font-family:var(--num);font-size:9.5px;font-weight:800;letter-spacing:.14em;color:var(--gold)}
+.partner h3{margin:5px 0 0;font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.partner .pd{margin:4px 0 0;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.45}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pcard{display:block;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:#1c1b18;text-decoration:none;color:inherit}
+.pcard .ph{position:relative;display:block;aspect-ratio:16/10;background:#242320}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.pcard .ph em{position:absolute;left:7px;bottom:6px;font-style:normal;font-size:9px;font-weight:800;color:#fff;background:rgba(15,14,12,.66);border-radius:999px;padding:3px 6px}
+.pcard .pb{display:block;padding:8px 9px 9px}
+.pcard .pb b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.pcard .pb small{display:block;font-size:9.5px;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.4}
+.pnote{margin:8px 0 0;font-size:9px;font-weight:600;color:var(--muted-2);line-height:1.45}
+
+/* ───────── footer ───────── */
+.foot{margin-top:20px;padding:14px 2px 0;border-top:1px solid var(--line);font-size:10px;font-weight:600;color:var(--muted-2);line-height:1.65}
+.foot b{font-family:var(--num);font-weight:800;color:var(--muted);letter-spacing:-.02em}
+.foot a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+.foot a:hover{color:var(--gold-hi);border-color:var(--gold-line)}
+
+/* ───────── sheet (영수증 이미지) & toast ───────── */
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.74);display:grid;place-items:center;padding:16px}
+.sheet[hidden]{display:none}
+.sheet-in{width:min(350px,100%);max-height:94dvh;overflow:auto;background:#191815;border:1px solid var(--gold-line);border-radius:20px;padding:12px 12px 12px}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 9px}
+.sheet-top b{font-size:13px;font-weight:800;letter-spacing:-.02em}
+.sheet-top .x{border:1px solid var(--line);background:#242320;color:var(--ink-2);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:12px;line-height:1;display:grid;place-items:center}
+#rcCanvas{display:block;width:100%;height:auto;border-radius:12px}
+.sheet-note{margin:8px 2px 0;font-size:10px;font-weight:600;color:var(--muted);line-height:1.45;text-align:center}
+.sheet-btns{margin-top:8px;display:grid;gap:6px}
+.sheet-btns .btn-save{height:44px;font-size:13px;border-radius:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);z-index:90;background:#f6f1e6;color:#17140d;font-size:11.5px;font-weight:800;padding:9px 14px;border-radius:999px;box-shadow:0 12px 24px -12px rgba(0,0,0,.8);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="https://jpsave.com/" aria-label="jpsave.com">
+      <img src="assets/logo.png" alt="" width="28" height="28">
+      <b>JP-SAVE</b>
+    </a>
+    <div class="hdr-r">
+      <span class="hdr-tag">DAY ROUTE</span>
+      <span class="lang" role="group" aria-label="언어">
+        <button type="button" class="on" aria-pressed="true">KO</button>
+        <button type="button" id="langEn" aria-pressed="false">EN</button>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="intro" aria-labelledby="h1">
+    <p class="eyebrow"><i></i>DAY ROUTE &amp; SAVE CALCULATOR</p>
+    <h1 id="h1">하루 동선,<br><em>얼마 아낄까?</em></h1>
+    <p class="sub"><b>도시별 하루 동선 계산기</b> — 출구·층수·체류 시간까지 담은 코스와 절약 영수증.</p>
+  </section>
+
+  <section class="pickers" aria-label="도시와 관심 카테고리">
+    <div class="city-row" id="cityRow" role="tablist" aria-label="도시 선택"></div>
+    <div class="chip-cap"><span>관심 카테고리</span><span id="chipCount">3 / 4 선택</span></div>
+    <div class="cat-row" id="catRow" role="group" aria-label="관심 카테고리 선택"></div>
+  </section>
+
+  <section class="hero" id="hero" aria-live="polite"></section>
+
+  <section class="route" id="route" aria-labelledby="routeH2"></section>
+
+  <section class="actions" id="actions" aria-label="공유와 지도"></section>
+
+  <section class="break" id="breakdown" aria-label="계산 근거"></section>
+
+  <section class="partner" id="partner" aria-label="숙소·교통 제휴 자리"></section>
+
+  <footer class="foot">
+    <b>jpsave.com</b> · 일본 여행 가격 비교 · 정보 도우미(알선·예약 대행 아님)<br>
+    출처: jpsave 쇼핑 공개가(2026-11-29) · 위스키 시세(2026-11) · 마운자로 클리닉 공개가(2026-12-24 확인) · 환율 open.er-api(2026-12-26)<br>
+    2026-12-27 갱신 · 가격·재고·환율·영업시간은 방문 전에 확인하세요.<br>
+    <a href="https://jpsave.com/">jpsave 홈</a> · <a href="https://jpsave.com/about/">소개</a> · <a href="https://jpsave.com/privacy/">개인정보처리방침</a> · <a href="https://jpsave.com/terms/">이용약관</a>
+  </footer>
+</main>
+
+<script data-goatcounter="https://swbae12345.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-in" role="dialog" aria-modal="true" aria-label="동선 영수증 이미지 미리보기">
+    <div class="sheet-top"><b>동선 영수증 미리보기</b><button type="button" class="x" id="sheetClose" aria-label="닫기">✕</button></div>
+    <canvas id="rcCanvas" width="1440" height="2080" aria-label="하루 동선 절약 영수증 이미지"></canvas>
+    <p class="sheet-note">길게 눌러 저장하거나, 아래 버튼으로 PNG를 내려받으세요.</p>
+    <div class="sheet-btns"><button type="button" class="btn-save" id="rcDownload">이미지로 저장 (PNG)</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ══════════════════════════════════════════════════════════════
+     환율 · 데이터 (모두 정적 · API 키 없음)
+     환율 100¥ = ₩824.86 (2026-12-26 open.er-api 스냅샷)
+     ══════════════════════════════════════════════════════════════ */
+  var FX = 824.86;            // 원 / 100엔
+  var Y2K = FX / 100;         // 원 / 1엔
+  var TODAY = '2026-12-27';
+
+  var CATS = {
+    mounjaro: { ko:'마운자로', icon:'assets/cat-mounjaro.png' },
+    whisky:   { ko:'위스키',   icon:'assets/cat-whisky.png' },
+    shopping: { ko:'쇼핑',     icon:'assets/cat-shopping.png' },
+    pokemon:  { ko:'포켓몬',   icon:'assets/cat-pokemon.png' }
+  };
+  var CAT_ORDER = ['mounjaro','whisky','shopping','pokemon'];
+
+  /* 쇼핑 5종: jpsave 쇼핑 인기템 공개가 (jp = 세금 포함 엔, kr = 한국 최저가) · 2026-11-29 확인 */
+  function shopItems(){
+    return [
+      { nm:'오리히로 푸룬토 곤약젤리 12개입', th:'assets/orihiro.webp', yen:228,  kr:14980, taxFree:true, ratio:'7.9배' },
+      { nm:'로이즈 생초콜릿 오레 20입',      th:'assets/royce.webp',   yen:1215, kr:20440, taxFree:true, ratio:'2.0배' },
+      { nm:'니베아 크림 169g (청통)',        th:'assets/nivea.webp',   yen:594,  kr:10000, taxFree:true, ratio:'2.0배' },
+      { nm:'아리나민 EX 플러스 60정',          th:'assets/arinamin.webp',yen:2070, kr:24990, taxFree:true, ratio:'1.4배' },
+      { nm:'멜라노CC 약용 심기미 집중 프리미엄 20ml', th:'assets/melano.webp', yen:1538, kr:19000, taxFree:true, ratio:'1.5배' }
+    ];
+  }
+  /* 위스키 1병: jpsave 위스키 6종 시세 · 2026-11 실측 (street=일본 실판매가, kr=한국 시세 2026-11-27~28) */
+  function whiskyItem(){
+    return { nm:'히비키 재패니즈 하모니 700ml', th:'assets/hibiki-harmony.webp', yen:6600, kr:158000, taxFree:true, ratio:'2.9배' };
+  }
+  /* 마운자로 5mg 3개월(12펜): 클리닉 공개가(세금 포함) · 한국 3개월 112만~127만 원(2026-11-12 닥터나우·메디시세) 중 낮은 값
+     srcNote: 그 가격을 확인한 공식 가격표와 계산 근거 */
+  function mounjaroItem(yen, srcNote){
+    return { nm:'마운자로 5mg 3개월 (12펜)', th:'assets/cat-mounjaro.png', yen:yen, kr:1120000, krNote:'3개월 112만~127만 중 낮은 값', srcNote:srcNote || '', taxFree:false, ratio:'절반 수준' };
+  }
+  /* 포켓몬: 한국 최저가 비교 데이터가 없어 절약액에서 제외(시세 스냅샷만 표시) */
+  function pokemonRefItem(){
+    return { nm:'포켓몬 카드 싱글 · 오리파', th:'assets/cat-pokemon.png', yen:null, kr:null,
+             ref:'Umbreon VMAX Evolving Skies #215 미등급 US$1,712 ≈ ₩229만', refSub:'PriceCharting 2026-12-25 스냅샷 · 절약액 미포함' };
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     도시별 데이터 — 위치·출구·층수·랜드마크는 2026-12-26 jpsave 보완 자료 기준
+     (공식 확인 우선, 확인 안 되는 항목은 '확인 필요' / '2차 출처' 표기)
+     ───────────────────────────────────────────────────────────── */
+  var CITIES = {
+    fukuoka: {
+      ko:'후쿠오카', course:'텐진 코스',
+      flight:200000, flightLabel:'후쿠오카 왕복 20만 기준',
+      start:{ name:'하카타역', sub:'JR 하카타역 하카타구치 · 지하철 하카타역', gmaps:'博多駅' },
+      endLabel:'하카타역 복귀',
+      endSub:'하카타구치 · 다이소 하카타 버스터미널 5F 도보 1분',
+      hotelImg:'assets/hotel-dormy-hakata.webp', hotelName:'도미 인 하카타 기온',
+      stops:[
+        {
+          id:'modena', cat:'mounjaro', name:'모데나 클리닉 텐진 본원', nameJa:'モデナクリニック 天神本院',
+          gmaps:'モデナクリニック 天神本院 福岡県福岡市中央区大名2-1-7',
+          exit:'니시테쓰 후쿠오카(텐진)역 미쓰코시 출구 방면 · 도보 약 6분(추정)', exitSub:'공식 경로 안내',
+          floor:'FPG links DAIMYO 4F', landmark:'이와타야 본점 옆길 · 신가린초도리(新雁林町通り)',
+          hours:'9:30–18:00 (부정기 휴일) · 당일 시술 최종 접수 17:00',
+          stay:50, stationWalk:6,
+          items:[ mounjaroItem(68400, '5mg 1개월(4펜) ¥22,800 × 3 · 공식 가격표 2026-12-24 갱신 확인') ],
+          warn:'공식 LINE 예약 전용 · 재고 한정으로 접수 후 확정 — 2026-12-27 공식 사이트 확인',
+          tip:'다개월 할인 표기 없어 3개월분은 1개월가 ¥22,800 × 3 · 공식 경로: 미쓰코시 출구 → 게고공원 출구 → 이와타야 본점 옆길 → 4F · 한국어 문진표 있음(진료·전화는 일본어)'
+        },
+        {
+          id:'donki', cat:'shopping', name:'돈키호테 텐진 본점', nameJa:'ドン・キホーテ 天神店',
+          gmaps:'ドン・キホーテ 天神店 福岡市中央区今泉1-20-17',
+          exit:'텐진역 서12b 출구 · 도보 9분', exitSub:'공식',
+          floor:'B1F~5F (2017 개점 보도 기준)', landmark:'국체도로 · 게고신사 앞 교차로', hours:'24시간 · 면세 O',
+          stay:45, stationWalk:9,
+          items: shopItems(),
+          tip:'결제 전에 쿠폰(5~7%) 먼저 보여주면 면세와 겹쳐 받아요'
+        },
+        {
+          id:'bic', cat:'whisky', name:'빅카메라 텐진 2호관', nameJa:'ビックカメラ 天神2号館',
+          gmaps:'ビックカメラ 天神2号館 福岡市中央区天神2-4-5',
+          exit:'텐진 지하상가 서10번 출구 · 도보 4분', exitSub:'공식',
+          floor:'1F~7F · 주류 2F', landmark:'게고공원 옆', hours:'매일 10:00–21:00 · 면세 O',
+          stay:25, stationWalk:4,
+          items:[ whiskyItem() ],
+          tip:'히비키 하모니 상시 취급 · 야마자키·하쿠슈는 추첨 판매'
+        },
+        {
+          id:'magi', cat:'pokemon', name:'magi 후쿠오카 텐진점', nameJa:'magi 福岡天神店',
+          gmaps:'magi 福岡天神店 福岡市中央区天神3-3-7',
+          exit:'텐진역 4번 출구 · 도보 2분', exitSub:'',
+          floor:'8층 801호', landmark:'같은 건물 1·2층 카페 風街', hours:'매일 13:00–19:00',
+          stay:25, stationWalk:2,
+          items:[ pokemonRefItem() ],
+          tip:'대전 공간 있는 텐진 카드숍 · 여는 시간이 짧아요(13시)'
+        }
+      ]
+    },
+
+    tokyo: {
+      ko:'도쿄', course:'신주쿠·아키하바라 코스',
+      flight:350000, flightLabel:'도쿄 왕복 35만 기준',
+      start:{ name:'신주쿠역', sub:'JR 신주쿠역 서쪽 출구 · 지하철 신주쿠역', gmaps:'新宿駅' },
+      endLabel:'신주쿠역 복귀',
+      endSub:'JR 신주쿠역 서쪽 출구',
+      hotelImg:'assets/hotel-apa-shinjuku.webp', hotelName:'APA 호텔 신주쿠 가부키초 타워',
+      stops:[
+        {
+          id:'silk', cat:'mounjaro', name:'도쿄실크클리닉 신주쿠원', nameJa:'東京シルククリニック 新宿院',
+          gmaps:'東京シルククリニック 新宿院 東京都新宿区新宿1-16-16',
+          exit:'신주쿠교엔마에역 3번 출구 · 도보 1분', exitSub:'',
+          floor:'2층 202호', landmark:'로손 · 도요코인 맞은편', hours:'11:00–14:00 / 15:00–20:00 (14–15시 휴진)',
+          stay:50, stationWalk:1,
+          items:[ mounjaroItem(63000, '5mg 3개월 공개가 ¥63,000 · 2026-12-21 확인') ],
+          warn:'예약 필수(키레이패스) · 전화 예약 불가',
+          tip:'2026-12-21 가격 확인(5mg 3개월 ¥63,000) · 15mg은 신주쿠점만'
+        },
+        {
+          id:'bic_shinjuku', cat:'whisky', name:'빅카메라 신주쿠서구점', nameJa:'ビックカメラ 新宿西口店',
+          gmaps:'ビックカメラ 新宿西口店 東京都新宿区西新宿1-5-1',
+          exit:'신주쿠역 서구·B16 출구 · 도보 5분', exitSub:'',
+          floor:'2~6층 (신주쿠니시구치 할크)', landmark:'신주쿠역 서쪽 출구 앞', hours:'월–토 10:00–20:30 · 일 10:00–20:00',
+          stay:25, stationWalk:5,
+          items:[ whiskyItem() ],
+          tip:'주류 매대가 넓은 편 · 면세 O · 야마자키·하쿠슈는 추첨'
+        },
+        {
+          id:'cardrush', cat:'pokemon', name:'카드러시 아키하바라 0호점 TC', nameJa:'カードラッシュ秋葉原0号店TC',
+          gmaps:'カードラッシュ秋葉原0号店TC 東京都千代田区外神田1-18-18',
+          exit:'아키하바라역 전기개구 · 도보 30초', exitSub:'',
+          floor:'7층 (BiTO AKIBA PLAZA)', landmark:'BiTO AKIBA PLAZA', hours:'평일 13:00–21:00 · 주말 11:00–21:00',
+          stay:35, stationWalk:1,
+          items:[ pokemonRefItem() ],
+          tip:'싱글·오리파 취급 · 역에서 가장 가까운 카드숍 중 하나'
+        },
+        {
+          id:'donki_akiba', cat:'shopping', name:'돈키호테 아키하바라점', nameJa:'ドン・キホーテ 秋葉原店',
+          gmaps:'ドン・キホーテ 秋葉原店 東京都千代田区外神田4-3-3',
+          exit:'아키하바라역 전기개구 · 도보 3분', exitSub:'',
+          floor:'2~5F (2차 출처)', landmark:'중앙도리변 · 같은 건물 8F AKB48 극장', hours:'24시간 · 면세 O',
+          stay:40, stationWalk:3,
+          items: shopItems(),
+          tip:'결제 전에 쿠폰(5~7%) 먼저 보여주면 면세와 겹쳐 받아요'
+        }
+      ]
+    }
+  };
+
+  /* 도보 구간(분) — 공식·지도 기준이 확인된 것만 값으로 두고, 나머지는 주소 거리 기준 추정(약) */
+  var WALK_F = { 'modena|donki':5, 'modena|bic':5, 'modena|magi':10, 'donki|bic':5, 'donki|magi':5, 'bic|magi':4 };
+
+  /* ══════════════════════════════════════════════════════════════
+     상태
+     ══════════════════════════════════════════════════════════════ */
+  var state = {
+    city: 'fukuoka',
+    cats: ['whisky','shopping']   // 기본: 쇼핑·위스키 ON (마운자로·포켓몬은 켜면 동선에 추가·즉시 재계산)
+  };
+
+  /* ══════════════════════════════════════════════════════════════
+     유틸
+     ══════════════════════════════════════════════════════════════ */
+  function $(id){ return document.getElementById(id); }
+  function fmt(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function won(n){ return (n < 0 ? '−' : '') + '₩' + fmt(Math.abs(n)); }
+  function yen(n){ return (n < 0 ? '−' : '') + '¥' + fmt(Math.abs(n)); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function enc(s){ return encodeURIComponent(s); }
+  function minsText(m){ var h = Math.floor(m/60), r = Math.round(m%60); if(h && r) return h + '시간 ' + r + '분'; if(h) return h + '시간'; return r + '분'; }
+
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('on'); }, 1700);
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     교통 구간(leg) 계산
+     leg: { mode:'walk'|'subway'|'jr', label, detail, min(차량 분), walk(도착 후 도보 분), yen }
+     ══════════════════════════════════════════════════════════════ */
+  function legFor(cityId, fromId, to){
+    if(cityId === 'fukuoka'){
+      if(!fromId) return { mode:'subway', short:'지하철 공항선', label:'지하철 공항선', detail:'하카타 → 텐진', min:5, walk:to.stationWalk, yen:210 };
+      var w = WALK_F[fromId + '|' + to.id] || 4;
+      return { mode:'walk', label:'도보', detail:'약 ' + w + '분', min:w, walk:0, yen:0 };
+    }
+    // tokyo
+    var A = (to.id === 'cardrush' || to.id === 'donki_akiba');
+    if(!fromId){
+      if(to.id === 'silk') return { mode:'subway', short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠 → 신주쿠교엔마에', min:2, walk:1, yen:180 };
+      if(to.id === 'bic_shinjuku') return { mode:'walk', label:'도보', detail:'약 5분', min:5, walk:0, yen:0 };
+      return { mode:'jr', short:'JR 주오·소부선', label:'JR 주오·소부선', detail:'신주쿠 → 아키하바라', min:18, walk:to.stationWalk, yen:210 };
+    }
+    if(fromId === 'silk' && to.id === 'bic_shinjuku')
+      return { mode:'subway', short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠교엔마에 → 신주쿠', min:2, walk:5, yen:180 };
+    if(fromId === 'silk' && A)
+      return { mode:'jr', short:'마루노우치+JR', label:'마루노우치선 → JR 주오·소부선', detail:'신주쿠교엔마에 → 신주쿠 → 아키하바라', min:20, walk:1 + to.stationWalk, yen:390 };
+    if(fromId === 'bic_shinjuku' && A)
+      return { mode:'jr', short:'JR 주오·소부선', label:'JR 주오·소부선', detail:'신주쿠 → 아키하바라', min:18, walk:5 + to.stationWalk, yen:210 };
+    return { mode:'walk', label:'도보', detail:'약 4분', min:4, walk:0, yen:0 }; // cardrush → donki_akiba
+  }
+  function endLegFor(cityId, last){
+    if(cityId === 'fukuoka'){
+      return { mode:'subway', short:'지하철 공항선', label:'지하철 공항선', detail:'텐진 → 하카타', min:5, walk:last ? last.stationWalk : 0, yen:210 };
+    }
+    if(!last) return null;
+    if(last.id === 'silk') return { mode:'subway', short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠교엔마에 → 신주쿠', min:2, walk:1, yen:180 };
+    if(last.id === 'bic_shinjuku') return { mode:'walk', label:'도보', detail:'약 5분', min:5, walk:0, yen:0 };
+    return { mode:'jr', short:'JR 주오·소부선', label:'JR 주오·소부선', detail:'아키하바라 → 신주쿠', min:18, walk:last.stationWalk, yen:210 };
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     계산 — 상품 합계 · 매장별 면세 환급(세전 ¥5,000 이상, 10/110) · 왕복 교통비 · 절약액
+     ══════════════════════════════════════════════════════════════ */
+  function compute(){
+    var city = CITIES[state.city];
+    var stops = city.stops.filter(function(s){ return state.cats.indexOf(s.cat) >= 0; });
+
+    var legs = [];                       // legs[i] = stops[i] 앞 구간, legs[stops.length] = 복귀 구간
+    for(var i = 0; i < stops.length; i++){
+      legs.push(legFor(state.city, i === 0 ? null : stops[i-1].id, stops[i]));
+    }
+    var endLeg = endLegFor(state.city, stops.length ? stops[stops.length-1] : null);
+    if(endLeg) legs.push(endLeg);
+
+    var goods = 0, refund = 0, krTotal = 0, itemsCount = 0;
+    var stopCalc = [];                   // stop 별 소계(면세 환급 포함)
+    stops.forEach(function(s){
+      var incl = 0, kr = 0, cnt = 0, sGoods = 0;
+      s.items.forEach(function(it){
+        if(it.yen == null) return;
+        sGoods += it.yen; goods += it.yen; cnt++; itemsCount++;
+        if(it.kr != null) kr += it.kr;
+        if(it.taxFree) incl += it.yen;
+      });
+      var sRefund = 0;
+      if(incl > 0 && incl / 1.1 >= 5000 - 1e-9) sRefund = incl * 10 / 110;
+      refund += sRefund; krTotal += kr;
+      stopCalc.push({ stop:s, incl:incl, refund:sRefund, kr:kr, yen:sGoods, count:cnt });
+    });
+
+    var transitYen = 0;
+    legs.forEach(function(l){ transitYen += (l.yen || 0); });
+
+    var totalMin = 0, stayMin = 0, moveMin = 0;
+    stops.forEach(function(s, i){ stayMin += s.stay; var l = legs[i]; moveMin += (l.min || 0) + (l.walk || 0); });
+    if(endLeg) moveMin += (endLeg.min || 0) + (endLeg.walk || 0);
+    totalMin = stayMin + moveMin;
+
+    var netYen = goods - refund + transitYen;
+    var netKrw = netYen * Y2K;
+    // 표시 일관성: 카테고리별 절약액(원 단위 반올림)의 합 − 교통비(원 단위 반올림)
+    var save = 0;
+    CAT_ORDER.forEach(function(cat){
+      var kr = 0, jp = 0, ref = 0, cnt = 0;
+      stopCalc.forEach(function(sc){ if(sc.stop.cat === cat){ kr += sc.kr; jp += sc.yen; ref += sc.refund; cnt += sc.count; } });
+      if(cnt > 0) save += Math.round(kr - (jp - ref) * Y2K);
+    });
+    save -= Math.round(transitYen * Y2K);
+
+    return {
+      city: city, stops: stops, legs: legs, endLeg: endLeg, stopCalc: stopCalc,
+      goods: goods, refund: refund, transitYen: transitYen, krTotal: krTotal,
+      netYen: netYen, netKrw: netKrw, save: save, itemsCount: itemsCount,
+      stayMin: stayMin, moveMin: moveMin, totalMin: totalMin
+    };
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     Google Maps 딥링크 (무료 · 키 없음)
+     ══════════════════════════════════════════════════════════════ */
+  function dirUrl(from, to, mode){
+    return 'https://www.google.com/maps/dir/?api=1' +
+      (from ? '&origin=' + enc(from) : '') +
+      '&destination=' + enc(to) +
+      '&travelmode=' + (mode || 'transit');
+  }
+  function wholeRouteUrl(res){
+    var c = res.city;
+    return 'https://www.google.com/maps/dir/?api=1' +
+      '&origin=' + enc(c.start.gmaps) +
+      '&destination=' + enc(c.start.gmaps) +
+      (res.stops.length ? '&waypoints=' + enc(res.stops.map(function(s){ return s.gmaps; }).join('|')) : '') +
+      '&travelmode=transit';
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     아이콘 (인라인 SVG)
+     ══════════════════════════════════════════════════════════════ */
+  var IC = {
+    walk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M9.5 21l1.5-5-2-2 1.2-4.2 2.8 1 1.5 2.7 2.5.5"/><path d="M8.5 11l-1.5 2.5 1.5 2"/></svg>',
+    train:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 17l-2 4M15 17l2 4"/><circle cx="9" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r="1" fill="currentColor" stroke="none"/></svg>',
+    receipt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>'
+  };
+
+  /* ══════════════════════════════════════════════════════════════
+     렌더: 도시 · 카테고리 선택
+     ══════════════════════════════════════════════════════════════ */
+  function buildPickers(){
+    var cr = $('cityRow');
+    cr.innerHTML =
+      '<button type="button" class="city" role="tab" data-city="fukuoka"><i class="dot"></i>후쿠오카</button>' +
+      '<button type="button" class="city" role="tab" data-city="tokyo"><i class="dot"></i>도쿄</button>' +
+      '<button type="button" class="city" role="tab" data-city="osaka" disabled aria-disabled="true">오사카<small>준비 중</small></button>';
+
+    var row = $('catRow');
+    row.innerHTML = CAT_ORDER.map(function(k){
+      return '<button type="button" class="chip" data-cat="' + k + '" aria-pressed="false">' +
+        '<img src="' + CATS[k].icon + '" alt="" width="23" height="23">' + CATS[k].ko + '</button>';
+    }).join('');
+  }
+
+  function syncPickers(){
+    Array.prototype.forEach.call(document.querySelectorAll('.city[data-city]'), function(b){
+      var on = b.getAttribute('data-city') === state.city;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-cat]'), function(b){
+      var on = state.cats.indexOf(b.getAttribute('data-cat')) >= 0;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('chipCount').innerHTML = '<b>' + state.cats.length + '</b> / 4 선택';
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     렌더: 히어로 결과 영수증
+     ══════════════════════════════════════════════════════════════ */
+  function renderHero(res){
+    var el = $('hero');
+    var c = res.city;
+    if(!res.stops.length || res.itemsCount === 0){
+      el.innerHTML =
+        '<div class="hero-top"><span class="hero-eyebrow"><i></i>1일 절약 영수증 · ' + c.ko + '</span>' +
+        '<img class="hero-stamp" src="assets/logo.png" alt="JP-SAVE" width="30" height="30"></div>' +
+        '<p class="hero-empty">관심 카테고리를 하나 이상 골라 주세요.<br>고른 카테고리의 가게만 하루 동선에 담깁니다.</p>';
+      return;
+    }
+    var ratio = res.save / c.flight;
+    var pct = Math.round(ratio * 100);
+    var head = Math.round(res.save / 1000) * 1000;
+    var bar = Math.max(0, Math.min(100, Math.round(ratio * 100)));
+
+    // 교통비 캡션: 구간별 요금 묶음
+    var fareMap = {};
+    res.legs.forEach(function(l){
+      if(!l.yen) return;
+      var k = (l.short || l.label) + ' ¥' + fmt(l.yen);
+      fareMap[k] = (fareMap[k] || 0) + 1;
+    });
+    var fareTxt = Object.keys(fareMap).map(function(k){ return k + '×' + fareMap[k]; }).join(' + ') || '도보만';
+
+    var flyPill = '항공권값 ' + pct + '% 회수';
+    var flyCap = ratio >= 1
+      ? ('아낀 돈이 왕복 항공권값(' + won(c.flight) + ')의 ' + ratio.toFixed(1) + '배')
+      : (won(c.flight - res.save) + ' 더 아끼면 항공권 본전');
+
+    el.innerHTML =
+      '<div class="hero-top">' +
+        '<span class="hero-eyebrow"><i></i>1일 절약 영수증 · ' + c.ko + '</span>' +
+        '<img class="hero-stamp" src="assets/logo.png" alt="JP-SAVE" width="30" height="30">' +
+      '</div>' +
+      '<div class="hero-amt"><span class="approx">약</span><span class="val">' + won(head) + '</span><span class="save">SAVE</span></div>' +
+      '<p class="hero-sub">한국 최저가 <b>' + won(res.krTotal) + '</b> 대비 · <b>' + res.itemsCount + '</b>개 아이템 · 100¥ = ₩' + FX.toFixed(2) + '</p>' +
+      '<hr class="hero-cut">' +
+      '<div class="rows">' +
+        '<div class="row"><div class="k">상품 합계<small>세금 포함 · ' + res.itemsCount + '개 아이템</small></div><div class="v">' + yen(res.goods) + '</div></div>' +
+        '<div class="row ref"><div class="k">예상 면세 환급<small>매장별 세전 ¥5,000 이상 · 10/110 추정 · 환급 수수료 차감 가능</small></div><div class="v">−' + yen(Math.round(res.refund)) + '</div></div>' +
+        '<div class="row"><div class="k">예상 왕복 교통비<small>' + esc(fareTxt) + '</small></div><div class="v">+' + yen(res.transitYen) + '</div></div>' +
+        '<div class="row tot"><div class="k">한국 대비 최종 절약액</div><div class="v">' + won(res.save) + '</div></div>' +
+      '</div>' +
+      '<div class="fly">' +
+        '<div class="fly-top"><span class="fly-pill">' + flyPill + '</span><span class="fly-base">' + c.flightLabel + '</span></div>' +
+        '<div class="fly-bar" role="progressbar" aria-label="항공권 본전 게이지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + bar + '"><i style="width:' + bar + '%"></i></div>' +
+        '<p class="fly-cap">' + flyCap + '</p>' +
+      '</div>';
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     렌더: 타임라인
+     ══════════════════════════════════════════════════════════════ */
+  function legHtml(l){
+    var ic = l.mode === 'walk' ? IC.walk : IC.train;
+    var t;
+    if(l.mode === 'walk'){
+      t = '<b>' + l.label + '</b> <i>' + l.detail + '</i>';
+    }else{
+      t = '<b>' + esc(l.label) + '</b> <i>· ' + esc(l.detail) + ' · ' + l.min + '분' + (l.yen ? ' · ¥' + fmt(l.yen) : '') + '</i>' +
+          (l.walk ? ' <span>+ 도보 ' + l.walk + '분</span>' : '');
+    }
+    return '<li class="tl-leg"><span class="li">' + ic + '</span><div class="lt">' + t + '</div></li>';
+  }
+
+  function itemRow(it){
+    if(it.yen == null){
+      return '<li class="it"><img src="' + it.th + '" alt="" width="30" height="30">' +
+        '<div class="it-m"><div class="it-n">' + esc(it.nm) + '</div>' +
+        '<div class="it-s">' + esc(it.ref) + '</div>' +
+        '<div class="it-s">' + esc(it.refSub || '') + '</div></div></li>';
+    }
+    var jpKrw = it.yen * Y2K;
+    var save = it.kr != null ? Math.round(it.kr - jpKrw) : null;
+    var sub = it.kr != null
+      ? '한국 최저 <b>' + won(it.kr) + '</b>' + (it.krNote ? ' (' + esc(it.krNote) + ')' : (it.ratio ? ' · ' + it.ratio : ''))
+      : '';
+    return '<li class="it"><img src="' + it.th + '" alt="" width="30" height="30">' +
+      '<div class="it-m"><div class="it-n">' + esc(it.nm) + '</div><div class="it-s">' + sub + '</div>' +
+      (it.srcNote ? '<div class="it-s">' + esc(it.srcNote) + '</div>' : '') + '</div>' +
+      '<div class="it-v"><b>' + yen(it.yen) + '</b>' + (save != null ? '<span>−' + won(save) + '</span>' : '<span class="mut">시세</span>') + '</div></li>';
+  }
+
+  function stopCalcOf(res, id){
+    for(var i = 0; i < res.stopCalc.length; i++) if(res.stopCalc[i].stop.id === id) return res.stopCalc[i];
+    return null;
+  }
+
+  function stopHtml(res, s, n, leg, prevGmaps){
+    var cat = CATS[s.cat];
+    var sc = stopCalcOf(res, s.id);
+    var itemsHtml = s.items.map(itemRow).join('');
+
+    var facts =
+      '<div class="facts">' +
+        '<div class="f"><dt>출구</dt><dd>' + esc(s.exit) + (s.exitSub ? ' <small>(' + esc(s.exitSub) + ')</small>' : '') + '</dd></div>' +
+        '<div class="f"><dt>층수</dt><dd>' + esc(s.floor) + '</dd></div>' +
+        '<div class="f"><dt>랜드마크</dt><dd>' + esc(s.landmark) + '</dd></div>' +
+        '<div class="f"><dt>영업</dt><dd>' + esc(s.hours) + '</dd></div>' +
+      '</div>';
+
+    var subline = '';
+    if(s.cat === 'mounjaro'){
+      subline = '<div class="subline"><span>자유진료(비과세)</span><span><b>면세 환급 대상 아님</b></span></div>';
+    }else if(s.cat === 'pokemon'){
+      subline = '<div class="subline"><span>시세 확인용</span><span><b>절약액 미포함</b></span></div>';
+    }else if(sc && sc.count > 1){
+      subline = '<div class="subline"><span>' + sc.count + '종 합계 <b>' + yen(sc.yen) + '</b> · 한국 최저 <b>' + won(sc.kr) + '</b></span>' +
+        '<span>면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b> (세전 ' + yen(Math.round(sc.incl / 1.1)) + ')</span></div>';
+    }else if(sc && sc.count === 1){
+      subline = '<div class="subline"><span>한국 최저 <b>' + won(sc.kr) + '</b></span>' +
+        '<span>' + (sc.refund > 0 ? '면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b> (세전 ' + yen(Math.round(sc.incl / 1.1)) + ')' : '면세 기준 미달') + '</span></div>';
+    }
+
+    var warn = s.warn ? '<p class="warn"><i>!</i><span>' + esc(s.warn) + '</span></p>' : '';
+    var tip = s.tip ? '<p class="tip">' + esc(s.tip) + '</p>' : '';
+
+    var mode = leg.mode === 'walk' ? 'walking' : 'transit';
+    var url = dirUrl(prevGmaps || res.city.start.gmaps, s.gmaps, mode);
+
+    return '<li class="tl-stop">' +
+      '<span class="num">' + n + '</span>' +
+      '<article class="card">' +
+        '<div class="stop-top"><span class="cat-pill ' + s.cat + '">' + cat.ko + '</span><span class="stay">체류 ' + s.stay + '분</span></div>' +
+        '<h3 class="stop-name">' + esc(s.name) + '</h3>' +
+        '<p class="stop-ja">' + esc(s.nameJa) + '</p>' +
+        facts +
+        '<ul class="items">' + itemsHtml + '</ul>' +
+        subline +
+        warn + tip +
+        '<div class="stop-foot"><a class="go" href="' + esc(url) + '" target="_blank" rel="noopener">구글 지도 길찾기 <span aria-hidden="true">→</span></a></div>' +
+      '</article></li>';
+  }
+
+  function renderRoute(res){
+    var el = $('route');
+    var c = res.city;
+    var h =
+      '<div class="sec-head">' +
+        '<div><p class="eyebrow"><i></i>TODAY\'S ROUTE</p>' +
+        '<h2 id="routeH2">하루 동선 <em>' + res.stops.length + '곳</em></h2></div>' +
+        '<div class="meta"><b>총 ' + minsText(res.totalMin) + '</b>' + c.course + '</div>' +
+      '</div>' +
+      '<p class="sec-sub">체류 ' + minsText(res.stayMin) + ' · 이동 ' + minsText(res.moveMin) + ' (가게 체류+이동 기준, 식사·대기 제외)</p>';
+
+    if(!res.stops.length){
+      el.innerHTML = h + '<p class="empty-route">고른 카테고리에 담긴 가게가 없어요.<br>위의 관심 카테고리를 하나 이상 켜 주세요.</p>';
+      return;
+    }
+
+    var tl = '<ol class="tl">';
+    tl += '<li class="tl-node"><span class="dot"></span><div><div class="nd-t">출발</div><div class="nd-n">' + esc(c.start.name) + '</div><div class="nd-s">' + esc(c.start.sub) + '</div></div></li>';
+
+    var prevGmaps = null;
+    res.stops.forEach(function(s, i){
+      tl += legHtml(res.legs[i]);
+      tl += stopHtml(res, s, i + 1, res.legs[i], prevGmaps);
+      prevGmaps = s.gmaps;
+    });
+    tl += legHtml(res.endLeg);
+    tl += '<li class="tl-node end"><span class="dot"></span><div><div class="nd-t">도착</div><div class="nd-n">' + esc(c.endLabel) + '</div><div class="nd-s">' + esc(c.endSub) + '</div></div></li>';
+    tl += '</ol>';
+
+    el.innerHTML = h + tl;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     렌더: 공유 버튼 (영수증 저장 + 전체 동선 지도)
+     ══════════════════════════════════════════════════════════════ */
+  function renderActions(res){
+    var el = $('actions');
+    var url = wholeRouteUrl(res);
+    el.innerHTML =
+      '<button type="button" class="btn-save" id="openSheet">' + IC.receipt + '동선 영수증 이미지 저장</button>' +
+      '<a class="btn-map" href="' + esc(url) + '" target="_blank" rel="noopener">Google 지도로 전체 동선 열기 <span class="ar" aria-hidden="true">→</span></a>' +
+      '<p class="note">무료 · 로그인 없음 · 지도는 Google Maps 앱에서 열려요</p>';
+    $('openSheet').addEventListener('click', function(){ openSheet(); });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     렌더: 계산 근거
+     ══════════════════════════════════════════════════════════════ */
+  function renderBreakdown(res){
+    var el = $('breakdown');
+    var rows = '';
+    var groups = [];
+
+    CAT_ORDER.forEach(function(cat){
+      var scs = res.stopCalc.filter(function(sc){ return sc.stop.cat === cat; });
+      if(!scs.length) return;
+      var kr = 0, jp = 0, ref = 0, cnt = 0, names = [];
+      scs.forEach(function(sc){
+        names.push(sc.stop.name);
+        kr += sc.kr; jp += sc.yen; ref += sc.refund; cnt += sc.count;
+      });
+      groups.push({ cat:cat, kr:kr, jp:jp, ref:ref, cnt:cnt, names:names });
+    });
+
+    groups.forEach(function(g){
+      var ko = CATS[g.cat].ko;
+      if(g.cnt === 0){
+        rows += '<div class="brow mut"><div class="bk">' + ko + ' 카드숍<small>' + esc(g.names.join(', ')) + ' · 시세 확인용, 한국 최저가 비교 데이터 없음 → 절약액 제외</small></div><div class="bv">제외</div></div>';
+        return;
+      }
+      var netYen = g.jp - g.ref;
+      var save = g.kr - netYen * Y2K;
+      var detail = esc(g.names.join(', ')) + ' · 일본 ' + yen(Math.round(g.jp)) + (g.ref > 0 ? ' → 면세 후 ' + yen(Math.round(netYen)) : ' (비과세)') + ' · 한국 최저 ' + won(g.kr);
+      rows += '<div class="brow"><div class="bk">' + ko + ' ' + g.cnt + '종<small>' + detail + '</small></div><div class="bv">' + won(Math.round(save)) + '</div></div>';
+    });
+
+    if(res.transitYen > 0){
+      rows += '<div class="brow"><div class="bk">왕복 교통비<small>코스 안 지하철·JR 요금만 (공항·숙소 이동 제외)</small></div><div class="bv">−' + won(Math.round(res.transitYen * Y2K)) + '</div></div>';
+    }
+    rows += '<div class="brow sum"><div class="bk">한국 대비 최종 절약액</div><div class="bv">' + won(res.save) + '</div></div>';
+
+    el.innerHTML =
+      '<p class="eyebrow"><i></i>HOW IT\'S CALCULATED</p>' +
+      '<h3>어떻게 계산했나</h3>' +
+      '<div class="brows">' + rows + '</div>' +
+      '<ul class="notes">' +
+        '<li>환율 100¥ = ₩' + FX.toFixed(2) + ' (2026-12-26 open.er-api 스냅샷)</li>' +
+        '<li>면세는 2026-11-01부터 리펀드 방식 — 같은 날 같은 매장 세전 ¥5,000 이상, 출국 때 세관 확인 후 환급(결제액의 10/110 추정) · 환급 대행 수수료가 붙을 수 있음</li>' +
+        '<li>마운자로(자유진료)는 소비세 비과세 — 면세 환급 대상이 아니에요 · 가격은 클리닉 공개가(세금 포함): 후쿠오카 모데나 클리닉 텐진 본원 1개월 ¥22,800×3(2026-12-24 가격표) / 도쿄실크클리닉 신주쿠원 ¥63,000(2026-12-21 확인)</li>' +
+        '<li>항공권·숙소·식비는 제외 · 항공권 값(' + esc(res.city.flightLabel.replace(' 기준','')) + ')은 가정한 기준가</li>' +
+        '<li>도보 시간은 매장 공식·지도 기준, 표시가 없는 일부 구간은 주소 거리로 추정한 ‘약’ 값</li>' +
+        '<li>가격·재고·환율은 매일 달라질 수 있어요 · 금액은 원·엔 단위 반올림</li>' +
+      '</ul>';
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     렌더: 제휴 자리 (숙소·교통 함께 예약) — jpsave 라이브 페이지에서 쓰는 검증된 제휴 링크만 연결
+     · 호텔: 3ha.in 경유 아고다(후쿠오카 도미 인 하카타 기온 / 도쿄 APA 호텔 신주쿠 가부키초 타워)
+     · 둘째 칸: 도쿄 = 마이리얼트립 도쿄 항공권 · 후쿠오카 = 유심사 일본 eSIM (후쿠오카 항공 제휴 링크는 아직 없음)
+     ══════════════════════════════════════════════════════════════ */
+  var PARTNER = {
+    fukuoka: {
+      hotel:  { href:'https://3ha.in/r/1127762', img:'assets/hotel-dormy-hakata.webp', tag:'호텔 · 제휴', name:'도미 인 하카타 기온', sub:'아고다 최저가 보기 →', ev:'hotel' },
+      second: { href:'https://3ha.in/r/973283', img:'assets/esim.webp', tag:'eSIM · 제휴', name:'유심사 일본 eSIM', sub:'공항 유심 대신 출국 전 QR 개통 →', ev:'esim' }
+    },
+    tokyo: {
+      hotel:  { href:'https://3ha.in/r/973276', img:'assets/hotel-apa-shinjuku.webp', tag:'호텔 · 제휴', name:'APA 호텔 신주쿠 가부키초 타워', sub:'아고다 최저가 보기 →', ev:'hotel' },
+      second: { href:'https://myrealt.rip/1L8OI89', img:'assets/flight-tokyo.webp', tag:'항공 · 제휴', name:'마이리얼트립 도쿄 항공권', sub:'도쿄 최저가 항공권 보기 →', ev:'flight' }
+    }
+  };
+
+  function pcHtml(p){
+    return '<a class="pcard" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer sponsored" data-aff="' + esc(p.ev) + '">' +
+      '<span class="ph"><img src="' + p.img + '" alt="" width="180" height="112" loading="lazy"><em>' + esc(p.tag) + '</em></span>' +
+      '<span class="pb"><b>' + esc(p.name) + '</b><small>' + esc(p.sub) + '</small></span></a>';
+  }
+
+  function renderPartner(res){
+    var c = res.city;
+    var p = PARTNER[state.city];
+    var el = $('partner');
+    el.innerHTML =
+      '<div class="pe">STAY &amp; PREP</div>' +
+      '<h3>숙소·교통 함께 예약</h3>' +
+      '<p class="pd">아낀 돈으로 숙소·여행 준비까지 한 번에. ' + esc(c.ko) + ' 일정에 맞춘 최저가 링크만 모아 둡니다.</p>' +
+      '<div class="pgrid">' + pcHtml(p.hotel) + pcHtml(p.second) + '</div>' +
+      '<p class="pnote">제휴 링크 · 예약 시 사이트 운영에 일부 수수료가 돌아옵니다 (이용자 추가 비용 없음) · 가격은 예약 화면에서 확인하세요.</p>';
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     전체 렌더
+     ══════════════════════════════════════════════════════════════ */
+  var lastRes = null;
+  function render(){
+    syncPickers();
+    var res = compute();
+    lastRes = res;
+    renderHero(res);
+    renderRoute(res);
+    renderActions(res);
+    renderBreakdown(res);
+    renderPartner(res);
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     영수증 이미지 (canvas) — 미리보기 + PNG 저장
+     ══════════════════════════════════════════════════════════════ */
+  function openSheet(){
+    var sheet = $('sheet');
+    sheet.hidden = false;
+    drawReceipt(lastRes);
+  }
+  function closeSheet(){ $('sheet').hidden = true; }
+
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function fitFont(ctx, text, weight, size, family, maxW){
+    var s = size;
+    while(s > 10){
+      ctx.font = weight + ' ' + s + 'px ' + family;
+      if(ctx.measureText(text).width <= maxW) break;
+      s -= 1;
+    }
+    return s;
+  }
+
+  function drawReceipt(res){
+    if(!res || !res.stops.length) return;
+    var c = $('rcCanvas');
+    var W = 720, H = 560 + res.stops.length * 62 + 130;
+    var scale = 2;
+    c.width = W * scale; c.height = H * scale;
+    var x = c.getContext('2d');
+    x.setTransform(scale, 0, 0, scale, 0, 0);
+
+    var NUMF = '"Plus Jakarta Sans","Pretendard Variable",Pretendard,sans-serif';
+    var KOF = '"Pretendard Variable",Pretendard,"Plus Jakarta Sans",sans-serif';
+    var INK = '#17140d', BROWN = '#5c503c', MUTED = '#6f6351', GOLD = '#8a6416', GOLDHI = '#c39a3c';
+
+    // 종이 배경
+    var g = x.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#fcf9f2'); g.addColorStop(0.56, '#f4eddf'); g.addColorStop(1, '#eae1cd');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    // 골드 테두리
+    x.strokeStyle = 'rgba(138,100,22,.35)'; x.lineWidth = 2;
+    roundRect(x, 14, 14, W - 28, H - 28, 26); x.stroke();
+    x.strokeStyle = 'rgba(138,100,22,.16)'; x.lineWidth = 1;
+    roundRect(x, 24, 24, W - 48, H - 48, 20); x.stroke();
+
+    var pad = 48, right = W - pad, y = 96;
+    x.textBaseline = 'alphabetic';
+    x.fillStyle = GOLD; x.font = '800 15px ' + NUMF;
+    x.fillText('JP-SAVE  ·  ROUTE RECEIPT', pad, y - 34);
+
+    // 도장
+    x.strokeStyle = '#b23a2e'; x.lineWidth = 3;
+    x.beginPath(); x.arc(right - 34, y - 30, 30, 0, Math.PI * 2); x.stroke();
+    x.fillStyle = '#b23a2e'; x.font = '800 15px ' + NUMF; x.textAlign = 'center';
+    x.fillText('JP', right - 34, y - 34); x.fillText('SAVE', right - 34, y - 17);
+    x.textAlign = 'left';
+
+    x.fillStyle = INK; x.font = '900 36px ' + KOF;
+    x.fillText('하루 동선 절약 영수증', pad, y + 8);
+    x.fillStyle = MUTED; x.font = '600 17px ' + KOF;
+    x.fillText(res.city.ko + ' · ' + res.city.course + ' · ' + TODAY + ' · 100¥ = ₩' + FX.toFixed(2), pad, y + 38);
+
+    y += 66;
+    x.setLineDash([7, 6]); x.strokeStyle = 'rgba(138,100,22,.45)'; x.lineWidth = 1.5;
+    x.beginPath(); x.moveTo(pad, y); x.lineTo(right, y); x.stroke(); x.setLineDash([]);
+
+    // 큰 SAVE 금액
+    y += 66;
+    x.fillStyle = GOLD; x.font = '800 22px ' + KOF; x.fillText('약', pad, y - 4);
+    var head = Math.round(res.save / 1000) * 1000;
+    x.fillStyle = INK; x.font = '800 64px ' + NUMF; x.fillText(won(head), pad + 28, y);
+    var aw = x.measureText(won(head)).width;
+    x.fillStyle = GOLDHI; x.font = '800 34px ' + NUMF; x.fillText('SAVE', pad + 28 + aw + 14, y);
+
+    y += 30;
+    x.fillStyle = MUTED; x.font = '600 17px ' + KOF;
+    x.fillText('한국 최저가 ' + won(res.krTotal) + ' 대비 · ' + res.itemsCount + '개 아이템', pad, y);
+
+    y += 22;
+    x.setLineDash([7, 6]); x.strokeStyle = 'rgba(138,100,22,.45)'; x.lineWidth = 1.5;
+    x.beginPath(); x.moveTo(pad, y); x.lineTo(right, y); x.stroke(); x.setLineDash([]);
+
+    // 4줄 영수증
+    var rows = [
+      ['상품 합계', yen(res.goods), false],
+      ['예상 면세 환급', '−' + yen(Math.round(res.refund)), true],
+      ['예상 왕복 교통비', '+' + yen(res.transitYen), false]
+    ];
+    y += 44;
+    rows.forEach(function(r){
+      x.fillStyle = BROWN; x.font = '700 21px ' + KOF; x.textAlign = 'left'; x.fillText(r[0], pad, y);
+      x.fillStyle = r[2] ? GOLD : INK; x.font = '800 24px ' + NUMF; x.textAlign = 'right'; x.fillText(r[1], right, y);
+      y += 44;
+    });
+    y -= 6;
+    x.strokeStyle = 'rgba(23,20,14,.22)'; x.lineWidth = 1.5;
+    x.beginPath(); x.moveTo(pad, y); x.lineTo(right, y); x.stroke();
+    y += 42;
+    x.fillStyle = INK; x.font = '800 22px ' + KOF; x.textAlign = 'left'; x.fillText('한국 대비 최종 절약액', pad, y);
+    x.fillStyle = GOLD; x.font = '800 34px ' + NUMF; x.textAlign = 'right'; x.fillText(won(res.save), right, y);
+    x.textAlign = 'left';
+
+    // 항공권 본전 배지
+    y += 26;
+    roundRect(x, pad, y, right - pad, 58, 14); x.fillStyle = 'rgba(23,20,14,.07)'; x.fill();
+    var ratio = res.save / res.city.flight;
+    var pill = '항공권값 ' + Math.round(ratio * 100) + '% 회수';
+    x.fillStyle = INK; roundRect(x, pad + 10, y + 12, 176, 34, 17); x.fill();
+    x.fillStyle = '#f7f2e8'; x.font = '800 17px ' + NUMF; x.fillText(pill, pad + 24, y + 35);
+    x.fillStyle = MUTED; x.font = '700 16px ' + KOF; x.textAlign = 'right'; x.fillText(res.city.flightLabel, right - 12, y + 35);
+    x.textAlign = 'left';
+
+    // 담은 곳
+    y += 96;
+    x.fillStyle = GOLD; x.font = '800 15px ' + NUMF; x.fillText('STOPS', pad, y);
+    y += 32;
+    res.stops.forEach(function(s, i){
+      x.fillStyle = '#c9a24d'; x.beginPath(); x.arc(pad + 12, y - 6, 12, 0, Math.PI * 2); x.fill();
+      x.fillStyle = INK; x.font = '800 14px ' + NUMF; x.textAlign = 'center'; x.fillText(String(i + 1), pad + 12, y - 1);
+      x.textAlign = 'left';
+      var nm = s.name;
+      x.fillStyle = INK; x.font = '800 20px ' + KOF; x.fillText(nm, pad + 34, y);
+      // 오른쪽 금액
+      var sc = null; for(var k = 0; k < res.stopCalc.length; k++) if(res.stopCalc[k].stop.id === s.id) sc = res.stopCalc[k];
+      var amt = (sc && sc.yen > 0) ? yen(sc.yen) : '시세';
+      x.fillStyle = sc && sc.yen > 0 ? INK : MUTED; x.font = '800 20px ' + NUMF; x.textAlign = 'right'; x.fillText(amt, right, y);
+      x.textAlign = 'left';
+      x.fillStyle = MUTED; x.font = '600 15px ' + KOF;
+      var nm0 = s.items[0] ? s.items[0].nm : '';
+      var sub = nm0 + (s.items.length > 1 ? ' 외 ' + (s.items.length - 1) + '종' : '');
+      fitFont(x, sub, 600, 15, KOF, right - pad - 34);
+      x.fillText(sub, pad + 34, y + 24);
+      y += 62;
+    });
+
+    // 푸터
+    x.fillStyle = MUTED; x.font = '700 14px ' + KOF;
+    x.fillText('jpsave.com · 정보 도우미(알선·예약 대행 아님) · 환율 2026-12-26', pad, H - 52);
+    x.fillStyle = 'rgba(111,99,81,.8)'; x.font = '600 13px ' + KOF;
+    x.fillText('면세는 세전 ¥5,000 이상 매장 결제·출국 세관 확인 후 환급(10/110 추정) · 가격·재고 변동 가능', pad, H - 30);
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     이벤트
+     ══════════════════════════════════════════════════════════════ */
+  function bind(){
+    $('cityRow').addEventListener('click', function(e){
+      var b = e.target.closest('button.city'); if(!b || b.disabled) return;
+      var id = b.getAttribute('data-city'); if(!CITIES[id]) return;
+      if(state.city === id) return;
+      state.city = id; render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    $('catRow').addEventListener('click', function(e){
+      var b = e.target.closest('button.chip'); if(!b) return;
+      var k = b.getAttribute('data-cat');
+      var i = state.cats.indexOf(k);
+      if(i >= 0) state.cats.splice(i, 1); else state.cats.push(k);
+      // CAT_ORDER 순으로 정렬 유지
+      state.cats.sort(function(a, b2){ return CAT_ORDER.indexOf(a) - CAT_ORDER.indexOf(b2); });
+      render();
+    });
+    $('langEn').addEventListener('click', function(){ toast('영문판은 준비 중이에요 — 한국어로 제공됩니다'); });
+    $('sheetClose').addEventListener('click', closeSheet);
+    $('sheet').addEventListener('click', function(e){ if(e.target === $('sheet')) closeSheet(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
+    $('rcDownload').addEventListener('click', function(){
+      var a = document.createElement('a');
+      a.download = 'jpsave-route-receipt-' + state.city + '.png';
+      a.href = $('rcCanvas').toDataURL('image/png');
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('영수증 이미지를 저장했어요');
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     시작
+     ══════════════════════════════════════════════════════════════ */
+  buildPickers();
+  bind();
+  render();
+
+  // QA/스크린샷 스크립트에서 상태를 바꿀 수 있게 최소 API만 노출
+  window.__routeApp = {
+    state: state,
+    setCity: function(id){ if(CITIES[id]){ state.city = id; render(); } },
+    setCats: function(list){ state.cats = CAT_ORDER.filter(function(k){ return list.indexOf(k) >= 0; }); render(); },
+    openSheet: openSheet,
+    closeSheet: closeSheet,
+    compute: compute
+  };
+
+  // 웹폰트가 늦게 와도 레이아웃이 흔들리지 않도록, 로드 완료 시 캔버스 미리보기는 열 때마다 다시 그림
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ /* noop */ }); }
+})();
+</script>
+
+<script>
+/* GoatCounter 이벤트 — 제휴 카드 클릭 · 지도 딥링크(지도는 공개 통계에는 페이지뷰만 쌓임) */
+document.addEventListener('click', function (e) {
+  if (!window.goatcounter || typeof window.goatcounter.count !== 'function') return;
+  var a = e.target.closest && e.target.closest('a[data-aff]');
+  if (a) {
+    window.goatcounter.count({ path: 'click-aff-route-' + a.getAttribute('data-aff'), title: 'Route affiliate ' + a.getAttribute('data-aff'), event: true });
+    return;
+  }
+  var m = e.target.closest && e.target.closest('a.go, a.btn-map');
+  if (m) {
+    window.goatcounter.count({ path: 'click-route-map', title: 'Route map link', event: true });
+  }
+});
+</script>
+</body>
+</html>
