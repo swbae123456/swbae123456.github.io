@@ -32,6 +32,10 @@
 <link rel="apple-touch-icon" href="/jpsave-logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://jpsave.com/route/#webapp","name":"도시별 하루 동선 계산기","alternateName":"jpsave Day Route & Save Calculator","url":"https://jpsave.com/route/","description":"후쿠오카·도쿄의 쇼핑·위스키·마운자로·포켓몬 카드숍을 하루 코스로 묶어 출구·층수·체류 시간과 면세·교통비를 반영한 한국 대비 절약액을 영수증처럼 계산하는 무료 정보 도구.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"jpsave.com","url":"https://jpsave.com/"}},{"@type":"BreadcrumbList","@id":"https://jpsave.com/route/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"jpsave.com","item":"https://jpsave.com/"},{"@type":"ListItem","position":2,"name":"도시별 하루 동선 계산기","item":"https://jpsave.com/route/"}]}]}</script>
 <!--
+  [v2 · 2026-12-27 라이브] '상품 직접 담기' 하단 시트 픽커 + 담은 상품 → 매장 통합 → 가까운 순 자동 동선(맞춤 모드).
+  첫 화면은 v1 카테고리 모드 그대로(후쿠오카 · 쇼핑+위스키) · 도쿄/후쿠오카 모두 맞춤 동선 지원.
+  도보 12분 초과(또는 다른 역 이동) 구간은 실제 지하철 요금(도쿄 마루노우치선 ¥180 · 후쿠오카 지하철 공항선 ¥210)을
+  표시하고 영수증 교통비에 자동 합산. Google 지도 딥링크: 전체 동선 = walking(경유지 표시), 개별 카드 = transit(실시간 열차).
   jpsave 「도시별 하루 동선 계산기」 (https://jpsave.com/route/ · 2026-12-27 배포)
   - 다크 매거진 톤: Pretendard Variable + Plus Jakarta Sans, 샴페인 골드, 크림 영수증 카드
   - 비용 0원 구조: 모든 거리·도보 시간·교통 요금·가격은 정적 데이터(JS 객체). 외부 API 키 없음.
@@ -188,6 +192,7 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
 .tl-leg .lt b{font-family:var(--num);font-weight:800;color:var(--gold-hi)}
 .tl-leg .lt span{color:var(--muted);font-weight:600}
 .tl-leg .lt i{font-style:normal;color:var(--muted);font-weight:600}
+.tl-leg .lt small{display:block;margin-top:1px;font-size:9.5px;font-weight:600;color:var(--muted);line-height:1.35;letter-spacing:-.01em}
 
 .tl-stop{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:10px;align-items:start;position:relative}
 .tl-stop .num{width:26px;height:26px;margin:12px auto 0;border-radius:50%;background:linear-gradient(180deg,#f1d68b 0%,#c9a24d 100%);color:#17140d;font-family:var(--num);font-size:12px;font-weight:800;display:grid;place-items:center;position:relative;z-index:1;box-shadow:0 0 0 3px #111110;line-height:1}
@@ -238,6 +243,7 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
 .btn-map{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:46px;border-radius:14px;border:1px solid rgba(212,175,87,.36);background:#191815;color:var(--gold-hi);font-size:13px;font-weight:800;text-decoration:none;letter-spacing:-.02em}
 .btn-map span.ar{font-family:var(--num)}
 .actions .note{margin:0;font-size:10px;font-weight:600;color:var(--muted);text-align:center;line-height:1.4}
+.actions .note-tr{font-size:9.5px;font-weight:700;color:var(--gold-won);letter-spacing:-.01em}
 
 /* ───────── breakdown ───────── */
 .break{margin-top:18px;border-radius:18px;border:1px solid var(--line);background:#171613;padding:14px 14px 12px}
@@ -290,6 +296,148 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
 .sheet-btns .btn-save{height:44px;font-size:13px;border-radius:12px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);z-index:90;background:#f6f1e6;color:#17140d;font-size:11.5px;font-weight:800;padding:9px 14px;border-radius:999px;box-shadow:0 12px 24px -12px rgba(0,0,0,.8);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ═════════ v2: 상품 직접 담기 · 맞춤 동선 ═════════ */
+.pick-or{display:flex;align-items:center;gap:8px;margin:11px 0 0;font-size:10px;font-weight:700;color:var(--muted-2);letter-spacing:-.01em;line-height:1.2}
+.pick-or::before,.pick-or::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+.pick-or[hidden]{display:none}
+.btn-pick{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:9px 12px 9px 10px;border-radius:16px;border:1px solid rgba(212,175,87,.46);cursor:pointer;text-align:left;color:var(--ink);background:radial-gradient(120% 190% at 100% 0%, rgba(212,175,87,.22) 0%, rgba(212,175,87,0) 58%), linear-gradient(135deg,#18160f 0%,#0f0f0e 74%);box-shadow:0 16px 30px -22px rgba(0,0,0,.95), inset 0 1px 0 rgba(241,214,139,.10);-webkit-tap-highlight-color:transparent}
+.btn-pick[hidden]{display:none}
+.btn-pick .bp-ico{flex:0 0 auto;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(150deg,#2d2514,#15120a);border:1px solid rgba(212,175,87,.48);color:var(--gold-hi)}
+.btn-pick .bp-ico svg{width:19px;height:19px;display:block}
+.btn-pick .bp-tx{min-width:0;flex:1;display:block}
+.btn-pick .bp-tx b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.25}
+.btn-pick .bp-tx b em{font-style:normal;color:var(--gold-hi);font-family:var(--num);margin-right:2px}
+.btn-pick .bp-tx small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:-.01em;line-height:1.3}
+.btn-pick .bp-ar{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f1d68b 0%,#c9a24d 100%);color:#17140d;font-family:var(--num);font-size:13px;font-weight:800}
+.btn-pick:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* 내가 담은 상품 바 (맞춤 모드) */
+.basket{margin-top:12px;border-radius:16px;border:1px solid rgba(212,175,87,.32);background:linear-gradient(180deg,#1c1a15 0%,#151410 100%);padding:10px 12px 11px}
+.basket[hidden]{display:none}
+.basket-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.basket-top b{font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
+.basket-top b em{font-style:normal;color:var(--gold-hi);font-family:var(--num)}
+.basket-top .bk-btns{display:flex;gap:5px;flex:0 0 auto}
+.basket-top button{border:1px solid rgba(212,175,87,.36);background:transparent;color:var(--gold-hi);font-size:10.5px;font-weight:800;border-radius:999px;padding:5px 9px;cursor:pointer;line-height:1.1;white-space:nowrap}
+.basket-top button.bk-off{border-color:var(--line);color:var(--muted)}
+.basket-thumbs{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.basket-thumbs::-webkit-scrollbar{display:none}
+.basket-thumbs img{width:36px;height:36px;border-radius:10px;object-fit:contain;background:#fff;flex:0 0 auto;display:block}
+body.is-custom .pickers{display:none}
+
+/* 상품 직접 담기 하단 시트 */
+.pick-sheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}
+.pick-sheet[hidden]{display:none}
+.pk-back{position:absolute;inset:0;background:rgba(6,6,5,.72);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.pk-panel{position:relative;width:100%;max-width:480px;height:752px;max-height:90dvh;display:flex;flex-direction:column;background:#151411;border-radius:24px 24px 0 0;border:1px solid rgba(212,175,87,.30);border-bottom:0;box-shadow:0 -18px 50px -20px rgba(0,0,0,.95);overflow:hidden}
+.pk-grab{flex:0 0 auto;width:38px;height:4px;border-radius:999px;background:rgba(255,255,255,.18);margin:8px auto 0}
+.pk-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px 0}
+.pk-head .pk-eb{font-family:var(--num);font-size:9px;font-weight:800;letter-spacing:.14em;color:var(--gold);line-height:1.2}
+.pk-head h3{margin:2px 0 0;font-size:19px;font-weight:900;letter-spacing:-.04em;color:var(--ink);line-height:1.2}
+.pk-head h3 em{font-style:normal;color:var(--gold-hi)}
+.pk-close{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#242320;color:var(--ink-2);font-size:13px;display:grid;place-items:center;cursor:pointer;line-height:1}
+.pk-sub{flex:0 0 auto;margin:4px 14px 0;font-size:11px;font-weight:600;color:var(--muted);line-height:1.45}
+.pk-sub b{color:var(--gold-hi);font-weight:800}
+.pk-search{flex:0 0 auto;margin:9px 14px 0;height:44px;border-radius:13px;border:1px solid rgba(255,255,255,.10);background:#201e1a;display:flex;align-items:center;gap:8px;padding:0 12px}
+.pk-search svg{width:16px;height:16px;color:var(--muted);flex:0 0 auto}
+.pk-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:11.5px;font-weight:600;font-family:inherit;letter-spacing:-.01em}
+.pk-search input::placeholder{color:var(--muted-2);font-weight:600;opacity:1}
+.pk-pills{flex:0 0 auto;display:flex;gap:5px;margin:9px 14px 0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.pk-pills::-webkit-scrollbar{display:none}
+.pk-pill{flex:0 0 auto;height:29px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:#1b1a17;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:-.02em;display:inline-flex;align-items:center;cursor:pointer;white-space:nowrap}
+.pk-pill.on{background:linear-gradient(180deg,#fcf9f2 0%,#eae1cd 100%);color:#17140d;border-color:transparent}
+.pk-list{flex:1;min-height:0;overflow-y:auto;margin-top:6px;padding:0 14px 4px}
+.pk-sec{margin:7px 0 1px;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--gold-won);display:flex;align-items:center;gap:6px;line-height:1.4}
+.pk-sec span{font-family:var(--num);color:var(--muted)}
+.pk-sec::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.07)}
+.pk-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.pk-th{flex:0 0 auto;width:46px;height:46px;border-radius:11px;background:#fff;object-fit:contain;display:block}
+.pk-m{flex:1;min-width:0}
+.pk-n{font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
+.pk-sub2{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px}
+.pk-st{font-size:10px;font-weight:700;color:var(--muted);line-height:1.3;min-width:0}
+.pk-badge{flex:0 0 auto;font-family:var(--num);font-size:9.5px;font-weight:800;letter-spacing:-.01em;color:var(--gold-hi);background:rgba(212,175,87,.12);border:1px solid rgba(212,175,87,.30);border-radius:999px;padding:2px 6px;line-height:1.2;white-space:nowrap}
+.pk-badge.neg{color:#f2b27a;background:rgba(233,168,106,.12);border-color:rgba(233,168,106,.32)}
+.pk-badge.mut{color:var(--muted);background:rgba(255,255,255,.05);border-color:var(--line)}
+.pk-pr{margin-top:3px;font-family:var(--num);font-size:10px;font-weight:700;color:var(--ink-2);line-height:1.35;letter-spacing:-.01em}
+.pk-pr .vs{color:var(--muted-2);font-weight:700;margin:0 3px}
+.pk-pr .jp{color:var(--gold-won);font-weight:800}
+.pk-pr .tf{color:var(--muted);margin-left:4px}
+.pk-add{flex:0 0 auto;min-width:60px;height:32px;padding:0 9px;border-radius:10px;border:1px solid rgba(212,175,87,.42);background:rgba(212,175,87,.08);color:var(--gold-hi);font-size:11px;font-weight:800;letter-spacing:-.02em;cursor:pointer;white-space:nowrap;line-height:1}
+.pk-add.on{border-color:transparent;background:linear-gradient(180deg,#f1d68b 0%,#c9a24d 100%);color:#17140d}
+.pk-add:disabled{opacity:.5;cursor:default;border-color:var(--line);color:var(--muted);background:transparent}
+.pk-empty{margin:26px 0;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.6}
+.pk-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px 14px;border-top:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(21,20,17,.5) 0%,#151411 45%)}
+.pk-count b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.25}
+.pk-count b em{font-style:normal;color:var(--gold-hi);font-family:var(--num)}
+.pk-count small{display:block;margin-top:2px;font-size:10px;font-weight:700;color:var(--muted);line-height:1.3}
+.pk-go{flex:0 0 auto;height:46px;padding:0 16px;border:0;border-radius:14px;background:linear-gradient(180deg,#fcf9f2 0%,#eadfc6 100%);color:#17140d;font-size:13.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;box-shadow:0 14px 26px -16px rgba(212,175,87,.45);white-space:nowrap}
+.pk-go:disabled{opacity:.35}
+
+/* 맞춤 동선 하단 고정 CTA */
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:4px 14px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(17,17,16,0) 0%,rgba(17,17,16,.94) 30%,#111110 100%);pointer-events:none}
+.cta-bar[hidden]{display:none}
+.cta-in{width:100%;max-width:480px;display:flex;flex-direction:column;gap:5px;pointer-events:auto}
+.cta-row{display:flex;gap:8px}
+.cta-rc{flex:0 0 auto;width:52px;height:48px;border-radius:14px;border:1px solid rgba(212,175,87,.36);background:#191815;color:var(--gold-hi);display:grid;place-items:center;cursor:pointer}
+.cta-rc svg{width:20px;height:20px;display:block}
+.cta-map{flex:1;min-width:0;height:48px;border-radius:14px;border:0;background:linear-gradient(180deg,#fcf9f2 0%,#eadfc6 100%);color:#17140d;font-size:13.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 14px 26px -16px rgba(212,175,87,.45);white-space:nowrap;padding:0 10px}
+.cta-map .ar{font-family:var(--num)}
+.cta-note{margin:0;font-size:9.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.3;letter-spacing:-.01em}
+.cta-note[hidden]{display:none}
+body.has-cta .page{padding-bottom:104px}
+
+/* 맞춤 동선: 컴팩트 스톱 카드 */
+body.is-custom .sec-head{margin-top:8px}
+body.is-custom .tl{margin-top:4px}
+body.is-custom .tl-leg{margin:4px 0}
+.cat-pill.luxury{color:#d9c4f6;background:rgba(178,150,240,.12);border-color:rgba(178,150,240,.36)}
+.stop-tags{display:flex;align-items:center;gap:5px;min-width:0}
+.merge-badge{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:-.01em;color:#17140d;background:linear-gradient(180deg,#f1d68b 0%,#c9a24d 100%);border-radius:999px;padding:2px 7px;line-height:1.25;white-space:nowrap}
+.merge-badge i{font-style:normal;font-family:var(--num);font-weight:800}
+.card.v2{padding:8px 12px 7px}
+.card.v2 .stop-name{margin-top:4px;font-size:15px}
+.v2-facts{margin:4px 0 0;font-size:10px;font-weight:600;color:var(--ink-2);line-height:1.45;letter-spacing:-.01em}
+.card.v2 .items{margin-top:4px;gap:4px}
+.card.v2 .it{gap:6px}
+.card.v2 .it img{width:22px;height:22px;border-radius:6px}
+.card.v2 .it .it-n{font-size:10.5px;line-height:1.3}
+.card.v2 .it .it-v{display:flex;align-items:baseline;gap:5px}
+.card.v2 .it .it-v b{font-size:11px;display:inline}
+.card.v2 .it .it-v span{font-size:9.5px;display:inline;margin-top:0}
+.card.v2 .it .it-v span.neg{color:#f2b27a}
+.card.v2 .subline{margin-top:4px;padding-top:4px;font-size:9.5px}
+.card.v2 .warn{margin-top:4px;font-size:9.5px}
+.card.v2 .tip{margin-top:3px;font-size:9.5px}
+.card.v2 .stop-foot{margin-top:4px;padding-top:4px}
+.card.v2 .go{padding:2px 7px;font-size:9.5px}
+.v2-more{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.11)}
+.v2-more[hidden]{display:none}
+.v2-more .facts{margin-top:0}
+.sec-sub i{font-style:normal;color:var(--muted-2)}
+.sec-sub b{color:var(--gold-won);font-family:var(--num);font-weight:800}
+
+/* 맞춤 동선 출발·도착 노드 (한 줄) */
+.tl-node.v2n{align-items:center}
+.tl-node.v2n .dot{margin-top:0}
+.v2n-tx{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;line-height:1.3}
+.v2n-tx .nd-t{margin:0}
+.v2n-tx .nd-n{margin:0;font-size:13px}
+.v2n-tx small{margin:0;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+
+/* 맞춤 동선: 스크롤하면 상단에 붙는 미니 영수증 */
+.mini-rc{position:sticky;top:50px;z-index:35;margin:10px 0 0;border-radius:16px;padding:5px 12px 6px;color:var(--ink-cream);cursor:pointer;text-align:left;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px);transition:opacity .16s,transform .16s;
+  background:radial-gradient(70% 90% at 100% 0%, rgba(212,175,87,.30) 0%, rgba(212,175,87,0) 68%), linear-gradient(168deg,var(--cream-1) 0%,var(--cream-2) 56%,var(--cream-3) 100%);
+  box-shadow:0 14px 26px -18px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.5) inset}
+.mini-rc.show{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.mini-rc[hidden]{display:none}
+.mini-rc .mr-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.mini-rc .mr-t{font-size:10px;font-weight:800;letter-spacing:-.01em;color:var(--gold-ink);white-space:nowrap}
+.mini-rc .mr-amt{font-family:var(--num);font-size:17px;font-weight:800;letter-spacing:-.03em;color:#17140d;white-space:nowrap}
+.mini-rc .mr-amt em{font-style:normal;color:var(--gold-ink);font-size:11px;margin-right:2px;letter-spacing:-.01em}
+.mini-rc .mr-amt span{font-size:12px;color:#8a6416;margin-left:3px}
+.mini-rc .mr-sub{margin:1px 0 0;font-family:var(--num);font-size:9.5px;font-weight:700;color:#5c503c;line-height:1.35;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -324,7 +472,19 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
     <div class="cat-row" id="catRow" role="group" aria-label="관심 카테고리 선택"></div>
   </section>
 
+  <!-- v2 · 상품 직접 담기 진입 버튼 (카테고리 칩 바로 아래) -->
+  <div class="pick-or" id="pickOr"><span>또는, 사고 싶은 상품만 직접 골라 담기</span></div>
+  <button type="button" class="btn-pick" id="openPicker" aria-haspopup="dialog" aria-controls="pickSheet">
+    <span class="bp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4L5 8z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/><path d="M12 11.5v5M9.5 14h5"/></svg></span>
+    <span class="bp-tx"><b><em>+</em>상품 직접 담기</b><small>내 조합으로 동선 짜기 · 직접 선택</small></span>
+    <span class="bp-ar" aria-hidden="true">→</span>
+  </button>
+  <section class="basket" id="basket" hidden aria-label="내가 담은 상품"></section>
+
   <section class="hero" id="hero" aria-live="polite"></section>
+
+  <!-- v2 · 맞춤 모드: 스크롤하면 상단에 붙는 미니 영수증 (누르면 맨 위 영수증으로) -->
+  <div class="mini-rc" id="miniRc" hidden role="button" tabindex="0" aria-label="맞춤 절약 영수증 — 맨 위 영수증 카드로 이동"></div>
 
   <section class="route" id="route" aria-labelledby="routeH2"></section>
 
@@ -336,7 +496,7 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
 
   <footer class="foot">
     <b>jpsave.com</b> · 일본 여행 가격 비교 · 정보 도우미(알선·예약 대행 아님)<br>
-    출처: jpsave 쇼핑 공개가(2026-11-29) · 위스키 시세(2026-11) · 마운자로 클리닉 공개가(2026-12-24 확인) · 환율 open.er-api(2026-12-26)<br>
+    출처: jpsave 쇼핑 공개가(2026-11-29) · 위스키 시세(2026-11) · luxury 공식가(2026-12-25~27) · 마운자로 클리닉 공개가(2026-12-24 확인) · 환율 open.er-api(2026-12-26)<br>
     2026-12-27 갱신 · 가격·재고·환율·영업시간은 방문 전에 확인하세요.<br>
     <a href="https://jpsave.com/">jpsave 홈</a> · <a href="https://jpsave.com/about/">소개</a> · <a href="https://jpsave.com/privacy/">개인정보처리방침</a> · <a href="https://jpsave.com/terms/">이용약관</a>
   </footer>
@@ -354,6 +514,40 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- v2 · 맞춤 동선 하단 고정 CTA (맞춤 모드에서만 표시) -->
+<div class="cta-bar" id="ctaBar" hidden>
+  <div class="cta-in">
+    <div class="cta-row">
+      <button type="button" class="cta-rc" id="ctaReceipt" aria-label="동선 영수증 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></button>
+      <a class="cta-map" id="ctaMap" href="#" target="_blank" rel="noopener">구글 지도로 전체 동선 열기 <span class="ar" aria-hidden="true">→</span></a>
+    </div>
+    <p class="cta-note" id="ctaNote" hidden>※ 전체 핀 보기(도보 기준) · 긴 구간은 각 카드 버튼으로 열차 확인</p>
+  </div>
+</div>
+
+<!-- v2 · 상품 직접 담기 하단 시트 -->
+<div class="pick-sheet" id="pickSheet" hidden>
+  <div class="pk-back" id="pkBack"></div>
+  <div class="pk-panel" role="dialog" aria-modal="true" aria-label="상품 직접 담기">
+    <div class="pk-grab" aria-hidden="true"></div>
+    <div class="pk-head">
+      <div><p class="pk-eb">MY BASKET</p><h3>상품 <em>직접 담기</em></h3></div>
+      <button type="button" class="pk-close" id="pkClose" aria-label="닫기">✕</button>
+    </div>
+    <p class="pk-sub" id="pkSub">담은 상품은 매장별로 묶여 하루 동선이 돼요 · <b>5개 품목 → 4곳 매장</b></p>
+    <div class="pk-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="text" id="pkQ" placeholder="상품명·브랜드 검색 (예: 바오바오, 이치란, 마운자로)" aria-label="상품명·브랜드 검색" autocomplete="off">
+    </div>
+    <div class="pk-pills" id="pkPills" role="group" aria-label="카테고리"></div>
+    <div class="pk-list" id="pkList"></div>
+    <div class="pk-bar">
+      <div class="pk-count" id="pkCount"></div>
+      <button type="button" class="pk-go" id="pkGo">내 동선 만들기 →</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -374,6 +568,7 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
     pokemon:  { ko:'포켓몬',   icon:'assets/cat-pokemon.png' }
   };
   var CAT_ORDER = ['mounjaro','whisky','shopping','pokemon'];
+  CATS.luxury = { ko:'명품', icon:'' };   // v2: 맞춤 동선(픽커)에서만 쓰는 5번째 분류
 
   /* 쇼핑 5종: jpsave 쇼핑 인기템 공개가 (jp = 세금 포함 엔, kr = 한국 최저가) · 2026-11-29 확인 */
   function shopItems(){
@@ -509,11 +704,331 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
   var WALK_F = { 'modena|donki':5, 'modena|bic':5, 'modena|magi':10, 'donki|bic':5, 'donki|magi':5, 'bic|magi':4 };
 
   /* ══════════════════════════════════════════════════════════════
+     v2 · 상품 직접 담기 (값은 전부 라이브 저장소 실데이터 · 도쿄 + 후쿠오카)
+     · 쇼핑    → projects/swbae123456-github-io/shopping/index.html ITEMS
+     · 위스키  → whisky/index.html ITEMS.street / SHOPS.btl
+     · 명품    → luxury/index.html ITEMS (yen=세금 포함, tf=세전)
+     · 마운자로 → CITIES.tokyo.stops[silk] 도쿄실크클리닉 신주쿠원 ¥63,000 (2026-12-21)
+     · 도보 시간 → Google Maps 2026-12-27 조회 (신주쿠역·이세탄·리카운틴·돈키 신주쿠·도쿄실크)
+     · 매장 정보 → 돈키호테 신주쿠 가부키초점: donki.com 공식(shop_id=29) + Google Maps
+                  이세탄 신주쿠점: luxury/index.html STORES.tokyo_isetan
+                  리카마운틴 신주쿠 가부키초: whisky/index.html SHOPS.liquormountain-kabukicho + Google Maps
+     ══════════════════════════════════════════════════════════════ */
+  var V2_WALK_LIMIT = 12;   // 도보 12분 이하 → 도보(¥0) / 12분 초과 또는 다른 역 이동 → 지하철 추천 + 요금 자동 합산
+
+  var V2_TOKYO = {
+    walkFromStation: { donki_shinjuku:3, isetan:4, liquormountain:8, silk:15 },
+    walk: {
+      'donki_shinjuku|isetan':6, 'isetan|donki_shinjuku':6,
+      'donki_shinjuku|liquormountain':6, 'liquormountain|donki_shinjuku':6,
+      'isetan|liquormountain':6, 'liquormountain|isetan':6,
+      'isetan|silk':10, 'silk|isetan':10,
+      'liquormountain|silk':16, 'silk|liquormountain':16,
+      'donki_shinjuku|silk':17, 'silk|donki_shinjuku':17
+    },
+    storeOrder: ['donki_shinjuku','isetan','liquormountain','silk'],
+    /* 도보 12분 초과 구간만: 도쿄메트로 마루노우치선 1정거장 ¥180 (일반권 · IC ¥178 · Tokyo Metro 1~6km 구간 180엔) — 駅探 2026-12-27 조회 */
+    transit: {
+      'start|silk':          { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠 → 신주쿠교엔마에 (1정거장)', min:2, walk:1, yen:180, diffStation:true },
+      'silk|station':        { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠교엔마에 → 신주쿠 (1정거장)', min:2, walk:1, yen:180, diffStation:true },
+      'donki_shinjuku|silk': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠3초메 → 신주쿠교엔마에 (1정거장)', min:2, walk:7, yen:180 },
+      'silk|donki_shinjuku': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠교엔마에 → 신주쿠3초메 (1정거장)', min:2, walk:7, yen:180 },
+      'liquormountain|silk': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠3초메 → 신주쿠교엔마에 (1정거장)', min:2, walk:5, yen:180 },
+      'silk|liquormountain': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠교엔마에 → 신주쿠3초메 (1정거장)', min:2, walk:5, yen:180 }
+    }
+  };
+  var V2_FUKUOKA = {
+    walkFromStation: { modena_tenjin:6, donki_tenjin:9, bic_tenjin:4, magi:2 },
+    walk: {
+      'modena_tenjin|donki_tenjin':5, 'donki_tenjin|modena_tenjin':5,
+      'modena_tenjin|bic_tenjin':5, 'bic_tenjin|modena_tenjin':5,
+      'modena_tenjin|magi':10, 'magi|modena_tenjin':10,
+      'donki_tenjin|bic_tenjin':5, 'bic_tenjin|donki_tenjin':5,
+      'donki_tenjin|magi':5, 'magi|donki_tenjin':5,
+      'bic_tenjin|magi':4, 'magi|bic_tenjin':4
+    },
+    storeOrder: ['modena_tenjin','donki_tenjin','bic_tenjin','magi'],
+    /* 하카타역 ↔ 텐진 매장: 다른 역 이동 → 후쿠오카 지하철 공항선 5분 ¥210 (福岡市地下鉄 운임표 · 駅探 2026-12-27) · 하카타→텐진 도보는 약 2.5km · 약 30분 */
+    transit: {
+      'start|modena_tenjin':   { short:'지하철 공항선', label:'후쿠오카 지하철 공항선', detail:'하카타 → 텐진', min:5, walk:6, yen:210, diffStation:true, walkAlt:30 },
+      'start|donki_tenjin':    { short:'지하철 공항선', label:'후쿠오카 지하철 공항선', detail:'하카타 → 텐진', min:5, walk:9, yen:210, diffStation:true, walkAlt:30 },
+      'start|bic_tenjin':      { short:'지하철 공항선', label:'후쿠오카 지하철 공항선', detail:'하카타 → 텐진', min:5, walk:4, yen:210, diffStation:true, walkAlt:30 },
+      'start|magi':            { short:'지하철 공항선', label:'후쿠오카 지하철 공항선', detail:'하카타 → 텐진', min:5, walk:2, yen:210, diffStation:true, walkAlt:30 },
+      'modena_tenjin|station': { short:'지하철 공항선', label:'후쿠오카 지하철 공항선', detail:'텐진 → 하카타', min:5, walk:6, yen:210, diffStation:true, walkAlt:30 },
+      'donki_tenjin|station':  { short:'지하철 공항선', label:'후쿠오카 지하철 공항선', detail:'텐진 → 하카타', min:5, walk:9, yen:210, diffStation:true, walkAlt:30 },
+      'bic_tenjin|station':    { short:'지하철 공항선', label:'후쿠오카 지하철 공항선', detail:'텐진 → 하카타', min:5, walk:4, yen:210, diffStation:true, walkAlt:30 },
+      'magi|station':          { short:'지하철 공항선', label:'후쿠오카 지하철 공항선', detail:'텐진 → 하카타', min:5, walk:2, yen:210, diffStation:true, walkAlt:30 }
+    }
+  };
+  var V2_CITY = { tokyo: V2_TOKYO, fukuoka: V2_FUKUOKA };
+
+  var V2_STORE_SHORT = {
+    tokyo: {
+      donki_shinjuku:'돈키호테 신주쿠 가부키초점', isetan:'이세탄 신주쿠점',
+      liquormountain:'리카마운틴 신주쿠 가부키초', silk:'도쿄실크클리닉 신주쿠원', pokemon:'카드러시 아키하바라 0호점 TC'
+    },
+    fukuoka: {
+      modena_tenjin:'모데나 클리닉 텐진 본원', donki_tenjin:'돈키호테 텐진 본점',
+      bic_tenjin:'빅카메라 텐진 2호관', magi:'magi 후쿠오카 텐진점', pokemon:'magi 후쿠오카 텐진점'
+    }
+  };
+  var V2_STORES = {
+    tokyo: {
+      donki_shinjuku: {
+      id:'donki_shinjuku', cat:'shopping', name:'돈키호테 신주쿠 가부키초점', nameJa:'ドン・キホーテ 新宿歌舞伎町店',
+      gmaps:'ドン・キホーテ 新宿歌舞伎町店 東京都新宿区歌舞伎町1-16-5',
+      site:'https://www.donki.com/store/shop_detail.php?shop_id=29',
+      exit:'신주쿠역 동구 · 도보 약 3분', exitSub:'Google Maps 2026-12-27 · 공식은 약 5분',
+      floor:'공식 안내 없음 (6F·7F는 전문점)', landmark:'가부키초 1-16-5 · 리카마운틴에서 도보 6분',
+      hours:'24시간 · 면세 O (의약품·주류)',
+      factsLine:'신주쿠역 동구 도보 3분 · 24시간 · 면세 O',
+      facts:[['출구','신주쿠역 동구 · 도보 약 3분 (Google Maps 2026-12-27 · 공식 약 5분)'],['영업','24시간 · 면세 O (의약품·주류)'],['위치','가부키초 1-16-5 · 리카마운틴에서 도보 6분'],['취급','의약품 · 주류 · 잡화 (donki.com 공식)']],
+      stay:40,
+      tip:'결제 전에 쿠폰(5~7%) 먼저 보여주면 면세와 겹쳐 받아요 · 이치란 라멘은 일부 매장만 취급(현장 확인)'
+    },
+    isetan: {
+      id:'isetan', cat:'luxury', name:'이세탄 신주쿠점', nameJa:'伊勢丹 新宿店',
+      gmaps:'伊勢丹 新宿店 東京都新宿区新宿3-14-1',
+      site:'https://www.mistore.jp/store/shinjuku.html',
+      exit:'신주쿠3초메역 B5 직결 · JR 신주쿠역 동구 도보 약 5분', exitSub:'공식',
+      floor:'본관 6F 면세 카운터 (남성관 1F·8F 덜 붐빔)', landmark:'신주쿠 3-14-1 · 신주쿠3초메역 직결',
+      hours:'10:00–20:00 (목 10:00–17:00)',
+      factsLine:'신주쿠3초메역 B5 직결 · 10:00–20:00 · 면세 카운터 본관 6F',
+      facts:[['출구','신주쿠3초메역 B5 직결 · JR 신주쿠역 동구 도보 약 5분'],['층수','본관 6F 면세 카운터 (남성관 1F·8F 덜 붐빔)'],['위치','신주쿠 3-14-1'],['영업','10:00–20:00 (목 10:00–17:00)']],
+      stay:30,
+      tip:'MITSUKOSHI ISETAN JAPAN 앱 5% 쿠폰 대상(바오바오·이세이미야케는 제외 목록에 없음 · 현장 확인) · 면세 카운터 본관 6F'
+    },
+    liquormountain: {
+      id:'liquormountain', cat:'whisky', name:'리카마운틴 신주쿠 가부키초', nameJa:'リカーマウンテン 歌舞伎町１丁目店',
+      gmaps:'リカーマウンテン 歌舞伎町１丁目店 東京都新宿区歌舞伎町1-2-16',
+      site:'https://www.likaman.co.jp/',
+      exit:'신주쿠역 도보 8분', exitSub:'jpsave 위스키 · Google Maps 8분',
+      floor:'지상 1F (歌舞伎町1-2-16)', landmark:'가부키초 1-2-16 · 돈키호테 신주쿠 가부키초점에서 도보 6분',
+      hours:'월–토 16:00–04:00 · 일 휴무',
+      factsLine:'신주쿠역 도보 8분 · 월–토 16:00–04:00 · 면세 미확인',
+      facts:[['출구','신주쿠역 도보 8분'],['위치','歌舞伎町1-2-16 (Google Maps)'],['영업','월–토 16:00–04:00 · 일 휴무'],['면세','미확인 (jpsave 위스키)']],
+      stay:20,
+      warn:'16:00 오픈 · 일 휴무 — 낮에는 닫혀 있어요 (저녁에 들르세요)',
+      tip:'정가 ¥4,235 · 실판매 ¥4,048~6,800 · 리카마운틴·시나노야 등 전문점 취급 · 면세 미확인'
+    }
+    },
+    /* 후쿠오카(텐진) 4곳 — 라이브 후쿠오카 코스(CITIES.fukuoka.stops) 정의를 그대로 아래 IIFE에서 채운다 */
+    fukuoka: {}
+  };
+  /* 도쿄실크클리닉 신주쿠원은 라이브 도쿄 코스 정의를 그대로 쓴다 */
+  (function(){
+    var SK = null; for(var si=0; si<CITIES.tokyo.stops.length; si++) if(CITIES.tokyo.stops[si].id === 'silk') SK = CITIES.tokyo.stops[si];
+    if(!SK) return;
+    V2_STORES.tokyo.silk = {
+      id:'silk', cat:'mounjaro', name:SK.name, nameJa:SK.nameJa, gmaps:SK.gmaps, site:SK.site,
+      exit:SK.exit, exitSub:SK.exitSub, floor:SK.floor, landmark:SK.landmark, hours:SK.hours,
+      factsLine:'신주쿠교엔마에역 3번 출구 도보 1분 · 2층 202호 · 11:00–20:00',
+      facts:[['출구',SK.exit],['층수',SK.floor],['랜드마크',SK.landmark],['영업',SK.hours]],
+      stay:SK.stay, warn:SK.warn, tip:SK.tip
+    };
+  })();
+  /* 후쿠오카(텐진) 매장 4곳 — 라이브 후쿠오카 코스(CITIES.fukuoka.stops) 정의를 그대로 쓴다 */
+  (function(){
+    var EXTRA = {
+      modena_tenjin: '텐진역 미쓰코시 출구 도보 약 6분 · 9:30–18:00 · LINE 예약 전용',
+      donki_tenjin:  '텐진역 서12b 출구 도보 9분 · 24시간 · 면세 O',
+      bic_tenjin:    '텐진 지하상가 서10번 출구 도보 4분 · 10:00–21:00 · 면세 O',
+      magi:          '텐진역 4번 출구 도보 2분 · 13:00–19:00'
+    };
+    var MAP = { modena:'modena_tenjin', donki:'donki_tenjin', bic:'bic_tenjin', magi:'magi' };
+    CITIES.fukuoka.stops.forEach(function(st){
+      var id = MAP[st.id]; if(!id) return;
+      V2_STORES.fukuoka[id] = {
+        id:id, cat:st.cat, name:st.name, nameJa:st.nameJa, gmaps:st.gmaps, site:st.site || '',
+        exit:st.exit, exitSub:st.exitSub || '', floor:st.floor, landmark:st.landmark, hours:st.hours,
+        factsLine:EXTRA[id] || '',
+        facts:[['출구',st.exit + (st.exitSub ? ' (' + st.exitSub + ')' : '')],['층수',st.floor],['랜드마크',st.landmark],['영업',st.hours]],
+        stay:st.stay, warn:st.warn || null, tip:st.tip || null
+      };
+    });
+  })();
+
+  /* 도쿄(신주쿠) 픽커 카탈로그 — 25종 (프리뷰 검증본 그대로) */
+  var PICKER_TOKYO = [
+    /* ── 쇼핑 · 돈키호테 신주쿠 가부키초점 (shopping/index.html ITEMS) ── */
+    { id:'ichiran', cat:'shopping', store:'donki_shinjuku', nm:'이치란 라멘 박다 세면 스트레이트 5식', th:'assets/ichiran.webp', yen:2300, kr:16740, taxFree:true },
+    { id:'roihi', cat:'shopping', store:'donki_shinjuku', nm:'로이히츠보코 동전파스 156매', th:'assets/roihi.webp', yen:906, kr:12000, taxFree:true },
+    { id:'orihiro', cat:'shopping', store:'donki_shinjuku', nm:'오리히로 푸룬토 곤약젤리 12개입', th:'assets/orihiro.webp', yen:228, kr:14980, taxFree:true },
+    { id:'royce', cat:'shopping', store:'donki_shinjuku', nm:'로이즈 생초콜릿 오레 20입', th:'assets/royce.webp', yen:1215, kr:20440, taxFree:true },
+    { id:'nivea', cat:'shopping', store:'donki_shinjuku', nm:'니베아 크림 169g (청통)', th:'assets/nivea.webp', yen:594, kr:10000, taxFree:true },
+    { id:'arinamin', cat:'shopping', store:'donki_shinjuku', nm:'아리나민 EX 플러스 60정', th:'assets/arinamin.webp', yen:2070, kr:24990, taxFree:true },
+    { id:'melano', cat:'shopping', store:'donki_shinjuku', nm:'멜라노CC 약용 심기미 집중 프리미엄 20ml', th:'assets/melano.webp', yen:1538, kr:19000, taxFree:true },
+    { id:'cabegin', cat:'shopping', store:'donki_shinjuku', nm:'카베진 코와 α플러스 300정', th:'assets/cabegin.webp', yen:2325, kr:17900, taxFree:true },
+    { id:'kyusoku', cat:'shopping', store:'donki_shinjuku', nm:'휴족시간 쿨링시트 18매', th:'assets/kyusoku.webp', yen:896, kr:9700, taxFree:true },
+    { id:'kitkat', cat:'shopping', store:'donki_shinjuku', nm:'킷캣 미니 진한 말차 10매', th:'assets/kitkat.webp', yen:298, kr:5300, taxFree:true },
+    { id:'perfectwhip', cat:'shopping', store:'donki_shinjuku', nm:'센카 퍼펙트휩 120g', th:'assets/perfectwhip.webp', yen:489, kr:6290, taxFree:true },
+    { id:'gokujyun', cat:'shopping', store:'donki_shinjuku', nm:'하다라보 극윤 히알루론액 170ml', th:'assets/gokujyun.webp', yen:902, kr:9300, taxFree:true },
+    { id:'alfort', cat:'shopping', store:'donki_shinjuku', nm:'부르봉 알포트 미니 초콜릿 12개입', th:'assets/alfort.webp', yen:148, kr:2500, taxFree:true },
+    { id:'salonpas', cat:'shopping', store:'donki_shinjuku', nm:'사론파스 Ae 140매', th:'assets/salonpas.webp', yen:1738, kr:16900, taxFree:true },
+    { id:'ryukakusan', cat:'shopping', store:'donki_shinjuku', nm:'료각산 다이렉트 스틱 민트 16포', th:'assets/ryukakusan.webp', yen:675, kr:9690, taxFree:true },
+    { id:'bioreuv', cat:'shopping', store:'donki_shinjuku', nm:'비오레 UV 아쿠아리치 워터리 에센스 70g', th:'assets/bioreuv.webp', yen:915, kr:9010, taxFree:true },
+    /* ── 위스키 · 리카마운틴 신주쿠 가부키초 (whisky/index.html ITEMS.street · SHOPS.btl) ── */
+    { id:'ichiro-white', cat:'whisky', store:'liquormountain', nm:'이치로스 몰트 화이트라벨 700ml', th:'assets/ichiro-white.webp', yen:4048, kr:169000, taxFree:false },
+    { id:'yamazaki18', cat:'whisky', store:'liquormountain', nm:'야마자키 18년', th:'assets/yamazaki18.webp', yen:105000, kr:1250000, taxFree:false },
+    { id:'hibiki21', cat:'whisky', store:'liquormountain', nm:'히비키 21년', th:'assets/hibiki21.webp', yen:79000, kr:910000, taxFree:false },
+    /* ── 명품 · 이세탄 신주쿠점 (luxury/index.html ITEMS) ── */
+    { id:'F05', cat:'luxury', store:'isetan', nm:'바오바오 루센트 매트 토트백 (FW25)', code:'BB58AG683', brand:'BAO BAO ISSEY MIYAKE', th:'assets/F05.webp', yen:49500, tf:45000, kr:810000, krs:738000, pct:54.2, taxFree:true },
+    { id:'F06', cat:'luxury', store:'isetan', nm:'바오바오 루센트 숄더백 (FW25)', code:'BB58AG054', brand:'BAO BAO ISSEY MIYAKE', th:'assets/F06.webp', yen:50600, tf:45999, kr:810000, krs:621000, pct:53.2, taxFree:true },
+    { id:'F01', cat:'luxury', store:'isetan', nm:'옴므 플리세 베이직 스트레이트 팬츠 (SS26)', code:'HP66JF550', brand:'HOMME PLISSÉ ISSEY MIYAKE', th:'assets/F01.webp', yen:35200, tf:31999, kr:589000, krs:535000, pct:55.2, taxFree:true },
+    { id:'F04', cat:'luxury', store:'isetan', nm:'플리츠 플리즈 스트레이트 크롭 팬츠 (FW25)', code:'PP58JF110', brand:'PLEATS PLEASE ISSEY MIYAKE', th:'assets/F04.webp', yen:37400, tf:34000, kr:475000, krs:430000, pct:41.0, taxFree:true },
+    /* ── 마운자로 · 도쿄실크클리닉 신주쿠원 (route/index.html CITIES.tokyo.stops[silk]) ── */
+    { id:'mounjaro', cat:'mounjaro', store:'silk', nm:'마운자로 5mg 3개월 (12펜)', th:'assets/cat-mounjaro.png', yen:63000, kr:1120000, krNote:'3개월 112만~127만 중 낮은 값', taxFree:false },
+    /* ── 포켓몬 · 시세만 (절약액 계산 제외 · v1 pokemonRefItem) ── */
+    { id:'pokemon', cat:'pokemon', store:'pokemon', nm:'포켓몬 카드 싱글 · 오리파', th:'assets/cat-pokemon.png', yen:null, kr:null, ref:'Umbreon VMAX #215 미등급 US$1,712 ≈ ₩229만 · PriceCharting 2026-12-25' }
+  ];
+
+  /* 후쿠오카(텐진) 픽커 카탈로그 — 라이브 v1 후쿠오카 코스와 같은 실데이터
+     · 쇼핑 16종은 도쿄와 같은 jpsave 쇼핑 공개가(2026-11-29) · 매장은 돈키호테 텐진 본점
+     · 위스키는 v1 후쿠오카 코스가 확인한 빅카메라 텐진 2호관 '히비키 재패니즈 하모니' 1종 (야마자키·하쿠슈는 추첨 판매)
+     · 마운자로는 모데나 클리닉 텐진 본원 5mg 1개월 ¥22,800×3 = ¥68,400 (공식 가격표 2026-12-24)
+     · 명품·이세탄은 후쿠오카 매장 데이터가 없어 카탈로그에서 제외 */
+  var PICKER_FUKUOKA = [
+    /* ── 쇼핑 · 돈키호테 텐진 본점 ── */
+    { id:'ichiran', cat:'shopping', store:'donki_tenjin', nm:'이치란 라멘 박다 세면 스트레이트 5식', th:'assets/ichiran.webp', yen:2300, kr:16740, taxFree:true },
+    { id:'roihi', cat:'shopping', store:'donki_tenjin', nm:'로이히츠보코 동전파스 156매', th:'assets/roihi.webp', yen:906, kr:12000, taxFree:true },
+    { id:'orihiro', cat:'shopping', store:'donki_tenjin', nm:'오리히로 푸룬토 곤약젤리 12개입', th:'assets/orihiro.webp', yen:228, kr:14980, taxFree:true },
+    { id:'royce', cat:'shopping', store:'donki_tenjin', nm:'로이즈 생초콜릿 오레 20입', th:'assets/royce.webp', yen:1215, kr:20440, taxFree:true },
+    { id:'nivea', cat:'shopping', store:'donki_tenjin', nm:'니베아 크림 169g (청통)', th:'assets/nivea.webp', yen:594, kr:10000, taxFree:true },
+    { id:'arinamin', cat:'shopping', store:'donki_tenjin', nm:'아리나민 EX 플러스 60정', th:'assets/arinamin.webp', yen:2070, kr:24990, taxFree:true },
+    { id:'melano', cat:'shopping', store:'donki_tenjin', nm:'멜라노CC 약용 심기미 집중 프리미엄 20ml', th:'assets/melano.webp', yen:1538, kr:19000, taxFree:true },
+    { id:'cabegin', cat:'shopping', store:'donki_tenjin', nm:'카베진 코와 α플러스 300정', th:'assets/cabegin.webp', yen:2325, kr:17900, taxFree:true },
+    { id:'kyusoku', cat:'shopping', store:'donki_tenjin', nm:'휴족시간 쿨링시트 18매', th:'assets/kyusoku.webp', yen:896, kr:9700, taxFree:true },
+    { id:'kitkat', cat:'shopping', store:'donki_tenjin', nm:'킷캣 미니 진한 말차 10매', th:'assets/kitkat.webp', yen:298, kr:5300, taxFree:true },
+    { id:'perfectwhip', cat:'shopping', store:'donki_tenjin', nm:'센카 퍼펙트휩 120g', th:'assets/perfectwhip.webp', yen:489, kr:6290, taxFree:true },
+    { id:'gokujyun', cat:'shopping', store:'donki_tenjin', nm:'하다라보 극윤 히알루론액 170ml', th:'assets/gokujyun.webp', yen:902, kr:9300, taxFree:true },
+    { id:'alfort', cat:'shopping', store:'donki_tenjin', nm:'부르봉 알포트 미니 초콜릿 12개입', th:'assets/alfort.webp', yen:148, kr:2500, taxFree:true },
+    { id:'salonpas', cat:'shopping', store:'donki_tenjin', nm:'사론파스 Ae 140매', th:'assets/salonpas.webp', yen:1738, kr:16900, taxFree:true },
+    { id:'ryukakusan', cat:'shopping', store:'donki_tenjin', nm:'료각산 다이렉트 스틱 민트 16포', th:'assets/ryukakusan.webp', yen:675, kr:9690, taxFree:true },
+    { id:'bioreuv', cat:'shopping', store:'donki_tenjin', nm:'비오레 UV 아쿠아리치 워터리 에센스 70g', th:'assets/bioreuv.webp', yen:915, kr:9010, taxFree:true },
+    /* ── 위스키 · 빅카메라 텐진 2호관 ── */
+    { id:'hibiki-harmony', cat:'whisky', store:'bic_tenjin', nm:'히비키 재패니즈 하모니 700ml', th:'assets/hibiki-harmony.webp', yen:6600, kr:158000, taxFree:true },
+    /* ── 마운자로 · 모데나 클리닉 텐진 본원 ── */
+    { id:'mounjaro', cat:'mounjaro', store:'modena_tenjin', nm:'마운자로 5mg 3개월 (12펜)', th:'assets/cat-mounjaro.png', yen:68400, kr:1120000, krNote:'3개월 112만~127만 중 낮은 값 · 5mg 1개월 ¥22,800×3 (2026-12-24)', taxFree:false },
+    /* ── 포켓몬 · 시세만 (절약액 계산 제외 · v1 pokemonRefItem) ── */
+    { id:'pokemon', cat:'pokemon', store:'magi', nm:'포켓몬 카드 싱글 · 오리파', th:'assets/cat-pokemon.png', yen:null, kr:null, ref:'Umbreon VMAX #215 미등급 US$1,712 ≈ ₩229만 · PriceCharting 2026-12-25' }
+  ];
+
+  var PICKER_BY_CITY = { tokyo: PICKER_TOKYO, fukuoka: PICKER_FUKUOKA };
+  var PICKER_BY_ID = { tokyo:{}, fukuoka:{} };
+  Object.keys(PICKER_BY_CITY).forEach(function(cid){
+    PICKER_BY_CITY[cid].forEach(function(p){ PICKER_BY_ID[cid][p.id] = p; });
+  });
+  function pickerList(){ return PICKER_BY_CITY[state.city] || PICKER_BY_CITY.tokyo; }
+  function pickerItem(id){ var m = PICKER_BY_ID[state.city] || PICKER_BY_ID.tokyo; return m[id] || null; }
+  var V2_CATS = ['mounjaro','whisky','luxury','shopping','pokemon'];
+  var PK_CATS = [ {id:'all',ko:'전체'}, {id:'shopping',ko:'쇼핑'}, {id:'whisky',ko:'위스키'}, {id:'luxury',ko:'명품'}, {id:'mounjaro',ko:'마운자로'}, {id:'pokemon',ko:'포켓몬'} ];
+
+  function v2WalkMin(cityId, fromId, toId){
+    var cfg = V2_CITY[cityId];
+    if(toId === 'station') return cfg.walkFromStation[fromId] != null ? cfg.walkFromStation[fromId] : 5;
+    if(!fromId) return cfg.walkFromStation[toId] != null ? cfg.walkFromStation[toId] : 5;
+    var m = cfg.walk[fromId + '|' + toId];
+    return m == null ? 8 : m;
+  }
+
+  /* 하이브리드 규칙: 도보 12분 이하 → 도보(¥0) / 12분 초과 또는 다른 역 이동 → 지하철 추천 + 요금을 영수증 교통비에 자동 합산 */
+  function v2Leg(cityId, fromId, toId){
+    var cfg = V2_CITY[cityId];
+    var w = v2WalkMin(cityId, fromId, toId);
+    var key = (fromId || 'start') + '|' + toId;
+    var tr = cfg.transit && cfg.transit[key];
+    if(tr && (w > V2_WALK_LIMIT || tr.diffStation)){
+      return { mode:'subway', short:tr.short, label:tr.label, detail:tr.detail, min:tr.min, walk:tr.walk, yen:tr.yen,
+        walkAlt:(tr.walkAlt != null ? tr.walkAlt : w), transit:true };
+    }
+    return { mode:'walk', label:'도보', detail:'약 ' + w + '분', min:w, walk:0, yen:0 };
+  }
+
+  function v2Stop(cityId, sid, prods){
+    var st = V2_STORES[cityId][sid];
+    var items = prods.map(function(p){
+      var jpK = p.yen * Y2K;
+      var ratio = p.cat === 'luxury' ? (Math.round(p.pct) + '% SAVE') : (p.cat === 'mounjaro' ? '절반 수준' : (p.kr >= jpK ? (p.kr / jpK).toFixed(1) + '배' : '한국이 더 쌈'));
+      return { nm:p.nm, th:p.th, yen:p.yen, kr:p.kr, taxFree:!!p.taxFree, ratio:ratio, krNote:p.krNote || null };
+    });
+    return { id:st.id, cat:st.cat, name:st.name, nameJa:st.nameJa, gmaps:st.gmaps, site:st.site,
+      exit:st.exit, exitSub:st.exitSub, floor:st.floor, landmark:st.landmark, hours:st.hours,
+      stay:st.stay, stationWalk:0, items:items, warn:st.warn || null, tip:st.tip || null,
+      factsLine:st.factsLine, facts:st.facts, merged:prods.length };
+  }
+
+  function computeCustom(){
+    var cityId = state.city === 'fukuoka' ? 'fukuoka' : 'tokyo';
+    var cfg = V2_CITY[cityId];
+    var picked = state.picked.map(pickerItem).filter(function(p){ return p && p.yen != null; });
+    var byStore = {};
+    picked.forEach(function(p){ (byStore[p.store] = byStore[p.store] || []).push(p); });
+    var stops = [];
+    cfg.storeOrder.forEach(function(sid){ if(byStore[sid]) stops.push(v2Stop(cityId, sid, byStore[sid])); });
+
+    /* 가까운 순서(최단 이웃) — 출발역에서 도보가 짧은 매장부터 */
+    var rest = stops.slice(), ordered = [], cur = null;
+    while(rest.length){
+      var bi = 0, bm = 1e9;
+      for(var i=0;i<rest.length;i++){
+        var mm = (cur === null) ? (cfg.walkFromStation[rest[i].id] != null ? cfg.walkFromStation[rest[i].id] : 5)
+                                : (cfg.walk[cur + '|' + rest[i].id] != null ? cfg.walk[cur + '|' + rest[i].id] : 8);
+        if(mm < bm){ bm = mm; bi = i; }
+      }
+      cur = rest[bi].id; ordered.push(rest.splice(bi, 1)[0]);
+    }
+
+    var city = CITIES[cityId];
+    var legs = [];
+    for(var k=0;k<ordered.length;k++) legs.push(v2Leg(cityId, k === 0 ? null : ordered[k-1].id, ordered[k].id));
+    var endLeg = ordered.length ? v2Leg(cityId, ordered[ordered.length-1].id, 'station') : null;
+    if(endLeg) legs.push(endLeg);
+
+    var goods = 0, refund = 0, krTotal = 0, itemsCount = 0, stopCalc = [];
+    ordered.forEach(function(s){
+      var incl = 0, kr = 0, cnt = 0, sGoods = 0;
+      s.items.forEach(function(it){
+        if(it.yen == null) return;
+        sGoods += it.yen; goods += it.yen; cnt++; itemsCount++;
+        if(it.kr != null) kr += it.kr;
+        if(it.taxFree) incl += it.yen;
+      });
+      var sRefund = 0;
+      if(incl > 0 && incl / 1.1 >= 5000 - 1e-9) sRefund = incl * 10 / 110;
+      refund += sRefund; krTotal += kr;
+      stopCalc.push({ stop:s, incl:incl, refund:sRefund, kr:kr, yen:sGoods, count:cnt });
+    });
+
+    var transitYen = 0;
+    legs.forEach(function(l){ transitYen += (l.yen || 0); });
+    var stayMin = 0, moveMin = 0;
+    ordered.forEach(function(s, i2){ stayMin += s.stay; var l = legs[i2]; moveMin += (l.min || 0) + (l.walk || 0); });
+    if(endLeg) moveMin += (endLeg.min || 0) + (endLeg.walk || 0);
+    var totalMin = stayMin + moveMin;
+    var netYen = goods - refund + transitYen;
+    var save = 0;
+    V2_CATS.forEach(function(cat){
+      var kr = 0, jp = 0, ref = 0, cnt = 0;
+      stopCalc.forEach(function(sc){ if(sc.stop.cat === cat){ kr += sc.kr; jp += sc.yen; ref += sc.refund; cnt += sc.count; } });
+      if(cnt > 0) save += Math.round(kr - (jp - ref) * Y2K);
+    });
+    save -= Math.round(transitYen * Y2K);
+
+    return { custom:true, city:city, stops:ordered, legs:legs, endLeg:endLeg, stopCalc:stopCalc,
+      goods:goods, refund:refund, transitYen:transitYen, krTotal:krTotal, netYen:netYen, netKrw:netYen * Y2K,
+      save:save, itemsCount:itemsCount, stayMin:stayMin, moveMin:moveMin, totalMin:totalMin };
+  }
+
+  /* ══════════════════════════════════════════════════════════════
      상태
      ══════════════════════════════════════════════════════════════ */
   var state = {
-    city: 'fukuoka',
-    cats: ['whisky','shopping']   // 기본: 쇼핑·위스키 ON (마운자로·포켓몬은 켜면 동선에 추가·즉시 재계산)
+    city: 'fukuoka',                      // v1 기본값 유지: 후쿠오카 · 쇼핑+위스키 (2 / 4)
+    cats: ['whisky','shopping'],
+    mode: 'category',                     // 'category' = v1 카테고리 칩 동선 / 'custom' = 내가 담은 상품 맞춤 동선
+    picked: [],                           // 맞춤 모드에서 담은 상품 id (PICKER)
+    pill: 'all',                          // 픽커 카테고리 알약
+    q: ''                                 // 픽커 검색어
   };
 
   /* ══════════════════════════════════════════════════════════════
@@ -633,13 +1148,23 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
       '&destination=' + enc(to) +
       '&travelmode=' + (mode || 'transit');
   }
+  /* 전체 동선은 반드시 walking — Google Maps는 transit 모드에서 다중 경유지(waypoints)를 무시한다.
+     개별 카드의 길찾기 버튼(dirUrl)은 항상 transit — 실시간 열차 출발 시간까지 확인. */
   function wholeRouteUrl(res){
     var c = res.city;
     return 'https://www.google.com/maps/dir/?api=1' +
       '&origin=' + enc(c.start.gmaps) +
       '&destination=' + enc(c.start.gmaps) +
       (res.stops.length ? '&waypoints=' + enc(res.stops.map(function(s){ return s.gmaps; }).join('|')) : '') +
-      '&travelmode=transit';
+      '&travelmode=walking';
+  }
+  function hasTransitLeg(res){
+    if(!res || !res.legs) return false;
+    for(var i=0;i<res.legs.length;i++){
+      var l = res.legs[i];
+      if(l && (l.mode !== 'walk' || (l.yen || 0) > 0)) return true;
+    }
+    return false;
   }
 
   /* ══════════════════════════════════════════════════════════════
@@ -688,16 +1213,18 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
   function renderHero(res){
     var el = $('hero');
     var c = res.city;
+    var isC = !!res.custom;
     if(!res.stops.length || res.itemsCount === 0){
       el.innerHTML =
-        '<div class="hero-top"><span class="hero-eyebrow"><i></i>1일 절약 영수증 · ' + c.ko + '</span>' +
+        '<div class="hero-top"><span class="hero-eyebrow"><i></i>' + (isC ? '맞춤 절약 영수증 · ' : '1일 절약 영수증 · ') + c.ko + '</span>' +
         '<img class="hero-stamp" src="assets/logo.png" alt="JP-SAVE" width="30" height="30"></div>' +
-        '<p class="hero-empty">관심 카테고리를 하나 이상 골라 주세요.<br>고른 카테고리의 가게만 하루 동선에 담깁니다.</p>';
+        '<p class="hero-empty">' + (isC ? '아직 담은 상품이 없어요.<br>아래 <b>+ 상품 직접 담기</b>에서 원하는 상품을 골라 주세요.' : '관심 카테고리를 하나 이상 골라 주세요.<br>고른 카테고리의 가게만 하루 동선에 담깁니다.') + '</p>';
       return;
     }
     var ratio = res.save / c.flight;
-    var pct = Math.round(ratio * 100);
-    var head = Math.round(res.save / 1000) * 1000;
+    var negSave = res.save < 0;
+    var pct = Math.max(0, Math.round(ratio * 100));
+    var head = Math.round(Math.abs(res.save) / 1000) * 1000;
     var bar = Math.max(0, Math.min(100, Math.round(ratio * 100)));
 
     // 교통비 캡션: 구간별 요금 묶음
@@ -716,14 +1243,14 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
 
     el.innerHTML =
       '<div class="hero-top">' +
-        '<span class="hero-eyebrow"><i></i>1일 절약 영수증 · ' + c.ko + '</span>' +
+        '<span class="hero-eyebrow"><i></i>' + (isC ? '맞춤 절약 영수증 · ' : '1일 절약 영수증 · ') + c.ko + '</span>' +
         '<img class="hero-stamp" src="assets/logo.png" alt="JP-SAVE" width="30" height="30">' +
       '</div>' +
-      '<div class="hero-amt"><span class="approx">약</span><span class="val">' + won(head) + '</span><span class="save">SAVE</span></div>' +
-      '<p class="hero-sub">한국 최저가 <b>' + won(res.krTotal) + '</b> 대비 · <b>' + res.itemsCount + '</b>개 아이템 · 100¥ = ₩' + FX.toFixed(2) + '</p>' +
+      '<div class="hero-amt"><span class="approx">약</span><span class="val">' + (negSave ? '−' : '') + won(head) + '</span><span class="save">' + (negSave ? '더 비쌈' : 'SAVE') + '</span></div>' +
+      '<p class="hero-sub">한국 최저가 <b>' + won(res.krTotal) + '</b> 대비 · <b>' + res.itemsCount + '</b>개 ' + (isC ? '품목 · ' + res.stops.length + '곳 매장' : '아이템 · 100¥ = ₩' + FX.toFixed(2)) + '</p>' +
       '<hr class="hero-cut">' +
       '<div class="rows">' +
-        '<div class="row"><div class="k">상품 합계<small>세금 포함 · ' + res.itemsCount + '개 아이템</small></div><div class="v">' + yen(res.goods) + '</div></div>' +
+        '<div class="row"><div class="k">상품 합계<small>세금 포함 · ' + res.itemsCount + '개 ' + (isC ? '품목' : '아이템') + '</small></div><div class="v">' + yen(res.goods) + '</div></div>' +
         '<div class="row ref"><div class="k">예상 면세 환급<small>매장별 세전 ¥5,000 이상 · 10/110 추정 · 환급 수수료 차감 가능</small></div><div class="v">−' + yen(Math.round(res.refund)) + '</div></div>' +
         '<div class="row"><div class="k">예상 왕복 교통비<small>' + esc(fareTxt) + '</small></div><div class="v">+' + yen(res.transitYen) + '</div></div>' +
         '<div class="row tot"><div class="k">한국 대비 최종 절약액</div><div class="v">' + won(res.save) + '</div></div>' +
@@ -743,6 +1270,11 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
     var t;
     if(l.mode === 'walk'){
       t = '<b>' + l.label + '</b> <i>' + l.detail + '</i>';
+    }else if(l.walkAlt != null){
+      /* 하이브리드 규칙(맞춤 동선): 🚇 마루노우치선 · ¥180 · 약 7분 / 도보 시 약 16분 */
+      var tot = (l.min || 0) + (l.walk || 0);
+      t = '<b>' + esc(l.short || l.label) + '</b> <i>· ' + (l.yen ? '¥' + fmt(l.yen) + ' · ' : '') + '약 ' + tot + '분</i>' +
+          '<small>' + esc(l.detail) + ' · 도보 시 약 ' + l.walkAlt + '분</small>';
     }else{
       t = '<b>' + esc(l.label) + '</b> <i>· ' + esc(l.detail) + ' · ' + l.min + '분' + (l.yen ? ' · ¥' + fmt(l.yen) : '') + '</i>' +
           (l.walk ? ' <span>+ 도보 ' + l.walk + '분</span>' : '');
@@ -802,8 +1334,8 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
     var warn = s.warn ? '<p class="warn"><i>!</i><span>' + esc(s.warn) + '</span></p>' : '';
     var tip = s.tip ? '<p class="tip">' + esc(s.tip) + '</p>' : '';
 
-    var mode = leg.mode === 'walk' ? 'walking' : 'transit';
-    var url = dirUrl(prevGmaps || res.city.start.gmaps, s.gmaps, mode);
+    /* 개별 카드 길찾기는 항상 transit — Google Maps에서 실시간 열차 출발 시간까지 확인 */
+    var url = dirUrl(prevGmaps || res.city.start.gmaps, s.gmaps, 'transit');
 
     return '<li class="tl-stop">' +
       '<span class="num">' + n + '</span>' +
@@ -822,6 +1354,7 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
   }
 
   function renderRoute(res){
+    if(res.custom){ renderRouteCustom(res); return; }
     var el = $('route');
     var c = res.city;
     var h =
@@ -854,14 +1387,114 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
   }
 
   /* ══════════════════════════════════════════════════════════════
+     v2 · 맞춤 동선 타임라인 (컴팩트 카드 + 같은 매장 품목 통합 배지)
+     ══════════════════════════════════════════════════════════════ */
+  function itemRowV2(it, refEligible){
+    if(it.yen == null){
+      return '<li class="it"><img src="' + it.th + '" alt="" width="22" height="22">' +
+        '<div class="it-m"><div class="it-n">' + esc(it.nm) + '</div></div></li>';
+    }
+    /* 매장이 면세 환급 대상(세전 ¥5,000 이상)이면 품목 몫도 세전 기준으로 — 영수증의 면세 환급과 맞춤 */
+    var netYen = (refEligible && it.taxFree) ? it.yen * 10 / 11 : it.yen;
+    var save = it.kr != null ? Math.round(it.kr - netYen * Y2K) : null;
+    var val = save == null ? '<span class="mut">시세</span>'
+      : (save >= 0 ? '<span>−' + won(save) + '</span>' : '<span class="neg">+₩' + fmt(-save) + ' 비쌈</span>');
+    return '<li class="it"><img src="' + it.th + '" alt="" width="22" height="22">' +
+      '<div class="it-m"><div class="it-n">' + esc(it.nm) + '</div></div>' +
+      '<div class="it-v"><b>' + yen(it.yen) + '</b>' + val + '</div></li>';
+  }
+
+  function stopHtmlV2(res, s, n, leg, prevGmaps){
+    var cat = CATS[s.cat];
+    var sc = stopCalcOf(res, s.id);
+    var merged = s.items.length >= 2;
+    var refEligible = !!(sc && sc.refund > 0);
+    var itemsHtml = s.items.map(function(it){ return itemRowV2(it, refEligible); }).join('');
+    var warn = s.warn ? '<p class="warn"><i>!</i><span>' + esc(s.warn) + '</span></p>' : '';
+    var tip = s.tip ? '<p class="tip">' + esc(s.tip) + '</p>' : '';
+    /* 개별 카드 길찾기는 항상 transit — Google Maps에서 실시간 열차 출발 시간까지 확인 */
+    var url = dirUrl(prevGmaps || res.city.start.gmaps, s.gmaps, 'transit');
+
+    var noRefundTxt = (s.cat === 'whisky') ? '면세 미확인 매장' : '면세 기준 미달';
+    var subline = '';
+    if(s.cat === 'mounjaro'){
+      subline = '<div class="subline"><span>자유진료(비과세)</span><span><b>면세 환급 대상 아님</b></span></div>';
+    }else if(sc && sc.count > 1){
+      subline = '<div class="subline"><span>' + sc.count + '종 합계 <b>' + yen(sc.yen) + '</b> · 한국 <b>' + won(sc.kr) + '</b></span>' +
+        '<span>' + (sc.refund > 0 ? '면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b>' : noRefundTxt + ' (세전 ' + yen(Math.round(sc.incl / 1.1)) + ')') + '</span></div>';
+    }else if(sc && sc.count === 1){
+      subline = '<div class="subline"><span>한국 최저 <b>' + won(sc.kr) + '</b></span>' +
+        '<span>' + (sc.refund > 0 ? '면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b> (세전 ' + yen(Math.round(sc.incl / 1.1)) + ')' : noRefundTxt) + '</span></div>';
+    }
+
+    var moreFacts = (s.facts && s.facts.length)
+      ? '<div class="facts">' + s.facts.map(function(f){ return '<div class="f"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</div>'
+      : '';
+    var itNote = s.items.filter(function(it){ return it.kr != null; }).map(function(it){
+      return esc(it.nm) + ' — 한국 최저 ' + won(it.kr) + (it.ratio ? ' · ' + esc(it.ratio) : '');
+    }).join('<br>');
+    var moreHtml = '<div class="v2-more" hidden>' + moreFacts +
+      (itNote ? '<p class="tip"><b>일본어 상호</b> ' + esc(s.nameJa) + '<br>' + itNote + '</p>' : '') + tip + '</div>';
+
+    return '<li class="tl-stop">' +
+      '<span class="num">' + n + '</span>' +
+      '<article class="card v2" data-stop="' + esc(s.id) + '">' +
+        '<div class="stop-top"><span class="stop-tags"><span class="cat-pill ' + s.cat + '">' + cat.ko + '</span>' +
+          (merged ? '<span class="merge-badge"><i>' + s.items.length + '</i>개 품목 통합</span>' : '') +
+          '</span><span class="stay">체류 ' + s.stay + '분</span></div>' +
+        '<h3 class="stop-name">' + esc(s.name) + '</h3>' +
+        '<p class="v2-facts">' + esc(s.factsLine || '') + '</p>' +
+        '<ul class="items">' + itemsHtml + '</ul>' +
+        subline + warn +
+        '<div class="stop-foot">' +
+          '<button type="button" class="go go-more" aria-expanded="false">상세 <span aria-hidden="true">▾</span></button>' +
+          (s.site ? '<a class="go go-site" href="' + esc(s.site) + '" target="_blank" rel="noopener">공식 <span aria-hidden="true">↗</span></a>' : '') +
+          '<a class="go" href="' + esc(url) + '" target="_blank" rel="noopener">구글 지도 길찾기 <span aria-hidden="true">→</span></a></div>' +
+        moreHtml +
+      '</article></li>';
+  }
+
+  function renderRouteCustom(res){
+    var el = $('route');
+    if(!res.stops.length){
+      el.innerHTML =
+        '<div class="sec-head"><div><p class="eyebrow"><i></i>MY ROUTE · AUTO</p><h2 id="routeH2">맞춤 동선</h2></div></div>' +
+        '<p class="empty-route">아직 담은 상품이 없어요.<br>위의 <b>+ 상품 직접 담기</b>에서 원하는 상품을 골라 주세요.</p>';
+      return;
+    }
+    var h =
+      '<div class="sec-head">' +
+        '<div><p class="eyebrow"><i></i>MY ROUTE · AUTO</p>' +
+        '<h2 id="routeH2">맞춤 동선 <em>' + res.stops.length + '곳</em></h2></div>' +
+        '<div class="meta"><b>총 ' + minsText(res.totalMin) + '</b>' + res.city.ko + ' · 맞춤 코스</div>' +
+      '</div>' +
+      '<p class="sec-sub">체류 ' + minsText(res.stayMin) + ' · 이동 ' + minsText(res.moveMin) + ' <i>·</i> 상품 <b>' + res.itemsCount + '개</b> → <b>' + res.stops.length + '곳</b> 매장 · 같은 매장 통합 · 가까운 순</p>';
+
+    var tl = '<ol class="tl">';
+    tl += '<li class="tl-node v2n"><span class="dot"></span><div class="v2n-tx"><span class="nd-t">출발</span><span class="nd-n">' + esc(res.city.start.name) + '</span><small>' + esc(res.city.start.sub) + '</small></div></li>';
+    var prevGmaps = null;
+    res.stops.forEach(function(s, i){
+      tl += legHtml(res.legs[i]);
+      tl += stopHtmlV2(res, s, i + 1, res.legs[i], prevGmaps);
+      prevGmaps = s.gmaps;
+    });
+    tl += legHtml(res.endLeg);
+    tl += '<li class="tl-node v2n end"><span class="dot"></span><div class="v2n-tx"><span class="nd-t">도착</span><span class="nd-n">' + esc(res.city.endLabel) + '</span><small>' + esc(res.city.endSub) + '</small></div></li>';
+    tl += '</ol>';
+    el.innerHTML = h + tl;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
      렌더: 공유 버튼 (영수증 저장 + 전체 동선 지도)
      ══════════════════════════════════════════════════════════════ */
   function renderActions(res){
     var el = $('actions');
     var url = wholeRouteUrl(res);
+    var tr = hasTransitLeg(res);
     el.innerHTML =
       '<button type="button" class="btn-save" id="openSheet">' + IC.receipt + '동선 영수증 이미지 저장</button>' +
-      '<a class="btn-map" href="' + esc(url) + '" target="_blank" rel="noopener">Google 지도로 전체 동선 열기 <span class="ar" aria-hidden="true">→</span></a>' +
+      '<a class="btn-map" href="' + esc(url) + '" target="_blank" rel="noopener">' + (res.custom ? '구글 지도로' : 'Google 지도로') + ' 전체 동선 열기 <span class="ar" aria-hidden="true">→</span></a>' +
+      (tr ? '<p class="note note-tr" id="actNote">※ 전체 핀 보기(도보 기준) · 긴 구간은 각 카드 버튼으로 열차 확인</p>' : '') +
       '<p class="note">무료 · 로그인 없음 · 지도는 Google Maps 앱에서 열려요</p>';
     $('openSheet').addEventListener('click', function(){ openSheet(); });
   }
@@ -873,8 +1506,9 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
     var el = $('breakdown');
     var rows = '';
     var groups = [];
+    var isC = !!res.custom;
 
-    CAT_ORDER.forEach(function(cat){
+    (isC ? V2_CATS : CAT_ORDER).forEach(function(cat){
       var scs = res.stopCalc.filter(function(sc){ return sc.stop.cat === cat; });
       if(!scs.length) return;
       var kr = 0, jp = 0, ref = 0, cnt = 0, names = [];
@@ -893,7 +1527,8 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
       }
       var netYen = g.jp - g.ref;
       var save = g.kr - netYen * Y2K;
-      var detail = esc(g.names.join(', ')) + ' · 일본 ' + yen(Math.round(g.jp)) + (g.ref > 0 ? ' → 면세 후 ' + yen(Math.round(netYen)) : ' (비과세)') + ' · 한국 최저 ' + won(g.kr);
+      var tail = g.ref > 0 ? (' → 면세 후 ' + yen(Math.round(netYen))) : (g.cat === 'mounjaro' ? ' (비과세)' : (g.cat === 'whisky' && isC ? ' (면세 미확인 매장)' : ' (면세 기준 미달)'));
+      var detail = esc(g.names.join(', ')) + ' · 일본 ' + yen(Math.round(g.jp)) + tail + ' · 한국 최저 ' + won(g.kr);
       rows += '<div class="brow"><div class="bk">' + ko + ' ' + g.cnt + '종<small>' + detail + '</small></div><div class="bv">' + won(Math.round(save)) + '</div></div>';
     });
 
@@ -910,6 +1545,10 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
         '<li>환율 100¥ = ₩' + FX.toFixed(2) + ' (2026-12-26 open.er-api 스냅샷)</li>' +
         '<li>면세는 2026-11-01부터 리펀드 방식 — 같은 날 같은 매장 세전 ¥5,000 이상, 출국 때 세관 확인 후 환급(결제액의 10/110 추정) · 환급 대행 수수료가 붙을 수 있음</li>' +
         '<li>마운자로(자유진료)는 소비세 비과세 — 면세 환급 대상이 아니에요 · 가격은 클리닉 공개가(세금 포함): 후쿠오카 모데나 클리닉 텐진 본원 1개월 ¥22,800×3(2026-12-24 가격표) / 도쿄실크클리닉 신주쿠원 ¥63,000(2026-12-21 확인)</li>' +
+        (isC ? '<li>맞춤 동선: 담은 상품을 매장별로 묶고(같은 매장 1곳) 출발역에서 가까운 순으로 정렬 · 도보 시간은 Google Maps 2026-12-27 조회값</li>' : '') +
+        (isC ? '<li>하이브리드 교통 규칙: 도보 12분 이하 구간은 도보(¥0) · 도보 12분 초과 또는 다른 역 이동 구간은 지하철을 추천하고 실제 요금(도쿄 메트로 마루노우치선 ¥180 · 후쿠오카 지하철 공항선 ¥210)을 영수증 교통비에 합산</li>' : '') +
+        (isC ? '<li>쇼핑' + (state.city === 'fukuoka' ? '' : '·명품') + '은 매장 합계 세전 ¥5,000 이상일 때만 면세 환급(10/110 추정) · ' + (state.city === 'fukuoka' ? '위스키(빅카메라 텐진 2호관)는 면세 O · ' : '위스키(리카마운틴)는 면세 미확인 매장이라 환급 0 · ') + '마운자로(자유진료)는 비과세</li>' : '') +
+        (isC ? '<li>이치란 라멘은 한국(쿠팡 ₩16,740)이 더 싸요 — 쇼핑 합계에 −₩2,232 반영 · 로이히츠보코는 돈키호테 현장가 ¥649(2026-11-29)보다 보수적인 전국 평균 ¥906으로 계산</li>' : '') +
         '<li>항공권·숙소·식비는 제외 · 항공권 값(' + esc(res.city.flightLabel.replace(' 기준','')) + ')은 가정한 기준가</li>' +
         '<li>도보 시간은 매장 공식·지도 기준, 표시가 없는 일부 구간은 주소 거리로 추정한 ‘약’ 값</li>' +
         '<li>가격·재고·환율은 매일 달라질 수 있어요 · 금액은 원·엔 단위 반올림</li>' +
@@ -951,18 +1590,187 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
   }
 
   /* ══════════════════════════════════════════════════════════════
+     v2 · 상품 직접 담기 픽커 (하단 시트)
+     ══════════════════════════════════════════════════════════════ */
+  function pickedProducts(){
+    return state.picked.map(pickerItem).filter(function(p){ return p && p.yen != null; });
+  }
+  function storeCountOf(prods){
+    var m = {}; prods.forEach(function(p){ m[p.store] = 1; });
+    return Object.keys(m).length;
+  }
+  function pkSaveOf(p){ return p.yen == null ? null : p.kr - p.yen * Y2K; }
+  function pkBadge(p){
+    if(p.yen == null) return '<span class="pk-badge mut">시세만</span>';
+    if(p.cat === 'luxury' && p.pct != null) return '<span class="pk-badge">SAVE ' + Math.round(p.pct) + '%</span>';
+    var save = pkSaveOf(p);
+    if(save < 0) return '<span class="pk-badge neg">KR이 더 쌈</span>';
+    return '<span class="pk-badge">SAVE ' + Math.round(save / p.kr * 100) + '%</span>';
+  }
+  function pkRowHtml(p){
+    var on = state.picked.indexOf(p.id) >= 0;
+    var shorts = V2_STORE_SHORT[state.city] || V2_STORE_SHORT.tokyo;
+    var st = CATS[p.cat].ko + ' · ' + (shorts[p.store] || '') + (p.code ? ' · ' + p.code : '');
+    var pr;
+    if(p.yen == null){
+      pr = '<div class="pk-pr">' + esc(p.ref || '') + '</div>';
+    }else if(p.cat === 'luxury'){
+      pr = '<div class="pk-pr">KR ' + won(p.kr) + '<span class="vs">vs</span>JP <span class="jp">' + yen(p.yen) + '</span><span class="tf">면세 ' + yen(p.tf) + '</span></div>';
+    }else{
+      pr = '<div class="pk-pr">KR ' + won(p.kr) + '<span class="vs">vs</span>JP <span class="jp">' + yen(p.yen) + '</span></div>';
+    }
+    var btn = p.yen == null
+      ? '<button type="button" class="pk-add" disabled aria-disabled="true">제외</button>'
+      : '<button type="button" class="pk-add' + (on ? ' on' : '') + '" data-id="' + p.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '✓ 담김' : '＋ 담기') + '</button>';
+    return '<div class="pk-row" data-row="' + p.id + '">' +
+      '<img class="pk-th" src="' + p.th + '" alt="" width="46" height="46">' +
+      '<div class="pk-m">' +
+        '<div class="pk-n">' + esc(p.nm) + '</div>' +
+        '<div class="pk-sub2"><span class="pk-st">' + esc(st) + '</span>' + pkBadge(p) + '</div>' +
+        pr +
+      '</div>' + btn + '</div>';
+  }
+  function renderPickerList(){
+    var list = $('pkList');
+    if(!list) return;
+    var q = (state.q || '').trim().toLowerCase();
+    var cat = state.pill || 'all';
+    var arr = pickerList().filter(function(p){
+      if(cat !== 'all' && p.cat !== cat) return false;
+      if(q){
+        var hay = (p.nm + ' ' + (p.code || '') + ' ' + (p.brand || '') + ' ' + CATS[p.cat].ko + ' ' + (V2_STORE_SHORT[state.city] ? (V2_STORE_SHORT[state.city][p.store] || '') : '')).toLowerCase();
+        if(hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    var html = '';
+    var emptyMsg = (cat === 'luxury' && state.city === 'fukuoka')
+      ? '후쿠오카는 명품 매장 데이터가 아직 없어요.<br>도쿄를 선택하면 이세탄 신주쿠점 4종을 담을 수 있어요.'
+      : '검색 결과가 없어요.<br>다른 상품명·브랜드로 찾아보세요.';
+    if(cat === 'all' && !q){
+      var pkd = arr.filter(function(p){ return state.picked.indexOf(p.id) >= 0 && p.yen != null; });
+      var rest = arr.filter(function(p){ return pkd.indexOf(p) < 0; });
+      if(pkd.length) html += '<div class="pk-sec">담긴 상품 <span>' + pkd.length + '</span></div>' + pkd.map(pkRowHtml).join('');
+      if(rest.length) html += '<div class="pk-sec">더 담을 수 있어요 <span>' + rest.length + '</span></div>' + rest.map(pkRowHtml).join('');
+    }else{
+      html = arr.length ? arr.map(pkRowHtml).join('') : '<p class="pk-empty">' + emptyMsg + '</p>';
+    }
+    list.innerHTML = html;
+    var pickedP = pickedProducts();
+    var n = pickedP.length, ns = storeCountOf(pickedP);
+    var cn = CITIES[state.city] ? CITIES[state.city].ko : '';
+    var eb = document.querySelector('.pk-head .pk-eb');
+    if(eb) eb.textContent = 'MY BASKET' + (cn ? ' · ' + cn : '');
+    $('pkCount').innerHTML = '<b><em>' + n + '개</em> 담김</b><small>' +
+      (n ? (ns + '곳 매장 · 같은 매장 ' + (n - ns) + '개 통합') : '상품을 담으면 매장별로 자동 묶여요') + '</small>';
+    $('pkSub').innerHTML = n
+      ? ('담은 상품은 매장별로 묶여 하루 동선이 돼요 · <b>' + n + '개 품목 → ' + ns + '곳 매장</b>')
+      : '담은 상품은 매장별로 묶여 하루 동선이 돼요';
+    $('pkGo').disabled = n === 0;
+  }
+  function buildPickerPills(){
+    var el = $('pkPills');
+    if(!el) return;
+    el.innerHTML = PK_CATS.map(function(c){
+      return '<button type="button" class="pk-pill' + (c.id === state.pill ? ' on' : '') + '" data-cat="' + c.id + '" aria-pressed="' + (c.id === state.pill ? 'true' : 'false') + '">' + c.ko + '</button>';
+    }).join('');
+  }
+  function syncPickerPills(){
+    Array.prototype.forEach.call(document.querySelectorAll('#pkPills .pk-pill'), function(b){
+      var on = b.getAttribute('data-cat') === state.pill;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function openPicker(){
+    $('pickSheet').hidden = false;
+    syncPickerPills();
+    renderPickerList();
+  }
+  function closePicker(){ $('pickSheet').hidden = true; }
+
+  function renderBasket(){
+    var b = $('basket');
+    if(!b) return;
+    var picked = pickedProducts();
+    var ns = storeCountOf(picked);
+    b.innerHTML =
+      '<div class="basket-top"><b>내가 담은 상품 <em>' + picked.length + '개</em> · <em>' + ns + '곳</em> 매장 · ' + esc(CITIES[state.city] ? CITIES[state.city].ko : '') + '</b>' +
+        '<div class="bk-btns"><button type="button" id="editPick">상품 수정</button><button type="button" class="bk-off" id="exitCustom">해제</button></div></div>' +
+      '<div class="basket-thumbs">' + picked.map(function(p){ return '<img src="' + p.th + '" alt="' + esc(p.nm) + '" width="36" height="36">'; }).join('') + '</div>';
+    $('editPick').addEventListener('click', openPicker);
+    $('exitCustom').addEventListener('click', function(){
+      state.mode = 'category'; state.picked = [];
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  function buildCustom(){
+    if(!pickedProducts().length) return;
+    state.mode = 'custom';
+    closePicker();
+    render();
+    /* 시트가 사르르 닫히고 → 맞춤 동선으로 스크롤 (미니 영수증이 상단에 붙어 영수증 요약을 유지) */
+    setTimeout(function(){
+      var r = $('route');
+      if(!r) return;
+      var y = r.getBoundingClientRect().top + window.pageYOffset - 101;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }, 80);
+  }
+
+  function renderMiniRc(res){
+    var el = $('miniRc');
+    if(!el) return;
+    if(!res || !res.stops.length){ el.hidden = true; el.classList.remove('show'); return; }
+    el.hidden = false;
+    var negSave = res.save < 0;
+    var head = Math.round(Math.abs(res.save) / 1000) * 1000;
+    el.innerHTML =
+      '<div class="mr-top"><span class="mr-t">맞춤 절약 영수증 · ' + esc(res.city.ko) + ' · ' + res.itemsCount + '품목 → ' + res.stops.length + '곳</span>' +
+        '<span class="mr-amt"><em>약</em>' + (negSave ? '−' : '') + won(head) + '<span>' + (negSave ? '더 비쌈' : 'SAVE') + '</span></span></div>' +
+      '<p class="mr-sub">상품 ' + yen(res.goods) + ' · 면세 −' + yen(Math.round(res.refund)) + ' · 교통 +' + yen(res.transitYen) + ' → 최종 ' + won(res.save) + '</p>';
+  }
+  /* 영수증 카드가 화면 밖으로 올라갔을 때만 미니 영수증을 보여준다 */
+  var miniRaf = 0;
+  function syncMiniRc(){
+    var el = $('miniRc'); if(!el) return;
+    var hero = $('hero');
+    var show = !el.hidden && hero && hero.getBoundingClientRect().bottom < 104;
+    el.classList.toggle('show', !!show);
+  }
+  window.addEventListener('scroll', function(){
+    if(miniRaf) return;
+    miniRaf = requestAnimationFrame(function(){ miniRaf = 0; syncMiniRc(); });
+  }, { passive:true });
+
+  /* ══════════════════════════════════════════════════════════════
      전체 렌더
      ══════════════════════════════════════════════════════════════ */
   var lastRes = null;
   function render(){
     syncPickers();
-    var res = compute();
+    var custom = state.mode === 'custom';
+    var res = custom ? computeCustom() : compute();
     lastRes = res;
+    document.body.classList.toggle('is-custom', custom);
+    var showCta = custom && res.stops.length > 0;
+    document.body.classList.toggle('has-cta', showCta);
+    $('pickOr').hidden = custom;
+    $('openPicker').hidden = custom;
+    $('basket').hidden = !custom;
+    $('ctaBar').hidden = !showCta;
+    if(custom){ renderBasket(); renderMiniRc(res); } else { renderMiniRc(null); }
     renderHero(res);
     renderRoute(res);
     renderActions(res);
     renderBreakdown(res);
     renderPartner(res);
+    if(showCta) $('ctaMap').href = wholeRouteUrl(res);
+    var ctaNote = $('ctaNote');
+    if(ctaNote) ctaNote.hidden = !(showCta && hasTransitLeg(res));
+    syncMiniRc();
   }
 
   /* ══════════════════════════════════════════════════════════════
@@ -1032,7 +1840,7 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
     x.fillStyle = INK; x.font = '900 36px ' + KOF;
     x.fillText('하루 동선 절약 영수증', pad, y + 8);
     x.fillStyle = MUTED; x.font = '600 17px ' + KOF;
-    x.fillText(res.city.ko + ' · ' + res.city.course + ' · ' + TODAY + ' · 100¥ = ₩' + FX.toFixed(2), pad, y + 38);
+    x.fillText(res.city.ko + ' · ' + (res.custom ? '맞춤 코스' : res.city.course) + ' · ' + TODAY + ' · 100¥ = ₩' + FX.toFixed(2), pad, y + 38);
 
     y += 66;
     x.setLineDash([7, 6]); x.strokeStyle = 'rgba(138,100,22,.45)'; x.lineWidth = 1.5;
@@ -1042,9 +1850,10 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
     y += 66;
     x.fillStyle = GOLD; x.font = '800 22px ' + KOF; x.fillText('약', pad, y - 4);
     var head = Math.round(res.save / 1000) * 1000;
+    var saveLbl = res.save < 0 ? '비쌈' : 'SAVE';
     x.fillStyle = INK; x.font = '800 64px ' + NUMF; x.fillText(won(head), pad + 28, y);
     var aw = x.measureText(won(head)).width;
-    x.fillStyle = GOLDHI; x.font = '800 34px ' + NUMF; x.fillText('SAVE', pad + 28 + aw + 14, y);
+    x.fillStyle = GOLDHI; x.font = '800 34px ' + NUMF; x.fillText(saveLbl, pad + 28 + aw + 14, y);
 
     y += 30;
     x.fillStyle = MUTED; x.font = '600 17px ' + KOF;
@@ -1145,12 +1954,47 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
       document.body.appendChild(a); a.click(); a.remove();
       toast('영수증 이미지를 저장했어요');
     });
+
+    /* v2 · 상품 직접 담기 */
+    $('openPicker').addEventListener('click', openPicker);
+    $('pkClose').addEventListener('click', closePicker);
+    $('pkBack').addEventListener('click', closePicker);
+    $('pkPills').addEventListener('click', function(e){
+      var b = e.target.closest('button.pk-pill'); if(!b) return;
+      state.pill = b.getAttribute('data-cat');
+      syncPickerPills(); renderPickerList();
+    });
+    $('pkQ').addEventListener('input', function(){ state.q = this.value; renderPickerList(); });
+    $('pkList').addEventListener('click', function(e){
+      var b = e.target.closest('button.pk-add[data-id]'); if(!b || b.disabled) return;
+      var id = b.getAttribute('data-id');
+      var i = state.picked.indexOf(id);
+      if(i >= 0) state.picked.splice(i, 1); else state.picked.push(id);
+      renderPickerList();
+    });
+    $('pkGo').addEventListener('click', buildCustom);
+    $('ctaReceipt').addEventListener('click', function(){ if(lastRes) openSheet(); });
+    $('miniRc').addEventListener('click', function(){
+      var h = $('hero'); if(!h) return;
+      var y = h.getBoundingClientRect().top + window.pageYOffset - 58;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    });
+    $('route').addEventListener('click', function(e){
+      var b = e.target.closest('button.go-more'); if(!b) return;
+      var card = b.closest('.card.v2'); if(!card) return;
+      var more = card.querySelector('.v2-more'); if(!more) return;
+      var open = more.hidden;
+      more.hidden = !open;
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.innerHTML = open ? '상세 <span aria-hidden="true">▴</span>' : '상세 <span aria-hidden="true">▾</span>';
+    });
   }
 
   /* ══════════════════════════════════════════════════════════════
      시작
      ══════════════════════════════════════════════════════════════ */
   buildPickers();
+  buildPickerPills();
   bind();
   render();
 
@@ -1161,7 +2005,12 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
     setCats: function(list){ state.cats = CAT_ORDER.filter(function(k){ return list.indexOf(k) >= 0; }); render(); },
     openSheet: openSheet,
     closeSheet: closeSheet,
-    compute: compute
+    compute: compute,
+    computeCustom: computeCustom,
+    openPicker: openPicker,
+    closePicker: closePicker,
+    buildCustom: buildCustom,
+    setPicked: function(list){ state.picked = list.slice(); render(); if(!$('pickSheet').hidden) renderPickerList(); }
   };
 
   // 웹폰트가 늦게 와도 레이아웃이 흔들리지 않도록, 로드 완료 시 캔버스 미리보기는 열 때마다 다시 그림
