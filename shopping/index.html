@@ -2014,10 +2014,10 @@
      t:'일본판 청통, 한국보다 절반 가격', tEn:'The Japanese blue tin — half the price',
      where:[['🥇','라쿠텐 526엔','Rakuten ¥526'],['🥈','드럭세임스 599엔','Drug Seims ¥599'],['🥉','마츠키요 657엔','Matsukiyo ¥657']],
      note:'온라인 최저 526엔, 요도바시 594엔. 쿠팡 10,000원', noteEn:'Online from ¥526, Yodobashi ¥594; Coupang ₩10,000'},
-    {id:'ichiran', cat:'food', ko:'이치란 라멘 박다 세면 스트레이트 5식', en:'Ichiran Hakata thin noodles, 5 servings', ja:'一蘭ラーメン 博多細麺ストレート 5食入', size:'5식', jp:2300, kr:16740,
+    {id:'ichiran', cat:'food', ko:'이치란 라멘 박다 세면 스트레이트 5식', en:'Ichiran Hakata thin noodles, 5 servings', ja:'一蘭ラーメン 博多細麺ストレート 5食入', size:'5식', jp:2300, kr:20440, tfYen:2129,
      t:'이치란 매장 기념품 라멘 5식', tEn:'Ichiran take-home ramen, 5 servings',
-     where:[['🥇','이치란 직영점·공식 2,300엔','Ichiran shops / official ¥2,300'],['🥈','돈키호테 일부 매장','Some Don Quijote stores'],['🥉','한국은 쿠팡이 더 쌈 16,740원','In Korea Coupang is cheaper (₩16,740)']],
-     note:'정가 2,300엔(세금 포함). 국내 쿠팡 16,740원 — 일본이 더 비쌀 수 있음', noteEn:'List ¥2,300 (tax included); Coupang Korea ₩16,740 — Japan can be the dearer side'},
+     where:[['🥇','이치란 직영점·공식 2,300엔','Ichiran shops / official ¥2,300'],['🥈','돈키호테 일부 매장','Some Don Quijote stores'],['🥉','쿠팡 평소 20,440원 (핫딜 시 16,740원대)','Coupang regular ₩20,440 (hot deals ~₩16,740)']],
+     note:'정가 2,300엔(세포함 · 식품 8% 면세 시 2,129엔). 쿠팡 평소 20,440원 — 평소엔 일본이 약 2,900원 싸고, 핫딜 땐 한국이 더 쌀 수 있음', noteEn:'List ¥2,300 (tax incl., 8% food tax-free ¥2,129). Coupang regular ₩20,440 — Japan is slightly cheaper day-to-day; hot deals in Korea can beat it.'},
     {id:'royce', cat:'food', ko:'로이즈 생초콜릿 오레 20입', en:"Royce' Nama Chocolate Ore 20 pcs", ja:'ロイズ 生チョコレート[オーレ] 20粒', size:'20입', jp:1215, kr:20440,
      t:'홋카이도 생크림 생초콜릿 20입', tEn:'Hokkaido cream nama chocolate, 20 pcs',
      where:[['🥇','로이즈 공식 1,215엔','Royce official ¥1,215'],['🥈','돈키호테 냉장 진열 매장','Don Quijote chilled shelves'],['🥉','백화점·공항 기념품점','Department stores / airport shops']],
@@ -2447,7 +2447,8 @@
     if (cur === 'KRW') return '₩' + fmt(krwFromYen(yen));
     return '$' + fmt(yen / rate.JPY, 2);
   }
-  function taxFreeYen(yen) { return Math.round(yen / 1.1); }
+  /* 식품 경감세율(8%) 품목처럼 면세가를 아는 품목은 tfYen을 우선 사용 · 기본은 소비세 10% 기준 10/110 */
+  function taxFreeYen(yen, it) { return (it && it.tfYen) ? it.tfYen : Math.round(yen / 1.1); }
   /* 카드 문장에 박힌 금액(¥·엔·₩·원)도 선택한 통화로 바꾼다.
      면세 기준(¥5,000)처럼 법령상 정해진 금액은 그 문장을 건드리지 않는다. */
   var RE_PRICE = /([¥₩])\s?(\d{1,3}(?:,\d{3})*|\d+)(?:\s?([~–—-])\s?(\d{1,3}(?:,\d{3})*|\d+))?|(\d{1,3}(?:,\d{3})*|\d+)(?:\s?([~–—-])\s?(\d{1,3}(?:,\d{3})*|\d+))?\s?(엔|원)(?!대)/g;
@@ -2468,7 +2469,7 @@
       .replace(/식$/, ' servings').replace(/입$/, ' pcs').replace(/개$/, ' pcs').replace(/^\s+/, '');
   }
   function savePct(it) {
-    var tf = taxFreeYen(it.jp) / rate.JPY * rate.KRW;
+    var tf = taxFreeYen(it.jp, it) / rate.JPY * rate.KRW;
     if (!it.kr) return -1e9;
     return (it.kr - tf) / it.kr * 100;
   }
@@ -2553,7 +2554,7 @@
     var cardsHtml = rows.map(function (it, i) {
       var rank = i + 1;
       var rankCls = 'irank' + (rank <= 3 ? ' r' + rank : '');
-      var tf = taxFreeYen(it.jp);
+      var tf = taxFreeYen(it.jp, it);
       var diff = it.kr - krwFromYen(tf);
       var pct = Math.round(Math.abs(diff) / it.kr * 100);
       var cls = diff > 0 ? (pct >= 8 ? 'save' : 'mid') : (pct < 8 ? 'mid' : 'loss');
@@ -3481,7 +3482,7 @@
       cart.forEach(function (c) {
         var it = null;
         for (var k = 0; k < ITEMS.length; k++) if (ITEMS[k].id === c.id) it = ITEMS[k];
-        if (it) out.push({ nm: lang === 'ko' ? it.ko : it.en, qty: c.qty, kr: it.kr, jp: krwFromYen(taxFreeYen(it.jp)), hasKr: true });
+        if (it) out.push({ nm: lang === 'ko' ? it.ko : it.en, qty: c.qty, kr: it.kr, jp: krwFromYen(taxFreeYen(it.jp, it)), hasKr: true });
         else if (c.kind === 'df') out.push({ nm: cartItemName(c), qty: c.qty, kr: 0, jp: krwFromYen(c.yen), hasKr: false });
         else out.push({ nm: (c.name && String(c.name).trim()) || t('rcManual'), qty: c.qty, kr: 0, jp: krwFromYen(taxFreeYen(c.yen)), hasKr: false });
       });
@@ -3494,7 +3495,7 @@
   function rcSampleItems() {
     var out = [];
     ITEMS.slice(0, 3).forEach(function (it) {
-      out.push({ nm: lang === 'ko' ? it.ko : it.en, qty: 1, kr: it.kr, jp: krwFromYen(taxFreeYen(it.jp)), hasKr: true });
+      out.push({ nm: lang === 'ko' ? it.ko : it.en, qty: 1, kr: it.kr, jp: krwFromYen(taxFreeYen(it.jp, it)), hasKr: true });
     });
     return out;
   }

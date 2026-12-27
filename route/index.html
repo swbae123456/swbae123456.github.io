@@ -1023,7 +1023,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
      · 마운자로 공개가 2026-12-27 · KR 비교: 5mg 3개월 = 3개월 112만~127만 중 낮은 값, 그 외 용량/기간 = 닥터나우 2026-11-12 약국 최저가(4펜) 기준 */
   var PICKER_TOKYO = [
     /* ── 쇼핑 16 · 돈키호테 신주쿠 가부키초점 (shopping/index.html ITEMS) ── */
-    { id:'ichiran', cat:'shopping', store:'donki_shinjuku', nm:'이치란 라멘 박다 세면 스트레이트 5식', th:'assets/ichiran.webp', yen:2300, kr:16740, taxFree:true },
+    { id:'ichiran', cat:'shopping', store:'donki_shinjuku', nm:'이치란 라멘 박다 세면 스트레이트 5식', th:'assets/ichiran.webp', yen:2300, kr:20440, taxFree:true, tfYen:2129 },
     { id:'roihi', cat:'shopping', store:'donki_shinjuku', nm:'로이히츠보코 동전파스 156매', th:'assets/roihi.webp', yen:906, kr:12000, taxFree:true },
     { id:'orihiro', cat:'shopping', store:'donki_shinjuku', nm:'오리히로 푸룬토 곤약젤리 12개입', th:'assets/orihiro.webp', yen:228, kr:14980, taxFree:true },
     { id:'royce', cat:'shopping', store:'donki_shinjuku', nm:'로이즈 생초콜릿 오레 20입', th:'assets/royce.webp', yen:1215, kr:20440, taxFree:true },
@@ -1122,7 +1122,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
      · 위스키 4종 = 빅카메라 텐진 2호관 확인분(가쿠빈·아오·요이치 + 히비키 하모니) · 마운자로 = 모데나 클리닉 텐진 본원 공식가 2026-12-27 */
   var PICKER_FUKUOKA = [
     /* ── 쇼핑 16 · 돈키호테 텐진 본점 (shopping/index.html ITEMS) ── */
-    { id:'ichiran', cat:'shopping', store:'donki_tenjin', nm:'이치란 라멘 박다 세면 스트레이트 5식', th:'assets/ichiran.webp', yen:2300, kr:16740, taxFree:true },
+    { id:'ichiran', cat:'shopping', store:'donki_tenjin', nm:'이치란 라멘 박다 세면 스트레이트 5식', th:'assets/ichiran.webp', yen:2300, kr:20440, taxFree:true, tfYen:2129 },
     { id:'roihi', cat:'shopping', store:'donki_tenjin', nm:'로이히츠보코 동전파스 156매', th:'assets/roihi.webp', yen:906, kr:12000, taxFree:true },
     { id:'orihiro', cat:'shopping', store:'donki_tenjin', nm:'오리히로 푸룬토 곤약젤리 12개입', th:'assets/orihiro.webp', yen:228, kr:14980, taxFree:true },
     { id:'royce', cat:'shopping', store:'donki_tenjin', nm:'로이즈 생초콜릿 오레 20입', th:'assets/royce.webp', yen:1215, kr:20440, taxFree:true },
@@ -1213,12 +1213,25 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     var items = prods.map(function(p){
       var jpK = p.yen * Y2K;
       var ratio = p.cat === 'luxury' ? (Math.round(p.pct) + '% SAVE') : (p.kr >= jpK ? (p.kr / jpK).toFixed(1) + '배' : '한국이 더 쌈');
-      return { nm:p.nm, th:p.th, yen:p.yen, kr:p.kr, taxFree:!!p.taxFree, ratio:ratio, krNote:p.krNote || null };
+      return { id:p.id, nm:p.nm, th:p.th, yen:p.yen, kr:p.kr, taxFree:!!p.taxFree, tfYen:p.tfYen || null, ratio:ratio, krNote:p.krNote || null };
     });
     return { id:st.id, cat:st.cat, name:st.name, nameJa:st.nameJa, gmaps:st.gmaps, site:st.site,
       exit:st.exit, exitSub:st.exitSub, floor:st.floor, landmark:st.landmark, hours:st.hours,
       stay:st.stay, stationWalk:0, items:items, warn:st.warn || null, tip:st.tip || null,
       factsLine:st.factsLine, facts:st.facts, merged:prods.length };
+  }
+
+  /* 매장별 면세 환급 계산 — 기본 소비세 10%(10/110), 식품 경감세율 8%처럼 면세가(tfYen)를 아는 품목은 그 값으로 계산 */
+  function stopTaxCalc(items){
+    var incl = 0, pre = 0, tax = 0;
+    items.forEach(function(it){
+      if(it.yen == null || !it.taxFree) return;
+      incl += it.yen;
+      if(it.tfYen){ pre += it.tfYen; tax += it.yen - it.tfYen; }
+      else { pre += it.yen / 1.1; tax += it.yen * 10 / 110; }
+    });
+    var refund = pre >= 5000 - 1e-9 ? Math.round(tax) : 0;
+    return { incl: incl, pre: pre, refund: refund };
   }
 
   function computeCustom(){
@@ -1256,17 +1269,15 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
 
     var goods = 0, refund = 0, krTotal = 0, itemsCount = 0, stopCalc = [];
     ordered.forEach(function(s){
-      var incl = 0, kr = 0, cnt = 0, sGoods = 0;
+      var tax = stopTaxCalc(s.items), kr = 0, cnt = 0, sGoods = 0;
       s.items.forEach(function(it){
         if(it.yen == null) return;
         sGoods += it.yen; goods += it.yen; cnt++; itemsCount++;
         if(it.kr != null) kr += it.kr;
-        if(it.taxFree) incl += it.yen;
       });
-      var sRefund = 0;
-      if(incl > 0 && incl / 1.1 >= 5000 - 1e-9) sRefund = Math.round(incl * 10 / 110);
+      var sRefund = tax.refund;
       refund += sRefund; krTotal += kr;
-      stopCalc.push({ stop:s, incl:incl, refund:sRefund, kr:kr, yen:sGoods, count:cnt });
+      stopCalc.push({ stop:s, incl:tax.incl, pre:tax.pre, refund:sRefund, kr:kr, yen:sGoods, count:cnt });
     });
 
     var transitYen = 0;
@@ -1501,17 +1512,15 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     var goods = 0, refund = 0, krTotal = 0, itemsCount = 0;
     var stopCalc = [];                   // stop 별 소계(면세 환급 포함)
     stops.forEach(function(s){
-      var incl = 0, kr = 0, cnt = 0, sGoods = 0;
+      var tax = stopTaxCalc(s.items), kr = 0, cnt = 0, sGoods = 0;
       s.items.forEach(function(it){
         if(it.yen == null) return;
         sGoods += it.yen; goods += it.yen; cnt++; itemsCount++;
         if(it.kr != null) kr += it.kr;
-        if(it.taxFree) incl += it.yen;
       });
-      var sRefund = 0;
-      if(incl > 0 && incl / 1.1 >= 5000 - 1e-9) sRefund = Math.round(incl * 10 / 110);
+      var sRefund = tax.refund;
       refund += sRefund; krTotal += kr;
-      stopCalc.push({ stop:s, incl:incl, refund:sRefund, kr:kr, yen:sGoods, count:cnt });
+      stopCalc.push({ stop:s, incl:tax.incl, pre:tax.pre, refund:sRefund, kr:kr, yen:sGoods, count:cnt });
     });
 
     var transitYen = 0;
@@ -1741,10 +1750,10 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
       subline = '<div class="subline"><span>시세 확인용</span><span><b>절약액 미포함</b></span></div>';
     }else if(sc && sc.count > 1){
       subline = '<div class="subline"><span>' + sc.count + '종 합계 <b>' + yen(sc.yen) + '</b> · 한국 최저 <b>' + won(sc.kr) + '</b></span>' +
-        '<span>면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b> (세전 ' + yen(Math.round(sc.incl / 1.1)) + ')</span></div>';
+        '<span>면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b> (세전 ' + yen(Math.round(sc.pre)) + ')</span></div>';
     }else if(sc && sc.count === 1){
       subline = '<div class="subline"><span>한국 최저 <b>' + won(sc.kr) + '</b></span>' +
-        '<span>' + (sc.refund > 0 ? '면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b> (세전 ' + yen(Math.round(sc.incl / 1.1)) + ')' : '면세 기준 미달') + '</span></div>';
+        '<span>' + (sc.refund > 0 ? '면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b> (세전 ' + yen(Math.round(sc.pre)) + ')' : '면세 기준 미달') + '</span></div>';
     }
 
     var warn = s.warn ? '<p class="warn"><i>!</i><span>' + esc(s.warn) + '</span></p>' : '';
@@ -1811,7 +1820,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
         '<div class="it-m"><div class="it-n">' + esc(it.nm) + '</div></div></li>';
     }
     /* 매장이 면세 환급 대상(세전 ¥5,000 이상)이면 품목 몫도 세전 기준으로 — 영수증의 면세 환급과 맞춤 */
-    var netYen = (refEligible && it.taxFree) ? it.yen * 10 / 11 : it.yen;
+    var netYen = (refEligible && it.taxFree) ? (it.tfYen || it.yen * 10 / 11) : it.yen;
     var save = it.kr != null ? Math.round(it.kr - netYen * Y2K) : null;
     var val = save == null ? '<span class="mut">시세</span>'
       : (save >= 0 ? '<span>−' + won(save) + '</span>' : '<span class="neg">+₩' + fmt(-save) + ' 비쌈</span>');
@@ -1837,10 +1846,10 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
       subline = '<div class="subline"><span>자유진료(비과세)</span><span><b>면세 환급 대상 아님</b></span></div>';
     }else if(sc && sc.count > 1){
       subline = '<div class="subline"><span>' + sc.count + '종 합계 <b>' + yen(sc.yen) + '</b> · 한국 <b>' + won(sc.kr) + '</b></span>' +
-        '<span>' + (sc.refund > 0 ? '면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b>' : noRefundTxt + ' (세전 ' + yen(Math.round(sc.incl / 1.1)) + ')') + '</span></div>';
+        '<span>' + (sc.refund > 0 ? '면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b>' : noRefundTxt + ' (세전 ' + yen(Math.round(sc.pre)) + ')') + '</span></div>';
     }else if(sc && sc.count === 1){
       subline = '<div class="subline"><span>한국 최저 <b>' + won(sc.kr) + '</b></span>' +
-        '<span>' + (sc.refund > 0 ? '면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b> (세전 ' + yen(Math.round(sc.incl / 1.1)) + ')' : noRefundTxt) + '</span></div>';
+        '<span>' + (sc.refund > 0 ? '면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b> (세전 ' + yen(Math.round(sc.pre)) + ')' : noRefundTxt) + '</span></div>';
     }
 
     var moreFacts = (s.facts && s.facts.length)
@@ -1991,7 +2000,9 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
         (isC ? '<li>쇼핑' + (state.city === 'fukuoka' ? '' : '·명품') + '은 매장 합계 세전 ¥5,000 이상일 때만 면세 환급(10/110 추정) · ' + (state.city === 'fukuoka' ? '위스키(빅카메라 텐진 2호관)는 면세 O · ' : '위스키는 빅카메라 신주쿠서구점만 면세 O, 리카마운틴 신주쿠 가부키초는 면세 미확인 매장이라 환급 0 · ') + '마운자로(자유진료)는 비과세</li>' : '') +
         (isC && state.city === 'tokyo' ? '<li>명품 36종은 이세탄 신주쿠점(본관 5F 시계·4F 주얼리·남성관 B1F/6F · 이세탄 공식 브랜드 안내 2026-12-27) 34종 + 몬벨 신주쿠 남구점(몽벨 공식 매장 페이지 2026-12-27) 2종 · 이세탄 5% 쿠폰 제외 브랜드(까르띠에·티파니·롤렉스 등)는 할인 없이 세전가 비교</li>' : '') +
         (isC ? '<li>동선 매장(리카마운틴 신주쿠 가부키초·빅카메라 신주쿠서구점 / 빅카메라 텐진 2호관)에서 가격이 확인되지 않은 위스키는 시세만 보여주고 담기·절약액에서 제외했어요</li>' : '') +
-        (isC ? '<li>이치란 라멘은 한국(쿠팡 ₩16,740)이 더 싸요 — 쇼핑 합계에 −₩2,232 반영 · 로이히츠보코는 돈키호테 현장가 ¥649(2026-11-29)보다 보수적인 전국 평균 ¥906으로 계산</li>' : '') +
+        (isC && res.stopCalc.some(function(sc){ return sc.stop.items.some(function(it){ return it.id === 'ichiran'; }); })
+          ? '<li>이치란 라멘은 식품 경감세율 8% — 정가 ¥2,300(세포함)의 면세가는 ¥2,129(약 ₩17,561)로 쿠팡 평소가 ₩20,440보다 약 ₩2,900 싸요 · 매장 합계 세전 ¥5,000 미달이면 세포함 ₩18,972 기준 약 ₩1,500 절약 · 핫딜(₩16,740~18,970)일 때만 한국이 더 쌀 수 있어요</li>' : '') +
+        (isC ? '<li>로이히츠보코는 돈키호테 현장가 ¥649(2026-11-29)보다 보수적인 전국 평균 ¥906으로 계산</li>' : '') +
         '<li>항공권·숙소·식비는 제외 · 항공권 값(' + esc(res.city.flightLabel.replace(' 기준','')) + ')은 가정한 기준가</li>' +
         '<li>도보 시간은 매장 공식·지도 기준, 표시가 없는 일부 구간은 주소 거리로 추정한 ‘약’ 값</li>' +
         '<li>가격·재고·환율은 매일 달라질 수 있어요 · 금액은 원·엔 단위 반올림</li>' +
