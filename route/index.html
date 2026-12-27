@@ -40,7 +40,9 @@
   - 다크 매거진 톤: Pretendard Variable + Plus Jakarta Sans, 샴페인 골드, 크림 영수증 카드
   - 비용 0원 구조: 모든 거리·도보 시간·교통 요금·가격은 정적 데이터(JS 객체). 외부 API 키 없음.
   - 길찾기 버튼은 무료 Google Maps 딥링크(https://www.google.com/maps/dir/?api=1&...)만 사용.
-  - 가격 출처: jpsave 쇼핑 공개가(2026-11-29) · 위스키 시세(2026-11) · 마운자로 클리닉 공개가(모데나 텐진 2026-12-24 / 도쿄실크 신주쿠 2026-12-21)
+  - 2026-12-27 v2.1: 영수증·미니 영수증·PNG에 '일본 실지출 합계(상품 − 면세 + 교통)' 행 추가 · 픽커 카탈로그 확대
+    (명품 36종 · 마운자로 2.5/5/7.5/10mg × 1개월/3개월 · 위스키 확인 매장 확대 · 도쿄 6곳/후쿠오카 4곳 매장)
+  - 가격 출처: jpsave 쇼핑 공개가(2026-11-29) · 위스키 시세(2026-11) · luxury 공식가(2026-12-25~27) · 마운자로 클리닉 공개가(모데나 텐진·도쿄실크 신주쿠 2026-12-27)
     · 환율: 100¥ = ₩824.86 (2026-12-26 open.er-api 스냅샷, 라이브 스크립트의 rate 값과 동일)
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -156,6 +158,10 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
 .hero .row .k small{display:block;font-size:9.5px;font-weight:600;color:#6f6351;margin-top:1px;line-height:1.35}
 .hero .row .v{font-family:var(--num);font-size:14px;font-weight:800;letter-spacing:-.02em;color:#17140d;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.3}
 .hero .row.ref .v{color:var(--gold-ink)}
+.hero .row.spend{margin-top:2px;padding-top:6px;border-top:1px dashed rgba(23,20,14,.20)}
+.hero .row.spend .k{font-weight:800;color:#17140d}
+.hero .row.spend .v{font-size:15px}
+.hero .row.spend .v small{display:block;font-family:var(--num);font-size:10px;font-weight:700;color:#6f6351;letter-spacing:-.01em;margin-top:1px;text-align:right;white-space:nowrap}
 .hero .row.tot{margin-top:3px;padding-top:8px;border-top:1px solid rgba(23,20,14,.16)}
 .hero .row.tot .k{font-size:12.5px;font-weight:800;color:#17140d;padding-top:2px}
 .hero .row.tot .v{font-size:19px;letter-spacing:-.03em;color:var(--gold-ink)}
@@ -346,6 +352,9 @@ body.is-custom .pickers{display:none}
 .pk-pills{flex:0 0 auto;display:flex;gap:5px;margin:9px 14px 0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .pk-pills::-webkit-scrollbar{display:none}
 .pk-pill{flex:0 0 auto;height:29px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:#1b1a17;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:-.02em;display:inline-flex;align-items:center;cursor:pointer;white-space:nowrap}
+.pk-pill .pk-pn{font-family:var(--num);font-size:9.5px;font-weight:800;margin-left:4px;opacity:.78}
+.pk-note{margin-top:2px;font-size:9px;font-weight:600;color:var(--muted-2);line-height:1.35;letter-spacing:-.01em}
+.pk-badge.unv{color:#c9a17a;background:rgba(233,168,106,.07);border-color:rgba(233,168,106,.22)}
 .pk-pill.on{background:linear-gradient(180deg,#fcf9f2 0%,#eae1cd 100%);color:#17140d;border-color:transparent}
 .pk-list{flex:1;min-height:0;overflow-y:auto;margin-top:6px;padding:0 14px 4px}
 .pk-sec{margin:7px 0 1px;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--gold-won);display:flex;align-items:center;gap:6px;line-height:1.4}
@@ -438,6 +447,10 @@ body.is-custom .tl-leg{margin:4px 0}
 .mini-rc .mr-amt em{font-style:normal;color:var(--gold-ink);font-size:11px;margin-right:2px;letter-spacing:-.01em}
 .mini-rc .mr-amt span{font-size:12px;color:#8a6416;margin-left:3px}
 .mini-rc .mr-sub{margin:1px 0 0;font-family:var(--num);font-size:9.5px;font-weight:700;color:#5c503c;line-height:1.35;white-space:nowrap}
+.mini-rc .mr-spend{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:3px;padding-top:3px;border-top:1px dashed rgba(138,100,22,.35);line-height:1.2}
+.mini-rc .mr-spend .k{font-size:9.5px;font-weight:800;color:#17140d;white-space:nowrap}
+.mini-rc .mr-spend .v{font-family:var(--num);font-size:13px;font-weight:800;letter-spacing:-.02em;color:#17140d;white-space:nowrap}
+.mini-rc .mr-spend em{font-style:normal;font-family:var(--num);font-size:9.5px;font-weight:700;color:#6f6351;margin-left:4px}
 </style>
 </head>
 <body>
@@ -496,7 +509,7 @@ body.is-custom .tl-leg{margin:4px 0}
 
   <footer class="foot">
     <b>jpsave.com</b> · 일본 여행 가격 비교 · 정보 도우미(알선·예약 대행 아님)<br>
-    출처: jpsave 쇼핑 공개가(2026-11-29) · 위스키 시세(2026-11) · luxury 공식가(2026-12-25~27) · 마운자로 클리닉 공개가(2026-12-24 확인) · 환율 open.er-api(2026-12-26)<br>
+    출처: jpsave 쇼핑 공개가(2026-11-29) · 위스키 시세(2026-11) · luxury 공식가(2026-12-25~27) · 마운자로 클리닉 공개가(2026-12-27 확인) · 환율 open.er-api(2026-12-26)<br>
     2026-12-27 갱신 · 가격·재고·환율·영업시간은 방문 전에 확인하세요.<br>
     <a href="https://jpsave.com/">jpsave 홈</a> · <a href="https://jpsave.com/about/">소개</a> · <a href="https://jpsave.com/privacy/">개인정보처리방침</a> · <a href="https://jpsave.com/terms/">이용약관</a>
   </footer>
@@ -535,7 +548,7 @@ body.is-custom .tl-leg{margin:4px 0}
       <div><p class="pk-eb">MY BASKET</p><h3>상품 <em>직접 담기</em></h3></div>
       <button type="button" class="pk-close" id="pkClose" aria-label="닫기">✕</button>
     </div>
-    <p class="pk-sub" id="pkSub">담은 상품은 매장별로 묶여 하루 동선이 돼요 · <b>5개 품목 → 4곳 매장</b></p>
+    <p class="pk-sub" id="pkSub">담은 상품은 매장별로 묶여 하루 동선이 돼요 · <b>담기 가능 상품 수는 도시별로 달라요</b></p>
     <div class="pk-search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input type="text" id="pkQ" placeholder="상품명·브랜드 검색 (예: 바오바오, 이치란, 마운자로)" aria-label="상품명·브랜드 검색" autocomplete="off">
@@ -616,7 +629,7 @@ body.is-custom .tl-leg{margin:4px 0}
           floor:'FPG links DAIMYO 4F', landmark:'이와타야 본점 옆길 · 신가린초도리(新雁林町通り)',
           hours:'9:30–18:00 (부정기 휴일) · 당일 시술 최종 접수 17:00',
           stay:50, stationWalk:6,
-          items:[ mounjaroItem(68400, '5mg 1개월(4펜) ¥22,800 × 3 · 공식 가격표 2026-12-24 갱신 확인') ],
+          items:[ mounjaroItem(68400, '5mg 1개월(4펜) ¥22,800 × 3 · 공식 가격표 2026-12-27 확인') ],
           warn:'공식 LINE 예약 전용 · 재고 한정으로 접수 후 확정 — 2026-12-27 공식 사이트 확인',
           tip:'다개월 할인 표기 없어 3개월분은 1개월가 ¥22,800 × 3 · 공식 경로: 미쓰코시 출구 → 게고공원 출구 → 이와타야 본점 옆길 → 4F · 한국어 문진표 있음(진료·전화는 일본어)'
         },
@@ -665,9 +678,9 @@ body.is-custom .tl-leg{margin:4px 0}
           exit:'신주쿠교엔마에역 3번 출구 · 도보 1분', exitSub:'',
           floor:'2층 202호', landmark:'로손 · 도요코인 맞은편', hours:'11:00–14:00 / 15:00–20:00 (14–15시 휴진)',
           stay:50, stationWalk:1,
-          items:[ mounjaroItem(63000, '5mg 3개월 공개가 ¥63,000 · 2026-12-21 확인') ],
+          items:[ mounjaroItem(63000, '5mg 3개월 공개가 ¥63,000 · 공식 가격표 2026-12-27 확인') ],
           warn:'예약 필수(키레이패스) · 전화 예약 불가',
-          tip:'2026-12-21 가격 확인(5mg 3개월 ¥63,000) · 15mg은 신주쿠점만'
+          tip:'2026-12-27 가격 확인(5mg 3개월 ¥63,000 · 2.5/7.5/10mg 공개가 동일) · 15mg은 신주쿠점만'
         },
         {
           id:'bic_shinjuku', cat:'whisky', name:'빅카메라 신주쿠서구점', nameJa:'ビックカメラ 新宿西口店',
@@ -708,7 +721,7 @@ body.is-custom .tl-leg{margin:4px 0}
      · 쇼핑    → projects/swbae123456-github-io/shopping/index.html ITEMS
      · 위스키  → whisky/index.html ITEMS.street / SHOPS.btl
      · 명품    → luxury/index.html ITEMS (yen=세금 포함, tf=세전)
-     · 마운자로 → CITIES.tokyo.stops[silk] 도쿄실크클리닉 신주쿠원 ¥63,000 (2026-12-21)
+     · 마운자로 → 도쿄실크클리닉 신주쿠원·모데나 텐진 본원 2.5/5/7.5/10mg × 1개월/3개월 (공식 가격표 2026-12-27)
      · 도보 시간 → Google Maps 2026-12-27 조회 (신주쿠역·이세탄·리카운틴·돈키 신주쿠·도쿄실크)
      · 매장 정보 → 돈키호테 신주쿠 가부키초점: donki.com 공식(shop_id=29) + Google Maps
                   이세탄 신주쿠점: luxury/index.html STORES.tokyo_isetan
@@ -717,24 +730,43 @@ body.is-custom .tl-leg{margin:4px 0}
   var V2_WALK_LIMIT = 12;   // 도보 12분 이하 → 도보(¥0) / 12분 초과 또는 다른 역 이동 → 지하철 추천 + 요금 자동 합산
 
   var V2_TOKYO = {
-    walkFromStation: { donki_shinjuku:3, isetan:4, liquormountain:8, silk:15 },
+    walkFromStation: { donki_shinjuku:3, isetan:4, liquormountain:8, montbell_shinjuku:3, bic_shinjuku:4, silk:15 },
     walk: {
       'donki_shinjuku|isetan':6, 'isetan|donki_shinjuku':6,
       'donki_shinjuku|liquormountain':6, 'liquormountain|donki_shinjuku':6,
+      'donki_shinjuku|montbell_shinjuku':14, 'montbell_shinjuku|donki_shinjuku':14,
+      'donki_shinjuku|bic_shinjuku':6, 'bic_shinjuku|donki_shinjuku':6,
       'isetan|liquormountain':6, 'liquormountain|isetan':6,
+      'isetan|montbell_shinjuku':12, 'montbell_shinjuku|isetan':12,
+      'isetan|bic_shinjuku':8, 'bic_shinjuku|isetan':8,
       'isetan|silk':10, 'silk|isetan':10,
+      'liquormountain|montbell_shinjuku':18, 'montbell_shinjuku|liquormountain':18,
+      'liquormountain|bic_shinjuku':12, 'bic_shinjuku|liquormountain':12,
       'liquormountain|silk':16, 'silk|liquormountain':16,
+      'montbell_shinjuku|bic_shinjuku':9, 'bic_shinjuku|montbell_shinjuku':9,
+      'montbell_shinjuku|silk':20, 'silk|montbell_shinjuku':20,
+      'bic_shinjuku|silk':19, 'silk|bic_shinjuku':19,
       'donki_shinjuku|silk':17, 'silk|donki_shinjuku':17
     },
-    storeOrder: ['donki_shinjuku','isetan','liquormountain','silk'],
-    /* 도보 12분 초과 구간만: 도쿄메트로 마루노우치선 1정거장 ¥180 (일반권 · IC ¥178 · Tokyo Metro 1~6km 구간 180엔) — 駅探 2026-12-27 조회 */
+    storeOrder: ['donki_shinjuku','isetan','liquormountain','montbell_shinjuku','bic_shinjuku','silk'],
+    /* 도보 12분 초과 구간만: 도쿄메트로 마루노우치선 · 도에이 신주쿠선 1~2정거장 ¥180 (일반권 · IC ¥178 · 1~6km 180엔)
+       · 도보 시간: Google Maps 2026-12-27 walking 조회 (신주쿠역 ↔ 몬벨 남구는 몽벨 공식 '남구 도보 약 3분')
+       · 신주쿠 ↔ 신주쿠교엔마에 마루노우치선은 2정거장(신주쿠 → 신주쿠3초메 → 신주쿠교엔마에) — Yahoo!乗換案内 2026-12-27 조회 */
     transit: {
-      'start|silk':          { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠 → 신주쿠교엔마에 (1정거장)', min:2, walk:1, yen:180, diffStation:true },
-      'silk|station':        { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠교엔마에 → 신주쿠 (1정거장)', min:2, walk:1, yen:180, diffStation:true },
-      'donki_shinjuku|silk': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠3초메 → 신주쿠교엔마에 (1정거장)', min:2, walk:7, yen:180 },
-      'silk|donki_shinjuku': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠교엔마에 → 신주쿠3초메 (1정거장)', min:2, walk:7, yen:180 },
-      'liquormountain|silk': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠3초메 → 신주쿠교엔마에 (1정거장)', min:2, walk:5, yen:180 },
-      'silk|liquormountain': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠교엔마에 → 신주쿠3초메 (1정거장)', min:2, walk:5, yen:180 }
+      'start|silk':          { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠 → 신주쿠교엔마에 (2정거장)', min:4, walk:1, yen:180, diffStation:true },
+      'silk|station':        { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠교엔마에 → 신주쿠 (2정거장)', min:4, walk:1, yen:180, diffStation:true, walkAlt:15 },
+      'donki_shinjuku|silk': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠3초메 → 신주쿠교엔마에 (1정거장)', min:2, walk:7, yen:180, walkAlt:17 },
+      'silk|donki_shinjuku': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠교엔마에 → 신주쿠3초메 (1정거장)', min:2, walk:7, yen:180, walkAlt:17 },
+      'liquormountain|silk': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠3초메 → 신주쿠교엔마에 (1정거장)', min:2, walk:5, yen:180, walkAlt:16 },
+      'silk|liquormountain': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠교엔마에 → 신주쿠3초메 (1정거장)', min:2, walk:5, yen:180, walkAlt:16 },
+      'donki_shinjuku|montbell_shinjuku': { short:'도영신주쿠선', label:'도에이 신주쿠선', detail:'신주쿠3초메 → 신주쿠 (1정거장)', min:2, walk:7, yen:180, walkAlt:14 },
+      'montbell_shinjuku|donki_shinjuku': { short:'도영신주쿠선', label:'도에이 신주쿠선', detail:'신주쿠 → 신주쿠3초메 (1정거장)', min:2, walk:7, yen:180, walkAlt:14 },
+      'liquormountain|montbell_shinjuku': { short:'도영신주쿠선', label:'도에이 신주쿠선', detail:'신주쿠3초메 → 신주쿠 (1정거장)', min:2, walk:6, yen:180, walkAlt:18 },
+      'montbell_shinjuku|liquormountain': { short:'도영신주쿠선', label:'도에이 신주쿠선', detail:'신주쿠 → 신주쿠3초메 (1정거장)', min:2, walk:6, yen:180, walkAlt:18 },
+      'montbell_shinjuku|silk': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠 → 신주쿠교엔마에 (2정거장)', min:4, walk:4, yen:180, walkAlt:20 },
+      'silk|montbell_shinjuku': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠교엔마에 → 신주쿠 (2정거장)', min:4, walk:4, yen:180, walkAlt:20 },
+      'bic_shinjuku|silk': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠 → 신주쿠교엔마에 (2정거장)', min:4, walk:6, yen:180, walkAlt:19 },
+      'silk|bic_shinjuku': { short:'마루노우치선', label:'도쿄메트로 마루노우치선', detail:'신주쿠교엔마에 → 신주쿠 (2정거장)', min:4, walk:6, yen:180, walkAlt:19 }
     }
   };
   var V2_FUKUOKA = {
@@ -765,7 +797,8 @@ body.is-custom .tl-leg{margin:4px 0}
   var V2_STORE_SHORT = {
     tokyo: {
       donki_shinjuku:'돈키호테 신주쿠 가부키초점', isetan:'이세탄 신주쿠점',
-      liquormountain:'리카마운틴 신주쿠 가부키초', silk:'도쿄실크클리닉 신주쿠원', pokemon:'카드러시 아키하바라 0호점 TC'
+      liquormountain:'리카마운틴 신주쿠 가부키초', montbell_shinjuku:'몬벨 신주쿠 남구점', bic_shinjuku:'빅카메라 신주쿠서구점',
+      silk:'도쿄실크클리닉 신주쿠원', pokemon:'카드러시 아키하바라 0호점 TC'
     },
     fukuoka: {
       modena_tenjin:'모데나 클리닉 텐진 본원', donki_tenjin:'돈키호테 텐진 본점',
@@ -810,6 +843,30 @@ body.is-custom .tl-leg{margin:4px 0}
       stay:20,
       warn:'16:00 오픈 · 일 휴무 — 낮에는 닫혀 있어요 (저녁에 들르세요)',
       tip:'정가 ¥4,235 · 실판매 ¥4,048~6,800 · 리카마운틴·시나노야 등 전문점 취급 · 면세 미확인'
+    },
+    montbell_shinjuku: {
+      id:'montbell_shinjuku', cat:'luxury', name:'몬벨 신주쿠 남구점', nameJa:'モンベル 新宿南口店',
+      gmaps:'モンベル 新宿南口店 東京都渋谷区代々木2-4-9',
+      site:'https://store.montbell.jp/search/shopinfo/?shop_no=618937',
+      exit:'JR 신주쿠역 남구 · 도보 약 3분', exitSub:'공식',
+      floor:'1층 (NMF 신주쿠 남구 빌딩)', landmark:'요요기 2-4-9 · 약 220평 매장',
+      hours:'10:00–21:00 · 연중무휴 (12/31 10:00–19:00 · 1/1 12:00–21:00)',
+      factsLine:'신주쿠역 남구 도보 약 3분 · 10:00–21:00 · 연중무휴 · 면세 可',
+      facts:[['출구','JR 신주쿠역 남구 · 도보 약 3분 (공식)'],['층수','1층 (NMF 신주쿠 남구 빌딩)'],['위치','요요기 2-4-9 · 약 220평 매장'],['영업','10:00–21:00 · 연중무휴 · 면세 可 (공식)']],
+      stay:25,
+      tip:'몽벨 공식 매장(약 220평) · 공식 매장 페이지에 免税: 可 표기 · 스톰 크루저·플라즈마 1000 취급(공식 온라인 스토어 라인업)'
+    },
+    bic_shinjuku: {
+      id:'bic_shinjuku', cat:'whisky', name:'빅카메라 신주쿠서구점', nameJa:'ビックカメラ 新宿西口店',
+      gmaps:'ビックカメラ 新宿西口店 東京都新宿区西新宿1-5-1',
+      site:'https://www.biccamera.com/bc/i/shop/shoplist/shop016.jsp',
+      exit:'신주쿠역 서구·B16 출구 · 도보 약 4분', exitSub:'Google Maps 2026-12-27 · v1 카드 5분',
+      floor:'2~6층 (신주쿠니시구치 할크)', landmark:'신주쿠역 서쪽 출구 앞',
+      hours:'월–토 10:00–20:30 · 일 10:00–20:00',
+      factsLine:'신주쿠역 서구 도보 약 4분 · 2~6층 · 면세 O',
+      facts:[['출구','신주쿠역 서구·B16 출구 · 도보 약 4분'],['층수','2~6층 (신주쿠니시구치 할크)'],['위치','신주쿠역 서쪽 출구 앞'],['영업','월–토 10:00–20:30 · 일 10:00–20:00']],
+      stay:25,
+      tip:'가쿠빈 ¥1,672 · 발베니 12 ¥7,255 · 맥캘란 12 더블캐스크 ¥8,998 · 히비키 하모니 ¥6,600 (whisky 2026-11) · 야마자키·하쿠슈는 추첨 · 면세 O'
     }
     },
     /* 후쿠오카(텐진) 4곳 — 라이브 후쿠오카 코스(CITIES.fukuoka.stops) 정의를 그대로 아래 IIFE에서 채운다 */
@@ -848,9 +905,11 @@ body.is-custom .tl-leg{margin:4px 0}
     });
   })();
 
-  /* 도쿄(신주쿠) 픽커 카탈로그 — 25종 (프리뷰 검증본 그대로) */
+  /* 도쿄(신주쿠) 픽커 카탈로그 — 총 85종 (담기 가능 67종 + 시세만 1종 + 매장 미확인 17종)
+     · 가격 출처: 쇼핑 2026-11-29 공개가 · 위스키 2026-11 실측/PRICES · 명품 luxury/index.html 2026-12-25~27 공식가
+     · 마운자로 공개가 2026-12-27 · KR 비교: 5mg 3개월 = 3개월 112만~127만 중 낮은 값, 그 외 용량/기간 = 닥터나우 2026-11-12 약국 최저가(4펜) 기준 */
   var PICKER_TOKYO = [
-    /* ── 쇼핑 · 돈키호테 신주쿠 가부키초점 (shopping/index.html ITEMS) ── */
+    /* ── 쇼핑 16 · 돈키호테 신주쿠 가부키초점 (shopping/index.html ITEMS) ── */
     { id:'ichiran', cat:'shopping', store:'donki_shinjuku', nm:'이치란 라멘 박다 세면 스트레이트 5식', th:'assets/ichiran.webp', yen:2300, kr:16740, taxFree:true },
     { id:'roihi', cat:'shopping', store:'donki_shinjuku', nm:'로이히츠보코 동전파스 156매', th:'assets/roihi.webp', yen:906, kr:12000, taxFree:true },
     { id:'orihiro', cat:'shopping', store:'donki_shinjuku', nm:'오리히로 푸룬토 곤약젤리 12개입', th:'assets/orihiro.webp', yen:228, kr:14980, taxFree:true },
@@ -867,28 +926,89 @@ body.is-custom .tl-leg{margin:4px 0}
     { id:'salonpas', cat:'shopping', store:'donki_shinjuku', nm:'사론파스 Ae 140매', th:'assets/salonpas.webp', yen:1738, kr:16900, taxFree:true },
     { id:'ryukakusan', cat:'shopping', store:'donki_shinjuku', nm:'료각산 다이렉트 스틱 민트 16포', th:'assets/ryukakusan.webp', yen:675, kr:9690, taxFree:true },
     { id:'bioreuv', cat:'shopping', store:'donki_shinjuku', nm:'비오레 UV 아쿠아리치 워터리 에센스 70g', th:'assets/bioreuv.webp', yen:915, kr:9010, taxFree:true },
-    /* ── 위스키 · 리카마운틴 신주쿠 가부키초 (whisky/index.html ITEMS.street · SHOPS.btl) ── */
+    /* ── 위스키 3 · 리카마운틴 신주쿠 가부키초 (whisky/index.html SHOPS.btl · 면세 미확인) ── */
     { id:'ichiro-white', cat:'whisky', store:'liquormountain', nm:'이치로스 몰트 화이트라벨 700ml', th:'assets/ichiro-white.webp', yen:4048, kr:169000, taxFree:false },
     { id:'yamazaki18', cat:'whisky', store:'liquormountain', nm:'야마자키 18년', th:'assets/yamazaki18.webp', yen:105000, kr:1250000, taxFree:false },
     { id:'hibiki21', cat:'whisky', store:'liquormountain', nm:'히비키 21년', th:'assets/hibiki21.webp', yen:79000, kr:910000, taxFree:false },
-    /* ── 명품 · 이세탄 신주쿠점 (luxury/index.html ITEMS) ── */
-    { id:'F05', cat:'luxury', store:'isetan', nm:'바오바오 루센트 매트 토트백 (FW25)', code:'BB58AG683', brand:'BAO BAO ISSEY MIYAKE', th:'assets/F05.webp', yen:49500, tf:45000, kr:810000, krs:738000, pct:54.2, taxFree:true },
-    { id:'F06', cat:'luxury', store:'isetan', nm:'바오바오 루센트 숄더백 (FW25)', code:'BB58AG054', brand:'BAO BAO ISSEY MIYAKE', th:'assets/F06.webp', yen:50600, tf:45999, kr:810000, krs:621000, pct:53.2, taxFree:true },
-    { id:'F01', cat:'luxury', store:'isetan', nm:'옴므 플리세 베이직 스트레이트 팬츠 (SS26)', code:'HP66JF550', brand:'HOMME PLISSÉ ISSEY MIYAKE', th:'assets/F01.webp', yen:35200, tf:31999, kr:589000, krs:535000, pct:55.2, taxFree:true },
-    { id:'F04', cat:'luxury', store:'isetan', nm:'플리츠 플리즈 스트레이트 크롭 팬츠 (FW25)', code:'PP58JF110', brand:'PLEATS PLEASE ISSEY MIYAKE', th:'assets/F04.webp', yen:37400, tf:34000, kr:475000, krs:430000, pct:41.0, taxFree:true },
-    /* ── 마운자로 · 도쿄실크클리닉 신주쿠원 (route/index.html CITIES.tokyo.stops[silk]) ── */
-    { id:'mounjaro', cat:'mounjaro', store:'silk', nm:'마운자로 5mg 3개월 (12펜)', th:'assets/cat-mounjaro.png', yen:63000, kr:1120000, krNote:'3개월 112만~127만 중 낮은 값', taxFree:false },
+    /* ── 위스키 4 · 빅카메라 신주쿠서구점 (whisky/index.html SHOPS.btl · PRICES · 면세 O) ── */
+    { id:'hibiki-harmony', cat:'whisky', store:'bic_shinjuku', nm:'히비키 재패니즈 하모니 700ml', th:'assets/hibiki-harmony.webp', yen:6600, kr:158000, taxFree:true },
+    { id:'kakubin', cat:'whisky', store:'bic_shinjuku', nm:'가쿠빈 700ml', th:'assets/kakubin.webp', yen:1672, kr:31000, taxFree:true },
+    { id:'balvenie12', cat:'whisky', store:'bic_shinjuku', nm:'발베니 12년 더블우드 700ml', th:'assets/balvenie12.webp', yen:7255, kr:99900, taxFree:true },
+    { id:'macallan-double', cat:'whisky', store:'bic_shinjuku', nm:'맥캘란 12년 더블캐스크 700ml', th:'assets/macallan-double.webp', yen:8998, kr:99900, taxFree:true },
+    /* ── 명품 34 · 이세탄 신주쿠점 (luxury/index.html ITEMS · 이세탄 공식 브랜드 안내 2026-12-27: 본관 5F 시계·4F 주얼리·남성관 B1F/6F) ── */
+    { id:'F01', cat:'luxury', store:'isetan', nm:'옴므 플리세 베이직 스트레이트 팬츠 (SS26)', code:'HP66JF550', brand:'ISSEY MIYAKE HOMME PLISSÉ ISSEY MIYAKE', th:'assets/F01.webp', yen:35200, tf:31999, kr:589000, pct:55.2, taxFree:true, krs:535000, krNote:'KR 판매가 ₩535,000' },
+    { id:'F02', cat:'luxury', store:'isetan', nm:'옴므 플리세 베이직 브이넥 가디건 (SS26)', code:'HP66JL541', brand:'ISSEY MIYAKE HOMME PLISSÉ ISSEY MIYAKE', th:'assets/F02.webp', yen:37400, tf:34000, kr:615000, pct:54.4, taxFree:true, krs:559000, krNote:'KR 판매가 ₩559,000' },
+    { id:'F03', cat:'luxury', store:'isetan', nm:'플리츠 플리즈 베이직 티셔츠 (SS26)', code:'PP67JK103', brand:'ISSEY MIYAKE PLEATS PLEASE ISSEY MIYAKE', th:'assets/F03.webp', yen:28600, tf:25999, kr:421000, pct:49.1, taxFree:true, krs:383000, krNote:'KR 판매가 ₩383,000' },
+    { id:'F04', cat:'luxury', store:'isetan', nm:'플리츠 플리즈 스트레이트 크롭 팬츠 (FW25)', code:'PP58JF110', brand:'ISSEY MIYAKE PLEATS PLEASE ISSEY MIYAKE', th:'assets/F04.webp', yen:37400, tf:34000, kr:475000, pct:41.0, taxFree:true, krs:430000, krNote:'KR 판매가 ₩430,000' },
+    { id:'F05', cat:'luxury', store:'isetan', nm:'바오바오 루센트 매트 토트백 (FW25)', code:'BB58AG683', brand:'ISSEY MIYAKE BAO BAO ISSEY MIYAKE', th:'assets/F05.webp', yen:49500, tf:45000, kr:810000, pct:54.2, taxFree:true, krs:738000, krNote:'KR 판매가 ₩738,000' },
+    { id:'F06', cat:'luxury', store:'isetan', nm:'바오바오 루센트 숄더백 (FW25)', code:'BB58AG054', brand:'ISSEY MIYAKE BAO BAO ISSEY MIYAKE', th:'assets/F06.webp', yen:50600, tf:45999, kr:810000, pct:53.2, taxFree:true, krs:621000, krNote:'KR 판매가 ₩621,000' },
+    { id:'F07', cat:'luxury', store:'isetan', nm:'플레이 꼼데가르송 스몰 레드 하트 와펜 반팔티 (블랙)', code:'MP7342S345 (SSF)', brand:'COMME des GARÇONS PLAY PLAY COMME des GARÇONS', th:'assets/F07.webp', yen:13200, tf:11999, kr:115000, pct:14.0, taxFree:true },
+    { id:'F08', cat:'luxury', store:'isetan', nm:'플레이 꼼데가르송 × 컨버스 척테일러 CT70 로우 (화이트)', code:'MP47K3RL11 (SSF)', brand:'COMME des GARÇONS PLAY PLAY COMME des GARÇONS × Converse', th:'assets/F08.webp', yen:18150, tf:16500, kr:198000, pct:31.3, taxFree:true },
+    { id:'F09', cat:'luxury', store:'isetan', nm:'메종키츠네 폭스 헤드 컴포트 티셔츠', code:'FOX HEAD COMFORT TEE-SHIRT', brand:'Maison Kitsuné Maison Kitsuné', th:'assets/F09.webp', yen:20350, tf:18500, kr:185250, pct:17.7, taxFree:true },
+    { id:'F12', cat:'luxury', store:'isetan', nm:'오니츠카타이거 멕시코 66 (1183C102, CLASSIC RED/BLACK)', code:'1183C102.600', brand:'Onitsuka Tiger Onitsuka Tiger', th:'assets/F12.webp', yen:16500, tf:14999, kr:196000, pct:36.9, taxFree:true },
+    { id:'F13', cat:'luxury', store:'isetan', nm:'포터 탱커 보스턴백 (ALL NEW TANKER, 블랙)', code:'622-19838', brand:'PORTER TANKER', th:'assets/F13.webp', yen:70400, tf:64000, kr:768000, pct:31.3, taxFree:true },
+    { id:'F14', cat:'luxury', store:'isetan', nm:'스노우피크 엔트리 IGT (접이식 캠프 테이블)', code:'CK-080R', brand:'Snow Peak Snow Peak', th:'assets/F14.webp', yen:18480, tf:16800, kr:198000, pct:30.1, taxFree:true },
+    { id:'W01', cat:'luxury', store:'isetan', nm:'그랜드세이코 (스노우플레이크, 스프링드라이브)', code:'SBGA211', brand:'Grand Seiko Heritage Collection', th:'assets/W01.webp', yen:902000, tf:819999, kr:11300000, pct:40.2, taxFree:true },
+    { id:'W02', cat:'luxury', store:'isetan', nm:'그랜드세이코 (쿼츠, 스테인리스)', code:'SBGX261', brand:'Grand Seiko Heritage Collection', th:'assets/W02.webp', yen:363000, tf:330000, kr:4100000, pct:33.7, taxFree:true },
+    { id:'W03', cat:'luxury', store:'isetan', nm:'세이코 프로스펙스 다이버 (1965 Heritage Diver\'s, 40mm)', code:'SPB453J1', brand:'SEIKO PROSPEX', th:'assets/W03.webp', yen:181500, tf:165000, kr:2420000, pct:43.8, taxFree:true },
+    { id:'W04', cat:'luxury', store:'isetan', nm:'세이코 프로스펙스 알피니스트 (그린, 가죽 스트랩, 39.5mm)', code:'SPB507J1', brand:'SEIKO PROSPEX', th:'assets/W04.webp', yen:130900, tf:118999, kr:1700000, pct:42.3, taxFree:true },
+    { id:'W05', cat:'luxury', store:'isetan', nm:'세이코 프레사지 클래식 (아이보리 다이얼)', code:'SPB463J1', brand:'SEIKO PRESAGE', th:'assets/W05.webp', yen:136400, tf:123999, kr:1860000, pct:45.1, taxFree:true },
+    { id:'W06', cat:'luxury', store:'isetan', nm:'지샥 GA-2100-1A1 (올블랙, 카시오)', code:'GA-2100-1A1DR', brand:'CASIO G-SHOCK', th:'assets/W06.webp', yen:17600, tf:15999, kr:165000, pct:20.1, taxFree:true },
+    { id:'W07', cat:'luxury', store:'isetan', nm:'지샥 GW-M5610U-1 (전파 솔라 스퀘어)', code:'GW-M5610U-1BDR', brand:'CASIO G-SHOCK', th:'assets/W07.webp', yen:24200, tf:22000, kr:215000, pct:15.7, taxFree:true },
+    { id:'W08', cat:'luxury', store:'isetan', nm:'지샥 풀메탈 GMW-B5000D-1 (스테인리스)', code:'GMW-B5000D-1DR', brand:'CASIO G-SHOCK FULL METAL', th:'assets/W08.webp', yen:84700, tf:77000, kr:840000, pct:24.4, taxFree:true },
+    { id:'W09', cat:'luxury', store:'isetan', nm:'롤렉스 서브마리너 데이트 (41mm, 오이스터스틸)', code:'126610LN', brand:'ROLEX SUBMARINER', th:'assets/W09.webp', yen:1683000, tf:1529999, kr:17500000, pct:27.9, taxFree:true },
+    { id:'W10', cat:'luxury', store:'isetan', nm:'롤렉스 서브마리너 (노데이트, 41mm)', code:'124060', brand:'ROLEX SUBMARINER', th:'assets/W10.webp', yen:1494900, tf:1359000, kr:15540000, pct:27.9, taxFree:true },
+    { id:'W11', cat:'luxury', store:'isetan', nm:'롤렉스 데이트저스트 41 (브라이트 블루, 쥬빌리, 화이트 롤레조)', code:'126334-0002', brand:'ROLEX DATEJUST 41', th:'assets/W11.webp', yen:1764400, tf:1603999, kr:18340000, pct:27.9, taxFree:true },
+    { id:'W12', cat:'luxury', store:'isetan', nm:'오메가 스피드마스터 문워치 프로페셔널 42mm (사파이어 양면)', code:'310.30.42.50.01.002', brand:'OMEGA SPEEDMASTER', th:'assets/W12.webp', yen:1342000, tf:1220000, kr:13400000, pct:25.0, taxFree:true },
+    { id:'W13', cat:'luxury', store:'isetan', nm:'오메가 스피드마스터 문워치 프로페셔널 42mm (헤사라이트)', code:'310.30.42.50.01.001', brand:'OMEGA SPEEDMASTER', th:'assets/W13.webp', yen:1166000, tf:1060000, kr:11700000, pct:25.3, taxFree:true },
+    { id:'W14', cat:'luxury', store:'isetan', nm:'오메가 씨마스터 다이버 300M 42mm (블랙)', code:'210.30.42.20.01.001', brand:'OMEGA SEAMASTER', th:'assets/W14.webp', yen:990000, tf:899999, kr:10000000, pct:25.8, taxFree:true },
+    { id:'W15', cat:'luxury', store:'isetan', nm:'해밀턴 카키 필드 메커니컬 38mm (블랙 다이얼, 그린 NATO 스트랩)', code:'H69439931', brand:'HAMILTON Khaki Field', th:'assets/W15.webp', yen:94600, tf:86000, kr:990000, pct:28.4, taxFree:true },
+    { id:'J01', cat:'luxury', store:'isetan', nm:'엘사 퍼레티™ 오픈 하트 펜던트, 스털링 실버, 7mm', code:'73368812', brand:'Tiffany & Co. Elsa Peretti', th:'assets/J01.webp', yen:46200, tf:42000, kr:460000, pct:24.7, taxFree:true, krNote:'JP 2027-01-19 가격 인상 예고' },
+    { id:'J02', cat:'luxury', store:'isetan', nm:'리턴 투 티파니™ 미니 하트 태그 펜던트, 옐로우 골드', code:'72975154', brand:'Tiffany & Co. Return to Tiffany', th:'assets/J02.webp', yen:193600, tf:176000, kr:1860000, pct:22.0, taxFree:true, krNote:'JP 2027-01-19 가격 인상 예고' },
+    { id:'J03', cat:'luxury', store:'isetan', nm:'티파니 T 스마일 스몰 펜던트, 옐로우 골드', code:'35189459', brand:'Tiffany & Co. Tiffany T', th:'assets/J03.webp', yen:247500, tf:224999, kr:2380000, pct:22.1, taxFree:true, krNote:'JP 2027-01-19 가격 인상 예고' },
+    { id:'J04', cat:'luxury', store:'isetan', nm:'티파니 T T1 링, 옐로우 골드', code:'67796942', brand:'Tiffany & Co. Tiffany T', th:'assets/J04.webp', yen:302500, tf:275000, kr:2900000, pct:21.8, taxFree:true, krNote:'JP 2027-01-19 가격 인상 예고' },
+    { id:'J05', cat:'luxury', store:'isetan', nm:'티파니 T 트루 내로우 링, 옐로우 골드', code:'62507853', brand:'Tiffany & Co. Tiffany T', th:'assets/J05.webp', yen:280500, tf:254999, kr:2710000, pct:22.4, taxFree:true, krNote:'JP 2027-01-19 가격 인상 예고' },
+    { id:'J06', cat:'luxury', store:'isetan', nm:'까르띠에 트리니티 링, 클래식 모델 (3색 골드, 3.2mm)', code:'B4234252', brand:'CARTIER Trinity', th:'assets/J06.webp', yen:399960, tf:363600, kr:3700000, pct:19.0, taxFree:true },
+    { id:'J07', cat:'luxury', store:'isetan', nm:'반클리프 아펠 빈티지 알함브라 펜던트 18K 옐로우 골드, 오닉스', code:'VCARA45800', brand:'Van Cleef & Arpels Alhambra', th:'assets/J07.webp', yen:517000, tf:470000, kr:4770000, pct:18.8, taxFree:true },
+    /* ── 명품 2 · 몬벨 신주쿠 남구점 (몽벨 공식 매장 페이지 2026-12-27 · 신주쿠역 남구 도보 약 3분 · 면세 可) ── */
+    { id:'F10', cat:'luxury', store:'montbell_shinjuku', nm:'몽벨 스톰 크루저 자켓 남성', code:'JBWJSMJA421', brand:'mont-bell mont-bell', th:'assets/F10.webp', yen:22000, tf:20000, kr:299000, pct:44.9, taxFree:true },
+    { id:'F11', cat:'luxury', store:'montbell_shinjuku', nm:'몽벨 플라즈마 1000 다운 자켓 남성', code:'JBWJWMDL031', brand:'mont-bell mont-bell', th:'assets/F11.webp', yen:27940, tf:25399, kr:369000, pct:43.3, taxFree:true },
+    /* ── 마운자로 8 · 도쿄실크클리닉 신주쿠원 (공식 가격표 2026-12-27 · 2.5/5/7.5/10mg × 1개월/3개월) ── */
+    { id:'mj-2.5-1', cat:'mounjaro', store:'silk', nm:'마운자로 2.5mg 1개월 (4펜)', th:'assets/cat-mounjaro.png', yen:10700, kr:275000, taxFree:false, srcNote:'도쿄실크클리닉 신주쿠원 공식가 2026-12-27', krNote:'닥터나우 2026-11-12 약국 최저가(4펜) · 진료비 별도' },
+    { id:'mj-2.5-3', cat:'mounjaro', store:'silk', nm:'마운자로 2.5mg 3개월 (12펜)', th:'assets/cat-mounjaro.png', yen:30900, kr:825000, taxFree:false, srcNote:'도쿄실크클리닉 신주쿠원 3~5개월 월액×3 · 2026-12-27 공식', krNote:'닥터나우 2026-11-12 최저가×3 · 진료비 별도' },
+    { id:'mj-5-1', cat:'mounjaro', store:'silk', nm:'마운자로 5mg 1개월 (4펜)', th:'assets/cat-mounjaro.png', yen:21400, kr:369000, taxFree:false, srcNote:'도쿄실크클리닉 신주쿠원 공식가 2026-12-27', krNote:'닥터나우 2026-11-12 약국 최저가(4펜) · 진료비 별도' },
+    { id:'mounjaro', cat:'mounjaro', store:'silk', nm:'마운자로 5mg 3개월 (12펜)', th:'assets/cat-mounjaro.png', yen:63000, kr:1120000, taxFree:false, srcNote:'도쿄실크클리닉 신주쿠원 3~5개월 월액×3 · 2026-12-27 공식', krNote:'3개월 112만~127만 중 낮은 값' },
+    { id:'mj-7.5-1', cat:'mounjaro', store:'silk', nm:'마운자로 7.5mg 1개월 (4펜)', th:'assets/cat-mounjaro.png', yen:31800, kr:529000, taxFree:false, srcNote:'도쿄실크클리닉 신주쿠원 공식가 2026-12-27', krNote:'닥터나우 2026-11-12 약국 최저가(4펜) · 진료비 별도' },
+    { id:'mj-7.5-3', cat:'mounjaro', store:'silk', nm:'마운자로 7.5mg 3개월 (12펜)', th:'assets/cat-mounjaro.png', yen:94200, kr:1587000, taxFree:false, srcNote:'도쿄실크클리닉 신주쿠원 3~5개월 월액×3 · 2026-12-27 공식', krNote:'닥터나우 2026-11-12 최저가×3 · 진료비 별도' },
+    { id:'mj-10-1', cat:'mounjaro', store:'silk', nm:'마운자로 10mg 1개월 (4펜)', th:'assets/cat-mounjaro.png', yen:34800, kr:530000, taxFree:false, srcNote:'도쿄실크클리닉 신주쿠원 공식가 2026-12-27', krNote:'닥터나우 2026-11-12 약국 최저가(4펜) · 진료비 별도' },
+    { id:'mj-10-3', cat:'mounjaro', store:'silk', nm:'마운자로 10mg 3개월 (12펜)', th:'assets/cat-mounjaro.png', yen:103800, kr:1590000, taxFree:false, srcNote:'도쿄실크클리닉 신주쿠원 3~5개월 월액×3 · 2026-12-27 공식', krNote:'닥터나우 2026-11-12 최저가×3 · 진료비 별도' },
     /* ── 포켓몬 · 시세만 (절약액 계산 제외 · v1 pokemonRefItem) ── */
-    { id:'pokemon', cat:'pokemon', store:'pokemon', nm:'포켓몬 카드 싱글 · 오리파', th:'assets/cat-pokemon.png', yen:null, kr:null, ref:'Umbreon VMAX #215 미등급 US$1,712 ≈ ₩229만 · PriceCharting 2026-12-25' }
+    { id:'pokemon', cat:'pokemon', store:'pokemon', nm:'포켓몬 카드 싱글 · 오리파', th:'assets/cat-pokemon.png', yen:null, kr:null, ref:'Umbreon VMAX #215 미등급 US$1,712 ≈ ₩229만 · PriceCharting 2026-12-25'  },
+    /* ── 매장 미확인 위스키 17종 (리카마운틴 신주쿠 가부키초·빅카메라 신주쿠서구점에서 가격 미확인 → 담기 제외) ── */
+    { id:'unv-yamazaki12', cat:'whisky', store:'', nm:'야마자키 12년 700ml', th:'assets/yamazaki12.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥23,000 · KR ₩379,000 · 동선 매장 미확인' },
+    { id:'unv-hakushu12', cat:'whisky', store:'', nm:'하쿠슈 12년 700ml', th:'assets/hakushu12.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥20,500 · KR ₩390,000 · 동선 매장 미확인' },
+    { id:'unv-hibiki-bc', cat:'whisky', store:'', nm:'히비키 블렌더스 초이스 700ml', th:'assets/hibiki-bc.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥17,500 · KR ₩320,000 · 동선 매장 미확인' },
+    { id:'unv-chita', cat:'whisky', store:'', nm:'치타 700ml', th:'assets/chita.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥4,580 · KR ₩94,000 · 동선 매장 미확인' },
+    { id:'unv-ao', cat:'whisky', store:'', nm:'아오 700ml', th:'assets/ao.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥3,880 · KR ₩105,000 · 동선 매장 미확인' },
+    { id:'unv-royal', cat:'whisky', store:'', nm:'산토리 로얄 700ml', th:'assets/royal.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥3,696 · KR ₩95,900 · 동선 매장 미확인' },
+    { id:'unv-yoichi', cat:'whisky', store:'', nm:'요이치 싱글몰트 700ml', th:'assets/yoichi.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥7,560 · KR ₩129,800 · 동선 매장 미확인' },
+    { id:'unv-miyagikyo', cat:'whisky', store:'', nm:'미야기쿄 싱글몰트 700ml', th:'assets/miyagikyo.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥6,998 · KR ₩129,500 · 동선 매장 미확인' },
+    { id:'unv-taketsuru', cat:'whisky', store:'', nm:'타케츠루 퓨어몰트 700ml', th:'assets/taketsuru.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥7,700 · KR ₩128,900 · 동선 매장 미확인' },
+    { id:'unv-ftb', cat:'whisky', store:'', nm:'니카 프롬 더 배럴 500ml', th:'assets/ftb.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥4,220 · KR ₩55,000 · 동선 매장 미확인' },
+    { id:'unv-supernikka', cat:'whisky', store:'', nm:'슈퍼닛카 700ml', th:'assets/supernikka.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥2,150 · KR ₩65,000 · 동선 매장 미확인' },
+    { id:'unv-blacknikka', cat:'whisky', store:'', nm:'블랙닉카 스페셜 720ml', th:'assets/blacknikka.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥1,449 · KR ₩26,500 · 동선 매장 미확인' },
+    { id:'unv-fuji', cat:'whisky', store:'', nm:'기린 후지 싱글몰트 700ml', th:'assets/fuji.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥6,138 · KR ₩109,000 · 동선 매장 미확인' },
+    { id:'unv-macallan-sherry', cat:'whisky', store:'', nm:'맥캘란 12년 셰리오크 700ml', th:'assets/macallan-sherry.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥13,500 · KR ₩128,900 · 동선 매장 미확인' },
+    { id:'unv-balvenie14', cat:'whisky', store:'', nm:'발베니 14년 캐리비안 캐스크 700ml', th:'assets/balvenie14.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥13,490 · KR ₩144,000 · 동선 매장 미확인' },
+    { id:'unv-kavalan-vinho', cat:'whisky', store:'', nm:'카발란 솔리스트 비뉴 바리크 700ml', th:'assets/kavalan-vinho.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥18,843 · KR ₩310,000 · 동선 매장 미확인' },
+    { id:'unv-jw-blue', cat:'whisky', store:'', nm:'조니워커 블루 라벨 750ml', th:'assets/jw-blue.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥20,780 · KR ₩259,000 · 동선 매장 미확인' },
   ];
 
-  /* 후쿠오카(텐진) 픽커 카탈로그 — 라이브 v1 후쿠오카 코스와 같은 실데이터
-     · 쇼핑 16종은 도쿄와 같은 jpsave 쇼핑 공개가(2026-11-29) · 매장은 돈키호테 텐진 본점
-     · 위스키는 v1 후쿠오카 코스가 확인한 빅카메라 텐진 2호관 '히비키 재패니즈 하모니' 1종 (야마자키·하쿠슈는 추첨 판매)
-     · 마운자로는 모데나 클리닉 텐진 본원 5mg 1개월 ¥22,800×3 = ¥68,400 (공식 가격표 2026-12-24)
-     · 명품·이세탄은 후쿠오카 매장 데이터가 없어 카탈로그에서 제외 */
+  /* 후쿠오카(텐진) 픽커 카탈로그 — 총 49종 (담기 가능 28종 + 시세만 1종 + 매장 미확인 20종)
+     · 쇼핑 16종 = jpsave 쇼핑 공개가(2026-11-29) · 매장은 돈키호테 텐진 본점
+     · 위스키 4종 = 빅카메라 텐진 2호관 확인분(가쿠빈·아오·요이치 + 히비키 하모니) · 마운자로 = 모데나 클리닉 텐진 본원 공식가 2026-12-27 */
   var PICKER_FUKUOKA = [
-    /* ── 쇼핑 · 돈키호테 텐진 본점 ── */
+    /* ── 쇼핑 16 · 돈키호테 텐진 본점 (shopping/index.html ITEMS) ── */
     { id:'ichiran', cat:'shopping', store:'donki_tenjin', nm:'이치란 라멘 박다 세면 스트레이트 5식', th:'assets/ichiran.webp', yen:2300, kr:16740, taxFree:true },
     { id:'roihi', cat:'shopping', store:'donki_tenjin', nm:'로이히츠보코 동전파스 156매', th:'assets/roihi.webp', yen:906, kr:12000, taxFree:true },
     { id:'orihiro', cat:'shopping', store:'donki_tenjin', nm:'오리히로 푸룬토 곤약젤리 12개입', th:'assets/orihiro.webp', yen:228, kr:14980, taxFree:true },
@@ -905,12 +1025,43 @@ body.is-custom .tl-leg{margin:4px 0}
     { id:'salonpas', cat:'shopping', store:'donki_tenjin', nm:'사론파스 Ae 140매', th:'assets/salonpas.webp', yen:1738, kr:16900, taxFree:true },
     { id:'ryukakusan', cat:'shopping', store:'donki_tenjin', nm:'료각산 다이렉트 스틱 민트 16포', th:'assets/ryukakusan.webp', yen:675, kr:9690, taxFree:true },
     { id:'bioreuv', cat:'shopping', store:'donki_tenjin', nm:'비오레 UV 아쿠아리치 워터리 에센스 70g', th:'assets/bioreuv.webp', yen:915, kr:9010, taxFree:true },
-    /* ── 위스키 · 빅카메라 텐진 2호관 ── */
+    /* ── 위스키 4 · 빅카메라 텐진 2호관 (whisky/index.html SHOPS.btl · PRICES · 면세 O) ── */
     { id:'hibiki-harmony', cat:'whisky', store:'bic_tenjin', nm:'히비키 재패니즈 하모니 700ml', th:'assets/hibiki-harmony.webp', yen:6600, kr:158000, taxFree:true },
-    /* ── 마운자로 · 모데나 클리닉 텐진 본원 ── */
-    { id:'mounjaro', cat:'mounjaro', store:'modena_tenjin', nm:'마운자로 5mg 3개월 (12펜)', th:'assets/cat-mounjaro.png', yen:68400, kr:1120000, krNote:'3개월 112만~127만 중 낮은 값 · 5mg 1개월 ¥22,800×3 (2026-12-24)', taxFree:false },
+    { id:'kakubin', cat:'whisky', store:'bic_tenjin', nm:'가쿠빈 700ml', th:'assets/kakubin.webp', yen:1672, kr:31000, taxFree:true },
+    { id:'ao', cat:'whisky', store:'bic_tenjin', nm:'아오 700ml', th:'assets/ao.webp', yen:3880, kr:105000, taxFree:true },
+    { id:'yoichi', cat:'whisky', store:'bic_tenjin', nm:'요이치 싱글몰트 700ml', th:'assets/yoichi.webp', yen:7560, kr:129800, taxFree:true },
+    /* ── 마운자로 8 · 모데나 클리닉 텐진 본원 (공식 가격표 2026-12-27 · 2.5/5/7.5/10mg × 1개월/3개월) ── */
+    { id:'mj-2.5-1', cat:'mounjaro', store:'modena_tenjin', nm:'마운자로 2.5mg 1개월 (4펜)', th:'assets/cat-mounjaro.png', yen:12500, kr:275000, taxFree:false, srcNote:'모데나 클리닉 텐진 본원 4펜 공식가 2026-12-27', krNote:'닥터나우 2026-11-12 약국 최저가(4펜) · 진료비 별도' },
+    { id:'mj-2.5-3', cat:'mounjaro', store:'modena_tenjin', nm:'마운자로 2.5mg 3개월 (12펜)', th:'assets/cat-mounjaro.png', yen:37500, kr:825000, taxFree:false, srcNote:'모데나 클리닉 텐진 본원 1개월(4펜)×3 · 2026-12-27 공식', krNote:'닥터나우 2026-11-12 최저가×3 · 진료비 별도' },
+    { id:'mj-5-1', cat:'mounjaro', store:'modena_tenjin', nm:'마운자로 5mg 1개월 (4펜)', th:'assets/cat-mounjaro.png', yen:22800, kr:369000, taxFree:false, srcNote:'모데나 클리닉 텐진 본원 4펜 공식가 2026-12-27', krNote:'닥터나우 2026-11-12 약국 최저가(4펜) · 진료비 별도' },
+    { id:'mounjaro', cat:'mounjaro', store:'modena_tenjin', nm:'마운자로 5mg 3개월 (12펜)', th:'assets/cat-mounjaro.png', yen:68400, kr:1120000, taxFree:false, srcNote:'모데나 클리닉 텐진 본원 1개월(4펜)×3 · 2026-12-27 공식', krNote:'3개월 112만~127만 중 낮은 값' },
+    { id:'mj-7.5-1', cat:'mounjaro', store:'modena_tenjin', nm:'마운자로 7.5mg 1개월 (4펜)', th:'assets/cat-mounjaro.png', yen:32300, kr:529000, taxFree:false, srcNote:'모데나 클리닉 텐진 본원 4펜 공식가 2026-12-27', krNote:'닥터나우 2026-11-12 약국 최저가(4펜) · 진료비 별도' },
+    { id:'mj-7.5-3', cat:'mounjaro', store:'modena_tenjin', nm:'마운자로 7.5mg 3개월 (12펜)', th:'assets/cat-mounjaro.png', yen:96900, kr:1587000, taxFree:false, srcNote:'모데나 클리닉 텐진 본원 1개월(4펜)×3 · 2026-12-27 공식', krNote:'닥터나우 2026-11-12 최저가×3 · 진료비 별도' },
+    { id:'mj-10-1', cat:'mounjaro', store:'modena_tenjin', nm:'마운자로 10mg 1개월 (4펜)', th:'assets/cat-mounjaro.png', yen:40500, kr:530000, taxFree:false, srcNote:'모데나 클리닉 텐진 본원 4펜 공식가 2026-12-27', krNote:'닥터나우 2026-11-12 약국 최저가(4펜) · 진료비 별도' },
+    { id:'mj-10-3', cat:'mounjaro', store:'modena_tenjin', nm:'마운자로 10mg 3개월 (12펜)', th:'assets/cat-mounjaro.png', yen:121500, kr:1590000, taxFree:false, srcNote:'모데나 클리닉 텐진 본원 1개월(4펜)×3 · 2026-12-27 공식', krNote:'닥터나우 2026-11-12 최저가×3 · 진료비 별도' },
     /* ── 포켓몬 · 시세만 (절약액 계산 제외 · v1 pokemonRefItem) ── */
-    { id:'pokemon', cat:'pokemon', store:'magi', nm:'포켓몬 카드 싱글 · 오리파', th:'assets/cat-pokemon.png', yen:null, kr:null, ref:'Umbreon VMAX #215 미등급 US$1,712 ≈ ₩229만 · PriceCharting 2026-12-25' }
+    { id:'pokemon', cat:'pokemon', store:'magi', nm:'포켓몬 카드 싱글 · 오리파', th:'assets/cat-pokemon.png', yen:null, kr:null, ref:'Umbreon VMAX #215 미등급 US$1,712 ≈ ₩229만 · PriceCharting 2026-12-25' },
+    /* ── 매장 미확인 위스키 20종 (빅카메라 텐진 2호관에서 가격 미확인 → 담기 제외) ── */
+    { id:'unv-yamazaki12', cat:'whisky', store:'', nm:'야마자키 12년 700ml', th:'assets/yamazaki12.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥23,000 · KR ₩379,000 · 동선 매장 미확인' },
+    { id:'unv-yamazaki18', cat:'whisky', store:'', nm:'야마자키 18년 700ml', th:'assets/yamazaki18.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥105,000 · KR ₩1,250,000 · 동선 매장 미확인' },
+    { id:'unv-hakushu12', cat:'whisky', store:'', nm:'하쿠슈 12년 700ml', th:'assets/hakushu12.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥20,500 · KR ₩390,000 · 동선 매장 미확인' },
+    { id:'unv-hibiki-bc', cat:'whisky', store:'', nm:'히비키 블렌더스 초이스 700ml', th:'assets/hibiki-bc.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥17,500 · KR ₩320,000 · 동선 매장 미확인' },
+    { id:'unv-hibiki21', cat:'whisky', store:'', nm:'히비키 21년 700ml', th:'assets/hibiki21.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥79,000 · KR ₩910,000 · 동선 매장 미확인' },
+    { id:'unv-chita', cat:'whisky', store:'', nm:'치타 700ml', th:'assets/chita.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥4,580 · KR ₩94,000 · 동선 매장 미확인' },
+    { id:'unv-royal', cat:'whisky', store:'', nm:'산토리 로얄 700ml', th:'assets/royal.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥3,696 · KR ₩95,900 · 동선 매장 미확인' },
+    { id:'unv-miyagikyo', cat:'whisky', store:'', nm:'미야기쿄 싱글몰트 700ml', th:'assets/miyagikyo.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥6,998 · KR ₩129,500 · 동선 매장 미확인' },
+    { id:'unv-taketsuru', cat:'whisky', store:'', nm:'타케츠루 퓨어몰트 700ml', th:'assets/taketsuru.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥7,700 · KR ₩128,900 · 동선 매장 미확인' },
+    { id:'unv-ftb', cat:'whisky', store:'', nm:'니카 프롬 더 배럴 500ml', th:'assets/ftb.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥4,220 · KR ₩55,000 · 동선 매장 미확인' },
+    { id:'unv-supernikka', cat:'whisky', store:'', nm:'슈퍼닛카 700ml', th:'assets/supernikka.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥2,150 · KR ₩65,000 · 동선 매장 미확인' },
+    { id:'unv-blacknikka', cat:'whisky', store:'', nm:'블랙닉카 스페셜 720ml', th:'assets/blacknikka.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥1,449 · KR ₩26,500 · 동선 매장 미확인' },
+    { id:'unv-ichiro-white', cat:'whisky', store:'', nm:'이치로스 몰트 화이트라벨 700ml', th:'assets/ichiro-white.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥4,048 · KR ₩169,000 · 동선 매장 미확인' },
+    { id:'unv-fuji', cat:'whisky', store:'', nm:'기린 후지 싱글몰트 700ml', th:'assets/fuji.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥6,138 · KR ₩109,000 · 동선 매장 미확인' },
+    { id:'unv-macallan-sherry', cat:'whisky', store:'', nm:'맥캘란 12년 셰리오크 700ml', th:'assets/macallan-sherry.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥13,500 · KR ₩128,900 · 동선 매장 미확인' },
+    { id:'unv-macallan-double', cat:'whisky', store:'', nm:'맥캘란 12년 더블캐스크 700ml', th:'assets/macallan-double.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥8,998 · KR ₩99,900 · 동선 매장 미확인' },
+    { id:'unv-balvenie12', cat:'whisky', store:'', nm:'발베니 12년 더블우드 700ml', th:'assets/balvenie12.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥7,255 · KR ₩99,900 · 동선 매장 미확인' },
+    { id:'unv-balvenie14', cat:'whisky', store:'', nm:'발베니 14년 캐리비안 캐스크 700ml', th:'assets/balvenie14.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥13,490 · KR ₩144,000 · 동선 매장 미확인' },
+    { id:'unv-kavalan-vinho', cat:'whisky', store:'', nm:'카발란 솔리스트 비뉴 바리크 700ml', th:'assets/kavalan-vinho.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥18,843 · KR ₩310,000 · 동선 매장 미확인' },
+    { id:'unv-jw-blue', cat:'whisky', store:'', nm:'조니워커 블루 라벨 750ml', th:'assets/jw-blue.webp', yen:null, kr:null, unverified:true, ref:'JP 실판매 ¥20,780 · KR ₩259,000 · 동선 매장 미확인' },
   ];
 
   var PICKER_BY_CITY = { tokyo: PICKER_TOKYO, fukuoka: PICKER_FUKUOKA };
@@ -948,7 +1099,7 @@ body.is-custom .tl-leg{margin:4px 0}
     var st = V2_STORES[cityId][sid];
     var items = prods.map(function(p){
       var jpK = p.yen * Y2K;
-      var ratio = p.cat === 'luxury' ? (Math.round(p.pct) + '% SAVE') : (p.cat === 'mounjaro' ? '절반 수준' : (p.kr >= jpK ? (p.kr / jpK).toFixed(1) + '배' : '한국이 더 쌈'));
+      var ratio = p.cat === 'luxury' ? (Math.round(p.pct) + '% SAVE') : (p.kr >= jpK ? (p.kr / jpK).toFixed(1) + '배' : '한국이 더 쌈');
       return { nm:p.nm, th:p.th, yen:p.yen, kr:p.kr, taxFree:!!p.taxFree, ratio:ratio, krNote:p.krNote || null };
     });
     return { id:st.id, cat:st.cat, name:st.name, nameJa:st.nameJa, gmaps:st.gmaps, site:st.site,
@@ -994,7 +1145,7 @@ body.is-custom .tl-leg{margin:4px 0}
         if(it.taxFree) incl += it.yen;
       });
       var sRefund = 0;
-      if(incl > 0 && incl / 1.1 >= 5000 - 1e-9) sRefund = incl * 10 / 110;
+      if(incl > 0 && incl / 1.1 >= 5000 - 1e-9) sRefund = Math.round(incl * 10 / 110);
       refund += sRefund; krTotal += kr;
       stopCalc.push({ stop:s, incl:incl, refund:sRefund, kr:kr, yen:sGoods, count:cnt });
     });
@@ -1006,16 +1157,12 @@ body.is-custom .tl-leg{margin:4px 0}
     if(endLeg) moveMin += (endLeg.min || 0) + (endLeg.walk || 0);
     var totalMin = stayMin + moveMin;
     var netYen = goods - refund + transitYen;
-    var save = 0;
-    V2_CATS.forEach(function(cat){
-      var kr = 0, jp = 0, ref = 0, cnt = 0;
-      stopCalc.forEach(function(sc){ if(sc.stop.cat === cat){ kr += sc.kr; jp += sc.yen; ref += sc.refund; cnt += sc.count; } });
-      if(cnt > 0) save += Math.round(kr - (jp - ref) * Y2K);
-    });
-    save -= Math.round(transitYen * Y2K);
+    var netKrw = netYen * Y2K;
+    /* 한국 최저가 − 일본 실지출 합계(원 환산) = 최종 절약액 (영수증 합계 행과 정확히 일치시킨다) */
+    var save = krTotal - Math.round(netKrw);
 
     return { custom:true, city:city, stops:ordered, legs:legs, endLeg:endLeg, stopCalc:stopCalc,
-      goods:goods, refund:refund, transitYen:transitYen, krTotal:krTotal, netYen:netYen, netKrw:netYen * Y2K,
+      goods:goods, refund:refund, transitYen:transitYen, krTotal:krTotal, netYen:netYen, netKrw:netKrw,
       save:save, itemsCount:itemsCount, stayMin:stayMin, moveMin:moveMin, totalMin:totalMin };
   }
 
@@ -1107,7 +1254,7 @@ body.is-custom .tl-leg{margin:4px 0}
         if(it.taxFree) incl += it.yen;
       });
       var sRefund = 0;
-      if(incl > 0 && incl / 1.1 >= 5000 - 1e-9) sRefund = incl * 10 / 110;
+      if(incl > 0 && incl / 1.1 >= 5000 - 1e-9) sRefund = Math.round(incl * 10 / 110);
       refund += sRefund; krTotal += kr;
       stopCalc.push({ stop:s, incl:incl, refund:sRefund, kr:kr, yen:sGoods, count:cnt });
     });
@@ -1122,14 +1269,8 @@ body.is-custom .tl-leg{margin:4px 0}
 
     var netYen = goods - refund + transitYen;
     var netKrw = netYen * Y2K;
-    // 표시 일관성: 카테고리별 절약액(원 단위 반올림)의 합 − 교통비(원 단위 반올림)
-    var save = 0;
-    CAT_ORDER.forEach(function(cat){
-      var kr = 0, jp = 0, ref = 0, cnt = 0;
-      stopCalc.forEach(function(sc){ if(sc.stop.cat === cat){ kr += sc.kr; jp += sc.yen; ref += sc.refund; cnt += sc.count; } });
-      if(cnt > 0) save += Math.round(kr - (jp - ref) * Y2K);
-    });
-    save -= Math.round(transitYen * Y2K);
+    /* 한국 최저가 − 일본 실지출 합계(원 환산) = 최종 절약액 (영수증 합계 행과 정확히 일치시킨다) */
+    var save = krTotal - Math.round(netKrw);
 
     return {
       city: city, stops: stops, legs: legs, endLeg: endLeg, stopCalc: stopCalc,
@@ -1253,6 +1394,7 @@ body.is-custom .tl-leg{margin:4px 0}
         '<div class="row"><div class="k">상품 합계<small>세금 포함 · ' + res.itemsCount + '개 ' + (isC ? '품목' : '아이템') + '</small></div><div class="v">' + yen(res.goods) + '</div></div>' +
         '<div class="row ref"><div class="k">예상 면세 환급<small>매장별 세전 ¥5,000 이상 · 10/110 추정 · 환급 수수료 차감 가능</small></div><div class="v">−' + yen(Math.round(res.refund)) + '</div></div>' +
         '<div class="row"><div class="k">예상 왕복 교통비<small>' + esc(fareTxt) + '</small></div><div class="v">+' + yen(res.transitYen) + '</div></div>' +
+        '<div class="row spend"><div class="k">일본 실지출 합계<small>상품 − 면세 + 교통</small></div><div class="v">' + yen(Math.round(res.netYen)) + '<small>약 ' + won(Math.round(res.netKrw)) + '</small></div></div>' +
         '<div class="row tot"><div class="k">한국 대비 최종 절약액</div><div class="v">' + won(res.save) + '</div></div>' +
       '</div>' +
       '<div class="fly">' +
@@ -1431,7 +1573,7 @@ body.is-custom .tl-leg{margin:4px 0}
       ? '<div class="facts">' + s.facts.map(function(f){ return '<div class="f"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</div>'
       : '';
     var itNote = s.items.filter(function(it){ return it.kr != null; }).map(function(it){
-      return esc(it.nm) + ' — 한국 최저 ' + won(it.kr) + (it.ratio ? ' · ' + esc(it.ratio) : '');
+      return esc(it.nm) + ' — 한국 최저 ' + won(it.kr) + (it.ratio ? ' · ' + esc(it.ratio) : '') + (it.krNote ? ' (' + esc(it.krNote) + ')' : '');
     }).join('<br>');
     var moreHtml = '<div class="v2-more" hidden>' + moreFacts +
       (itNote ? '<p class="tip"><b>일본어 상호</b> ' + esc(s.nameJa) + '<br>' + itNote + '</p>' : '') + tip + '</div>';
@@ -1519,6 +1661,8 @@ body.is-custom .tl-leg{margin:4px 0}
       groups.push({ cat:cat, kr:kr, jp:jp, ref:ref, cnt:cnt, names:names });
     });
 
+    /* 행별 절약액은 누적 반올림으로 표시해, 행 합계가 최종 절약액(res.save)과 원 단위까지 일치하게 한다 */
+    var cumExact = 0, cumShown = 0;
     groups.forEach(function(g){
       var ko = CATS[g.cat].ko;
       if(g.cnt === 0){
@@ -1526,15 +1670,19 @@ body.is-custom .tl-leg{margin:4px 0}
         return;
       }
       var netYen = g.jp - g.ref;
-      var save = g.kr - netYen * Y2K;
+      cumExact += g.kr - netYen * Y2K;
+      var shown = Math.round(cumExact) - cumShown; cumShown = Math.round(cumExact);
       var tail = g.ref > 0 ? (' → 면세 후 ' + yen(Math.round(netYen))) : (g.cat === 'mounjaro' ? ' (비과세)' : (g.cat === 'whisky' && isC ? ' (면세 미확인 매장)' : ' (면세 기준 미달)'));
       var detail = esc(g.names.join(', ')) + ' · 일본 ' + yen(Math.round(g.jp)) + tail + ' · 한국 최저 ' + won(g.kr);
-      rows += '<div class="brow"><div class="bk">' + ko + ' ' + g.cnt + '종<small>' + detail + '</small></div><div class="bv">' + won(Math.round(save)) + '</div></div>';
+      rows += '<div class="brow"><div class="bk">' + ko + ' ' + g.cnt + '종<small>' + detail + '</small></div><div class="bv">' + won(shown) + '</div></div>';
     });
 
     if(res.transitYen > 0){
-      rows += '<div class="brow"><div class="bk">왕복 교통비<small>코스 안 지하철·JR 요금만 (공항·숙소 이동 제외)</small></div><div class="bv">−' + won(Math.round(res.transitYen * Y2K)) + '</div></div>';
+      cumExact -= res.transitYen * Y2K;
+      var shownTr = Math.round(cumExact) - cumShown; cumShown = Math.round(cumExact);
+      rows += '<div class="brow"><div class="bk">왕복 교통비<small>코스 안 지하철·JR 요금만 (공항·숙소 이동 제외)</small></div><div class="bv">' + won(shownTr) + '</div></div>';
     }
+    rows += '<div class="brow spend"><div class="bk">일본 실지출 합계<small>상품 ' + yen(res.goods) + ' − 면세 ' + yen(Math.round(res.refund)) + ' + 교통 ' + yen(res.transitYen) + ' · 약 ' + won(Math.round(res.netKrw)) + '</small></div><div class="bv">' + yen(Math.round(res.netYen)) + '</div></div>';
     rows += '<div class="brow sum"><div class="bk">한국 대비 최종 절약액</div><div class="bv">' + won(res.save) + '</div></div>';
 
     el.innerHTML =
@@ -1544,10 +1692,13 @@ body.is-custom .tl-leg{margin:4px 0}
       '<ul class="notes">' +
         '<li>환율 100¥ = ₩' + FX.toFixed(2) + ' (2026-12-26 open.er-api 스냅샷)</li>' +
         '<li>면세는 2026-11-01부터 리펀드 방식 — 같은 날 같은 매장 세전 ¥5,000 이상, 출국 때 세관 확인 후 환급(결제액의 10/110 추정) · 환급 대행 수수료가 붙을 수 있음</li>' +
-        '<li>마운자로(자유진료)는 소비세 비과세 — 면세 환급 대상이 아니에요 · 가격은 클리닉 공개가(세금 포함): 후쿠오카 모데나 클리닉 텐진 본원 1개월 ¥22,800×3(2026-12-24 가격표) / 도쿄실크클리닉 신주쿠원 ¥63,000(2026-12-21 확인)</li>' +
+        '<li>마운자로(자유진료)는 소비세 비과세 — 면세 환급 대상이 아니에요 · 가격은 클리닉 공개가(세금 포함, 2026-12-27 공식 가격표): 후쿠오카 모데나 클리닉 텐진 본원 2.5/5/7.5/10mg 1개월(4펜) ¥12,500/¥22,800/¥32,300/¥40,500 (다개월 할인 없어 3개월 = 1개월×3) / 도쿄실크클리닉 신주쿠원 1개월 ¥10,700/¥21,400/¥31,800/¥34,800 · 3개월 ¥30,900/¥63,000/¥94,200/¥103,800(3~5개월 월액×3)</li>' +
+        '<li>마운자로 한국 비교: 5mg 3개월은 3개월 112만~127만 원 중 낮은 값(2026-11-12 닥터나우·메디시세) · 그 외 용량·기간은 닥터나우 2026-11-12 전국 약국 최저가(4펜) 기준(2.5mg ₩275,000 · 5mg ₩369,000 · 7.5mg ₩529,000 · 10mg ₩530,000, 진료비 별도)으로, 3개월은 ×3</li>' +
         (isC ? '<li>맞춤 동선: 담은 상품을 매장별로 묶고(같은 매장 1곳) 출발역에서 가까운 순으로 정렬 · 도보 시간은 Google Maps 2026-12-27 조회값</li>' : '') +
         (isC ? '<li>하이브리드 교통 규칙: 도보 12분 이하 구간은 도보(¥0) · 도보 12분 초과 또는 다른 역 이동 구간은 지하철을 추천하고 실제 요금(도쿄 메트로 마루노우치선 ¥180 · 후쿠오카 지하철 공항선 ¥210)을 영수증 교통비에 합산</li>' : '') +
-        (isC ? '<li>쇼핑' + (state.city === 'fukuoka' ? '' : '·명품') + '은 매장 합계 세전 ¥5,000 이상일 때만 면세 환급(10/110 추정) · ' + (state.city === 'fukuoka' ? '위스키(빅카메라 텐진 2호관)는 면세 O · ' : '위스키(리카마운틴)는 면세 미확인 매장이라 환급 0 · ') + '마운자로(자유진료)는 비과세</li>' : '') +
+        (isC ? '<li>쇼핑' + (state.city === 'fukuoka' ? '' : '·명품') + '은 매장 합계 세전 ¥5,000 이상일 때만 면세 환급(10/110 추정) · ' + (state.city === 'fukuoka' ? '위스키(빅카메라 텐진 2호관)는 면세 O · ' : '위스키는 빅카메라 신주쿠서구점만 면세 O, 리카마운틴 신주쿠 가부키초는 면세 미확인 매장이라 환급 0 · ') + '마운자로(자유진료)는 비과세</li>' : '') +
+        (isC && state.city === 'tokyo' ? '<li>명품 36종은 이세탄 신주쿠점(본관 5F 시계·4F 주얼리·남성관 B1F/6F · 이세탄 공식 브랜드 안내 2026-12-27) 34종 + 몬벨 신주쿠 남구점(몽벨 공식 매장 페이지 2026-12-27) 2종 · 이세탄 5% 쿠폰 제외 브랜드(까르띠에·티파니·롤렉스 등)는 할인 없이 세전가 비교</li>' : '') +
+        (isC ? '<li>동선 매장(리카마운틴 신주쿠 가부키초·빅카메라 신주쿠서구점 / 빅카메라 텐진 2호관)에서 가격이 확인되지 않은 위스키는 시세만 보여주고 담기·절약액에서 제외했어요</li>' : '') +
         (isC ? '<li>이치란 라멘은 한국(쿠팡 ₩16,740)이 더 싸요 — 쇼핑 합계에 −₩2,232 반영 · 로이히츠보코는 돈키호테 현장가 ¥649(2026-11-29)보다 보수적인 전국 평균 ¥906으로 계산</li>' : '') +
         '<li>항공권·숙소·식비는 제외 · 항공권 값(' + esc(res.city.flightLabel.replace(' 기준','')) + ')은 가정한 기준가</li>' +
         '<li>도보 시간은 매장 공식·지도 기준, 표시가 없는 일부 구간은 주소 거리로 추정한 ‘약’ 값</li>' +
@@ -1601,6 +1752,7 @@ body.is-custom .tl-leg{margin:4px 0}
   }
   function pkSaveOf(p){ return p.yen == null ? null : p.kr - p.yen * Y2K; }
   function pkBadge(p){
+    if(p.unverified) return '<span class="pk-badge unv">매장 미확인</span>';
     if(p.yen == null) return '<span class="pk-badge mut">시세만</span>';
     if(p.cat === 'luxury' && p.pct != null) return '<span class="pk-badge">SAVE ' + Math.round(p.pct) + '%</span>';
     var save = pkSaveOf(p);
@@ -1610,7 +1762,7 @@ body.is-custom .tl-leg{margin:4px 0}
   function pkRowHtml(p){
     var on = state.picked.indexOf(p.id) >= 0;
     var shorts = V2_STORE_SHORT[state.city] || V2_STORE_SHORT.tokyo;
-    var st = CATS[p.cat].ko + ' · ' + (shorts[p.store] || '') + (p.code ? ' · ' + p.code : '');
+    var st = CATS[p.cat].ko + (p.store ? ' · ' + (shorts[p.store] || '') : '') + (p.code ? ' · ' + p.code : '');
     var pr;
     if(p.yen == null){
       pr = '<div class="pk-pr">' + esc(p.ref || '') + '</div>';
@@ -1622,12 +1774,14 @@ body.is-custom .tl-leg{margin:4px 0}
     var btn = p.yen == null
       ? '<button type="button" class="pk-add" disabled aria-disabled="true">제외</button>'
       : '<button type="button" class="pk-add' + (on ? ' on' : '') + '" data-id="' + p.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '✓ 담김' : '＋ 담기') + '</button>';
+    var note = [p.srcNote, p.krNote].filter(Boolean).join(' · ');
     return '<div class="pk-row" data-row="' + p.id + '">' +
       '<img class="pk-th" src="' + p.th + '" alt="" width="46" height="46">' +
       '<div class="pk-m">' +
         '<div class="pk-n">' + esc(p.nm) + '</div>' +
         '<div class="pk-sub2"><span class="pk-st">' + esc(st) + '</span>' + pkBadge(p) + '</div>' +
         pr +
+        (note ? '<div class="pk-note">' + esc(note) + '</div>' : '') +
       '</div>' + btn + '</div>';
   }
   function renderPickerList(){
@@ -1645,7 +1799,7 @@ body.is-custom .tl-leg{margin:4px 0}
     });
     var html = '';
     var emptyMsg = (cat === 'luxury' && state.city === 'fukuoka')
-      ? '후쿠오카는 명품 매장 데이터가 아직 없어요.<br>도쿄를 선택하면 이세탄 신주쿠점 4종을 담을 수 있어요.'
+      ? '후쿠오카는 명품 매장 데이터가 아직 없어요.<br>도쿄를 선택하면 이세탄 신주쿠점·몬벨 신주쿠 남구점 36종을 담을 수 있어요.'
       : '검색 결과가 없어요.<br>다른 상품명·브랜드로 찾아보세요.';
     if(cat === 'all' && !q){
       var pkd = arr.filter(function(p){ return state.picked.indexOf(p.id) >= 0 && p.yen != null; });
@@ -1663,16 +1817,27 @@ body.is-custom .tl-leg{margin:4px 0}
     if(eb) eb.textContent = 'MY BASKET' + (cn ? ' · ' + cn : '');
     $('pkCount').innerHTML = '<b><em>' + n + '개</em> 담김</b><small>' +
       (n ? (ns + '곳 매장 · 같은 매장 ' + (n - ns) + '개 통합') : '상품을 담으면 매장별로 자동 묶여요') + '</small>';
-    $('pkSub').innerHTML = n
-      ? ('담은 상품은 매장별로 묶여 하루 동선이 돼요 · <b>' + n + '개 품목 → ' + ns + '곳 매장</b>')
-      : '담은 상품은 매장별로 묶여 하루 동선이 돼요';
+    if(n){
+      $('pkSub').innerHTML = '담은 상품은 매장별로 묶여 하루 동선이 돼요 · <b>' + n + '개 품목 → ' + ns + '곳 매장</b>';
+    }else{
+      var allArr = pickerList();
+      var pickable = allArr.filter(function(p){ return p.yen != null; }).length;
+      var dm = {}; allArr.forEach(function(p){ if(p.yen != null) dm[p.store] = 1; });
+      var unv = allArr.length - pickable;
+      $('pkSub').innerHTML = '담은 상품은 매장별로 묶여 하루 동선이 돼요 · 담기 가능 <b>' + pickable + '종</b> · <b>' + Object.keys(dm).length + '곳</b> 매장' +
+        (unv ? ' · 매장 미확인·시세만 <b>' + unv + '종</b> 제외' : '');
+    }
     $('pkGo').disabled = n === 0;
   }
   function buildPickerPills(){
     var el = $('pkPills');
     if(!el) return;
-    el.innerHTML = PK_CATS.map(function(c){
-      return '<button type="button" class="pk-pill' + (c.id === state.pill ? ' on' : '') + '" data-cat="' + c.id + '" aria-pressed="' + (c.id === state.pill ? 'true' : 'false') + '">' + c.ko + '</button>';
+    var all = pickerList(), cnt = {};
+    all.forEach(function(p){ cnt[p.cat] = (cnt[p.cat] || 0) + 1; });
+    if(state.pill !== 'all' && !cnt[state.pill]) state.pill = 'all';
+    el.innerHTML = PK_CATS.filter(function(c){ return c.id === 'all' || cnt[c.id]; }).map(function(c){
+      var n = c.id === 'all' ? all.length : cnt[c.id];
+      return '<button type="button" class="pk-pill' + (c.id === state.pill ? ' on' : '') + '" data-cat="' + c.id + '" aria-pressed="' + (c.id === state.pill ? 'true' : 'false') + '">' + c.ko + '<span class="pk-pn">' + n + '</span></button>';
     }).join('');
   }
   function syncPickerPills(){
@@ -1684,7 +1849,7 @@ body.is-custom .tl-leg{margin:4px 0}
   }
   function openPicker(){
     $('pickSheet').hidden = false;
-    syncPickerPills();
+    buildPickerPills();
     renderPickerList();
   }
   function closePicker(){ $('pickSheet').hidden = true; }
@@ -1730,6 +1895,7 @@ body.is-custom .tl-leg{margin:4px 0}
     el.innerHTML =
       '<div class="mr-top"><span class="mr-t">맞춤 절약 영수증 · ' + esc(res.city.ko) + ' · ' + res.itemsCount + '품목 → ' + res.stops.length + '곳</span>' +
         '<span class="mr-amt"><em>약</em>' + (negSave ? '−' : '') + won(head) + '<span>' + (negSave ? '더 비쌈' : 'SAVE') + '</span></span></div>' +
+      '<div class="mr-spend"><span class="k">일본 실지출 합계</span><span class="v">' + yen(Math.round(res.netYen)) + '<em>약 ' + won(Math.round(res.netKrw)) + '</em></span></div>' +
       '<p class="mr-sub">상품 ' + yen(res.goods) + ' · 면세 −' + yen(Math.round(res.refund)) + ' · 교통 +' + yen(res.transitYen) + ' → 최종 ' + won(res.save) + '</p>';
   }
   /* 영수증 카드가 화면 밖으로 올라갔을 때만 미니 영수증을 보여준다 */
@@ -1751,6 +1917,7 @@ body.is-custom .tl-leg{margin:4px 0}
   var lastRes = null;
   function render(){
     syncPickers();
+    buildPickerPills();
     var custom = state.mode === 'custom';
     var res = custom ? computeCustom() : compute();
     lastRes = res;
@@ -1805,7 +1972,7 @@ body.is-custom .tl-leg{margin:4px 0}
   function drawReceipt(res){
     if(!res || !res.stops.length) return;
     var c = $('rcCanvas');
-    var W = 720, H = 560 + res.stops.length * 62 + 130;
+    var W = 720, H = 608 + res.stops.length * 62 + 130;
     var scale = 2;
     c.width = W * scale; c.height = H * scale;
     var x = c.getContext('2d');
@@ -1875,7 +2042,14 @@ body.is-custom .tl-leg{margin:4px 0}
       x.fillStyle = r[2] ? GOLD : INK; x.font = '800 24px ' + NUMF; x.textAlign = 'right'; x.fillText(r[1], right, y);
       y += 44;
     });
-    y -= 6;
+    // 일본 실지출 합계 (상품 − 면세 + 교통) — 최종 절약액 바로 위
+    y += 4;
+    x.fillStyle = INK; x.font = '800 22px ' + KOF; x.textAlign = 'left'; x.fillText('일본 실지출 합계', pad, y);
+    x.fillStyle = MUTED; x.font = '600 13px ' + KOF; x.fillText('상품 − 면세 + 교통', pad, y + 19);
+    x.fillStyle = INK; x.font = '800 30px ' + NUMF; x.textAlign = 'right'; x.fillText(yen(Math.round(res.netYen)), right, y);
+    x.fillStyle = MUTED; x.font = '700 14px ' + NUMF; x.fillText('약 ' + won(Math.round(res.netKrw)), right, y + 19);
+    x.textAlign = 'left';
+    y += 26;
     x.strokeStyle = 'rgba(23,20,14,.22)'; x.lineWidth = 1.5;
     x.beginPath(); x.moveTo(pad, y); x.lineTo(right, y); x.stroke();
     y += 42;
@@ -2007,6 +2181,7 @@ body.is-custom .tl-leg{margin:4px 0}
     closeSheet: closeSheet,
     compute: compute,
     computeCustom: computeCustom,
+    last: function(){ return lastRes; },
     openPicker: openPicker,
     closePicker: closePicker,
     buildCustom: buildCustom,
