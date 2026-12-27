@@ -1011,6 +1011,16 @@
   /* English page: USD is primary; the original KRW/JPY amount stays as a small reference */
   .ref{font-style:normal;font-family:var(--font);font-weight:700;font-size:11px;color:var(--muted);margin-left:4px;letter-spacing:0;white-space:nowrap}
   .irow .v .ref,.judge .ref,.res .v .ref,.res li span.ref,.res li .ref,.crow .info .ref{font-family:var(--font);font-weight:700;font-size:11px;letter-spacing:0;margin-left:4px;white-space:nowrap}
+/* ══ /route/ 2차 링크 — 영수증 모달 하단 조용한 골드 버튼 ════════ */
+.rc-act.rc-route{
+  min-height:42px;gap:7px;padding:0 10px;
+  border:1px solid #e2cd98;background:#fffdf7;color:#7a5510;
+  font-size:13px;font-weight:800;letter-spacing:-.02em;text-decoration:none;box-shadow:none;
+}
+.rc-act.rc-route svg{flex:0 0 auto;width:15px;height:15px;display:block;color:#b8872a}
+.rc-act.rc-route .rc-route-ar{font-family:var(--num);font-weight:800;color:#b8872a;margin-left:1px}
+.rc-act.rc-route:active{background:#fbf4e2}
+.rc-act.rc-route:focus-visible{outline:2px solid #c9a24d;outline-offset:2px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2489401647123304" crossorigin="anonymous"></script>
 
@@ -1559,6 +1569,7 @@
       <div class="rc-row is-solo" id="rcRow">
         <button class="rc-act" id="rcCopy" type="button">🔗 Copy result &amp; link</button>
       </div>
+      <a class="rc-act rc-route" id="rcRoute" href="/route/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18.5" r="2.6"/><path d="M8.6 18.5h7.6a3.4 3.4 0 0 0 0-6.8h-9a3.4 3.4 0 0 1 0-6.8h8.4"/><circle cx="18" cy="4.9" r="2.6"/></svg><span>Turn this into a day route</span><span class="rc-route-ar" aria-hidden="true">→</span></a>
       <p class="rc-hint" id="rcHint">On desktop, save the image and post it, or copy the result and link to share.</p>
     </div>
   </div>
@@ -4014,6 +4025,8 @@
     $('rcClose').addEventListener('click', rcClose);
     $('rcSave').addEventListener('click', rcSavePng);
     $('rcCopy').addEventListener('click', rcCopy);
+    var rcRoute = $('rcRoute');
+    if (rcRoute) rcRoute.addEventListener('click', function () { rcEvent('click-receipt-route', 'Receipt to route'); });
     $('rcShare').addEventListener('click', rcNativeShare);
     /* 항공권 기준가 선택 (15만·25만·35만) */
     $('rcFlightGrp').addEventListener('click', function (e) {
