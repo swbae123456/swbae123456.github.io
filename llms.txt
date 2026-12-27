@@ -12,9 +12,9 @@
 ## Japan Shopping Helper (일본 쇼핑 절약 도우미)
 
 - URL: https://jpsave.com/shopping/ · English: https://jpsave.com/shopping/en/
-- 20 popular drugstore, Don Quijote and Daiso items with Japan reference prices and Korean comparison prices.
+- 25 popular drugstore, Don Quijote and Daiso items with Japan reference prices and Korean comparison prices.
 - For each item, which shop is cheapest (1st, 2nd and 3rd), plus 18 shops (Tokyo 8, Osaka 6, Fukuoka 4) with opening hours, walk time from the station and tax-free status.
-- Duty-free and coupon calculator: the ¥5,500 tax-included line (¥5,000 before tax, one shop, one day), the refund method that applies from 2026-11-01, and estimated refund. A quick pick adds any of the 20 popular items or 29 airport duty-free items straight into the cart; manual entries can carry an optional item name.
+- Duty-free and coupon calculator: the ¥5,500 tax-included line (¥5,000 before tax, one shop, one day), the refund method that applies from 2026-11-01, and estimated refund. A quick pick adds any of the 25 popular items or 29 airport duty-free items straight into the cart; manual entries can carry an optional item name.
 - 29 Narita and Haneda airport duty-free items in four categories (snacks, liquor, beauty, tech/AI glasses) with photos, duty-free prices and five official pre-order sites.
 - Six official discount coupon pages with the steps to show the barcode at the till: Don Quijote, Matsumoto Kiyoshi & Cocokara Fine, Sugi Pharmacy, Bic Camera (7% cameras/appliances, 5% cosmetics/medicine, 3% whisky and sake), Sundrug and Tsuruha Drug — store-official pages or official LIVE JAPAN partner coupon pages, not affiliate links (checked 2026-12-21).
 - A “shopping-friendly stays” tab: 6 hotels near the main shopping streets with a city filter, walking notes and an Agoda booking link (affiliate).
