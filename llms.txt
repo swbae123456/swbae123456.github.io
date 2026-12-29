@@ -60,17 +60,17 @@
 ## Japan Luxury & Watch Saver (일본 명품·패션·시계 절약 도우미)
 
 - URL: https://jpsave.com/luxury/ · English: https://jpsave.com/luxury/en/
-- 31 items in three categories — fashion 12 (ISSEY MIYAKE Homme Plissé, BAO BAO, COMME des GARÇONS PLAY, Maison Kitsuné, Onitsuka Tiger, mont-bell), watches 14 (ROLEX, Grand Seiko, SEIKO, OMEGA, CASIO) and jewellery 5 (Tiffany & Co. and others) — ranking each by the saving when the Korean official price is compared with the Japan tax-free price (checked 2026-12-25; up to about 55% SAVE).
+- 41 items in three categories — fashion 16 (ISSEY MIYAKE Homme Plissé, BAO BAO, COMME des GARÇONS PLAY, Maison Kitsuné, Onitsuka Tiger, mont-bell, PORTER, Snow Peak, Patagonia, Longchamp), watches 17 (ROLEX, Grand Seiko, SEIKO, OMEGA, CASIO, HAMILTON, LONGINES, TISSOT) and jewellery 8 (Tiffany & Co., CARTIER, Van Cleef & Arpels, BVLGARI) — ranking each by the saving when the Korean official price is compared with the Japan tax-free price (checked 2026-12-25–29; up to about 55% SAVE).
 - Korea customs calculator for the US$800 duty-free allowance: simplified-rate table, 30% voluntary-declaration reduction (up to ₩200,000) and a SAVE receipt that totals the items you add.
 - 15 luxury stores and department counters (Tokyo 9, Osaka 6) with location, map and street photos, plus coupon and tax-free notes: 5% department-store shopping coupons at Isetan Mitsukoshi, Takashimaya, Hankyu/Hanshin and Daimaru/Matsuzakaya (GINZA SIX is tax-free only), the excluded brands (Rolex, Chanel, Louis Vuitton, Hermès and others) and the refund-style tax-free rules from 2026-11-01.
-- Prices, exchange rate, tax rules and store details are as checked on 2026-12-25 and may change; popular models such as Rolex need a stock enquiry at the store.
+- Prices, exchange rate, tax rules and store details are as checked on 2026-12-25–29 and may change; popular models such as Rolex need a stock enquiry at the store.
 
 ## All city guides (one index page)
 
 - Korean: https://jpsave.com/guides/ · English: https://jpsave.com/guides/en/
 - One page listing every city guide the four city-guide tools publish: 12 guides (Tokyo, Osaka and Fukuoka × shopping, mounjaro, whisky, Pokémon cards) in Korean and the same 12 in English, 24 pages in all. The page also links straight to the fifth tool, Luxury & Watch Saver, which has no city guides yet.
 - Grouped by tool first (a card per city with the figures that guide actually contains: shop or clinic count, tax-free shops, shortest walk from a station, stations covered, lowest published 2.5 mg and 5 mg price, Korean-language consultation count, PSA-graded and sealed-pack shop counts) and then by city (that city's four guides on one screen).
-- Every card links straight to that city's guide; each tool section also links to its full app. The guides cover Tokyo, Osaka and Fukuoka only, so across the guides there are 61 shops (shopping 18 of 18, whisky 23 of 23, Pokémon cards 20 of 23) and 9 clinics (of 11). The Nagoya card shops (3) and Nagoya/Sapporo clinics (2) are listed in the apps but do not have city guide pages yet. The luxury & watch tool (31 items, 15 stores) has no city guide pages either; it is linked from the guides index as an app shortcut.
+- Every card links straight to that city's guide; each tool section also links to its full app. The guides cover Tokyo, Osaka and Fukuoka only, so across the guides there are 61 shops (shopping 18 of 18, whisky 23 of 23, Pokémon cards 20 of 23) and 9 clinics (of 11). The Nagoya card shops (3) and Nagoya/Sapporo clinics (2) are listed in the apps but do not have city guide pages yet. The luxury & watch tool (41 items, 15 stores) has no city guide pages either; it is linked from the guides index as an app shortcut.
 - Structured data: `BreadcrumbList`, `WebPage` and `ItemList` of the 12 Korean guides; `hreflang` pairs the Korean and English index; its own 1200×630 OG image.
 - The home page, all five tool apps and every city guide link to this index (city guides via a “가이드 전체 보기 · 24페이지” button under the same-city cross cards).
 
