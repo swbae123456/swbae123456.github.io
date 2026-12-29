@@ -1,34 +1,6 @@
 {
- "updatedAt": "2026-12-28T09:13:46+09:00",
+ "updatedAt": "2026-12-29T09:17:21+09:00",
  "items": [
-  {
-   "id": "pkm-familymart-pokopia",
-   "series": "pokemon",
-   "category": "collab",
-   "title_ko": "패밀리마트 × 「ぽこ あ ポケモン」 확장 패스 스탬프 캠페인 (한정 브로마이드)",
-   "title_en": "FamilyMart × Pokémon Pokopia Expansion Pass stamp campaign (limited bromide)",
-   "card_name_ko": "프로모 카드 아님 — 한정 브로마이드 3종 중 1종",
-   "card_name_en": "Not a card — one of three limited bromides",
-   "card_no": "",
-   "status": "ending_soon",
-   "how_ko": "패밀리마트에서 「ぽこ あ ポケモン エキスパンションパス」 POSA 카드를 사고 패밀리마트 앱 바코드를 스캔하면 스탬프 1개. 스탬프를 한정 브로마이드 3종 중 1종으로 교환(교환 12/31까지, 출력 2027/1/11까지).",
-   "how_en": "Buy the Pokémon Pokopia Expansion Pass POSA card at FamilyMart and scan the FamilyMart app barcode for one stamp; exchange it for one of three limited bromides (exchange by Dec 31, print by Jan 11, 2027).",
-   "period": "2026.12.01 ~ 2026.12.28",
-   "region_ko": "일본 전국 패밀리마트",
-   "region_en": "FamilyMart stores, Japan",
-   "price_note_ko": "대상 상품 구매 필요 · 한정 수량",
-   "price_note_en": "Target product purchase required · while supplies last",
-   "url": "https://www.family.co.jp/campaign/spot/2612_famipay-stamp_posa_pocoapokemon_cp.html",
-   "source": "family.co.jp",
-   "start": "2026-12-01",
-   "end": "2026-12-28",
-   "img": "./img/promo/pkm-familymart-pokopia_1.webp",
-   "images": [
-    "./img/promo/pkm-familymart-pokopia_1.webp",
-    "./img/promo/pkm-familymart-pokopia_2.webp",
-    "./img/promo/pkm-familymart-pokopia_3.webp"
-   ]
-  },
   {
    "id": "pkm-30th-promo-pack",
    "series": "pokemon",
