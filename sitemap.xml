@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://jpsave.com/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/"/>
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/en/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/"/>
@@ -21,7 +21,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/route/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/route/"/>
@@ -29,43 +29,15 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/guides/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/guides/"/>
-  </url>
-  <url>
-    <loc>https://jpsave.com/guides/en/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/guides/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/guides/"/>
-  </url>
-  <url>
-    <loc>https://jpsave.com/Japan-mounjaro-helper/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/Japan-mounjaro-helper/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/Japan-mounjaro-helper/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/Japan-mounjaro-helper/"/>
-  </url>
-  <url>
-    <loc>https://jpsave.com/Japan-mounjaro-helper/en/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/Japan-mounjaro-helper/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/Japan-mounjaro-helper/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/Japan-mounjaro-helper/"/>
   </url>
   <url>
     <loc>https://jpsave.com/pokemon-cards/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/"/>
@@ -74,7 +46,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/pokemon-cards/en/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/"/>
@@ -83,7 +55,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/whisky/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/"/>
@@ -92,7 +64,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/whisky/en/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/"/>
@@ -101,7 +73,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/shopping/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/shopping/"/>
@@ -110,7 +82,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/shopping/en/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/shopping/"/>
@@ -119,7 +91,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/luxury/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/luxury/"/>
@@ -128,7 +100,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/luxury/en/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/luxury/"/>
@@ -137,13 +109,13 @@
   </url>
   <url>
     <loc>https://jpsave.com/privacy/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://jpsave.com/whisky/tokyo/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/tokyo/"/>
@@ -152,7 +124,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/whisky/en/tokyo/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/tokyo/"/>
@@ -161,7 +133,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/whisky/osaka/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/osaka/"/>
@@ -170,7 +142,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/whisky/en/osaka/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/osaka/"/>
@@ -179,7 +151,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/whisky/fukuoka/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/fukuoka/"/>
@@ -188,7 +160,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/whisky/en/fukuoka/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/whisky/fukuoka/"/>
@@ -197,7 +169,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/pokemon-cards/tokyo/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/tokyo/"/>
@@ -206,7 +178,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/pokemon-cards/en/tokyo/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/tokyo/"/>
@@ -214,44 +186,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/pokemon-cards/tokyo/"/>
   </url>
   <url>
-    <loc>https://jpsave.com/pokemon-cards/osaka/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/osaka/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/pokemon-cards/en/osaka/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/pokemon-cards/osaka/"/>
-  </url>
-  <url>
-    <loc>https://jpsave.com/pokemon-cards/en/osaka/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/osaka/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/pokemon-cards/en/osaka/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/pokemon-cards/osaka/"/>
-  </url>
-  <url>
-    <loc>https://jpsave.com/pokemon-cards/fukuoka/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/fukuoka/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/pokemon-cards/en/fukuoka/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/pokemon-cards/fukuoka/"/>
-  </url>
-  <url>
-    <loc>https://jpsave.com/pokemon-cards/en/fukuoka/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/pokemon-cards/fukuoka/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jpsave.com/pokemon-cards/en/fukuoka/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/pokemon-cards/fukuoka/"/>
-  </url>
-  <url>
     <loc>https://jpsave.com/shopping/tokyo/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/shopping/tokyo/"/>
@@ -260,7 +196,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/shopping/en/tokyo/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/shopping/tokyo/"/>
@@ -269,7 +205,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/shopping/osaka/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/shopping/osaka/"/>
@@ -278,7 +214,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/shopping/en/osaka/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/shopping/osaka/"/>
@@ -287,7 +223,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/shopping/fukuoka/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/shopping/fukuoka/"/>
@@ -296,7 +232,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/shopping/en/fukuoka/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/shopping/fukuoka/"/>
@@ -304,8 +240,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/shopping/fukuoka/"/>
   </url>
   <url>
+    <loc>https://jpsave.com/editorial-policy/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/editorial-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/editorial-policy/"/>
+  </url>
+  <url>
     <loc>https://jpsave.com/about/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/about/"/>
@@ -313,7 +257,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/terms/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/terms/"/>
@@ -321,7 +265,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/tax-free/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/tax-free/"/>
@@ -329,7 +273,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/drugstore-coupons/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/drugstore-coupons/"/>
@@ -337,7 +281,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/airport-duty-free/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/airport-duty-free/"/>
@@ -345,7 +289,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/whisky-import-tax/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/whisky-import-tax/"/>
@@ -353,7 +297,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/whisky-city-guide/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/whisky-city-guide/"/>
@@ -361,7 +305,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/pokemon-cards-guide/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/pokemon-cards-guide/"/>
@@ -369,7 +313,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/transport-esim/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/transport-esim/"/>
@@ -377,7 +321,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/hotel-hidden-costs/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/hotel-hidden-costs/"/>
@@ -385,7 +329,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/yen-exchange/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/yen-exchange/"/>
@@ -393,7 +337,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/mounjaro-customs/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/mounjaro-customs/"/>
@@ -401,7 +345,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/tokyo-shopping-route/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/tokyo-shopping-route/"/>
@@ -409,7 +353,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/osaka-fukuoka-route/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/osaka-fukuoka-route/"/>
@@ -417,7 +361,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/korea-customs-guide/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/korea-customs-guide/"/>

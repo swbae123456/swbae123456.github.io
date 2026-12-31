@@ -52,7 +52,6 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2489401647123304" crossorigin="anonymous"></script>
 <style>
 :root{
   --bg:#111110;
@@ -1598,8 +1597,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     var cr = $('cityRow');
     cr.innerHTML =
       '<button type="button" class="city" role="tab" data-city="fukuoka"><i class="dot"></i>후쿠오카</button>' +
-      '<button type="button" class="city" role="tab" data-city="tokyo"><i class="dot"></i>도쿄</button>' +
-      '<button type="button" class="city" role="tab" data-city="osaka" disabled aria-disabled="true">오사카<small>준비 중</small></button>';
+      '<button type="button" class="city" role="tab" data-city="tokyo"><i class="dot"></i>도쿄</button>';
 
     var row = $('catRow');
     row.innerHTML = CAT_ORDER.map(function(k){
@@ -2031,7 +2029,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
   };
 
   function pcHtml(p){
-    return '<a class="pcard" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer sponsored" data-aff="' + esc(p.ev) + '">' +
+    return '<a class="pcard" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer sponsored nofollow" data-aff="' + esc(p.ev) + '">' +
       '<span class="ph"><img src="' + p.img + '" alt="" width="180" height="112" loading="lazy"><em>' + esc(p.tag) + '</em></span>' +
       '<span class="pb"><b>' + esc(p.name) + '</b><small>' + esc(p.sub) + '</small></span></a>';
   }
