@@ -41,10 +41,10 @@
   - 비용 0원 구조: 모든 거리·도보 시간·교통 요금·가격은 정적 데이터(JS 객체). 외부 API 키 없음.
   - 길찾기 버튼은 무료 Google Maps 딥링크(https://www.google.com/maps/dir/?api=1&...)만 사용.
   - 2026-12-27 v2.1: 영수증·미니 영수증·PNG에 '일본 실지출 합계(상품 − 면세 + 교통)' 행 추가 · 픽커 카탈로그 확대
-    (명품 41종 · 마운자로 2.5/5/7.5/10mg × 1개월/3개월 · 위스키 확인 매장 확대 · 도쿄 6곳/후쿠오카 4곳 매장)
+    (명품 46종 · 마운자로 2.5/5/7.5/10mg × 1개월/3개월 · 위스키 확인 매장 확대 · 도쿄 6곳/후쿠오카 4곳 매장)
   - 2026-12-27 v2.2: 출발역 선택(도쿄: 신주쿠·시부야·도쿄·긴자·우에노 / 후쿠오카: 하카타·텐진) + 📍 내 위치(GPS · 브라우저 기기 안에서만 계산 · 서버 전송 없음)
     · 역→첫 매장 실제 요금·시간: 駅探 2026-12-27 조회(きっぷ 운임) · GPS는 직선거리로 가까운 순 정렬, 첫 구간 요금은 계산하지 않고 '교통비 별도(현 위치)' 표기
-  - 가격 출처: jpsave 쇼핑 공개가(2026-11-29) · 위스키 시세(2026-11) · luxury 공식가(2026-12-25~29) · 마운자로 클리닉 공개가(모데나 텐진·도쿄실크 신주쿠 2026-12-27)
+  - 가격 출처: jpsave 쇼핑 공개가(2026-11-29) · 위스키 시세(2026-11) · luxury 공식가(2026-12-25~2027-01-01) · 마운자로 클리닉 공개가(모데나 텐진·도쿄실크 신주쿠 2026-12-27)
     · 환율: 100¥ = ₩824.86 (2026-12-26 open.er-api 스냅샷, 라이브 스크립트의 rate 값과 동일)
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -534,7 +534,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
 
   <footer class="foot">
     <b>jpsave.com</b> · 일본 여행 가격 비교 · 정보 도우미(알선·예약 대행 아님)<br>
-    출처: jpsave 쇼핑 공개가(2026-11-29) · 위스키 시세(2026-11) · luxury 공식가(2026-12-25~29) · 마운자로 클리닉 공개가(2026-12-27 확인) · 환율 open.er-api(2026-12-26)<br>
+    출처: jpsave 쇼핑 공개가(2026-11-29) · 위스키 시세(2026-11) · luxury 공식가(2026-12-25~2027-01-01) · 마운자로 클리닉 공개가(2026-12-27 확인) · 환율 open.er-api(2026-12-26)<br>
     2026-12-27 갱신 · 가격·재고·환율·영업시간은 방문 전에 확인하세요.<br>
     <a href="https://jpsave.com/">jpsave 홈</a> · <a href="https://jpsave.com/about/">소개</a> · <a href="https://jpsave.com/privacy/">개인정보처리방침</a> · <a href="https://jpsave.com/terms/">이용약관</a>
   </footer>
@@ -1017,8 +1017,8 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     });
   })();
 
-  /* 도쿄(신주쿠) 픽커 카탈로그 — 총 90종 (담기 가능 72종 + 시세만 1종 + 매장 미확인 17종)
-     · 가격 출처: 쇼핑 2026-11-29 공개가 · 위스키 2026-11 실측/PRICES · 명품 luxury/index.html 2026-12-25~29 공식가
+  /* 도쿄(신주쿠) 픽커 카탈로그 — 총 95종 (담기 가능 77종 + 시세만 1종 + 매장 미확인 17종)
+     · 가격 출처: 쇼핑 2026-11-29 공개가 · 위스키 2026-11 실측/PRICES · 명품 luxury/index.html 2026-12-25~2027-01-01 공식가
      · 마운자로 공개가 2026-12-27 · KR 비교: 5mg 3개월 = 3개월 112만~127만 중 낮은 값, 그 외 용량/기간 = 닥터나우 2026-11-12 약국 최저가(4펜) 기준 */
   var PICKER_TOKYO = [
     /* ── 쇼핑 16 · 돈키호테 신주쿠 가부키초점 (shopping/index.html ITEMS) ── */
@@ -1047,7 +1047,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     { id:'kakubin', cat:'whisky', store:'bic_shinjuku', nm:'가쿠빈 700ml', th:'assets/kakubin.webp', yen:1672, kr:31000, taxFree:true },
     { id:'balvenie12', cat:'whisky', store:'bic_shinjuku', nm:'발베니 12년 더블우드 700ml', th:'assets/balvenie12.webp', yen:7255, kr:99900, taxFree:true },
     { id:'macallan-double', cat:'whisky', store:'bic_shinjuku', nm:'맥캘란 12년 더블캐스크 700ml', th:'assets/macallan-double.webp', yen:8998, kr:99900, taxFree:true },
-    /* ── 명품 39 · 이세탄 신주쿠점 (luxury/index.html ITEMS · 이세탄 공식 브랜드 안내 2026-12-27: 본관 5F 시계·4F 주얼리·남성관 B1F/6F) ── */
+    /* ── 명품 44 · 이세탄 신주쿠점 (luxury/index.html ITEMS · 이세탄 공식 브랜드 안내 2027-01-01: 본관 5F 시계·4F 주얼리·남성관 B1F/6F) ── */
     { id:'F01', cat:'luxury', store:'isetan', nm:'옴므 플리세 베이직 스트레이트 팬츠 (SS26)', code:'HP66JF550', brand:'ISSEY MIYAKE HOMME PLISSÉ ISSEY MIYAKE', th:'assets/F01.webp', yen:35200, tf:31999, kr:589000, pct:55.2, taxFree:true, krs:535000, krNote:'KR 판매가 ₩535,000' },
     { id:'F02', cat:'luxury', store:'isetan', nm:'옴므 플리세 베이직 브이넥 가디건 (SS26)', code:'HP66JL541', brand:'ISSEY MIYAKE HOMME PLISSÉ ISSEY MIYAKE', th:'assets/F02.webp', yen:37400, tf:34000, kr:615000, pct:54.4, taxFree:true, krs:559000, krNote:'KR 판매가 ₩559,000' },
     { id:'F03', cat:'luxury', store:'isetan', nm:'플리츠 플리즈 베이직 티셔츠 (SS26)', code:'PP67JK103', brand:'ISSEY MIYAKE PLEATS PLEASE ISSEY MIYAKE', th:'assets/F03.webp', yen:28600, tf:25999, kr:421000, pct:49.1, taxFree:true, krs:383000, krNote:'KR 판매가 ₩383,000' },
@@ -1062,6 +1062,9 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     { id:'F14', cat:'luxury', store:'isetan', nm:'스노우피크 엔트리 IGT (접이식 캠프 테이블)', code:'CK-080R', brand:'Snow Peak Snow Peak', th:'assets/F14.webp', yen:18480, tf:16800, kr:198000, pct:30.1, taxFree:true },
     { id:'F15', cat:'luxury', store:'isetan', nm:'파타고니아 멘즈 베터 스웨터 재킷 (25528, 블랙)', code:'25528', brand:'Patagonia Better Sweater', th:'assets/F15.webp', yen:25300, tf:23000, kr:259000, pct:26.8, taxFree:true, krs:207200, krNote:'KR 판매가 ₩207,200 (20% 할인)' },
     { id:'F16', cat:'luxury', store:'isetan', nm:'롱샴 르 플리아쥬 오리지널 L 숄더백 (L1899089001, 블랙)', code:'L1899089001', brand:'Longchamp Le Pliage Original', th:'assets/F16.webp', yen:28600, tf:26000, kr:270000, pct:20.6, taxFree:true },
+    { id:'F17', cat:'luxury', store:'isetan', nm:'버버리 롱 켄징턴 헤리티지 트렌치코트 (허니 베이지, 여성)', code:'81172491', brand:'BURBERRY Heritage', th:'assets/F17.webp', yen:385000, tf:350000, kr:3720000, pct:22.5, taxFree:true },
+    { id:'F18', cat:'luxury', store:'isetan', nm:'아크네 스튜디오 체크 캐시미어 스카프 (블루/그레이)', code:'CA0456-BAT', brand:'Acne Studios Checked Cashmere Scarf', th:'assets/F18.webp', yen:83600, tf:76000, kr:820000, pct:23.6, taxFree:true },
+    { id:'F19', cat:'luxury', store:'isetan', nm:'온(On) 클라우드 6 남성 (블랙/화이트)', code:'3MF10070299', brand:'On Cloud 6', th:'assets/F19.webp', yen:19800, tf:18000, kr:199000, pct:25.4, taxFree:true },
     { id:'W01', cat:'luxury', store:'isetan', nm:'그랜드세이코 (스노우플레이크, 스프링드라이브)', code:'SBGA211', brand:'Grand Seiko Heritage Collection', th:'assets/W01.webp', yen:902000, tf:819999, kr:11300000, pct:40.2, taxFree:true },
     { id:'W02', cat:'luxury', store:'isetan', nm:'그랜드세이코 (쿼츠, 스테인리스)', code:'SBGX261', brand:'Grand Seiko Heritage Collection', th:'assets/W02.webp', yen:363000, tf:330000, kr:4100000, pct:33.7, taxFree:true },
     { id:'W03', cat:'luxury', store:'isetan', nm:'세이코 프로스펙스 다이버 (1965 Heritage Diver\'s, 40mm)', code:'SPB453J1', brand:'SEIKO PROSPEX', th:'assets/W03.webp', yen:181500, tf:165000, kr:2420000, pct:43.8, taxFree:true },
@@ -1070,15 +1073,17 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     { id:'W06', cat:'luxury', store:'isetan', nm:'지샥 GA-2100-1A1 (올블랙, 카시오)', code:'GA-2100-1A1DR', brand:'CASIO G-SHOCK', th:'assets/W06.webp', yen:17600, tf:15999, kr:165000, pct:20.1, taxFree:true },
     { id:'W07', cat:'luxury', store:'isetan', nm:'지샥 GW-M5610U-1 (전파 솔라 스퀘어)', code:'GW-M5610U-1BDR', brand:'CASIO G-SHOCK', th:'assets/W07.webp', yen:24200, tf:22000, kr:215000, pct:15.7, taxFree:true },
     { id:'W08', cat:'luxury', store:'isetan', nm:'지샥 풀메탈 GMW-B5000D-1 (스테인리스)', code:'GMW-B5000D-1DR', brand:'CASIO G-SHOCK FULL METAL', th:'assets/W08.webp', yen:84700, tf:77000, kr:840000, pct:24.4, taxFree:true },
-    { id:'W09', cat:'luxury', store:'isetan', nm:'롤렉스 서브마리너 데이트 (41mm, 오이스터스틸)', code:'126610LN', brand:'ROLEX SUBMARINER', th:'assets/W09.webp', yen:1683000, tf:1529999, kr:17500000, pct:27.9, taxFree:true },
-    { id:'W10', cat:'luxury', store:'isetan', nm:'롤렉스 서브마리너 (노데이트, 41mm)', code:'124060', brand:'ROLEX SUBMARINER', th:'assets/W10.webp', yen:1494900, tf:1359000, kr:15540000, pct:27.9, taxFree:true },
-    { id:'W11', cat:'luxury', store:'isetan', nm:'롤렉스 데이트저스트 41 (브라이트 블루, 쥬빌리, 화이트 롤레조)', code:'126334-0002', brand:'ROLEX DATEJUST 41', th:'assets/W11.webp', yen:1764400, tf:1603999, kr:18340000, pct:27.9, taxFree:true },
+    { id:'W09', cat:'luxury', store:'isetan', nm:'롤렉스 서브마리너 데이트 (41mm, 오이스터스틸)', code:'126610LN', brand:'ROLEX SUBMARINER', th:'assets/W09.webp', yen:1838100, tf:1671000, kr:19110000, pct:27.9, taxFree:true },
+    { id:'W10', cat:'luxury', store:'isetan', nm:'롤렉스 서브마리너 (노데이트, 41mm)', code:'124060', brand:'ROLEX SUBMARINER', th:'assets/W10.webp', yen:1657700, tf:1507000, kr:17240000, pct:28.0, taxFree:true },
+    { id:'W11', cat:'luxury', store:'isetan', nm:'롤렉스 데이트저스트 41 (브라이트 블루, 쥬빌리, 화이트 롤레조)', code:'126334-0002', brand:'ROLEX DATEJUST 41', th:'assets/W11.webp', yen:1960200, tf:1782000, kr:20380000, pct:27.9, taxFree:true },
     { id:'W12', cat:'luxury', store:'isetan', nm:'오메가 스피드마스터 문워치 프로페셔널 42mm (사파이어 양면)', code:'310.30.42.50.01.002', brand:'OMEGA SPEEDMASTER', th:'assets/W12.webp', yen:1342000, tf:1220000, kr:13400000, pct:25.0, taxFree:true },
     { id:'W13', cat:'luxury', store:'isetan', nm:'오메가 스피드마스터 문워치 프로페셔널 42mm (헤사라이트)', code:'310.30.42.50.01.001', brand:'OMEGA SPEEDMASTER', th:'assets/W13.webp', yen:1166000, tf:1060000, kr:11700000, pct:25.3, taxFree:true },
     { id:'W14', cat:'luxury', store:'isetan', nm:'오메가 씨마스터 다이버 300M 42mm (블랙)', code:'210.30.42.20.01.001', brand:'OMEGA SEAMASTER', th:'assets/W14.webp', yen:990000, tf:899999, kr:10000000, pct:25.8, taxFree:true },
     { id:'W15', cat:'luxury', store:'isetan', nm:'해밀턴 카키 필드 메커니컬 38mm (블랙 다이얼, 그린 NATO 스트랩)', code:'H69439931', brand:'HAMILTON Khaki Field', th:'assets/W15.webp', yen:94600, tf:86000, kr:990000, pct:28.4, taxFree:true },
     { id:'W16', cat:'luxury', store:'isetan', nm:'론진 하이드로콘퀘스트 42mm 오토매틱 (그린, 스틸&세라믹)', code:'L3.788.4.06.6', brand:'LONGINES HydroConquest', th:'assets/W16.webp', yen:324500, tf:295000, kr:3300000, pct:26.3, taxFree:true },
     { id:'W17', cat:'luxury', store:'isetan', nm:'티쏘 PRX 파워매틱 80 40mm (블루 다이얼)', code:'T137.407.11.041.00', brand:'TISSOT PRX', th:'assets/W17.webp', yen:118800, tf:108000, kr:1170000, pct:23.9, taxFree:true },
+    { id:'W18', cat:'luxury', store:'isetan', nm:'브라이틀링 슈퍼오션 오토매틱 42 (블랙 다이얼, 러버 스트랩)', code:'A17375211B1S1', brand:'BREITLING Superocean', th:'assets/W18.webp', yen:726000, tf:660000, kr:7740000, pct:29.7, taxFree:true },
+    { id:'W19', cat:'luxury', store:'isetan', nm:'세이코 5 스포츠 SKX 스타일 GMT (블랙 다이얼)', code:'SSK001K1', brand:'SEIKO 5 Sports', th:'assets/W19.webp', yen:69300, tf:63000, kr:840000, pct:38.2, taxFree:true },
     { id:'J01', cat:'luxury', store:'isetan', nm:'엘사 퍼레티™ 오픈 하트 펜던트, 스털링 실버, 7mm', code:'73368812', brand:'Tiffany & Co. Elsa Peretti', th:'assets/J01.webp', yen:46200, tf:42000, kr:460000, pct:24.7, taxFree:true, krNote:'JP 2027-01-19 가격 인상 예고' },
     { id:'J02', cat:'luxury', store:'isetan', nm:'리턴 투 티파니™ 미니 하트 태그 펜던트, 옐로우 골드', code:'72975154', brand:'Tiffany & Co. Return to Tiffany', th:'assets/J02.webp', yen:193600, tf:176000, kr:1860000, pct:22.0, taxFree:true, krNote:'JP 2027-01-19 가격 인상 예고' },
     { id:'J03', cat:'luxury', store:'isetan', nm:'티파니 T 스마일 스몰 펜던트, 옐로우 골드', code:'35189459', brand:'Tiffany & Co. Tiffany T', th:'assets/J03.webp', yen:247500, tf:224999, kr:2380000, pct:22.1, taxFree:true, krNote:'JP 2027-01-19 가격 인상 예고' },
@@ -2001,7 +2006,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
         (res.geo ? '<li>📍 내 위치 출발: 현재 위치에서 첫 매장까지는 직선거리만 보여주고 운임·소요시간은 계산하지 않았어요 — 교통비 별도(현 위치) · 첫 매장 뒤 구간만 영수증 교통비에 합산 · 도착은 마지막 매장 종료(출발역 복귀 없음) · 위치는 브라우저 기기 안에서만 쓰고 서버로 보내지 않아요</li>' : '') +
         (!res.geo && res.startId !== startDefaultId(state.city) ? startLegNote(res) : '') +
         (isC ? '<li>쇼핑' + (state.city === 'fukuoka' ? '' : '·명품') + '은 매장 합계 세전 ¥5,000 이상일 때만 면세 환급(10/110 추정) · ' + (state.city === 'fukuoka' ? '위스키(빅카메라 텐진 2호관)는 면세 O · ' : '위스키는 빅카메라 신주쿠서구점만 면세 O, 리카마운틴 신주쿠 가부키초는 면세 미확인 매장이라 환급 0 · ') + '마운자로(자유진료)는 비과세</li>' : '') +
-        (isC && state.city === 'tokyo' ? '<li>명품 41종은 이세탄 신주쿠점(본관 5F 시계·4F 주얼리·남성관 B1F/6F · 이세탄 공식 브랜드 안내 2026-12-27) 39종 + 몬벨 신주쿠 남구점(몽벨 공식 매장 페이지 2026-12-27) 2종 · 이세탄 5% 쿠폰 제외 브랜드(까르띠에·티파니·롤렉스 등)는 할인 없이 세전가 비교</li>' : '') +
+        (isC && state.city === 'tokyo' ? '<li>명품 46종은 이세탄 신주쿠점(본관 5F 시계·4F 주얼리·남성관 B1F/6F · 이세탄 공식 브랜드 안내 2027-01-01) 44종 + 몬벨 신주쿠 남구점(몽벨 공식 매장 페이지 2026-12-27) 2종 · 이세탄 5% 쿠폰 제외 브랜드(까르띠에·티파니·롤렉스 등)는 할인 없이 세전가 비교</li>' : '') +
         (isC ? '<li>동선 매장(리카마운틴 신주쿠 가부키초·빅카메라 신주쿠서구점 / 빅카메라 텐진 2호관)에서 가격이 확인되지 않은 위스키는 시세만 보여주고 담기·절약액에서 제외했어요</li>' : '') +
         (isC && res.stopCalc.some(function(sc){ return sc.stop.items.some(function(it){ return it.id === 'ichiran'; }); })
           ? '<li>이치란 라멘은 식품 경감세율 8% — 정가 ¥2,300(세포함)의 면세가는 ¥2,129(약 ₩17,561)로 쿠팡 평소가 ₩20,440보다 약 ₩2,900 싸요 · 매장 합계 세전 ¥5,000 미달이면 세포함 ₩18,972 기준 약 ₩1,500 절약 · 핫딜(₩16,740~18,970)일 때만 한국이 더 쌀 수 있어요</li>' : '') +
@@ -2105,7 +2110,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     });
     var html = '';
     var emptyMsg = (cat === 'luxury' && state.city === 'fukuoka')
-      ? '후쿠오카는 명품 매장 데이터가 아직 없어요.<br>도쿄를 선택하면 이세탄 신주쿠점·몬벨 신주쿠 남구점 41종을 담을 수 있어요.'
+      ? '후쿠오카는 명품 매장 데이터가 아직 없어요.<br>도쿄를 선택하면 이세탄 신주쿠점·몬벨 신주쿠 남구점 46종을 담을 수 있어요.'
       : '검색 결과가 없어요.<br>다른 상품명·브랜드로 찾아보세요.';
     if(cat === 'all' && !q){
       var pkd = arr.filter(function(p){ return state.picked.indexOf(p.id) >= 0 && p.yen != null; });
