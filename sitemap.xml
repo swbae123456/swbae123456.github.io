@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://jpsave.com/guides/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/"/>
@@ -366,5 +366,29 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/korea-customs-guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/guides/korea-customs-guide/"/>
+  </url>
+  <url>
+    <loc>https://jpsave.com/guides/tax-free-refund-2026/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/tax-free-refund-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/guides/tax-free-refund-2026/"/>
+  </url>
+  <url>
+    <loc>https://jpsave.com/guides/whisky-shopping-customs/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/whisky-shopping-customs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/guides/whisky-shopping-customs/"/>
+  </url>
+  <url>
+    <loc>https://jpsave.com/guides/card-condition-check/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpsave.com/guides/card-condition-check/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jpsave.com/guides/card-condition-check/"/>
   </url>
 </urlset>
