@@ -150,8 +150,8 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
 .hero-amt .approx{font-size:13px;font-weight:800;color:var(--gold-ink);letter-spacing:-.01em}
 .hero-amt .val{font-family:var(--num);font-size:clamp(34px,10.4vw,42px);font-weight:800;letter-spacing:-.045em;color:#17140d;font-variant-numeric:tabular-nums}
 .hero-amt .save{font-family:var(--num);font-size:23px;font-weight:800;letter-spacing:-.01em;background:linear-gradient(92deg,#8a6416 0%,#c39a3c 52%,#8a6416 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-sub{margin:6px 0 0;font-size:11px;font-weight:600;color:#6f6351;line-height:1.4}
-.hero-sub b{font-family:var(--num);font-weight:800;color:#493f2d}
+.hero-sub{margin:6px 0 0;font-size:11.5px;font-weight:600;color:#6f6351;line-height:1.45}
+.hero-sub b{font-family:var(--num);font-weight:800;color:#17140d}
 .hero-cut{border:0;border-top:1.5px dashed rgba(138,100,22,.38);margin:12px 0 6px;height:0}
 .hero .rows{margin:0}
 .hero .row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:4px 0}
@@ -161,11 +161,15 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
 .hero .row.ref .v{color:var(--gold-ink)}
 .hero .row.spend{margin-top:2px;padding-top:6px;border-top:1px dashed rgba(23,20,14,.20)}
 .hero .row.spend .k{font-weight:800;color:#17140d}
-.hero .row.spend .v{font-size:15px}
+.hero .row.spend .v{font-size:16px}
 .hero .row.spend .v small{display:block;font-family:var(--num);font-size:10px;font-weight:700;color:#6f6351;letter-spacing:-.01em;margin-top:1px;text-align:right;white-space:nowrap}
 .hero .row.tot{margin-top:3px;padding-top:8px;border-top:1px solid rgba(23,20,14,.16)}
-.hero .row.tot .k{font-size:12.5px;font-weight:800;color:#17140d;padding-top:2px}
-.hero .row.tot .v{font-size:19px;letter-spacing:-.03em;color:var(--gold-ink)}
+.hero .row.kr{align-items:center;margin:0 0 4px;padding:9px 11px;border-radius:12px;background:linear-gradient(180deg,rgba(138,100,22,.10) 0%,rgba(138,100,22,.055) 100%);border:1px solid rgba(138,100,22,.18)}
+.hero .row.kr .k{font-size:13px;font-weight:800;color:#17140d;letter-spacing:-.02em;line-height:1.35}
+.hero .row.kr .v{font-size:23px;letter-spacing:-.035em;color:#17140d;line-height:1.25}
+.hero .row.kr + .row{padding-top:6px}
+.hero .row.tot .k{font-size:13px;font-weight:800;color:#17140d;padding-top:2px}
+.hero .row.tot .v{font-size:21px;letter-spacing:-.03em;color:var(--gold-ink)}
 .fly{margin-top:10px;padding:10px 11px 9px;border-radius:14px;background:rgba(23,20,14,.06)}
 .fly-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .fly-pill{display:inline-flex;align-items:center;background:#17140d;color:#f7f2e8;font-family:var(--num);font-size:10.5px;font-weight:800;letter-spacing:-.01em;padding:4px 8px;border-radius:999px;line-height:1.1;white-space:nowrap}
@@ -379,9 +383,13 @@ body.is-custom .pickers{display:none}
 .pk-add:disabled{opacity:.5;cursor:default;border-color:var(--line);color:var(--muted);background:transparent}
 .pk-empty{margin:26px 0;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.6}
 .pk-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px 14px;border-top:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(21,20,17,.5) 0%,#151411 45%)}
+.pk-count{flex:1;min-width:0}
 .pk-count b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.25}
 .pk-count b em{font-style:normal;color:var(--gold-hi);font-family:var(--num)}
 .pk-count small{display:block;margin-top:2px;font-size:10px;font-weight:700;color:var(--muted);line-height:1.3}
+.pk-clear{flex:0 0 auto;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:-.02em;cursor:pointer;line-height:1;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.pk-clear[hidden]{display:none}
+.pk-clear:active{background:rgba(255,255,255,.07)}
 .pk-go{flex:0 0 auto;height:46px;padding:0 16px;border:0;border-radius:14px;background:linear-gradient(180deg,#fcf9f2 0%,#eadfc6 100%);color:#17140d;font-size:13.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;box-shadow:0 14px 26px -16px rgba(212,175,87,.45);white-space:nowrap}
 .pk-go:disabled{opacity:.35}
 
@@ -582,6 +590,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     <div class="pk-list" id="pkList"></div>
     <div class="pk-bar">
       <div class="pk-count" id="pkCount"></div>
+      <button type="button" class="pk-clear" id="pkClear" hidden>초기화</button>
       <button type="button" class="pk-go" id="pkGo">내 동선 만들기 →</button>
     </div>
   </div>
@@ -608,7 +617,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
   var CAT_ORDER = ['mounjaro','whisky','shopping','pokemon'];
   CATS.luxury = { ko:'명품', icon:'' };   // v2: 맞춤 동선(픽커)에서만 쓰는 5번째 분류
 
-  /* 쇼핑 5종: jpsave 쇼핑 인기템 공개가 (jp = 세금 포함 엔, kr = 한국 최저가) · 2026-11-29 확인 */
+  /* 쇼핑 5종: jpsave 쇼핑 인기템 공개가 (jp = 세금 포함 엔, kr = 한국에서 구매 시 가격) · 2026-11-29 확인 */
   function shopItems(){
     return [
       { nm:'오리히로 푸룬토 곤약젤리 12개입', th:'assets/orihiro.webp', yen:228,  kr:6000, taxFree:true, tfYen:211, ratio:'3.2배' },
@@ -627,7 +636,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
   function mounjaroItem(yen, srcNote){
     return { nm:'마운자로 5mg 3개월 (12펜)', th:'assets/cat-mounjaro.png', yen:yen, kr:1120000, krNote:'3개월 112만~127만 중 낮은 값', srcNote:srcNote || '', taxFree:false, ratio:'절반 수준' };
   }
-  /* 포켓몬: 한국 최저가 비교 데이터가 없어 절약액에서 제외(시세 스냅샷만 표시) */
+  /* 포켓몬: 한국에서 구매 시 비교 데이터가 없어 절약액에서 제외(시세 스냅샷만 표시) */
   function pokemonRefItem(){
     return { nm:'포켓몬 카드 싱글 · 오리파', th:'assets/cat-pokemon.png', yen:null, kr:null,
              ref:'Umbreon VMAX Evolving Skies #215 미등급 US$1,712 ≈ ₩229만', refSub:'PriceCharting 2026-12-25 스냅샷 · 절약액 미포함' };
@@ -1022,7 +1031,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
      · 마운자로 공개가 2026-12-27 · KR 비교: 5mg 3개월 = 3개월 112만~127만 중 낮은 값, 그 외 용량/기간 = 닥터나우 2026-11-12 약국 최저가(4펜) 기준 */
   var PICKER_TOKYO = [
     /* ── 쇼핑 16 · 돈키호테 신주쿠 가부키초점 (shopping/index.html ITEMS) ── */
-    { id:'ichiran', cat:'shopping', store:'donki_shinjuku', nm:'이치란 라멘 박다 세면 스트레이트 5식', th:'assets/ichiran.webp', yen:2300, kr:20440, taxFree:true, tfYen:2129 },
+    { id:'ichiran', cat:'shopping', store:'donki_shinjuku', nm:'이치란 라멘 하카타 세면 스트레이트 5식', th:'assets/ichiran.webp', yen:2300, kr:20440, taxFree:true, tfYen:2129 },
     { id:'roihi', cat:'shopping', store:'donki_shinjuku', nm:'로이히츠보코 동전파스 156매', th:'assets/roihi.webp', yen:906, kr:12000, taxFree:true },
     { id:'orihiro', cat:'shopping', store:'donki_shinjuku', nm:'오리히로 푸룬토 곤약젤리 12개입', th:'assets/orihiro.webp', yen:228, kr:6000, taxFree:true, tfYen:211 },
     { id:'royce', cat:'shopping', store:'donki_shinjuku', nm:'로이즈 생초콜릿 오레 20입', th:'assets/royce.webp', yen:1215, kr:20440, taxFree:true, tfYen:1125 },
@@ -1131,7 +1140,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
      · 위스키 4종 = 빅카메라 텐진 2호관 확인분(가쿠빈·아오·요이치 + 히비키 하모니) · 마운자로 = 모데나 클리닉 텐진 본원 공식가 2026-12-27 */
   var PICKER_FUKUOKA = [
     /* ── 쇼핑 16 · 돈키호테 텐진 본점 (shopping/index.html ITEMS) ── */
-    { id:'ichiran', cat:'shopping', store:'donki_tenjin', nm:'이치란 라멘 박다 세면 스트레이트 5식', th:'assets/ichiran.webp', yen:2300, kr:20440, taxFree:true, tfYen:2129 },
+    { id:'ichiran', cat:'shopping', store:'donki_tenjin', nm:'이치란 라멘 하카타 세면 스트레이트 5식', th:'assets/ichiran.webp', yen:2300, kr:20440, taxFree:true, tfYen:2129 },
     { id:'roihi', cat:'shopping', store:'donki_tenjin', nm:'로이히츠보코 동전파스 156매', th:'assets/roihi.webp', yen:906, kr:12000, taxFree:true },
     { id:'orihiro', cat:'shopping', store:'donki_tenjin', nm:'오리히로 푸룬토 곤약젤리 12개입', th:'assets/orihiro.webp', yen:228, kr:6000, taxFree:true, tfYen:211 },
     { id:'royce', cat:'shopping', store:'donki_tenjin', nm:'로이즈 생초콜릿 오레 20입', th:'assets/royce.webp', yen:1215, kr:20440, taxFree:true, tfYen:1125 },
@@ -1297,7 +1306,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     var totalMin = stayMin + moveMin;
     var netYen = goods - refund + transitYen;
     var netKrw = netYen * Y2K;
-    /* 한국 최저가 − 일본 실지출 합계(원 환산) = 최종 절약액 (영수증 합계 행과 정확히 일치시킨다) */
+    /* 한국에서 구매 시 − 일본 실지출 합계(원 환산) = 최종 절약액 (영수증 합계 행과 정확히 일치시킨다) */
     var save = krTotal - Math.round(netKrw);
 
     return { custom:true, city:city, stops:ordered, legs:legs, endLeg:endLeg, stopCalc:stopCalc,
@@ -1542,7 +1551,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
 
     var netYen = goods - refund + transitYen;
     var netKrw = netYen * Y2K;
-    /* 한국 최저가 − 일본 실지출 합계(원 환산) = 최종 절약액 (영수증 합계 행과 정확히 일치시킨다) */
+    /* 한국에서 구매 시 − 일본 실지출 합계(원 환산) = 최종 절약액 (영수증 합계 행과 정확히 일치시킨다) */
     var save = krTotal - Math.round(netKrw);
 
     return {
@@ -1668,14 +1677,15 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
         '<img class="hero-stamp" src="assets/logo.png" alt="JP-SAVE" width="30" height="30">' +
       '</div>' +
       '<div class="hero-amt"><span class="approx">약</span><span class="val">' + (negSave ? '−' : '') + won(head) + '</span><span class="save">' + (negSave ? '더 비쌈' : 'SAVE') + '</span></div>' +
-      '<p class="hero-sub">한국 최저가 <b>' + won(res.krTotal) + '</b> 대비 · <b>' + res.itemsCount + '</b>개 ' + (isC ? '품목 · ' + res.stops.length + '곳 매장' : '아이템 · 100¥ = ₩' + FX.toFixed(2)) + '</p>' +
+      '<p class="hero-sub">한국에서 구매 시 <b>' + won(res.krTotal) + '</b> · <b>' + res.itemsCount + '</b>개 ' + (isC ? '품목 · <b>' + res.stops.length + '</b>곳 매장' : '아이템 · 100¥ = ₩' + FX.toFixed(2)) + '</p>' +
       '<hr class="hero-cut">' +
       '<div class="rows">' +
+        '<div class="row kr"><div class="k">한국에서 구매 시</div><div class="v">' + won(res.krTotal) + '</div></div>' +
         '<div class="row"><div class="k">상품 합계<small>세금 포함 · ' + res.itemsCount + '개 ' + (isC ? '품목' : '아이템') + '</small></div><div class="v">' + yen(res.goods) + '</div></div>' +
         '<div class="row ref"><div class="k">예상 면세 환급<small>매장별 세전 ¥5,000 이상 · 10/110 추정 · 환급 수수료 차감 가능</small></div><div class="v">−' + yen(Math.round(res.refund)) + '</div></div>' +
         '<div class="row"><div class="k">' + (res.geo ? '예상 교통비' : '예상 왕복 교통비') + '<small>' + esc(fareSub) + '</small></div><div class="v">+' + yen(res.transitYen) + '</div></div>' +
         '<div class="row spend"><div class="k">일본 실지출 합계<small>상품 − 면세 + 교통</small></div><div class="v">' + yen(Math.round(res.netYen)) + '<small>약 ' + won(Math.round(res.netKrw)) + '</small></div></div>' +
-        '<div class="row tot"><div class="k">한국 대비 최종 절약액</div><div class="v">' + won(res.save) + '</div></div>' +
+        '<div class="row tot"><div class="k">최종 절약액</div><div class="v">' + won(res.save) + '</div></div>' +
       '</div>' +
       '<div class="fly">' +
         '<div class="fly-top"><span class="fly-pill">' + flyPill + '</span><span class="fly-base">' + c.flightLabel + '</span></div>' +
@@ -1725,7 +1735,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     var jpKrw = it.yen * Y2K;
     var save = it.kr != null ? Math.round(it.kr - jpKrw) : null;
     var sub = it.kr != null
-      ? '한국 최저 <b>' + won(it.kr) + '</b>' + (it.krNote ? ' (' + esc(it.krNote) + ')' : (it.ratio ? ' · ' + it.ratio : ''))
+      ? '한국에서 구매 시 <b>' + won(it.kr) + '</b>' + (it.krNote ? ' (' + esc(it.krNote) + ')' : (it.ratio ? ' · ' + it.ratio : ''))
       : '';
     return '<li class="it"><img src="' + it.th + '" alt="" width="30" height="30">' +
       '<div class="it-m"><div class="it-n">' + esc(it.nm) + '</div><div class="it-s">' + sub + '</div>' +
@@ -1757,10 +1767,10 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     }else if(s.cat === 'pokemon'){
       subline = '<div class="subline"><span>시세 확인용</span><span><b>절약액 미포함</b></span></div>';
     }else if(sc && sc.count > 1){
-      subline = '<div class="subline"><span>' + sc.count + '종 합계 <b>' + yen(sc.yen) + '</b> · 한국 최저 <b>' + won(sc.kr) + '</b></span>' +
+      subline = '<div class="subline"><span>' + sc.count + '종 합계 <b>' + yen(sc.yen) + '</b> · 한국에서 구매 시 <b>' + won(sc.kr) + '</b></span>' +
         '<span>면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b> (세전 ' + yen(Math.round(sc.pre)) + ')</span></div>';
     }else if(sc && sc.count === 1){
-      subline = '<div class="subline"><span>한국 최저 <b>' + won(sc.kr) + '</b></span>' +
+      subline = '<div class="subline"><span>한국에서 구매 시 <b>' + won(sc.kr) + '</b></span>' +
         '<span>' + (sc.refund > 0 ? '면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b> (세전 ' + yen(Math.round(sc.pre)) + ')' : '면세 기준 미달') + '</span></div>';
     }
 
@@ -1853,10 +1863,10 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     if(s.cat === 'mounjaro'){
       subline = '<div class="subline"><span>자유진료(비과세)</span><span><b>면세 환급 대상 아님</b></span></div>';
     }else if(sc && sc.count > 1){
-      subline = '<div class="subline"><span>' + sc.count + '종 합계 <b>' + yen(sc.yen) + '</b> · 한국 <b>' + won(sc.kr) + '</b></span>' +
+      subline = '<div class="subline"><span>' + sc.count + '종 합계 <b>' + yen(sc.yen) + '</b> · 한국에서 구매 시 <b>' + won(sc.kr) + '</b></span>' +
         '<span>' + (sc.refund > 0 ? '면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b>' : noRefundTxt + ' (세전 ' + yen(Math.round(sc.pre)) + ')') + '</span></div>';
     }else if(sc && sc.count === 1){
-      subline = '<div class="subline"><span>한국 최저 <b>' + won(sc.kr) + '</b></span>' +
+      subline = '<div class="subline"><span>한국에서 구매 시 <b>' + won(sc.kr) + '</b></span>' +
         '<span>' + (sc.refund > 0 ? '면세 환급 <b>' + yen(Math.round(sc.refund)) + '</b> (세전 ' + yen(Math.round(sc.pre)) + ')' : noRefundTxt) + '</span></div>';
     }
 
@@ -1864,7 +1874,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
       ? '<div class="facts">' + s.facts.map(function(f){ return '<div class="f"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</div>'
       : '';
     var itNote = s.items.filter(function(it){ return it.kr != null; }).map(function(it){
-      return esc(it.nm) + ' — 한국 최저 ' + won(it.kr) + (it.ratio ? ' · ' + esc(it.ratio) : '') + (it.krNote ? ' (' + esc(it.krNote) + ')' : '');
+      return esc(it.nm) + ' — 한국에서 구매 시 ' + won(it.kr) + (it.ratio ? ' · ' + esc(it.ratio) : '') + (it.krNote ? ' (' + esc(it.krNote) + ')' : '');
     }).join('<br>');
     var moreHtml = '<div class="v2-more" hidden>' + moreFacts +
       (itNote ? '<p class="tip"><b>일본어 상호</b> ' + esc(s.nameJa) + '<br>' + itNote + '</p>' : '') + tip + '</div>';
@@ -1973,14 +1983,14 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     groups.forEach(function(g){
       var ko = CATS[g.cat].ko;
       if(g.cnt === 0){
-        rows += '<div class="brow mut"><div class="bk">' + ko + ' 카드숍<small>' + esc(g.names.join(', ')) + ' · 시세 확인용, 한국 최저가 비교 데이터 없음 → 절약액 제외</small></div><div class="bv">제외</div></div>';
+        rows += '<div class="brow mut"><div class="bk">' + ko + ' 카드숍<small>' + esc(g.names.join(', ')) + ' · 시세 확인용, 한국에서 구매 시 비교 데이터 없음 → 절약액 제외</small></div><div class="bv">제외</div></div>';
         return;
       }
       var netYen = g.jp - g.ref;
       cumExact += g.kr - netYen * Y2K;
       var shown = Math.round(cumExact) - cumShown; cumShown = Math.round(cumExact);
       var tail = g.ref > 0 ? (' → 면세 후 ' + yen(Math.round(netYen))) : (g.cat === 'mounjaro' ? ' (비과세)' : (g.cat === 'whisky' && isC ? ' (면세 미확인 매장)' : ' (면세 기준 미달)'));
-      var detail = esc(g.names.join(', ')) + ' · 일본 ' + yen(Math.round(g.jp)) + tail + ' · 한국 최저 ' + won(g.kr);
+      var detail = esc(g.names.join(', ')) + ' · 일본 ' + yen(Math.round(g.jp)) + tail + ' · 한국에서 구매 시 ' + won(g.kr);
       rows += '<div class="brow"><div class="bk">' + ko + ' ' + g.cnt + '종<small>' + detail + '</small></div><div class="bv">' + won(shown) + '</div></div>';
     });
 
@@ -1990,7 +2000,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
       rows += '<div class="brow"><div class="bk">' + (res.geo ? '교통비' : '왕복 교통비') + '<small>' + (res.geo ? '교통비 별도(현 위치) · 코스 안 지하철·JR 요금만' : '코스 안 지하철·JR 요금만 (공항·숙소 이동 제외)') + '</small></div><div class="bv">' + won(shownTr) + '</div></div>';
     }
     rows += '<div class="brow spend"><div class="bk">일본 실지출 합계<small>상품 ' + yen(res.goods) + ' − 면세 ' + yen(Math.round(res.refund)) + ' + 교통 ' + yen(res.transitYen) + ' · 약 ' + won(Math.round(res.netKrw)) + '</small></div><div class="bv">' + yen(Math.round(res.netYen)) + '</div></div>';
-    rows += '<div class="brow sum"><div class="bk">한국 대비 최종 절약액</div><div class="bv">' + won(res.save) + '</div></div>';
+    rows += '<div class="brow sum"><div class="bk">최종 절약액</div><div class="bv">' + won(res.save) + '</div></div>';
 
     el.innerHTML =
       '<p class="eyebrow"><i></i>HOW IT\'S CALCULATED</p>' +
@@ -2139,6 +2149,8 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
         (unv ? ' · 매장 미확인·시세만 <b>' + unv + '종</b> 제외' : '');
     }
     $('pkGo').disabled = n === 0;
+    var clr = $('pkClear');
+    if(clr) clr.hidden = (n === 0);
   }
   function buildPickerPills(){
     var el = $('pkPills');
@@ -2342,7 +2354,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
   function drawReceipt(res){
     if(!res || !res.stops.length) return;
     var c = $('rcCanvas');
-    var W = 720, H = 608 + res.stops.length * 62 + 130;
+    var W = 720, H = 678 + res.stops.length * 62 + 130;
     var scale = 2;
     c.width = W * scale; c.height = H * scale;
     var x = c.getContext('2d');
@@ -2394,11 +2406,19 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
 
     y += 30;
     x.fillStyle = MUTED; x.font = '600 17px ' + KOF;
-    x.fillText('한국 최저가 ' + won(res.krTotal) + ' 대비 · ' + res.itemsCount + '개 아이템', pad, y);
+    x.fillText('한국에서 구매 시 ' + won(res.krTotal) + ' · ' + res.itemsCount + '개 아이템', pad, y);
 
     y += 22;
     x.setLineDash([7, 6]); x.strokeStyle = 'rgba(138,100,22,.45)'; x.lineWidth = 1.5;
     x.beginPath(); x.moveTo(pad, y); x.lineTo(right, y); x.stroke(); x.setLineDash([]);
+
+    // 한국에서 구매 시 — 크게 강조
+    y += 46;
+    roundRect(x, pad - 12, y - 34, right - pad + 24, 56, 14); x.fillStyle = 'rgba(138,100,22,.10)'; x.fill();
+    x.fillStyle = INK; x.font = '800 22px ' + KOF; x.textAlign = 'left'; x.fillText('한국에서 구매 시', pad, y);
+    x.fillStyle = INK; x.font = '800 34px ' + NUMF; x.textAlign = 'right'; x.fillText(won(res.krTotal), right, y);
+    x.textAlign = 'left';
+    y += 24;
 
     // 4줄 영수증
     var rows = [
@@ -2423,7 +2443,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
     x.strokeStyle = 'rgba(23,20,14,.22)'; x.lineWidth = 1.5;
     x.beginPath(); x.moveTo(pad, y); x.lineTo(right, y); x.stroke();
     y += 42;
-    x.fillStyle = INK; x.font = '800 22px ' + KOF; x.textAlign = 'left'; x.fillText('한국 대비 최종 절약액', pad, y);
+    x.fillStyle = INK; x.font = '800 22px ' + KOF; x.textAlign = 'left'; x.fillText('최종 절약액', pad, y);
     x.fillStyle = GOLD; x.font = '800 34px ' + NUMF; x.textAlign = 'right'; x.fillText(won(res.save), right, y);
     x.textAlign = 'left';
 
@@ -2529,6 +2549,13 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
       renderPickerList();
     });
     $('pkGo').addEventListener('click', buildCustom);
+    $('pkClear').addEventListener('click', function(){
+      if(!state.picked.length) return;
+      state.picked = [];
+      if(state.mode === 'custom') render();
+      renderPickerList();
+      toast('담은 상품을 모두 비웠어요');
+    });
     $('ctaReceipt').addEventListener('click', function(){ if(lastRes) openSheet(); });
     $('miniRc').addEventListener('click', function(){
       var h = $('hero'); if(!h) return;
