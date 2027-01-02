@@ -564,6 +564,14 @@ html[lang="en"] .route-bn-ko{display:inline-block;font-size:9px;padding:1px 4px}
 @media (prefers-reduced-motion:reduce){.route-bn-cta,.route-bn-cta i{transition:none}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2489401647123304" crossorigin="anonymous"></script>
+
+<style>/* ☰ 카테고리·브랜드 메뉴 (상단 바 오른쪽 끝 · KO|EN 옆) */
+.top>.lang{margin-left:auto}
+.top>.menu-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-right:-6px;color:var(--ink);text-decoration:none;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.top>.menu-btn svg{display:block;width:22px;height:22px}
+.top>.menu-btn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+@media (max-width:359px){.top>.menu-btn{width:30px;margin-right:-8px}}
+</style>
 </head>
 <body>
 <div class="page">
@@ -575,6 +583,7 @@ html[lang="en"] .route-bn-ko{display:inline-block;font-size:9px;padding:1px 4px}
     <button class="lang-btn" id="langKo" type="button" aria-pressed="false">KO</button>
     <button class="lang-btn is-active" id="langEn" type="button" aria-pressed="true">EN</button>
   </div>
+  <a class="menu-btn" href="/menu/en/" aria-label="Categories &amp; brands menu" data-base="/menu/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
 </header>
 
 <!-- 2 · KREAM-style swipeable hero carousel (5 flagship slides, 1 per tool) -->

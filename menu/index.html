@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko" data-page-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<!-- lang-router: 비한국어 방문자는 /menu/en/ 으로 보낸다 (크롤러·한국어 사용자·KO 선택자는 제자리) -->
+<script>
+(function(){
+  try{
+    var ua=(navigator.userAgent||'');
+    if(navigator.webdriver||/(bot|crawler|spider|crawl|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|naver|yeti|gptbot|chatgpt|perplexitybot|claudebot|anthropic|applebot|bytespider|petalbot|semrush|ahrefs|mj12bot)/i.test(ua))return;
+    var p=new URLSearchParams(location.search),q=(p.get('lang')||'').toString().toLowerCase();
+    if(q.indexOf('ko')===0)return;
+    if(q.indexOf('en')!==0){
+      var m=null;try{m=localStorage.getItem('jpsave_lang_manual');}catch(e){}
+      if(m==='ko')return;
+      var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+      for(var i=0;i<ls.length;i++){if(String(ls[i]||'').toLowerCase().indexOf('ko')===0)return;}
+    }
+    var path=location.pathname.replace(/index\.html$/,'');
+    if(path.charAt(path.length-1)!=='/')path+='/';
+    try{p.delete('lang');}catch(e){}
+    var qs=p.toString();
+    location.replace(path+'en/'+(qs?'?'+qs:'')+(location.hash||''));
+  }catch(e){}
+})();
+</script>
+<!-- /lang-router -->
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>카테고리·브랜드 메뉴 — 위스키·쇼핑·명품·포켓몬·마운자로 한눈에 | jpsave.com</title>
+<meta name="description" content="jpsave.com의 카테고리와 브랜드를 한 화면에서 찾는 메뉴. 위스키 39종과 리쿼샵 23곳, 쇼핑 35종, 명품·시계 46종, 포켓몬 카드, 마운자로 클리닉 11곳, 시세 비교표와 면세·관세 계산기, 실전 가이드 16편으로 바로 이동합니다.">
+<link rel="canonical" href="https://jpsave.com/menu/">
+<link rel="alternate" hreflang="ko" href="https://jpsave.com/menu/">
+<link rel="alternate" hreflang="en" href="https://jpsave.com/menu/en/">
+<link rel="alternate" hreflang="x-default" href="https://jpsave.com/menu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jpsave.com">
+<meta property="og:title" content="카테고리·브랜드 메뉴 — 위스키·쇼핑·명품·포켓몬·마운자로 한눈에 | jpsave.com">
+<meta property="og:description" content="jpsave.com의 카테고리와 브랜드를 한 화면에서 찾는 메뉴. 위스키 39종과 리쿼샵 23곳, 쇼핑 35종, 명품·시계 46종, 포켓몬 카드, 마운자로 클리닉 11곳, 시세 비교표와 면세·관세 계산기, 실전 가이드 16편으로 바로 이동합니다.">
+<meta property="og:url" content="https://jpsave.com/menu/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="카테고리·브랜드 메뉴 — 위스키·쇼핑·명품·포켓몬·마운자로 한눈에 | jpsave.com">
+<meta name="twitter:description" content="jpsave.com의 카테고리와 브랜드를 한 화면에서 찾는 메뉴. 위스키 39종과 리쿼샵 23곳, 쇼핑 35종, 명품·시계 46종, 포켓몬 카드, 마운자로 클리닉 11곳, 시세 비교표와 면세·관세 계산기, 실전 가이드 16편으로 바로 이동합니다.">
+<link rel="icon" type="image/png" href="/jpsave-logo.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  @font-face{font-family:'PretendardLocal';src:url('/fonts/pretendard-qs.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap;}
+  :root{
+    --ink:#111112;
+    --ink2:#1c1c1e;
+    --mute:#8e8e93;
+    --mute2:#b6b6bc;
+    --line:#eeeef1;
+    --card:#F5F5F7;
+    --wine:#9B1C1C;
+    --red:#E23C2D;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    background:#fff;color:var(--ink);
+    font-family:'Pretendard Variable','PretendardLocal',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+    font-size:14px;line-height:1.3;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow:hidden;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+  a{color:inherit;text-decoration:none;}
+  .app{height:100%;height:100dvh;display:flex;flex-direction:column;background:#fff;max-width:560px;margin:0 auto;}
+
+  /* ── 상단 바 ───────────────────────────── */
+  .topbar{
+    flex:0 0 auto;height:calc(54px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);
+    display:grid;grid-template-columns:52px 1fr 52px;align-items:center;
+    background:#fff;position:relative;z-index:5;
+  }
+  .ico{width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--ink);}
+  .ico.back{justify-self:start;margin-left:2px;}
+  .ico.close{justify-self:end;margin-right:2px;}
+  .ico svg{display:block;}
+  .ico:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:12px;}
+  .mode{display:flex;align-items:center;justify-content:center;gap:11px;white-space:nowrap;min-width:0;}
+  .mode button{
+    font-size:18px;line-height:1;font-weight:600;letter-spacing:-.03em;color:var(--mute2);
+    padding:8px 2px;transition:color .15s ease;
+  }
+  .mode button.on{color:var(--ink);font-weight:800;}
+  .mode button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px;}
+  .mode .sep{width:1px;height:15px;background:#d9d9de;display:block;transform:translateY(1px);}
+
+  /* ── 본문 (사이드바 + 그리드) ───────────── */
+  .stage{flex:1 1 auto;min-height:0;display:flex;background:#fff;}
+
+  .side{
+    flex:0 0 92px;width:92px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+    padding:4px 0 20px;background:#fff;
+  }
+  .side::-webkit-scrollbar{display:none;}
+  .side button{
+    position:relative;display:block;width:100%;text-align:left;
+    padding:12.5px 4px 12.5px 15px;
+    font-size:14.5px;line-height:1.25;font-weight:500;letter-spacing:-.035em;
+    color:#8b8b90;white-space:nowrap;transition:color .15s ease;
+  }
+  .side button.on{color:var(--ink);font-weight:800;}
+  .side button.on::before{
+    content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+    width:3px;height:19px;border-radius:0 2px 2px 0;background:var(--wine);
+  }
+  .side button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;}
+
+  .main{
+    flex:1 1 auto;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+    padding:6px 12px 22px 8px;
+  }
+  .main::-webkit-scrollbar{display:none;}
+
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 2px 13px 4px;}
+  .sec-head h1{font-size:21px;line-height:1.15;font-weight:800;letter-spacing:-.035em;color:var(--ink);}
+  .all{
+    display:inline-flex;align-items:center;gap:1px;
+    font-size:12.5px;font-weight:500;letter-spacing:-.02em;color:#8d8d93;white-space:nowrap;padding:4px 0 4px 6px;
+  }
+  .all svg{display:block;margin-top:1px;}
+  .all[hidden]{display:none;}
+
+  .sub{
+    display:flex;align-items:center;gap:6px;
+    padding:0 0 11px 4px;font-size:13px;font-weight:700;letter-spacing:-.03em;color:#7f7f86;
+  }
+  .grp + .grp{margin-top:20px;}
+
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:7px;row-gap:15px;}
+
+  .card{display:flex;flex-direction:column;min-width:0;text-align:center;color:inherit;}
+  .card:active .thumb{transform:scale(.97);}
+  .thumb{
+    position:relative;width:100%;aspect-ratio:1/1;border-radius:10px;background:var(--card);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    transition:transform .12s ease;
+  }
+  .thumb img{
+    display:block;width:auto;height:auto;max-width:78%;max-height:82%;
+    object-fit:contain;mix-blend-mode:multiply;
+  }
+  .thumb.photo img{
+    width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;mix-blend-mode:normal;
+  }
+  .badge{
+    width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink2);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 1px 2px rgba(17,17,20,.07),0 0 0 1px rgba(17,17,20,.045);
+  }
+  .badge svg{display:block;}
+  .cap{
+    display:block;margin-top:7px;padding:0 1px;
+    font-size:11.5px;line-height:1.3;font-weight:500;letter-spacing:-.03em;color:#1f1f22;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .mode-brand .cap{font-weight:700;letter-spacing:-.035em;color:#141416;}
+  html[lang="en"] .cap{font-size:11px;letter-spacing:-.035em;}
+
+  /* ── 하단 탭 (JP-SAVE 스타일) ─────────────── */
+  .tabbar{
+    flex:0 0 auto;height:62px;display:grid;grid-template-columns:repeat(6,1fr);align-items:stretch;
+    background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0);
+  }
+  .tb{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    color:#9a9aa0;font-size:10.5px;line-height:1.1;font-weight:600;letter-spacing:-.03em;white-space:nowrap;
+  }
+  .tb .nav-ico{width:32px;height:32px;border-radius:10px;display:block;object-fit:cover;}
+  .tb.on{color:var(--ink);font-weight:800;}
+  .tb .ul{width:14px;height:2px;border-radius:2px;background:transparent;margin-top:2px;}
+  .tb.on .ul{background:var(--wine);}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <button class="ico back" id="btnBack" type="button" aria-label="뒤로 가기">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4.5"/><path d="M11 5.5 4.5 12 11 18.5"/></svg>
+    </button>
+    <div class="mode" role="tablist" aria-label="탐색 방식">
+      <button type="button" id="tabCat" role="tab" class="on" aria-selected="true">카테고리</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" id="tabBrand" role="tab" aria-selected="false">브랜드</button>
+    </div>
+    <a class="ico close" id="btnClose" href="/" aria-label="닫기">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </a>
+  </header>
+
+  <div class="stage">
+    <nav class="side" id="side" aria-label="대분류"></nav>
+    <main class="main" id="main">
+      <div class="sec-head">
+        <h1 id="secTitle"></h1>
+        <a class="all" id="allLink" href="#">전체보기<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+      </div>
+      <div id="body"></div>
+    </main>
+  </div>
+
+  <nav class="tabbar" id="tabbar" aria-label="하단 탭"></nav>
+</div>
+
+<script>
+(function(){
+  var LANG = 'ko';
+  var HOME = '/';
+  var ICO = {"chart": "<svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19.5v-6.5\"/><path d=\"M12 19.5V5\"/><path d=\"M19 19.5V10\"/><path d=\"M3.5 19.5h17\"/></svg>", "calc": "<svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2.4\"/><path d=\"M8.2 7.6h7.6\"/><path d=\"M8.6 12h.01M12 12h.01M15.4 12h.01M8.6 16.2h.01M12 16.2h.01M15.4 16.2h.01\"/></svg>", "guide": "<svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6.8 3.2h7.4l4.2 4.2v13.4H6.8z\"/><path d=\"M14.2 3.2v4.2h4.2\"/><path d=\"M9.8 12.2h5M9.8 15.8h5\"/></svg>", "route": "<svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"18.5\" r=\"2.6\"/><path d=\"M8.6 18.5h7.6a3.4 3.4 0 0 0 0-6.8h-9a3.4 3.4 0 0 1 0-6.8h8.4\"/><circle cx=\"18\" cy=\"4.9\" r=\"2.6\"/></svg>", "shop": "<svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5.2 9.6h13.6l-1 9a1.9 1.9 0 0 1-1.9 1.7H8.1a1.9 1.9 0 0 1-1.9-1.7z\"/><path d=\"M8.8 9.6V7.3a3.2 3.2 0 0 1 6.4 0v2.3\"/></svg>", "up": "<svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17.2l5.4-5.4 3.4 3.4L20 7.8\"/><path d=\"M14.8 7.8H20v5.2\"/></svg>", "psa": "<svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.4 19 6v6c0 4.2-2.8 7.2-7 8.5-4.2-1.3-7-4.3-7-8.5V6z\"/><path d=\"m8.9 12 2.2 2.2 4-4\"/></svg>", "promo": "<svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"6\" width=\"17\" height=\"12\" rx=\"2.2\"/><path d=\"M8 10.2h8M8 14h4.6\"/></svg>", "bag": "<svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"4.4\" rx=\"1.4\"/><path d=\"M5.2 9.4V19h13.6V9.4\"/><path d=\"M10 13.6h4\"/></svg>"};
+  var DATA = {"cats":[{"k":"whisky","label":"위스키","title":"위스키","all":"/whisky/","tab":"whisky","groups":[{"sub":"카테고리","items":[{"l":"일본 위스키","h":"/whisky/?tab=prices","img":"/whisky/img/yamazaki12.webp"},{"l":"스카치","h":"/whisky/?tab=prices","img":"/whisky/img/ardbeg10.webp"},{"l":"히비키","h":"/whisky/?item=hibiki-harmony","img":"/whisky/img/hibiki-harmony.webp"},{"l":"하쿠슈","h":"/whisky/?item=hakushu12","img":"/whisky/img/hakushu12.webp"},{"l":"산토리 올드","h":"/whisky/?item=suntory-old","img":"/whisky/img/suntory-old.webp"},{"l":"가쿠빈","h":"/whisky/?item=kakubin","img":"/whisky/img/kakubin.webp"},{"l":"블랙닉카","h":"/whisky/?item=blacknikka","img":"/whisky/img/blacknikka.webp"},{"l":"요이치","h":"/whisky/?item=yoichi","img":"/whisky/img/yoichi.webp"},{"l":"미야기쿄","h":"/whisky/?item=miyagikyo","img":"/whisky/img/miyagikyo.webp"},{"l":"라가불린 16년","h":"/whisky/?item=lagavulin16","img":"/whisky/img/lagavulin16.webp"},{"l":"라프로익 10년","h":"/whisky/?item=laphroaig10","img":"/whisky/img/laphroaig10.webp"},{"l":"탈리스커 10년","h":"/whisky/?item=talisker10","img":"/whisky/img/talisker10.webp"},{"l":"달모어 12년","h":"/whisky/?item=dalmore12","img":"/whisky/img/dalmore12.webp"},{"l":"야마자키 18년","h":"/whisky/?item=yamazaki18","img":"/whisky/img/yamazaki18.webp"},{"l":"히비키 21년","h":"/whisky/?item=hibiki21","img":"/whisky/img/hibiki21.webp"},{"l":"히비키 블렌더스","h":"/whisky/?item=hibiki-bc","img":"/whisky/img/hibiki-bc.webp"},{"l":"치타","h":"/whisky/?item=chita","img":"/whisky/img/chita.webp"},{"l":"아오","h":"/whisky/?item=ao","img":"/whisky/img/ao.webp"},{"l":"산토리 로얄","h":"/whisky/?item=royal","img":"/whisky/img/royal.webp"},{"l":"타케츠루","h":"/whisky/?item=taketsuru","img":"/whisky/img/taketsuru.webp"},{"l":"프롬 더 배럴","h":"/whisky/?item=ftb","img":"/whisky/img/ftb.webp"},{"l":"슈퍼닛카","h":"/whisky/?item=supernikka","img":"/whisky/img/supernikka.webp"},{"l":"이치로스","h":"/whisky/?item=ichiro-white","img":"/whisky/img/ichiro-white.webp"},{"l":"기린 후지","h":"/whisky/?item=fuji","img":"/whisky/img/fuji.webp"},{"l":"이와이","h":"/whisky/?item=iwai-tradition","img":"/whisky/img/iwai-tradition.webp"},{"l":"닛카 세션","h":"/whisky/?item=nikka-session","img":"/whisky/img/nikka-session.webp"},{"l":"기린 그레인","h":"/whisky/?item=fuji-single-grain","img":"/whisky/img/fuji-single-grain.webp"},{"l":"발베니 12년","h":"/whisky/?item=balvenie12","img":"/whisky/img/balvenie12.webp"},{"l":"발베니 14년","h":"/whisky/?item=balvenie14","img":"/whisky/img/balvenie14.webp"},{"l":"글렌피딕 12년","h":"/whisky/?item=glenfiddich12","img":"/whisky/img/glenfiddich12.webp"},{"l":"글렌리벳 12년","h":"/whisky/?item=glenlivet12","img":"/whisky/img/glenlivet12.webp"},{"l":"글렌모렌지","h":"/whisky/?item=glenmorangie12","img":"/whisky/img/glenmorangie12.webp"},{"l":"맥캘란 더블","h":"/whisky/?item=macallan-double","img":"/whisky/img/macallan-double.webp"},{"l":"맥캘란 셰리","h":"/whisky/?item=macallan-sherry","img":"/whisky/img/macallan-sherry.webp"},{"l":"카발란","h":"/whisky/?item=kavalan-vinho","img":"/whisky/img/kavalan-vinho.webp"},{"l":"조니워커 블랙","h":"/whisky/?item=jw-black","img":"/whisky/img/jw-black.webp"},{"l":"조니워커 블루","h":"/whisky/?item=jw-blue","img":"/whisky/img/jw-blue.webp"},{"l":"조니워커 그린","h":"/whisky/?item=jw-green","img":"/whisky/img/jw-green.webp"},{"l":"시바스 미즈나라","h":"/whisky/?item=chivas-mizunara","img":"/whisky/img/chivas-mizunara.webp"}]}]},{"k":"shops","label":"리쿼샵","title":"리쿼샵","all":"/whisky/?tab=shops","tab":"whisky","groups":[{"sub":"도쿄 · 오사카 · 후쿠오카","items":[{"l":"리카마운틴 긴자","h":"/whisky/?city=tokyo","img":"/whisky/img/stores/liquormountain-ginza777.webp","photo":1},{"l":"리카마운틴 313","h":"/whisky/?city=tokyo","img":"/whisky/img/stores/liquormountain-shibuya313.webp","photo":1},{"l":"리카마운틴 신주쿠","h":"/whisky/?city=tokyo","img":"/whisky/img/stores/liquormountain-kabukicho.webp","photo":1},{"l":"시나노야 신주쿠","h":"/whisky/?city=tokyo","img":"/whisky/img/stores/shinanoya-shinjuku.webp","photo":1},{"l":"시나노야 긴자","h":"/whisky/?city=tokyo","img":"/whisky/img/stores/shinanoya-ginza.webp","photo":1},{"l":"빅카메라 유라쿠초","h":"/whisky/?city=tokyo","img":"/whisky/img/stores/biccamera-yurakucho.webp","photo":1},{"l":"빅카메라 신주쿠","h":"/whisky/?city=tokyo","img":"/whisky/img/stores/biccamera-shinjuku-west.webp","photo":1},{"l":"하세가와 도쿄역","h":"/whisky/?city=tokyo","img":"/whisky/img/stores/hasegawa-gransta-tokyo.webp","photo":1},{"l":"야마야 신주쿠","h":"/whisky/?city=tokyo","img":"/whisky/img/stores/yamaya-shinjuku.webp","photo":1},{"l":"MEGA 돈키","h":"/whisky/?city=tokyo","img":"/whisky/img/stores/mega-donki-shibuya.webp","photo":1},{"l":"요도바시 아키바","h":"/whisky/?city=tokyo","img":"/whisky/img/stores/yodobashi-akiba.webp","photo":1},{"l":"돈키 아키하바라","h":"/whisky/?city=tokyo","img":"/whisky/img/stores/donki-akihabara.webp","photo":1},{"l":"리카마운틴 소우에몬초","h":"/whisky/?city=osaka","img":"/whisky/img/stores/liquormountain-soemoncho.webp","photo":1},{"l":"리카마운틴 타타미야마치","h":"/whisky/?city=osaka","img":"/whisky/img/stores/liquormountain-tatamiyamachi.webp","photo":1},{"l":"리카마운틴 우메다","h":"/whisky/?city=osaka","img":"/whisky/img/stores/liquormountain-umeda.webp","photo":1},{"l":"빅카메라 난바","h":"/whisky/?city=osaka","img":"/whisky/img/stores/biccamera-namba.webp","photo":1},{"l":"돈키 도톤보리","h":"/whisky/?city=osaka","img":"/whisky/img/stores/donki-dotonbori.webp","photo":1},{"l":"야마야 나가호리","h":"/whisky/?city=osaka","img":"/whisky/img/stores/yamaya-nagahoribashi.webp","photo":1},{"l":"리카마운틴 나카스","h":"/whisky/?city=fukuoka","img":"/whisky/img/stores/liquormountain-nakasu.webp","photo":1},{"l":"빅카메라 텐진","h":"/whisky/?city=fukuoka","img":"/whisky/img/stores/biccamera-tenjin-2.webp","photo":1},{"l":"돈키 텐진","h":"/whisky/?city=fukuoka","img":"/whisky/img/stores/donki-tenjin.webp","photo":1},{"l":"야마야 다이묘","h":"/whisky/?city=fukuoka","img":"/whisky/img/stores/yamaya-daimyo.webp","photo":1},{"l":"스미요시 하카타","h":"/whisky/?city=fukuoka","img":"/whisky/img/stores/sumiyoshi-shuhan-hakata.webp","photo":1}]}]},{"k":"shopping","label":"쇼핑","title":"쇼핑","all":"/shopping/","tab":"shopping","groups":[{"sub":"카테고리","items":[{"l":"의약품·파스","h":"/shopping/","img":"/shopping/img/roihi.webp"},{"l":"뷰티·스킨","h":"/shopping/","img":"/shopping/img/bioreuv.webp"},{"l":"간식·식품","h":"/shopping/","img":"/shopping/img/orihiro.webp"},{"l":"다이소 110엔","h":"/shopping/","img":"/shopping/img/daiso-hanger.webp"},{"l":"유스킨","h":"/shopping/?item=yuskin","img":"/shopping/img/yuskin.webp"},{"l":"캔메이크","h":"/shopping/?item=canmake","img":"/shopping/img/canmake.webp"},{"l":"나츄리에","h":"/shopping/?item=naturie","img":"/shopping/img/naturie.webp"},{"l":"메구리즘","h":"/shopping/?item=megrhythm","img":"/shopping/img/megrhythm.webp"},{"l":"오로나인H","h":"/shopping/?item=oronine","img":"/shopping/img/oronine.webp"},{"l":"카베진","h":"/shopping/?item=cabegin","img":"/shopping/img/cabegin.webp"},{"l":"사론파스","h":"/shopping/?item=salonpas","img":"/shopping/img/salonpas.webp"},{"l":"퍼펙트휩","h":"/shopping/?item=perfectwhip","img":"/shopping/img/perfectwhip.webp"},{"l":"하다라보","h":"/shopping/?item=gokujyun","img":"/shopping/img/gokujyun.webp"},{"l":"니베아 크림","h":"/shopping/?item=nivea","img":"/shopping/img/nivea.webp"},{"l":"아넷사","h":"/shopping/?item=anessa","img":"/shopping/img/anessa.webp"},{"l":"멜라노CC","h":"/shopping/?item=melano","img":"/shopping/img/melano.webp"},{"l":"킷캣 말차","h":"/shopping/?item=kitkat","img":"/shopping/img/kitkat.webp"},{"l":"이치란 라멘","h":"/shopping/?item=ichiran","img":"/shopping/img/ichiran.webp"},{"l":"로이즈","h":"/shopping/?item=royce","img":"/shopping/img/royce.webp"},{"l":"휴족시간","h":"/shopping/?item=kyusoku","img":"/shopping/img/kyusoku.webp"}]}]},{"k":"luxury","label":"명품·시계","title":"명품·시계","all":"/luxury/","tab":"luxury","groups":[{"sub":"카테고리","items":[{"l":"롤렉스","h":"/luxury/?item=W09","img":"/luxury/img/W09.webp"},{"l":"옴므플리세","h":"/luxury/?item=F01","img":"/luxury/img/F01.webp"},{"l":"바오바오","h":"/luxury/?item=F05","img":"/luxury/img/F05.webp"},{"l":"버버리","h":"/luxury/?item=F17","img":"/luxury/img/F17.webp"},{"l":"까르띠에","h":"/luxury/?item=J06","img":"/luxury/img/J06.webp"},{"l":"세이코","h":"/luxury/?item=W03","img":"/luxury/img/W03.webp"},{"l":"브라이틀링","h":"/luxury/?item=W18","img":"/luxury/img/W18.webp"},{"l":"아크네","h":"/luxury/?item=F18","img":"/luxury/img/F18.webp"},{"l":"오메가","h":"/luxury/?item=W12","img":"/luxury/img/W12.webp"},{"l":"그랜드세이코","h":"/luxury/?item=W01","img":"/luxury/img/W01.webp"},{"l":"몽벨","h":"/luxury/?item=F10","img":"/luxury/img/F10.webp"},{"l":"오니츠카","h":"/luxury/?item=F12","img":"/luxury/img/F12.webp"},{"l":"티파니","h":"/luxury/?item=J02","img":"/luxury/img/J02.webp"},{"l":"포터","h":"/luxury/?item=F13","img":"/luxury/img/F13.webp"},{"l":"롱샴","h":"/luxury/?item=F16","img":"/luxury/img/F16.webp"},{"l":"지샥","h":"/luxury/?item=W06","img":"/luxury/img/W06.webp"},{"l":"파타고니아","h":"/luxury/?item=F15","img":"/luxury/img/F15.webp"},{"l":"데이트저스트","h":"/luxury/?item=W11","img":"/luxury/img/W11.webp"},{"l":"불가리","h":"/luxury/?item=J08","img":"/luxury/img/J08.webp"},{"l":"반클리프","h":"/luxury/?item=J07","img":"/luxury/img/J07.webp"},{"l":"론진","h":"/luxury/?item=W16","img":"/luxury/img/W16.webp"},{"l":"티쏘","h":"/luxury/?item=W17","img":"/luxury/img/W17.webp"},{"l":"해밀턴","h":"/luxury/?item=W15","img":"/luxury/img/W15.webp"},{"l":"꼼데가르송","h":"/luxury/?item=F07","img":"/luxury/img/F07.webp"},{"l":"스노우피크","h":"/luxury/?item=F14","img":"/luxury/img/F14.webp"},{"l":"온","h":"/luxury/?item=F19","img":"/luxury/img/F19.webp"}]}]},{"k":"pokemon","label":"포켓몬","title":"포켓몬","all":"/pokemon-cards/","tab":"pokemon","groups":[{"sub":"카테고리","items":[{"l":"카드샵","h":"/pokemon-cards/?tab=shops","ico":"shop"},{"l":"급등락","h":"/pokemon-cards/?tab=movers","ico":"up"},{"l":"랭킹","h":"/pokemon-cards/?tab=rank","ico":"chart"},{"l":"PSA","h":"/pokemon-cards/?tab=psa","ico":"psa"},{"l":"프로모","h":"/pokemon-cards/?tab=promo","ico":"promo"},{"l":"보관함","h":"/pokemon-cards/?tab=bag","ico":"bag"},{"l":"뮤 30주년 R","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/mew-30th-r-hd.webp"},{"l":"뮤 30주년 B","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/mew-30th-b-hd.webp"},{"l":"뮤 30주년 G","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/mew-30th-g-hd.webp"},{"l":"블래키","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/umbreon-ecard3-h30-hd.webp"},{"l":"팬텀","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/gengar-ecard3-h09-hd.webp"},{"l":"갸라도스","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/gyarados-ecard3-h10-hd.webp"},{"l":"라이코","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/raikou-ecard3-h26-hd.webp"},{"l":"라이츄","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/raichu-ecard3-h25-hd.webp"},{"l":"부스터","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/flareon-ecard3-h07-hd.webp"},{"l":"쥬피썬더","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/jolteon-ecard3-h12-hd.webp"},{"l":"샤미드","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/vaporeon-ecard3-h31-hd.webp"},{"l":"프리져","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/articuno-ecard3-h03-hd.webp"},{"l":"파이어","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/moltres-ecard3-h20-hd.webp"},{"l":"후딘","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/alakazam-ecard3-h01-hd.webp"},{"l":"윈디","h":"/pokemon-cards/?tab=rank","img":"/pokemon-cards/img/arcanine-ecard3-h02-hd.webp"}]}]},{"k":"mounjaro","label":"마운자로","title":"마운자로","all":"/Japan-mounjaro-helper/","tab":"mounjaro","groups":[{"sub":"클리닉·가이드","items":[{"l":"도쿄 클리닉","h":"/Japan-mounjaro-helper/?region=tokyo","img":"/Japan-mounjaro-helper/img/clinics/silk_kanda.webp","photo":1},{"l":"오사카 클리닉","h":"/Japan-mounjaro-helper/?region=osaka","img":"/Japan-mounjaro-helper/img/clinics/light_osaka.webp","photo":1},{"l":"후쿠오카 클리닉","h":"/Japan-mounjaro-helper/?region=fukuoka","img":"/Japan-mounjaro-helper/img/clinics/modena_tenjin.webp","photo":1},{"l":"가격비교","h":"/Japan-mounjaro-helper/?tab=cost","ico":"calc"},{"l":"예약 가이드","h":"/Japan-mounjaro-helper/?tab=booking","ico":"guide"},{"l":"반입 체크","h":"/Japan-mounjaro-helper/?tab=import","ico":"guide"},{"l":"도쿄실크 신주쿠","h":"/Japan-mounjaro-helper/?region=tokyo","img":"/Japan-mounjaro-helper/img/clinics/silk_shinjuku.webp","photo":1},{"l":"재팬넷 긴자","h":"/Japan-mounjaro-helper/?region=tokyo","img":"/Japan-mounjaro-helper/img/clinics/japannet_ginza.webp","photo":1},{"l":"신센 시부야","h":"/Japan-mounjaro-helper/?region=tokyo","img":"/Japan-mounjaro-helper/img/clinics/shinsen_shibuya.webp","photo":1},{"l":"대미회 클리닉","h":"/Japan-mounjaro-helper/?region=osaka","img":"/Japan-mounjaro-helper/img/clinics/daibikai_shinsaibashi.webp","photo":1},{"l":"츠와부키 스이타","h":"/Japan-mounjaro-helper/?region=osaka","img":"/Japan-mounjaro-helper/img/clinics/tsuwabuki_suita.webp","photo":1},{"l":"폰타나 텐진","h":"/Japan-mounjaro-helper/?region=fukuoka","img":"/Japan-mounjaro-helper/img/clinics/fontana_tenjin.webp","photo":1},{"l":"테라세 나고야","h":"/Japan-mounjaro-helper/?region=other","img":"/Japan-mounjaro-helper/img/clinics/terrasse_nagoya.webp","photo":1},{"l":"클라라 삿포로","h":"/Japan-mounjaro-helper/?region=other","img":"/Japan-mounjaro-helper/img/clinics/clara_sapporo.webp","photo":1}]}]},{"k":"tools","label":"도구·가이드","title":"도구·가이드","all":"/guides/","tab":"","groups":[{"sub":"시세 비교표","items":[{"l":"위스키","h":"/whisky/?tab=prices","ico":"chart"},{"l":"쇼핑","h":"/shopping/?tab=items","ico":"chart"},{"l":"명품·시계","h":"/luxury/?tab=rank","ico":"chart"}]},{"sub":"면세·관세 계산기","items":[{"l":"위스키","h":"/whisky/?tab=tax","ico":"calc"},{"l":"쇼핑","h":"/shopping/?tab=calc","ico":"calc"},{"l":"명품·시계","h":"/luxury/?tab=calc","ico":"calc"},{"l":"하루 동선","h":"/route/","ico":"route"}]},{"sub":"가이드","items":[{"l":"2027 면세","h":"/guides/tax-free-refund-2026/","ico":"guide"},{"l":"위스키 쇼핑","h":"/guides/whisky-shopping-customs/","ico":"guide"},{"l":"카드 상태·정품","h":"/guides/card-condition-check/","ico":"guide"},{"l":"전체 16편","h":"/guides/","ico":"guide"}]}]}],"bside":[{"k":"all","l":"전체"},{"k":"whisky","l":"위스키"},{"k":"shopping","l":"쇼핑"},{"k":"luxury","l":"명품·시계"},{"k":"pokemon","l":"포켓몬"},{"k":"mounjaro","l":"마운자로"}],"brands":[{"l":"산토리","c":"whisky","img":"/whisky/img/suntory-old.webp","h":"/whisky/?item=suntory-old"},{"l":"니카","c":"whisky","img":"/whisky/img/blacknikka.webp","h":"/whisky/?item=blacknikka"},{"l":"야마자키","c":"whisky","img":"/whisky/img/yamazaki12.webp","h":"/whisky/?item=yamazaki12"},{"l":"히비키","c":"whisky","img":"/whisky/img/hibiki-harmony.webp","h":"/whisky/?item=hibiki-harmony"},{"l":"하쿠슈","c":"whisky","img":"/whisky/img/hakushu12.webp","h":"/whisky/?item=hakushu12"},{"l":"아드벡","c":"whisky","img":"/whisky/img/ardbeg10.webp","h":"/whisky/?item=ardbeg10"},{"l":"라프로익","c":"whisky","img":"/whisky/img/laphroaig10.webp","h":"/whisky/?item=laphroaig10"},{"l":"라가불린","c":"whisky","img":"/whisky/img/lagavulin16.webp","h":"/whisky/?item=lagavulin16"},{"l":"맥캘란","c":"whisky","img":"/whisky/img/macallan-double.webp","h":"/whisky/?item=macallan-double"},{"l":"발베니","c":"whisky","img":"/whisky/img/balvenie12.webp","h":"/whisky/?item=balvenie12"},{"l":"글렌피딕","c":"whisky","img":"/whisky/img/glenfiddich12.webp","h":"/whisky/?item=glenfiddich12"},{"l":"글렌리벳","c":"whisky","img":"/whisky/img/glenlivet12.webp","h":"/whisky/?item=glenlivet12"},{"l":"조니워커","c":"whisky","img":"/whisky/img/jw-black.webp","h":"/whisky/?item=jw-black"},{"l":"달모어","c":"whisky","img":"/whisky/img/dalmore12.webp","h":"/whisky/?item=dalmore12"},{"l":"탈리스커","c":"whisky","img":"/whisky/img/talisker10.webp","h":"/whisky/?item=talisker10"},{"l":"타케츠루","c":"whisky","img":"/whisky/img/taketsuru.webp","h":"/whisky/?item=taketsuru"},{"l":"카발란","c":"whisky","img":"/whisky/img/kavalan-vinho.webp","h":"/whisky/?item=kavalan-vinho"},{"l":"로이히","c":"shopping","img":"/shopping/img/roihi.webp","h":"/shopping/?item=roihi"},{"l":"카베진","c":"shopping","img":"/shopping/img/cabegin.webp","h":"/shopping/?item=cabegin"},{"l":"캔메이크","c":"shopping","img":"/shopping/img/canmake.webp","h":"/shopping/?item=canmake"},{"l":"나츄리에","c":"shopping","img":"/shopping/img/naturie.webp","h":"/shopping/?item=naturie"},{"l":"유스킨","c":"shopping","img":"/shopping/img/yuskin.webp","h":"/shopping/?item=yuskin"},{"l":"메구리즘","c":"shopping","img":"/shopping/img/megrhythm.webp","h":"/shopping/?item=megrhythm"},{"l":"오로나인H","c":"shopping","img":"/shopping/img/oronine.webp","h":"/shopping/?item=oronine"},{"l":"센카","c":"shopping","img":"/shopping/img/perfectwhip.webp","h":"/shopping/?item=perfectwhip"},{"l":"비오레","c":"shopping","img":"/shopping/img/bioreuv.webp","h":"/shopping/?item=bioreuv"},{"l":"오리히로","c":"shopping","img":"/shopping/img/orihiro.webp","h":"/shopping/?item=orihiro"},{"l":"킷캣","c":"shopping","img":"/shopping/img/kitkat.webp","h":"/shopping/?item=kitkat"},{"l":"다이소","c":"shopping","img":"/shopping/img/daiso-hanger.webp","h":"/shopping/?item=daiso-hanger"},{"l":"아넷사","c":"shopping","img":"/shopping/img/anessa.webp","h":"/shopping/?item=anessa"},{"l":"니베아","c":"shopping","img":"/shopping/img/nivea.webp","h":"/shopping/?item=nivea"},{"l":"하다라보","c":"shopping","img":"/shopping/img/gokujyun.webp","h":"/shopping/?item=gokujyun"},{"l":"롤렉스","c":"luxury","img":"/luxury/img/W09.webp","h":"/luxury/?item=W09"},{"l":"세이코","c":"luxury","img":"/luxury/img/W03.webp","h":"/luxury/?item=W03"},{"l":"그랜드세이코","c":"luxury","img":"/luxury/img/W01.webp","h":"/luxury/?item=W01"},{"l":"오메가","c":"luxury","img":"/luxury/img/W12.webp","h":"/luxury/?item=W12"},{"l":"브라이틀링","c":"luxury","img":"/luxury/img/W18.webp","h":"/luxury/?item=W18"},{"l":"까르띠에","c":"luxury","img":"/luxury/img/J06.webp","h":"/luxury/?item=J06"},{"l":"티파니","c":"luxury","img":"/luxury/img/J02.webp","h":"/luxury/?item=J02"},{"l":"옴므플리세","c":"luxury","img":"/luxury/img/F01.webp","h":"/luxury/?item=F01"},{"l":"바오바오","c":"luxury","img":"/luxury/img/F05.webp","h":"/luxury/?item=F05"},{"l":"버버리","c":"luxury","img":"/luxury/img/F17.webp","h":"/luxury/?item=F17"},{"l":"아크네","c":"luxury","img":"/luxury/img/F18.webp","h":"/luxury/?item=F18"},{"l":"몽벨","c":"luxury","img":"/luxury/img/F10.webp","h":"/luxury/?item=F10"},{"l":"오니츠카","c":"luxury","img":"/luxury/img/F12.webp","h":"/luxury/?item=F12"},{"l":"포터","c":"luxury","img":"/luxury/img/F13.webp","h":"/luxury/?item=F13"},{"l":"롱샴","c":"luxury","img":"/luxury/img/F16.webp","h":"/luxury/?item=F16"},{"l":"파타고니아","c":"luxury","img":"/luxury/img/F15.webp","h":"/luxury/?item=F15"},{"l":"지샥","c":"luxury","img":"/luxury/img/W06.webp","h":"/luxury/?item=W06"},{"l":"불가리","c":"luxury","img":"/luxury/img/J08.webp","h":"/luxury/?item=J08"},{"l":"반클리프","c":"luxury","img":"/luxury/img/J07.webp","h":"/luxury/?item=J07"},{"l":"론진","c":"luxury","img":"/luxury/img/W16.webp","h":"/luxury/?item=W16"},{"l":"티쏘","c":"luxury","img":"/luxury/img/W17.webp","h":"/luxury/?item=W17"},{"l":"해밀턴","c":"luxury","img":"/luxury/img/W15.webp","h":"/luxury/?item=W15"},{"l":"꼼데가르송","c":"luxury","img":"/luxury/img/F07.webp","h":"/luxury/?item=F07"},{"l":"스노우피크","c":"luxury","img":"/luxury/img/F14.webp","h":"/luxury/?item=F14"},{"l":"온","c":"luxury","img":"/luxury/img/F19.webp","h":"/luxury/?item=F19"},{"l":"포켓몬","c":"pokemon","img":"/pokemon-cards/img/mew-30th-r-hd.webp","h":"/pokemon-cards/"},{"l":"원피스","c":"pokemon","img":"/pokemon-cards/img/promo/op-jump-wt100-luffy_1.webp","h":"/pokemon-cards/?tab=promo","photo":1},{"l":"도쿄실크","c":"mounjaro","img":"/Japan-mounjaro-helper/img/clinics/silk_shinjuku.webp","h":"/Japan-mounjaro-helper/?region=tokyo","photo":1},{"l":"재팬넷","c":"mounjaro","img":"/Japan-mounjaro-helper/img/clinics/japannet_ginza.webp","h":"/Japan-mounjaro-helper/?region=tokyo","photo":1},{"l":"신센","c":"mounjaro","img":"/Japan-mounjaro-helper/img/clinics/shinsen_shibuya.webp","h":"/Japan-mounjaro-helper/?region=tokyo","photo":1},{"l":"대미회","c":"mounjaro","img":"/Japan-mounjaro-helper/img/clinics/daibikai_shinsaibashi.webp","h":"/Japan-mounjaro-helper/?region=osaka","photo":1},{"l":"라이트","c":"mounjaro","img":"/Japan-mounjaro-helper/img/clinics/light_osaka.webp","h":"/Japan-mounjaro-helper/?region=osaka","photo":1},{"l":"모데나","c":"mounjaro","img":"/Japan-mounjaro-helper/img/clinics/modena_tenjin.webp","h":"/Japan-mounjaro-helper/?region=fukuoka","photo":1},{"l":"폰타나","c":"mounjaro","img":"/Japan-mounjaro-helper/img/clinics/fontana_tenjin.webp","h":"/Japan-mounjaro-helper/?region=fukuoka","photo":1},{"l":"테라세","c":"mounjaro","img":"/Japan-mounjaro-helper/img/clinics/terrasse_nagoya.webp","h":"/Japan-mounjaro-helper/?region=other","photo":1},{"l":"클라라","c":"mounjaro","img":"/Japan-mounjaro-helper/img/clinics/clara_sapporo.webp","h":"/Japan-mounjaro-helper/?region=other","photo":1}],"tabs":[{"k":"home","l":"홈","ico":"/img/nav/home.png","h":"/"},{"k":"shopping","l":"쇼핑","ico":"/img/nav/shopping.png","h":"/shopping/"},{"k":"mounjaro","l":"마운자로","ico":"/img/nav/mounjaro.png","h":"/Japan-mounjaro-helper/"},{"k":"whisky","l":"위스키","ico":"/img/nav/whisky.png","h":"/whisky/"},{"k":"pokemon","l":"포켓몬","ico":"/img/nav/pokemon.png","h":"/pokemon-cards/"},{"k":"luxury","l":"명품·시계","ico":"/img/nav/luxury.png","h":"/luxury/"}],"t":{"cat":"카테고리","brand":"브랜드","mode":"탐색 방식","brandTitle":"브랜드","brandSub":"인기 브랜드","all":"전체보기","back":"뒤로 가기","close":"닫기","sideCat":"대분류","sideBrand":"브랜드 분류","nav":"하단 탭"}};
+
+  var CATMAP = {};
+  DATA.cats.forEach(function(c){ CATMAP[c.k] = c; });
+
+  var state = { mode:'cat', cat:'whisky', bf:'all' };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var app=$('app'), side=$('side'), body=$('body'), secTitle=$('secTitle'), allLink=$('allLink'),
+      tabCat=$('tabCat'), tabBrand=$('tabBrand'), tabbar=$('tabbar');
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function cardHTML(it){
+    var thumb;
+    if(it.ico){
+      thumb = '<div class="thumb svc"><span class="badge">'+ICO[it.ico]+'</span></div>';
+    }else{
+      thumb = '<div class="thumb'+(it.photo?' photo':'')+'"><img src="'+esc(it.img)+'" alt="'+esc(it.l)+'" loading="lazy" decoding="async"></div>';
+    }
+    return '<a class="card" data-label="'+esc(it.l)+'" href="'+esc(it.h)+'">'+thumb+'<span class="cap">'+esc(it.l)+'</span></a>';
+  }
+
+  function render(){
+    app.classList.toggle('mode-brand', state.mode==='brand');
+
+    tabCat.classList.toggle('on', state.mode==='cat');
+    tabBrand.classList.toggle('on', state.mode==='brand');
+    tabCat.setAttribute('aria-selected', state.mode==='cat' ? 'true' : 'false');
+    tabBrand.setAttribute('aria-selected', state.mode==='brand' ? 'true' : 'false');
+
+    if(state.mode==='cat'){
+      side.innerHTML = DATA.cats.map(function(c){
+        var on = (c.k===state.cat);
+        return '<button type="button" class="'+(on?'on ':'')+'" data-cat="'+c.k+'"'+(on?' aria-current="true"':'')+'>'+esc(c.label)+'</button>';
+      }).join('');
+    }else{
+      side.innerHTML = DATA.bside.map(function(b){
+        return '<button type="button" class="'+(b.k===state.bf?'on ':'')+'" data-bf="'+b.k+'"'+(b.k===state.bf?' aria-current="true"':'')+'>'+esc(b.l)+'</button>';
+      }).join('');
+    }
+
+    if(state.mode==='cat'){
+      var c = CATMAP[state.cat] || DATA.cats[0];
+      secTitle.textContent = c.title;
+      allLink.hidden = false; allLink.href = c.all;
+      body.innerHTML = c.groups.map(function(g){
+        return '<section class="grp"><div class="sub">'+esc(g.sub)+'</div><div class="grid">'+g.items.map(cardHTML).join('')+'</div></section>';
+      }).join('');
+    }else{
+      secTitle.textContent = DATA.t.brandTitle;
+      allLink.hidden = true; allLink.setAttribute('href','#');
+      var list = DATA.brands.filter(function(b){ return state.bf==='all' || b.c===state.bf; });
+      body.innerHTML = '<section class="grp"><div class="sub">'+esc(DATA.t.brandSub)+'</div><div class="grid">'+list.map(cardHTML).join('')+'</div></section>';
+    }
+
+    var activeTab = state.mode==='brand' ? '' : ((CATMAP[state.cat]||{}).tab || '');
+    tabbar.innerHTML = DATA.tabs.map(function(t){
+      var on = (t.k===activeTab);
+      return '<a class="tb'+(on?' on':'')+'" href="'+esc(t.h)+'"'+(on?' aria-current="page"':'')+'>'
+        +'<img class="nav-ico" src="'+esc(t.ico)+'" alt="" width="32" height="32" decoding="async">'
+        +'<span>'+esc(t.l)+'</span><span class="ul" aria-hidden="true"></span></a>';
+    }).join('');
+    $('main').scrollTop = 0;
+  }
+
+  tabCat.addEventListener('click', function(){ if(state.mode!=='cat'){ state.mode='cat'; render(); } });
+  tabBrand.addEventListener('click', function(){ if(state.mode!=='brand'){ state.mode='brand'; render(); } });
+
+  side.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    if(state.mode==='cat'){
+      var k = b.getAttribute('data-cat'); if(!CATMAP[k]) return;
+      state.cat = k; render();
+    }else{
+      state.bf = b.getAttribute('data-bf') || 'all'; render();
+    }
+  });
+
+  $('btnBack').addEventListener('click', function(){
+    var ref = '';
+    try{ ref = document.referrer || ''; }catch(e){}
+    if(history.length > 1 && ref && ref.indexOf(location.origin) === 0){ history.back(); }
+    else{ location.href = HOME; }
+  });
+
+  /* ?s=shops | tools | brand 형태의 초기 화면(선택) */
+  try{
+    var q = new URLSearchParams(location.search);
+    var s = (q.get('s')||'').toLowerCase();
+    if(s === 'brand'){ state.mode='brand'; state.bf='all'; }
+    else if(CATMAP[s]){ state.mode='cat'; state.cat=s; }
+  }catch(e){}
+
+  render();
+  window.__menuState = function(){ return { mode:state.mode, cat:state.cat, bf:state.bf }; };
+  window.__menuSet = function(mode, key){
+    if(mode==='brand'){ state.mode='brand'; state.bf = key||'all'; }
+    else if(CATMAP[key]){ state.mode='cat'; state.cat=key; }
+    render();
+  };
+})();
+</script>
+</body>
+</html>

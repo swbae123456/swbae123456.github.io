@@ -634,6 +634,14 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
 .pcard.item-spotlight,.icard.item-spotlight{outline:3px solid rgba(201,162,77,.95);outline-offset:3px;scroll-margin-top:120px;animation:itemSpotlightPulse 2.5s ease-out 1 both}
 @media (prefers-reduced-motion: reduce){.pcard.item-spotlight,.icard.item-spotlight{animation:none}}
 </style>
+
+<style>/* ☰ 카테고리·브랜드 메뉴 (상단 바 오른쪽 끝 · KO|EN 옆) */
+.brand-top>.lang-switch{margin-left:auto}
+.brand-top>.menu-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-left:-4px;margin-right:-4px;color:#111111;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.brand-top>.menu-link svg{display:block;width:22px;height:22px}
+.brand-top>.menu-link:focus-visible{outline:2px solid #111111;outline-offset:1px;border-radius:8px}
+@media (max-width:359px){.brand-top>.menu-link{width:30px;margin-left:-6px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -659,7 +667,7 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
       <div class="lang-switch" role="group" aria-label="언어">
         <a class="lang-btn is-active" href="/luxury/" hreflang="ko">KO</a>
         <a class="lang-btn" href="/luxury/en/" hreflang="en">EN</a>
-      </div>
+      </div><a class="menu-link" href="/menu/" aria-label="카테고리·브랜드 메뉴"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
     </div>
     <div class="knav">
       <a class="kitem" href="https://jpsave.com/"><span class="kicon"><img src="/img/nav/home.png" alt="" width="52" height="52"></span><span class="klabel">홈</span><span class="mark"></span></a>
