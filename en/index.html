@@ -573,6 +573,41 @@ html[lang="en"] .route-bn-ko{display:inline-block;font-size:9px;padding:1px 4px}
 @media (max-width:359px){.top>.menu-btn{width:30px;margin-right:-8px}}
 </style>
 <link rel="stylesheet" href="/assets/ai-scan.css">
+<style>
+/* ══ 제휴 실사 카드 (Airalo · Klook) ══ */
+.aff-sec{margin:18px 16px 0}
+.aff-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.aff-head .kick{margin:0;font-family:var(--num);font-size:9.5px;font-weight:800;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;line-height:1}
+.aff-head h2{margin:7px 0 0;font-size:20px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1.2}
+.aff-head h2 em{font-style:normal;color:var(--gold)}
+.aff-head-s{flex:0 0 auto;padding-bottom:3px;font-family:var(--num);font-size:9.5px;font-weight:800;letter-spacing:.02em;color:var(--muted-2);white-space:nowrap}
+.aff-list{display:grid;gap:12px;margin-top:11px}
+.affc{display:block;border-radius:22px;padding:8px 8px 9px;text-decoration:none;color:inherit;background:var(--tool-bg);border:1px solid var(--tool-line);box-shadow:var(--card-shadow);-webkit-tap-highlight-color:transparent;transition:transform .16s ease}
+.affc:active{transform:scale(.985)}
+.affc-ph{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/9.6;background:#e9e1cf;isolation:isolate}
+.affc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.affc-ph::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,8,4,.42) 0%,rgba(10,8,4,0) 34%,rgba(10,8,4,0) 46%,rgba(10,8,4,.78) 100%)}
+.affc-tag{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;height:23px;padding:0 9px 0 8px;border-radius:999px;background:rgba(14,11,6,.58);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(241,214,139,.42);color:#f6e7bf;font-family:var(--num);font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;line-height:1}
+.affc-tag i{display:block;width:5px;height:5px;border-radius:50%;background:#e8c56f}
+.affc-hl{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;color:#fff;font-size:20.5px;font-weight:800;letter-spacing:-.04em;line-height:1.16;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.affc-hl small{display:block;margin-top:4px;font-size:11.5px;font-weight:600;letter-spacing:-.015em;line-height:1.3;color:rgba(255,249,236,.90);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.affc-bd{display:flex;align-items:center;gap:10px;padding:10px 5px 2px 7px}
+.affc-tx{flex:1;min-width:0}
+.affc-tx b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.25}
+.affc-tx small{display:block;margin-top:2px;font-size:11px;font-weight:600;letter-spacing:-.01em;color:var(--muted);line-height:1.35}
+.affc-cta{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 13px;border-radius:999px;background:linear-gradient(180deg,#f1d68b 0%,#e2c678 48%,#c9a24d 100%);color:#17140d;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(201,162,77,.95),0 0 0 1px rgba(241,214,139,.30),inset 0 1px 0 rgba(255,246,210,.55)}
+.affc-cta i{font-style:normal;font-size:13px;line-height:1;display:inline-block}
+.aff-note{margin:9px 2px 0;font-size:10px;font-weight:600;color:var(--muted-2);letter-spacing:-.01em;line-height:1.5}
+/* 인피드 1장 카드(위스키) — 사진을 살짝 더 크게 */
+.aff-sec.aff-infeed{margin:14px 0 0}
+.aff-infeed .affc-ph{aspect-ratio:16/10.4}
+.aff-infeed .aff-head h2{font-size:21px}
+.aff-infeed .affc-hl{font-size:21.5px}
+@media (prefers-color-scheme:dark){
+  .affc-tag{background:rgba(10,9,6,.66)}
+  .affc-ph::after{background:linear-gradient(180deg,rgba(0,0,0,.46) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 46%,rgba(0,0,0,.80) 100%)}
+}
+</style>
 </head>
 <body>
 <div class="page">
@@ -666,6 +701,45 @@ html[lang="en"] .route-bn-ko{display:inline-block;font-size:9px;padding:1px 4px}
   <span class="route-bn-s"><span data-i18n="rtSub">Fukuoka · Tokyo courses</span><em class="route-bn-ko" data-i18n="rtKo">Korean page</em></span>
   <span class="route-bn-cta"><span data-i18n="rtCta">Plan</span><i aria-hidden="true">→</i></span>
 </a>
+
+
+<!-- 제휴 · TRAVEL ESSENTIALS: Airalo eSIM + Klook 교통·티켓 (실사 카드 2장) -->
+<section class="aff-sec" id="travelEssentials" aria-labelledby="affEssTitle">
+  <div class="aff-head">
+    <div>
+      <p class="kick">TRAVEL ESSENTIALS</p>
+      <h2 id="affEssTitle">Before you go <em>· 2 picks</em></h2>
+    </div>
+    <span class="aff-head-s">Book in 1 min</span>
+  </div>
+  <div class="aff-list">
+
+    <a class="affc" href="https://airalo.tpk.ro/N16el7S5" target="_blank" rel="noopener noreferrer sponsored nofollow" data-aff="airalo">
+      <span class="affc-ph">
+        <img src="/shopping/img/prep/esim.webp" alt="Phone with a map open on a Tokyo street — Airalo Japan eSIM" width="800" height="500" decoding="async">
+        <span class="affc-tag"><i></i>Airalo · eSIM</span>
+        <span class="affc-hl">Online the moment you land<small>Japan 4G/5G · QR install in 1 minute before you fly</small></span>
+      </span>
+      <span class="affc-bd">
+        <span class="affc-tx"><b>Airalo Japan eSIM</b><small>200+ destinations · 30M+ travellers</small></span>
+        <span class="affc-cta">Get eSIM <i>→</i></span>
+      </span>
+    </a>
+
+    <a class="affc" href="https://klook.tpk.ro/udyYr8H2" target="_blank" rel="noopener noreferrer sponsored nofollow" data-aff="klook">
+      <span class="affc-ph">
+        <img src="/shopping/img/prep/skyliner.webp" alt="Keisei Skyliner limited express train — Klook Japan rail and attraction tickets" width="800" height="500" decoding="async">
+        <span class="affc-tag"><i></i>Klook · Rail &amp; tickets</span>
+        <span class="affc-hl">Skyliner, Shinkansen &amp; USJ<small>Narita → Ueno 41 min · QR e-tickets on your phone</small></span>
+      </span>
+      <span class="affc-bd">
+        <span class="affc-tx"><b>Klook Japan tickets</b><small>No.1 platform for Japan activities*</small></span>
+        <span class="affc-cta">See tickets <i>→</i></span>
+      </span>
+    </a>
+  </div>
+  <p class="aff-note">Affiliate links · we earn a commission when you book, at no extra cost. *OCTB Kansai Airport survey 2025: 42.1% of travellers booking Japan activities used Klook.</p>
+</section>
 
 <!-- 4 · 지금 제일 많이 아끼는 TOP 3 -->
 <section class="sec" aria-labelledby="t3title">
@@ -1089,6 +1163,12 @@ html[lang="en"] .route-bn-ko{display:inline-block;font-size:9px;padding:1px 4px}
 <script>
 document.addEventListener('click', function (e) {
   if (!window.goatcounter || typeof window.goatcounter.count !== 'function') return;
+  var af = e.target.closest && e.target.closest('a[data-aff]');
+  if (af) {
+    var aid = af.getAttribute('data-aff');
+    window.goatcounter.count({ path: 'click-aff-' + aid, title: 'Affiliate ' + aid, event: true });
+    return;
+  }
   var ab = e.target.closest && e.target.closest('a.ab-btn');
   if (ab) {
     var href = ab.getAttribute('href') || '';

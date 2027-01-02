@@ -279,6 +279,7 @@ h1 em{font-style:normal;background:linear-gradient(92deg,#f1d68b 0%,#d4af57 55%,
 .partner h3{margin:5px 0 0;font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 .partner .pd{margin:4px 0 0;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.45}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pgrid.is-solo{grid-template-columns:1fr}
 .pcard{display:block;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:#1c1b18;text-decoration:none;color:inherit}
 .pcard .ph{position:relative;display:block;aspect-ratio:16/10;background:#242320}
 .pcard .ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
@@ -478,6 +479,22 @@ body.is-custom .tl-leg{margin:4px 0}
 body.is-custom .start-wrap{margin-top:12px}
 body.is-custom .start-wrap .start-msg{margin-top:5px}
 </style>
+<style>
+/* ══ 영수증 하단 교통패스·eSIM 한 줄 카드 ══ */
+.aff-row{margin:14px 0 0;border-radius:18px;border:1px solid var(--gold-line);background:linear-gradient(180deg,#1c1a16 0%,#151411 100%);padding:12px 12px 10px;overflow:hidden;box-shadow:0 14px 30px -24px rgba(0,0,0,.9)}
+.aff-row-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.aff-row-eb{font-family:var(--num);font-size:9.5px;font-weight:800;letter-spacing:.14em;color:var(--gold);line-height:1}
+.aff-row-ss{font-size:9.5px;font-weight:700;color:var(--muted-2);letter-spacing:-.01em}
+.aff-row-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.aff-chip{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 8px 6px 6px;border-radius:13px;border:1px solid rgba(212,175,87,.26);background:linear-gradient(180deg,#23211c 0%,#1b1916 100%);text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+.aff-chip:active{transform:scale(.98)}
+.aff-chip-ph{flex:0 0 50px;height:50px;border-radius:10px;overflow:hidden;background:#2b2924}
+.aff-chip-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.aff-chip-tx{min-width:0;flex:1}
+.aff-chip-tx b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.2;white-space:nowrap}
+.aff-chip-tx small{display:block;margin-top:2px;font-size:9.5px;font-weight:600;color:var(--gold-won);line-height:1.3;letter-spacing:-.01em}
+.aff-row-n{margin:8px 0 0;font-size:9px;font-weight:600;color:var(--muted-2);line-height:1.45}
+</style>
 </head>
 <body>
 
@@ -535,6 +552,23 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
   <section class="route" id="route" aria-labelledby="routeH2"></section>
 
   <section class="actions" id="actions" aria-label="공유와 지도"></section>
+
+<!-- 제휴 · 영수증 하단: 교통패스 · eSIM 한 줄 실사 카드 -->
+<section class="aff-row" id="affRoute" aria-label="교통패스·eSIM 제휴">
+  <div class="aff-row-h"><span class="aff-row-eb">BEFORE YOU GO</span><span class="aff-row-ss">교통패스 · eSIM</span></div>
+  <div class="aff-row-g">
+    <a class="aff-chip" href="https://klook.tpk.ro/udyYr8H2" target="_blank" rel="noopener noreferrer sponsored nofollow" data-aff="klook">
+      <span class="aff-chip-ph"><img src="/shopping/img/prep/skyliner.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+      <span class="aff-chip-tx"><b>Klook 교통패스</b><small>공항열차·지하철 패스 →</small></span>
+    </a>
+    <a class="aff-chip" href="https://3ha.in/r/973283" target="_blank" rel="noopener noreferrer sponsored nofollow" data-aff="usimsa">
+      <span class="aff-chip-ph"><img src="/route/assets/esim.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+      <span class="aff-chip-tx"><b>유심사 eSIM</b><small>20% 할인 →</small></span>
+    </a>
+  </div>
+  <p class="aff-row-n">제휴 링크 · 예약 시 사이트 운영에 일부 수수료가 돌아옵니다 (이용자 추가 비용 없음)</p>
+</section>
+
 
   <section class="break" id="breakdown" aria-label="계산 근거"></section>
 
@@ -2035,12 +2069,11 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
   /* ══════════════════════════════════════════════════════════════
      렌더: 제휴 자리 (숙소·교통 함께 예약) — jpsave 라이브 페이지에서 쓰는 검증된 제휴 링크만 연결
      · 호텔: 3ha.in 경유 아고다(후쿠오카 도미 인 하카타 기온 / 도쿄 APA 호텔 신주쿠 가부키초 타워)
-     · 둘째 칸: 도쿄 = 마이리얼트립 도쿄 항공권 · 후쿠오카 = 유심사 일본 eSIM (후쿠오카 항공 제휴 링크는 아직 없음)
+     · 둘째 칸: 도쿄 = 마이리얼트립 도쿄 항공권 (후쿠오카는 항공 제휴 링크가 없어 호텔 1장만 · 유심사 eSIM은 영수증 하단 카드로 이동)
      ══════════════════════════════════════════════════════════════ */
   var PARTNER = {
     fukuoka: {
-      hotel:  { href:'https://3ha.in/r/1127762', img:'assets/hotel-dormy-hakata.webp', tag:'호텔 · 제휴', name:'도미 인 하카타 기온', sub:'아고다 최저가 보기 →', ev:'hotel' },
-      second: { href:'https://3ha.in/r/973283', img:'assets/esim.webp', tag:'eSIM · 제휴', name:'유심사 일본 eSIM', sub:'공항 유심 대신 출국 전 QR 개통 →', ev:'esim' }
+      hotel:  { href:'https://3ha.in/r/1127762', img:'assets/hotel-dormy-hakata.webp', tag:'호텔 · 제휴', name:'도미 인 하카타 기온', sub:'아고다 최저가 보기 →', ev:'hotel' }
     },
     tokyo: {
       hotel:  { href:'https://3ha.in/r/973276', img:'assets/hotel-apa-shinjuku.webp', tag:'호텔 · 제휴', name:'APA 호텔 신주쿠 가부키초 타워', sub:'아고다 최저가 보기 →', ev:'hotel' },
@@ -2062,7 +2095,7 @@ body.is-custom .start-wrap .start-msg{margin-top:5px}
       '<div class="pe">STAY &amp; PREP</div>' +
       '<h3>숙소·교통 함께 예약</h3>' +
       '<p class="pd">아낀 돈으로 숙소·여행 준비까지 한 번에. ' + esc(c.ko) + ' 일정에 맞춘 최저가 링크만 모아 둡니다.</p>' +
-      '<div class="pgrid">' + pcHtml(p.hotel) + pcHtml(p.second) + '</div>' +
+      '<div class="pgrid' + (p.second ? '' : ' is-solo') + '">' + pcHtml(p.hotel) + (p.second ? pcHtml(p.second) : '') + '</div>' +
       '<p class="pnote">제휴 링크 · 예약 시 사이트 운영에 일부 수수료가 돌아옵니다 (이용자 추가 비용 없음) · 가격은 예약 화면에서 확인하세요.</p>';
   }
 
