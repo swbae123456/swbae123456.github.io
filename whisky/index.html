@@ -2354,6 +2354,8 @@
     if (b && BRAND_FILTERS[b]) { brand = b; changed = true; }
     var qv = sp.get('q');
     if (qv && $('priceSearch')) { $('priceSearch').value = qv; changed = true; }
+    /* 브랜드·검색만 지정된 딥링크는 기본 '일본 위스키' 필터를 풀고 전체에서 찾는다 */
+    if (!c && (brand || (qv && qv.trim()))) cat = 'all';
     if (!changed) return;
     renderCatChips(); renderSortChips(); renderPrices();
     showTab('prices');
