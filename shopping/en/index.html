@@ -1021,16 +1021,14 @@
 .rc-act.rc-route .rc-route-ar{font-family:var(--num);font-weight:800;color:#b8872a;margin-left:1px}
 .rc-act.rc-route:active{background:#fbf4e2}
 .rc-act.rc-route:focus-visible{outline:2px solid #c9a24d;outline-offset:2px}
-  /* 쿠팡 파트너스 대가성 고지 — 최상단 고지 바 (본문과 구분되는 앰버 바) */
-  .cp-top-disclosure{background:#fef3c7;border-bottom:3px solid #f59e0b;border-left:5px solid #f59e0b;color:#78350f;font-family:var(--font);font-size:15px;font-weight:700;line-height:1.45;letter-spacing:-.01em;text-align:center;word-break:keep-all;overflow-wrap:break-word;padding:calc(9px + env(safe-area-inset-top)) 16px 9px}
-  .cp-top-disclosure span{display:block;max-width:448px;margin:0 auto}
+  /* 쿠팡 파트너스 대가성 고지 — A안: 헤더 바로 아래 1줄 웜 아이보리 스트립 (390px 기준 1줄) */
+  .cp-top-disclosure{margin:6px 14px 4px;padding:5px 10px 5px 9px;background:#FAF6F0;border-left:2px solid #9B2C2C;border-radius:0 6px 6px 0;color:#8C2D19;font-family:var(--font);font-size:clamp(9px,2.85vw,11px);font-weight:600;line-height:1.5;letter-spacing:-.02em;text-align:left}
+  .cp-top-disclosure span{display:block}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2489401647123304" crossorigin="anonymous"></script>
 
 </head>
 <body >
-<div class="cp-top-disclosure" role="note"><span id="cpNoticeTop">This page is part of the Coupang Partners program and earns a commission from qualifying purchases.</span></div>
-
 <svg class="aff-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
   <defs>
     <linearGradient id="affGBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbeafe"></stop><stop offset="1" stop-color="#93c5fd"></stop></linearGradient>
@@ -1121,6 +1119,8 @@
       </div>
     </div>
   </header>
+
+  <div class="cp-top-disclosure" role="note"><span id="cpNoticeTop">This page earns Coupang Partners &amp; affiliate commissions.</span></div>
 
   <main>
     <!-- ============ ITEMS ============ -->
@@ -1661,7 +1661,7 @@
       affFoot: '링크로 예약·구매해도 결제 금액은 같고, 사이트 운영에 일부 수수료가 돌아옵니다. 필요하지 않으면 건너뛰셔도 됩니다.',
       cpTitle: '한국에서 미리 사 두면 좋은 것 · 동전파스',
       cpNotice: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-      cpNoticeTop: '이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+      cpNoticeTop: '쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.',
       cpRoihiName: '로이히츠보코 동전파스 156매',
       cpRoihiSub: '무거워서 못 사왔다면 · 한국에서 바로 받기',
       cpCtaCoupang: '쿠팡에서 보기 →',
@@ -1841,7 +1841,7 @@
       affFoot: 'Booking or buying through these links costs you the same and sends a small commission to this site. Skip them if you do not need them.',
       cpTitle: 'Worth buying before you go · pain-relief patches',
       cpNotice: 'As a Coupang Partners member, we earn from qualifying purchases.',
-      cpNoticeTop: 'This page is part of the Coupang Partners program and earns a commission from qualifying purchases.',
+      cpNoticeTop: 'This page earns Coupang Partners & affiliate commissions.',
       cpRoihiName: 'Roihi-Tsuboko patches, 156',
       cpRoihiSub: 'Too heavy to carry back? Get it in Korea',
       cpCtaCoupang: 'View on Coupang →',
