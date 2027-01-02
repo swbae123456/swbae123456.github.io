@@ -282,6 +282,11 @@ html[lang="en"] .sort-chip{font-size:11.5px;padding:7px 8px}
 .chips.can-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px);mask-image:linear-gradient(to left,transparent 0,#000 26px)}
 .chips.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
 
+  .factive{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:var(--card);box-shadow:var(--shadow);font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.35}
+  .factive .fab-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#c9a24d}
+  .factive .fab-tx{flex:1 1 auto;min-width:0;letter-spacing:-.01em}
+  .factive .fab-clear{flex:0 0 auto;display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:var(--brand);color:#fff;font-size:11.5px;font-weight:800;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+
 /* ---- price rank cards (영수증형 · 2px 샴페인 골드) ---- */
 .price-list{display:flex;flex-direction:column;gap:10px}
 .pcard{background:linear-gradient(180deg,#ffffff 0%,#fffdf7 100%);border:2px solid #c9a24d;border-radius:16px;padding:13px 14px 13px;box-shadow:0 2px 12px rgba(201,162,77,.16)}
@@ -706,6 +711,7 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
         </label>
       </div>
       <div class="chips" id="priceCatChips" role="group" aria-label="Item category"><button type="button" class="chip is-active" data-cat="all" aria-pressed="true">All</button><button type="button" class="chip" data-cat="fashion" aria-pressed="false">Fashion</button><button type="button" class="chip" data-cat="watch" aria-pressed="false">Watches</button><button type="button" class="chip" data-cat="jewelry" aria-pressed="false">Jewelry</button><button type="button" class="chip tag30" data-cat="s30" aria-pressed="false">US SAVE 30%+</button></div>
+      <div class="factive" id="activeFilter" hidden><span class="fab-dot" aria-hidden="true"></span><span class="fab-tx" id="activeFilterText"></span><a class="fab-clear" id="activeFilterClear" href="/luxury/en/">View all</a></div>
       <div class="sortbar" id="priceSortBar" role="group" aria-label="Sort"><button type="button" class="sort-chip is-active" data-sort="pct" aria-pressed="true">Highest US SAVE%</button><button type="button" class="sort-chip" data-sort="save" aria-pressed="false">Biggest US saving</button><button type="button" class="sort-chip" data-sort="low" aria-pressed="false">Lowest Japan price</button></div>
       <div class="count-line">
         <span id="priceCount"></span>
@@ -1061,6 +1067,82 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
   var cat = 'all';
   var sort = 'pct';
   var query = '';
+  var brand = '';
+  /* --- 품목 상세 · 브랜드 필터 딥링크 (?cat=·?brand=·?q=) --- */
+  var CAT_FILTERS = {
+    watch: { ko: '시계', en: 'Watches', test: function (it) { return it.cat === 'watch'; } },
+    fashion: { ko: '패션', en: 'Fashion', test: function (it) { return it.cat === 'fashion'; } },
+    jewelry: { ko: '주얼리', en: 'Jewelry', test: function (it) { return it.cat === 'jewelry'; } },
+    s30: { ko: 'SAVE 30%↑', en: 'SAVE 30%↑', test: function (it) { return it.pct >= 30; } },
+    bag: { ko: '가방', en: 'Bags', test: function (it) { return it.sub === 'bag'; } },
+    clothing: { ko: '의류', en: 'Clothing', test: function (it) { return ['pants', 'cardigan', 'top', 'tshirt', 'outerwear'].indexOf(it.sub) !== -1; } },
+    shoes: { ko: '신발', en: 'Shoes', test: function (it) { return it.sub === 'shoes'; } },
+    accessory: { ko: '잡화·스카프', en: 'Accessories & scarves', test: function (it) { return it.sub === 'scarf' || it.sub === 'gear'; } }
+  };
+  var BRAND_FILTERS = {
+    'rolex': { ko: '롤렉스', en: 'Rolex', test: function (it) { return it.brand === 'ROLEX'; } },
+    'seiko': { ko: '세이코', en: 'Seiko', test: function (it) { return it.brand === 'SEIKO'; } },
+    'grand-seiko': { ko: '그랜드세이코', en: 'Grand Seiko', test: function (it) { return it.brand === 'Grand Seiko'; } },
+    'omega': { ko: '오메가', en: 'Omega', test: function (it) { return it.brand === 'OMEGA'; } },
+    'breitling': { ko: '브라이틀링', en: 'Breitling', test: function (it) { return it.brand === 'BREITLING'; } },
+    'cartier': { ko: '까르띠에', en: 'Cartier', test: function (it) { return it.brand === 'CARTIER'; } },
+    'tiffany': { ko: '티파니', en: 'Tiffany', test: function (it) { return it.brand === 'Tiffany & Co.'; } },
+    'isseymiyake': { ko: '옴므플리세', en: 'ISSEY MIYAKE', test: function (it) { return it.brand === 'ISSEY MIYAKE' && it.line.indexOf('BAO BAO') === -1; } },
+    'baobao': { ko: '바오바오', en: 'BAO BAO', test: function (it) { return it.line.indexOf('BAO BAO') !== -1; } },
+    'burberry': { ko: '버버리', en: 'Burberry', test: function (it) { return it.brand === 'BURBERRY'; } },
+    'acne': { ko: '아크네', en: 'Acne Studios', test: function (it) { return it.brand === 'Acne Studios'; } },
+    'montbell': { ko: '몽벨', en: 'mont-bell', test: function (it) { return it.brand === 'mont-bell'; } },
+    'onitsuka': { ko: '오니츠카', en: 'Onitsuka Tiger', test: function (it) { return it.brand === 'Onitsuka Tiger'; } },
+    'porter': { ko: '포터', en: 'PORTER', test: function (it) { return it.brand === 'PORTER'; } },
+    'longchamp': { ko: '롱샴', en: 'Longchamp', test: function (it) { return it.brand === 'Longchamp'; } },
+    'patagonia': { ko: '파타고니아', en: 'Patagonia', test: function (it) { return it.brand === 'Patagonia'; } },
+    'gshock': { ko: '지샥', en: 'G-SHOCK', test: function (it) { return it.line.indexOf('G-SHOCK') !== -1; } },
+    'bvlgari': { ko: '불가리', en: 'BVLGARI', test: function (it) { return it.brand === 'BVLGARI'; } },
+    'van-cleef': { ko: '반클리프', en: 'Van Cleef', test: function (it) { return it.brand === 'Van Cleef & Arpels'; } },
+    'longines': { ko: '론진', en: 'Longines', test: function (it) { return it.brand === 'LONGINES'; } },
+    'tissot': { ko: '티쏘', en: 'Tissot', test: function (it) { return it.brand === 'TISSOT'; } },
+    'hamilton': { ko: '해밀턴', en: 'Hamilton', test: function (it) { return it.brand === 'HAMILTON'; } },
+    'cdg': { ko: '꼼데가르송', en: 'CDG PLAY', test: function (it) { return it.brand.indexOf('COMME des GAR') === 0; } },
+    'snow-peak': { ko: '스노우피크', en: 'Snow Peak', test: function (it) { return it.brand === 'Snow Peak'; } },
+    'on': { ko: '온', en: 'On', test: function (it) { return it.brand === 'On'; } },
+    'maison-kitsune': { ko: '메종키츠네', en: 'Maison Kitsuné', test: function (it) { return it.brand === 'Maison Kitsuné'; } }
+  };
+  function catFilterLabel(k) {
+    if (k === 's30') return t('cat30');
+    var c = CAT_FILTERS[k];
+    return c ? (LANG === 'ko' ? c.ko : c.en) : k;
+  }
+  function renderFilterBar(n) {
+    var el = $('activeFilter'); if (!el) return;
+    var parts = [];
+    if (cat !== 'all' && CAT_FILTERS[cat]) parts.push(catFilterLabel(cat));
+    if (brand && BRAND_FILTERS[brand]) parts.push(LANG === 'ko' ? BRAND_FILTERS[brand].ko : BRAND_FILTERS[brand].en);
+    el.hidden = !parts.length;
+    if (!parts.length) return;
+    $('activeFilterText').textContent = parts.join(' · ') + ' · ' + n + (LANG === 'ko' ? '개' : (n === 1 ? ' item' : ' items'));
+  }
+  function syncFilterURL() {
+    try {
+      var u = new URL(location.href), sp = u.searchParams;
+      sp.delete('cat'); sp.delete('brand'); sp.delete('q');
+      if (cat !== 'all') sp.set('cat', cat);
+      if (brand) sp.set('brand', brand);
+      var qv = query.trim(); if (qv) sp.set('q', qv);
+      var s = sp.toString();
+      history.replaceState(null, '', u.pathname + (s ? '?' + s : '') + u.hash);
+    } catch (e) { }
+  }
+  function applyFilterDeeplink() {
+    var sp;
+    try { sp = new URLSearchParams(location.search); } catch (e) { return; }
+    if (sp.get('item')) return;
+    var c = String(sp.get('cat') || '').toLowerCase();
+    if (c && CAT_FILTERS[c]) cat = c;
+    var b = String(sp.get('brand') || '').toLowerCase();
+    if (b && BRAND_FILTERS[b]) brand = b;
+    var qv = sp.get('q');
+    if (qv && $('priceSearch')) { query = qv; $('priceSearch').value = qv; }
+  }
   var city = 'all';
   var basket = [];
   var currentTab = 'rank';
@@ -1231,7 +1313,9 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
     var q = query.trim().toLowerCase();
     var rows = ITEMS.filter(function (it) {
       if (cat === 's30') { if (!usVerified(it) || it.usp < 30) return false; }
+      else if (CAT_FILTERS[cat]) { if (!CAT_FILTERS[cat].test(it)) return false; }
       else if (cat !== 'all' && it.cat !== cat) return false;
+      if (brand && (!BRAND_FILTERS[brand] || !BRAND_FILTERS[brand].test(it))) return false;
       if (!q) return true;
       var hay = (it.brand + ' ' + it.line + ' ' + it.nk + ' ' + it.ne + ' ' + it.mk + ' ' + it.mj + ' ' + it.id + ' ' + it.cat + (it.tif ? ' 티파니 tiffany' : '')).toLowerCase();
       return hay.indexOf(q) !== -1;
@@ -1341,6 +1425,7 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
     if (cards.length >= 5) box.innerHTML = cards.slice(0, 5).join('') + railHtml() + cards.slice(5).join('');
     else box.innerHTML = cards.join('') || '<p class="empty">' + esc(t('emptyItems')) + '</p>';
     $('priceCount').textContent = query.trim() ? t('countFound').replace('{n}', rows.length) : t('countItems').replace('{n}', rows.length);
+    renderFilterBar(rows.length);
     if (spotId) spotlightMark(spotId);
   }
 
@@ -1460,7 +1545,7 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
     id = String(id).trim();
     var it = itemById(id) || itemById(id.toUpperCase());
     if (!it) return false;
-    query = ''; cat = 'all'; sort = 'pct';
+    query = ''; cat = 'all'; brand = ''; sort = 'pct';
     if ($('priceSearch')) $('priceSearch').value = '';
     renderCatChips(); renderSortChips(); renderPrices();
     showTab('rank');
@@ -2112,10 +2197,16 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
   $('tab-stores').onclick = function () { showTab('stores'); goat('tab-luxury-stores'); };
   $('tab-coupons').onclick = function () { showTab('coupons'); goat('tab-luxury-coupons'); };
 
-  $('priceSearch').addEventListener('input', function () { query = this.value || ''; renderPrices(); });
+  $('priceSearch').addEventListener('input', function () { query = this.value || ''; renderPrices(); syncFilterURL(); });
   $('priceCatChips').addEventListener('click', function (e) {
     var b = e.target.closest('.chip'); if (!b) return;
-    cat = b.getAttribute('data-cat'); renderCatChips(); renderPrices();
+    cat = b.getAttribute('data-cat'); renderCatChips(); renderPrices(); syncFilterURL();
+  });
+  $('activeFilterClear').addEventListener('click', function (e) {
+    e.preventDefault();
+    cat = 'all'; brand = ''; query = '';
+    if ($('priceSearch')) $('priceSearch').value = '';
+    renderCatChips(); renderPrices(); syncFilterURL();
   });
   $('priceSortBar').addEventListener('click', function (e) {
     var b = e.target.closest('.sort-chip'); if (!b) return;
@@ -2193,6 +2284,7 @@ html.rc-bar-on .toast-wrap{bottom:calc(144px + env(safe-area-inset-bottom))}
   })();
 
   /* ------------------------------------------------------------------ boot */
+  applyFilterDeeplink();
   renderCatChips();
   renderSortChips();
   renderPrices();

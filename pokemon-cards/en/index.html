@@ -1869,6 +1869,12 @@
 
   function boot() {
     state.lang = detectLang();
+    /* ?series=pokemon|onepiece — 프로모 탭 카드 종류 필터 딥링크(데이터 로드 전에 먼저 적용) */
+    try {
+      var _sp = new URLSearchParams(location.search);
+      var _se = String(_sp.get('series') || '').toLowerCase();
+      if (_se === 'pokemon' || _se === 'onepiece' || _se === 'all') state.promoSeries = _se;
+    } catch (e) { }
     state.cur = load('pcr_cur', null) || (state.lang === 'ko' ? 'KRW' : 'USD');
     state.bag = load('pcr_bag', []);
     if (!Array.isArray(state.bag)) state.bag = [];
@@ -1900,6 +1906,26 @@
     else setTimeout(loadCards, 60);
   }
 
+  /* ---- 필터 딥링크: ?series=pokemon|onepiece (프로모), ?set=30th · ?era=ecard (랭킹) ---- */
+  function applyFilterDeeplink() {
+    var sp;
+    try { sp = new URLSearchParams(location.search); } catch (e) { return; }
+    var st = String(sp.get('set') || '').trim();
+    var er = String(sp.get('era') || '').trim().toLowerCase();
+    if (st && setsById[st]) {
+      state.set = st; state.era = 'all';
+      buildEraChips(); buildSetSelect();
+    } else if (er) {
+      var list = eras(), key = '';
+      for (var i = 0; i < list.length; i++) {
+        var e = list[i].key;
+        var slug = (ERA_EN[e] || e).toLowerCase().replace(/[^a-z0-9]+/g, '');
+        if (e.toLowerCase() === er || slug === er.replace(/[^a-z0-9]+/g, '')) { key = e; break; }
+      }
+      if (key) { state.era = key; state.set = 'all'; buildEraChips(); buildSetSelect(); }
+    }
+  }
+
   function loadCards() {
     fetch('/pokemon-cards/cards.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -1919,6 +1945,7 @@
         }
         applyLang(state.lang, false);
         refreshFxRate();
+        applyFilterDeeplink();
         initialTab();
         applyCityDeeplink();
       })
