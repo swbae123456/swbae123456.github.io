@@ -1,0 +1,168 @@
+/* jpsave AI 사진 스캔 — 공용 스타일 (홈·위스키·쇼핑·명품 KO/EN)
+   · 트리거: 단색 라인 SVG 뷰파인더 [◉] (이모지 금지)
+   · 바텀시트 UI 는 모두 #aiScanRoot 안으로 스코프해서 기존 페이지 스타일과 섞이지 않게 한다. */
+
+/* ── [◉] 트리거 (카테고리 페이지: 기존 검색바 .search 오른쪽 끝) ───────────── */
+.search.has-ai-scan{padding-right:5px;gap:6px}
+.search.has-ai-scan input{flex:1 1 auto;min-width:0;width:auto}
+.search.has-ai-scan .ai-scan-btn{
+  position:relative;flex:0 0 auto;width:38px;height:38px;padding:0;border:0;border-radius:9px;
+  background:transparent;display:grid;place-items:center;color:#111;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .14s,transform .08s;
+}
+.search.has-ai-scan .ai-scan-btn::before{content:"";position:absolute;left:-3px;top:8px;bottom:8px;width:1px;background:#e0e2e7}
+.search.has-ai-scan .ai-scan-btn:active{transform:scale(.94);background:#e7e9ed}
+.search.has-ai-scan .ai-scan-btn svg{width:23px;height:23px;display:block;color:#111;flex:none}
+.search.has-ai-scan .ai-scan-btn:focus-visible{outline:2px solid #111;outline-offset:-2px}
+
+/* ── [◉] 트리거 (홈: 상단 바 오른쪽, KO|EN · ☰ 옆) ───────────────────────── */
+.top>.ai-scan-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;padding:0;border:0;background:transparent;border-radius:10px;
+  color:var(--ink,#111);cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.top>.ai-scan-btn svg{display:block;width:23px;height:23px}
+.top>.ai-scan-btn:active{background:rgba(127,127,127,.14)}
+.top>.ai-scan-btn:focus-visible{outline:2px solid var(--gold,#c9a24d);outline-offset:1px}
+@media (max-width:359px){
+  .top>.ai-scan-btn{width:30px;margin-left:-4px}
+  .top>.ai-scan-btn svg{width:21px;height:21px}
+}
+
+/* ── 바텀시트 루트 ──────────────────────────────────────────────────────── */
+#aiScanRoot{
+  position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;
+  font-family:'Pretendard Variable',Pretendard,'Plus Jakarta Sans',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:15px;line-height:1.55;letter-spacing:-.012em;color:#111;text-align:left;
+  --ais-surface:#f4f5f7;--ais-surface-2:#fafafa;--ais-ink:#111111;--ais-ink-2:#3f3f46;--ais-muted:#71717a;--ais-muted-2:#a1a1aa;
+  --ais-line:#ececef;--ais-line-2:#f1f1f4;--ais-gold:#d4af57;--ais-gold-hi:#f1d68b;--ais-gold-deep:#8a6416;--ais-cream:#fbf7ee;
+  --ais-green:#15803d;--ais-green-soft:#e8f5ec;--ais-rose:#e11d48;--ais-rose-soft:#fff1f3;
+  --ais-num:'Plus Jakarta Sans','Pretendard Variable',Pretendard,system-ui,sans-serif;
+}
+#aiScanRoot *,#aiScanRoot *::before,#aiScanRoot *::after{box-sizing:border-box}
+#aiScanRoot button{font-family:inherit;cursor:pointer;color:inherit}
+#aiScanRoot a{color:inherit;text-decoration:none}
+#aiScanRoot button:focus-visible,#aiScanRoot a:focus-visible{outline:2px solid #111;outline-offset:2px}
+#aiScanRoot [hidden]{display:none!important}
+
+#aiScanRoot .ais-backdrop{position:absolute;inset:0;background:rgba(10,10,12,.46);opacity:0;transition:opacity .22s ease}
+#aiScanRoot .ais-sheet{
+  position:relative;width:100%;max-width:480px;max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;
+  background:#fff;border-radius:24px 24px 0 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom,0px));
+  transform:translateY(102%);transition:transform .28s cubic-bezier(.22,.8,.26,1);
+  box-shadow:0 -18px 40px rgba(17,17,17,.18);-webkit-overflow-scrolling:touch;
+}
+#aiScanRoot.is-open{pointer-events:auto}
+#aiScanRoot.is-open .ais-backdrop{opacity:1}
+#aiScanRoot.is-open .ais-sheet{transform:translateY(0)}
+#aiScanRoot .ais-grab{width:38px;height:4px;border-radius:999px;background:#d7d9de;margin:2px auto 12px}
+#aiScanRoot .ais-sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+#aiScanRoot .ais-kicker{display:block;font-family:var(--ais-num);font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--ais-gold-deep);margin-bottom:2px}
+#aiScanRoot h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.3;color:#111}
+#aiScanRoot .ais-close{flex:0 0 auto;width:34px;height:34px;border:0;border-radius:999px;background:var(--ais-surface);display:grid;place-items:center;color:#3f3f46;padding:0}
+#aiScanRoot .ais-close svg{width:16px;height:16px;display:block}
+
+/* 스캔 방법 선택 */
+#aiScanRoot .ais-lead{margin:-4px 0 14px;font-size:13px;color:var(--ais-muted);line-height:1.55}
+#aiScanRoot .ais-lead b{color:#111;font-weight:800}
+#aiScanRoot .ais-opt-list{display:flex;flex-direction:column;gap:8px}
+#aiScanRoot .ais-opt{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;border:1px solid var(--ais-line);border-radius:14px;background:#fff;text-align:left}
+#aiScanRoot .ais-opt:active{background:var(--ais-surface-2)}
+#aiScanRoot .ais-opt-ico{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--ais-surface);display:grid;place-items:center;color:#111}
+#aiScanRoot .ais-opt-ico svg{width:22px;height:22px;display:block}
+#aiScanRoot .ais-opt-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+#aiScanRoot .ais-opt-txt b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:#111}
+#aiScanRoot .ais-opt-txt small{font-size:11.5px;color:var(--ais-muted)}
+#aiScanRoot .ais-opt .ais-chev{flex:0 0 auto;width:18px;height:18px;color:#b4b7bf}
+
+/* 로딩 */
+#aiScanRoot .ais-loading{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 0 22px}
+#aiScanRoot .ais-scan-frame{position:relative;width:104px;height:104px;border-radius:22px;background:#111;color:var(--ais-gold-hi);display:grid;place-items:center;overflow:hidden;margin-bottom:18px}
+#aiScanRoot .ais-scan-frame svg{width:52px;height:52px;display:block;opacity:.9}
+#aiScanRoot .ais-scan-line{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(241,214,139,0),#f1d68b,rgba(241,214,139,0));box-shadow:0 0 14px rgba(241,214,139,.9);animation:aisScanline 1.5s ease-in-out infinite}
+@keyframes aisScanline{0%{top:16px}50%{top:84px}100%{top:16px}}
+#aiScanRoot .ais-loading b{font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:#111}
+#aiScanRoot .ais-loading small{margin-top:4px;font-size:12px;color:var(--ais-muted)}
+
+/* 결과: 상품 */
+#aiScanRoot .ais-result-product{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+#aiScanRoot .ais-rp-thumb{flex:0 0 auto;width:74px;height:74px;border-radius:15px;background:#fff;border:1px solid var(--ais-line);display:grid;place-items:center;overflow:hidden}
+#aiScanRoot .ais-rp-thumb img{width:78%;height:78%;object-fit:contain;display:block}
+#aiScanRoot .ais-rp-thumb .ais-mono{font-family:var(--ais-num);font-size:22px;font-weight:800;color:#c3c5cc}
+#aiScanRoot .ais-rp-info{flex:1 1 auto;min-width:0}
+#aiScanRoot .ais-rp-brand{font-family:var(--ais-num);font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--ais-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#aiScanRoot .ais-rp-name{font-size:17.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#111}
+#aiScanRoot .ais-rp-meta{margin-top:2px;font-size:12px;color:var(--ais-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#aiScanRoot .ais-rp-meta .ais-dot{margin:0 3px;color:#c8cad0}
+#aiScanRoot .ais-rp-chips{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+#aiScanRoot .ais-chip-db{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#14532d;background:var(--ais-green-soft);padding:3px 7px;border-radius:6px}
+#aiScanRoot .ais-chip-db svg{width:11px;height:11px;display:block}
+#aiScanRoot .ais-chip-ai{font-size:10.5px;font-weight:800;color:var(--ais-ink-2);background:var(--ais-surface);padding:3px 7px;border-radius:6px}
+
+/* 결과: 감지 가격 */
+#aiScanRoot .ais-price-detected{border-radius:16px;border:1px solid var(--ais-line);background:var(--ais-surface-2);padding:13px 15px 12px;margin-bottom:10px}
+#aiScanRoot .ais-pd-label{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ais-muted)}
+#aiScanRoot .ais-pd-label svg{width:13px;height:13px;display:block}
+#aiScanRoot .ais-pd-main{display:flex;align-items:baseline;gap:9px;margin-top:3px;flex-wrap:wrap}
+#aiScanRoot .ais-pd-jpy{font-family:var(--ais-num);font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:#111}
+#aiScanRoot .ais-pd-krw{font-family:var(--ais-num);font-size:14px;font-weight:700;color:var(--ais-muted);letter-spacing:-.01em}
+#aiScanRoot .ais-pd-sub{margin-top:4px;font-size:11px;color:var(--ais-muted-2)}
+
+/* 결과: 판정 배너 (블랙 + 샴페인 골드) */
+#aiScanRoot .ais-verdict{border-radius:18px;background:#111;color:#fff;padding:15px 16px;margin-bottom:14px;position:relative;overflow:hidden}
+#aiScanRoot .ais-verdict::after{content:"";position:absolute;right:-38px;top:-52px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at center,rgba(212,175,87,.32),rgba(212,175,87,0) 68%);pointer-events:none}
+#aiScanRoot .ais-v-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+#aiScanRoot .ais-v-badge{font-size:12px;font-weight:800;color:#111;background:var(--ais-gold-hi);padding:4px 9px;border-radius:999px;letter-spacing:-.01em}
+#aiScanRoot .ais-v-code{font-family:var(--ais-num);font-size:10px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#aiScanRoot .ais-v-main{display:flex;align-items:baseline;gap:7px;margin-top:10px;position:relative;z-index:1}
+#aiScanRoot .ais-v-main strong{font-family:var(--ais-num);font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ais-gold-hi)}
+#aiScanRoot .ais-v-main span{font-family:var(--ais-num);font-size:14px;font-weight:800;letter-spacing:.03em;color:var(--ais-gold-hi)}
+#aiScanRoot .ais-v-sub{margin-top:8px;font-size:12.5px;color:rgba(255,255,255,.82);letter-spacing:-.01em;position:relative;z-index:1}
+#aiScanRoot .ais-v-sub b{color:#fff;font-weight:800}
+#aiScanRoot .ais-verdict.ais-tone-loss .ais-v-badge{background:#fecdd3;color:#881337}
+#aiScanRoot .ais-verdict.ais-tone-loss .ais-v-main strong,#aiScanRoot .ais-verdict.ais-tone-loss .ais-v-main span{color:#fecdd3}
+#aiScanRoot .ais-verdict.ais-tone-mid .ais-v-badge{background:#fff;color:#111}
+#aiScanRoot .ais-verdict.ais-tone-mid .ais-v-main strong,#aiScanRoot .ais-verdict.ais-tone-mid .ais-v-main span{color:#fff}
+
+/* 결과: 비교 영수증 */
+#aiScanRoot .ais-rows{border:1px solid var(--ais-line);border-radius:16px;padding:3px 14px;background:#fff}
+#aiScanRoot .ais-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ais-line-2);font-size:12.5px}
+#aiScanRoot .ais-row:last-child{border-bottom:0}
+#aiScanRoot .ais-row span{color:var(--ais-muted);font-weight:600;white-space:nowrap}
+#aiScanRoot .ais-row b{font-family:var(--ais-num);font-weight:800;letter-spacing:-.02em;text-align:right;font-size:13px;color:#111}
+#aiScanRoot .ais-row b em{font-family:inherit;font-style:normal;font-weight:600;color:var(--ais-muted);font-size:11px;margin-left:4px}
+#aiScanRoot .ais-row b.ais-green{color:var(--ais-green)}
+#aiScanRoot .ais-vs-note{margin:9px 3px 0;font-size:11.5px;color:var(--ais-muted);line-height:1.5}
+
+/* 결과: 미등록 */
+#aiScanRoot .ais-unmatched-box{border:1px solid var(--ais-line);border-radius:16px;background:var(--ais-cream);padding:16px 14px;text-align:center;margin-bottom:12px}
+#aiScanRoot .ais-u-ico{width:46px;height:46px;border-radius:999px;background:#fff;border:1px solid rgba(212,175,87,.45);display:grid;place-items:center;margin:0 auto 9px;color:var(--ais-gold-deep)}
+#aiScanRoot .ais-u-ico svg{width:22px;height:22px;display:block}
+#aiScanRoot .ais-unmatched-box b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:#111}
+#aiScanRoot .ais-unmatched-box small{display:block;margin-top:4px;font-size:11.5px;color:var(--ais-muted);line-height:1.5}
+#aiScanRoot .ais-query-box{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--ais-line);border-radius:12px;padding:10px 12px;margin-bottom:12px;background:#fff}
+#aiScanRoot .ais-q-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:700;color:#111}
+#aiScanRoot .ais-query-box button{flex:0 0 auto;border:1px solid var(--ais-line);background:var(--ais-surface);border-radius:8px;height:30px;padding:0 10px;font-size:11.5px;font-weight:800}
+
+/* 버튼 */
+#aiScanRoot .ais-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+#aiScanRoot .ais-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:50px;border-radius:14px;font-size:14.5px;font-weight:800;letter-spacing:-.02em;border:1px solid transparent;padding:0 14px}
+#aiScanRoot .ais-btn svg{width:16px;height:16px;display:block;flex:none}
+#aiScanRoot .ais-btn.ais-primary{background:#111;color:#fff}
+#aiScanRoot .ais-btn.ais-primary:active{background:#2a2a2a}
+#aiScanRoot .ais-btn.ais-ghost{background:#fff;color:#111;border-color:var(--ais-line)}
+#aiScanRoot .ais-btn.ais-ghost:active{background:var(--ais-surface-2)}
+#aiScanRoot .ais-notice{margin:11px 2px 0;font-size:10.5px;line-height:1.55;color:var(--ais-muted-2);text-align:center}
+
+/* 토스트 */
+.ais-toast-wrap{position:fixed;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:1100;display:flex;justify-content:center;pointer-events:none;padding:0 16px}
+.ais-toast{background:rgba(17,17,17,.94);color:#fff;font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:999px;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,sans-serif}
+.ais-toast.is-show{opacity:1;transform:translateY(0)}
+
+/* 숨김 파일 입력 */
+.ais-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  #aiScanRoot .ais-sheet,#aiScanRoot .ais-backdrop,.ais-toast{transition:none!important}
+  #aiScanRoot .ais-scan-line{animation:none!important;top:50%}
+}
